@@ -83,6 +83,16 @@
 
 **只有确认训练监督或模型权重存在问题后，才决定是否重新进行 General-SFT。**
 
+2026-11-28本轮核查及约定收尾已完成：[验收结论](experiment/p0_03_closeout/analysis/v0/report.md)。发布权重内容和当前损失计入EOS核对通过；现有INS终止行为未通过，500步即复现，FP32也未恢复。特殊Token输出区分与冻结Embedding/LM head存在明确线索，精确权重/历史训练机制仍未知。停止自动追加诊断，不按原配置重训；后续修复与P0-06等任务分别立项。
+
+后续明确授权的[EOS行/梯度专项](experiment/p0_03_token_rows/analysis/v0/report.md)已确认结构性根因：im_end与更小ID的im_start输出行完全相同且在原LoRA方案中冻结，主干LoRA无法使其原始logit分离。新增共享EOS行仅增加2048参数，初始输出不变并获得非零梯度；0次优化器更新，修复效果尚未验证。现已授权[Base小规模A/B修复验收](experiment/p0_03_eos_ab/README.md)，工具就绪、待学校执行，不原样全量重训。
+
+Base A/B已执行并[分析](experiment/p0_03_eos_ab/analysis/v0/report.md)：同预算各100步，B正常停止14/16、末端EOS首选104/128，A均为0；方向有效但未达到预设门槛，仍有错误回答及2例循环。adapter值/FP32合并落盘通过，BF16验证存在训练后AMP与裸HF上下文混杂，需统一方法后复用现有adapter复评；不重训、不正式发布、不自动扩Shared。
+
+按后续授权已完成AMP清理修复和学校[v1只读复评分析](experiment/p0_03_eos_ab/analysis/v1/report.md)：0次优化器更新，AMP重构/裸HF重载在实际模型上分别逐位一致，验证器问题闭环、roundtrip通过；48条新自由生成与v0逐Token相同，B仍14/16停止、104/128末端EOS，4项质量门槛失败。该轮收尾，无需再补精度实验；建议另行接入正式SFT训练/保存链路后开展完整修复版INS，当前B不正式发布、不自动续训或扩Shared。原run及失败记录保留。
+
+2026-11-29按用户分步授权完成[正式General-SFT EOS接入](Checkpoint/2026-11-29-general-sft-eos-integration.md)：LoRA外仅增加一个输入/输出共享EOS行；保存逐值、恢复、FP32 safe_merge和发布dtype落盘重载检查接入，失败阻止正式指针更新。8项CPU小模型生命周期检查通过，包括PGCA级联、两进程DDP和专项LoRA-only兼容；真实1.7B/GPU及正式质量验收未执行。当前等待用户审阅第一件，第二件导出Jinja对齐尚未开始，不自动训练。
+
 ## **04. 调研并确定 CLUE 的正式 LLM 评测协议**
 
 **目标：** 替换当前未经充分验证的自定义 CLUE 评测方式，尽可能复用成熟实现。

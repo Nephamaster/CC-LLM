@@ -68,6 +68,8 @@ export HF_ENDPOINT="${HF_ENDPOINT:-https://hf-mirror.com}"
 
 run_sft() {
     local task="$1" model="$MODEL" output="$OUT" add_version=true
+    local tuner=lora
+    if [[ "$task" == instruction ]]; then tuner=cc_llm_instruction_lora; fi
     local -a resume_args=()
     if [[ -n "$RESUME_FROM_CHECKPOINT" ]]; then
         [[ -f "$RESUME_FROM_CHECKPOINT/trainer_state.json" && -f "$RESUME_FROM_CHECKPOINT/adapter_config.json" ]] || {
@@ -119,7 +121,7 @@ print(value)' "$RESUME_FROM_CHECKPOINT/adapter_config.json")"
         --dataset_shuffle true --train_dataloader_shuffle true --val_dataset_shuffle false
         --dataset_num_proc "$DATASET_NUM_PROC" --load_from_cache_file "$LOAD_FROM_CACHE_FILE"
         --strict true --truncation_strategy "$TRUNCATION_STRATEGY" --max_length "$MAX_LENGTH"
-        --tuner_type lora --tuner_backend peft --target_modules all-linear
+        --tuner_type "$tuner" --tuner_backend peft --target_modules all-linear
         --lora_rank "$LORA_RANK" --lora_alpha "$LORA_ALPHA" --lora_dropout "$LORA_DROPOUT"
         --torch_dtype "$TORCH_DTYPE" --attn_impl sdpa
         --learning_rate "$LEARNING_RATE" --num_train_epochs "$NUM_TRAIN_EPOCHS" --max_steps "$MAX_STEPS"

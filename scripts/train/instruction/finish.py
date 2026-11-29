@@ -34,7 +34,7 @@ def check(model, adapter, dev, output):
         os.getenv("DEV_CHECK_MODE", "required"),
     ]
     if adapter is not None:
-        command += ["--adapter", str(adapter)]
+        command += ["--adapter", str(adapter), "--require-eos-contract"]
     result = subprocess.run(command, check=False)
     reports = sorted(output.glob("v*/report.json"), key=lambda p: int(p.parent.name[1:]))
     report = json.loads(reports[-1].read_text()) if reports else {"passed": False, "error": "no report"}
@@ -42,19 +42,45 @@ def check(model, adapter, dev, output):
 
 
 def merge_model(base, adapter, destination, dev):
+    import torch
+    import gc
     from peft import PeftModel
     from swift.model import get_model_processor
     from scripts.evaluation.inference import TEMPLATE_KEYS
     from src.pgca.build_pgca import save_pretrained_without_auto_copy
+    from .eos import check_reloaded, eos_id
+    from .integrity import (bare_state, cast_for_export, compare, logits, merged_row, points,
+                            require_comparison)
 
     model, processor = get_model_processor(
-        str(base), model_type="qwen3", device_map={"": "cpu"}, download_model=False
+        str(base), model_type="qwen3", device_map={"": "cpu"}, attn_impl="sdpa", download_model=False
     )
-    model = PeftModel.from_pretrained(model, str(adapter), is_trainable=False).merge_and_unload()
     tokenizer = getattr(processor, "tokenizer", processor)
-    end = tokenizer.encode("<|im_end|>", add_special_tokens=False)
-    if len(end) != 1:
-        raise ValueError("im_end must be exactly one token")
+    token_id = eos_id(tokenizer)
+    storage_dtype = model.get_input_embeddings().weight.dtype
+    # Compare merge arithmetic in FP32, then separately test the published dtype.
+    # This avoids comparing an AMP training object with a bare BF16 reload.
+    model = PeftModel.from_pretrained(model.float(), str(adapter), is_trainable=False).eval()
+    if getattr(model.config, "model_type", None) == "qwen3_pgca":
+        model.config.pgca_enabled = True
+    report_path = destination.parent / "eos_merge_check.json"
+    report = {"passed": False, "merge_precision": "torch.float32", "published_dtype": str(storage_dtype),
+              "adapter": str(adapter), "precision_context": bare_state(model)}
+    write_json(report_path, report)
+    report["adapter_reload"] = check_reloaded(model, adapter, tokenizer)
+    probes = points(processor, base, adapter, dev)
+    report["dev_indices"] = [point["dev_index"] for point in probes]
+    expected_eos = model.get_output_embeddings().token_adapter.trainable_tokens_delta["default"][0].detach().cpu().clone()
+    before = logits(model, probes)
+    model = model.merge_and_unload(safe_merge=True).eval()
+    report["fp32_row"] = merged_row(model, token_id, expected_eos)
+    report["fp32_merge"] = compare(before, logits(model, probes), dtype=torch.float32)
+    write_json(report_path, report)
+    require_comparison(report["fp32_merge"])
+    report["nonpersistent_buffer_dtypes"] = cast_for_export(model, storage_dtype)
+    report["published_row"] = merged_row(model, token_id, expected_eos)
+    published_logits = logits(model, probes)
+    end = [token_id]
     stop = tokenizer.encode("<|endoftext|>", add_special_tokens=False)
     model.generation_config.eos_token_id = list(dict.fromkeys(end + (stop if len(stop) == 1 else [])))
     model.generation_config.max_new_tokens = None
@@ -85,6 +111,19 @@ def merge_model(base, adapter, destination, dev):
     args = {key: saved[key] for key in keys if key in saved}
     args["val_dataset"] = [str(dev.resolve())]
     write_json(destination / "args.json", args)
+    del model
+    gc.collect()
+    reloaded, _ = get_model_processor(str(destination), model_type="qwen3", device_map={"": "cpu"},
+                                     attn_impl="sdpa", torch_dtype=storage_dtype, download_model=False)
+    if getattr(reloaded.config, "model_type", None) == "qwen3_pgca":
+        reloaded.config.pgca_enabled = True
+    report["disk_row"] = merged_row(reloaded, token_id, expected_eos)
+    report["disk_reload"] = compare(published_logits, logits(reloaded, probes), dtype=storage_dtype)
+    write_json(report_path, report)
+    require_comparison(report["disk_reload"])
+    report["passed"] = True
+    write_json(report_path, report)
+    return report
 
 
 def finish(base, adapter_root, output, dev):
@@ -177,6 +216,7 @@ def finish(base, adapter_root, output, dev):
     merged = destination / "merged"
     merged.mkdir()
     merge_model(base, qualified, merged, dev)
+    report["eos_merge_check"] = str(destination / "eos_merge_check.json")
     passed, _, location = check(merged, None, dev, destination / "merged_check")
     report.update(selected_adapter=str(qualified), merged=str(merged), merged_check=location, complete=passed)
     write_json(destination / "instruction_selection.json", report)

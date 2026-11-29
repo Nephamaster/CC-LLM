@@ -1,6 +1,6 @@
 # 通用指令微调（General-SFT）
 
-主线是 Base → INS、Char-Align-CPT → INS、Char-PGCA-Align-CPT → INS，随后各自独立训练 CSC、CGEC、ACT Adapter。使用 all-linear LoRA，PGCA 分支也参与，辅助损失关闭；验收后合并为完整 M-INS，再进行专项 LoRA。
+主线是 Base → INS、Char-Align-CPT → INS、Char-PGCA-Align-CPT → INS，随后各自独立训练 CSC、CGEC、ACT Adapter。使用 all-linear LoRA 加一个可训练共享 EOS 行，PGCA 分支也参与，辅助损失关闭；验收后合并为完整 M-INS，再进行专项 LoRA。
 
 ## 成品数据
 
@@ -39,9 +39,15 @@ Base 用原基座路径/名称；Char 用 Char-Align-CPT；默认 PGCA 用 Char-
 
 ## 模板、选模和产物
 
-`cc_llm_instruction` 使用 Qwen3 非思考 ChatML，仅监督 Assistant 回答及每轮 `<|im_end|>`。每条保留的 Train/Dev 对话会核对 EOS label 和最后一轮训练/推理 Prompt IDs；过长对话完整排除并计数。
+`cc_llm_instruction` 使用 Swift `qwen3_nothinking` 的直接答案 ChatML，仅监督 Assistant 回答及每轮 `<|im_end|>`。每条保留的 Train/Dev 对话会核对 EOS label 和最后一轮训练/推理 Prompt IDs；过长对话完整排除并计数。
 
-每次保存继续执行轻量固定 Dev 检查。训练结束后在保留的 checkpoint 中按有限 Dev loss 排序，逐个重新加载 LoRA 做完整生成、EOS、Cache 和 Adapter 生效验收，选择第一个通过者。没有通过者则不发布新 INS 模型。合并后再检查一次，防止只验证未合并 Adapter。默认门槛和 `DEV_CHECK_*` 配置见 [固定 Dev 验收](../downstream/README.md#固定-dev-生成验收)。
+General-SFT入口自动选择 `cc_llm_instruction_lora` tuner，在创建优化器/DDP前通过实际Tokenizer解析 `<|im_end|>`，使用PEFT `trainable_token_indices` 和 `ensure_weight_tying` 加入一个输入/输出共享行。当前1.7B模型额外增加2048个参数，按原行值初始化，不解冻整张Embedding或LM head；训练开始时核对该参数只出现于优化器一次、其他非LoRA参数仍冻结，并写入 `sft_report.json.eos_training`。CSC、CGEC、ACT继续使用原LoRA-only配置。
+
+每次checkpoint保存后逐键值核对adapter文件与内存，并写出 `eos_training.json`，记录EOS ID、参数形状、共享关系、行值摘要和保存核对结果。新checkpoint支持完整断点恢复；旧LoRA-only或缺少该记录的checkpoint不能直接作为修复版General-SFT断点或正式候选，不会自动添参数后混用旧optimizer。已有历史adapter的一般读取和评估接口仍可使用。
+
+每次保存继续执行轻量固定 Dev 检查。训练结束后在保留的 checkpoint 中按有限 Dev loss 排序，逐个重新加载带EOS行的adapter，核对EOS契约、全部保存值，并做完整生成、EOS、Cache 和 Adapter 生效验收，选择第一个通过者。没有通过者则不发布新 INS 模型。默认门槛和 `DEV_CHECK_*` 配置见 [固定 Dev 验收](../downstream/README.md#固定-dev-生成验收)。
+
+选中后以FP32进行 `safe_merge`，在同一裸HF上下文对照最多两个固定Dev参考末端的完整logits，并核对EOS行值和输入输出绑定；再转回源模型存储dtype，保存完整模型并独立重载，重复行值/绑定和同精度logits检查。结果写入 `eos_merge_check.json`。任一完整性检查失败都阻止正式指针更新，`DEV_CHECK_MODE=report`不能绕过EOS完整性；通过后仍执行原有合并模型生成验收。FP32合并在CPU进行，需要容纳完整FP32权重和合并操作的内存，不额外导出临时FP32整模型。
 
 产物：
 
@@ -51,6 +57,7 @@ outputs/train/M-INS/
 ├── adapters/vN-日期/           # LoRA checkpoint、每次保存检查
 ├── vN/
 │   ├── instruction_selection.json
+│   ├── eos_merge_check.json      # EOS保留、FP32合并与发布dtype落盘重载检查
 │   ├── candidate_checks/
 │   ├── merged_check/
 │   └── merged/                 # 完整模型、Tokenizer、EOS 配置及模板参数
@@ -58,6 +65,18 @@ outputs/train/M-INS/
 ```
 
 合并的 `generation_config.json` 配置 im_end/endoftext 停止，不继承 checkpoint 的全局 `max_new_tokens`。`DEV_CHECK_MODE=report` 仅供隔离冒烟/排障，报告明确标注 `smoke_only`，不能当作正式生成验收通过。
+
+本轮仅接入EOS训练/保存/合并检查，继续保存原有Tokenizer/Jinja。其与实际Swift训练协议的导出对齐另行处理，尚未完成；本轮验证不将该问题标为已修复。
+
+## 本地生命周期检查
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 \
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  .venv/train/bin/python -B -m scripts.train.instruction.test_eos
+```
+
+使用临时小型Qwen3进行真实Swift训练、保存、恢复、完整模型合并重载和两进程CPU DDP；另检查PGCA级联分支与辅助头冻结、EOS损坏/缺失拒绝、失败不更新正式指针，以及专项训练继续LoRA-only。它验证代码生命周期，不证明真实1.7B模型或正式生成质量通过。测试也核对当前Jinja未被改写。
 
 ## 接续专项训练与评测
 

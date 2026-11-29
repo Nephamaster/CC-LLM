@@ -316,10 +316,19 @@ def run(args):
         import_external_file(plugin)
     dev = validation_source(args.model, args.adapter, contract, args.dev)
     samples = fixed_samples(dev, args.task, policy.samples)
+    eos = None
+    if getattr(args, "require_eos_contract", False):
+        if args.task != "instruction" or args.adapter is None:
+            raise ValueError("EOS adapter contract requires an instruction adapter")
+        from scripts.train.instruction.eos import read_contract
+        read_contract(args.adapter)
     model, processor = get_model_processor(str(args.model), model_type=contract["model_type"],
                                           device_map={"": args.device}, attn_impl="sdpa", download_model=False)
     if args.adapter is not None:
         model = PeftModel.from_pretrained(model, str(args.adapter), is_trainable=False)
+        if getattr(args, "require_eos_contract", False):
+            from scripts.train.instruction.eos import check_reloaded
+            eos = check_reloaded(model, args.adapter, getattr(processor, "tokenizer", processor))
     if getattr(model.config, "model_type", None) == "qwen3_pgca":
         model.config.pgca_enabled = True
     training_args = json.loads(Path(contract["args_path"]).read_text())
@@ -327,6 +336,11 @@ def run(args):
                                   {"delete": "raise"}.get(training_args.get("truncation_strategy"),
                                                          training_args.get("truncation_strategy") or "raise"))
     report = audit(model, template, samples, policy, full=True)
+    if eos is not None:
+        from scripts.train.instruction.integrity import bare_state
+        report["eos_adapter"] = eos
+        report["eos_adapter"]["precision_context"] = bare_state(model)
+        report["checks"]["eos_adapter"] = True
     report.update(task=args.task, dev=str(dev), model=str(args.model),
                   adapter_path=str(args.adapter) if args.adapter else None,
                   template=contract["template"], mode=args.mode,
@@ -339,6 +353,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", type=Path, required=True)
     parser.add_argument("--adapter", type=Path)
+    parser.add_argument("--require-eos-contract", action="store_true")
     parser.add_argument("--task", choices=("csc", "cgec", "ancient", "instruction"), required=True)
     parser.add_argument("--dev", type=Path, default=os.environ.get("DEV_CHECK_DEV"))
     parser.add_argument("--output", type=Path, required=True)
