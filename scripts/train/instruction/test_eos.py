@@ -39,7 +39,7 @@ class EosTests(unittest.TestCase):
         cls.tokenizer = PreTrainedTokenizerFast(tokenizer_object=backend, unk_token="[UNK]",
             pad_token="[PAD]", eos_token="<|endoftext|>",
             additional_special_tokens=["<|im_start|>", "<|im_end|>"])
-        # Keep a recognizable inherited Jinja. This stage must not rewrite it.
+        # The source keeps its inherited template; only the published copy changes.
         cls.tokenizer.chat_template = "{% for m in messages %}{{m.content}}{% endfor %}"
         cls.tokenizer.save_pretrained(cls.base)
         torch.manual_seed(42)
@@ -126,7 +126,7 @@ class EosTests(unittest.TestCase):
         self.assertEqual(state["global_step"], 3)
         check_reloaded(self.load(output / "checkpoint-3"), output / "checkpoint-3", self.tokenizer)
 
-    def test_merge_disk_reload_and_existing_jinja_are_preserved(self):
+    def test_merge_disk_reload_and_jinja_export(self):
         from scripts.train.instruction.finish import merge_model
         from scripts.train.downstream import plugin  # noqa: F401 -- template registration
         destination = self.root / "published/merged"
@@ -136,7 +136,13 @@ class EosTests(unittest.TestCase):
         self.assertTrue(all(v["numeric_close"] for v in report["fp32_merge"]))
         self.assertTrue(all(v["exact_logits"] for v in report["disk_reload"]))
         from transformers import AutoTokenizer
-        self.assertEqual(AutoTokenizer.from_pretrained(destination).chat_template, self.tokenizer.chat_template)
+        exported = AutoTokenizer.from_pretrained(destination)
+        self.assertNotEqual(exported.chat_template, self.tokenizer.chat_template)
+        template_check = json.loads((destination.parent / "chat_template_check.json").read_text())
+        self.assertTrue(template_check["passed"])
+        self.assertTrue(exported.apply_chat_template([{"role": "user", "content": "A"}],
+            tokenize=False, add_generation_prompt=True).endswith("<|im_start|>assistant\n"))
+        self.assertEqual({p.name: p.read_bytes() for p in self.base.iterdir() if p.is_file()}, self.source_snapshot)
 
     def test_reject_missing_corrupt_or_untied_eos(self):
         from safetensors.torch import load_file, save_file
@@ -191,6 +197,20 @@ class EosTests(unittest.TestCase):
         with patch("scripts.train.instruction.finish.check", return_value=(True, {}, "mock-quality-only")), \
              patch("scripts.train.instruction.finish.merge_model", side_effect=ValueError("EOS mismatch")):
             with self.assertRaisesRegex(ValueError, "EOS mismatch"):
+                finish(self.base, adapter_root, output, self.dev)
+        self.assertEqual(pointer.read_text(), "prior-successful-model\n")
+
+    def test_failed_jinja_validation_does_not_update_publication_pointer(self):
+        from scripts.train.instruction.finish import finish
+        adapter_root, output = self.root / "jinja-adapter-root", self.root / "jinja-finish"
+        adapter_root.mkdir()
+        (adapter_root / "next_stage_model.txt").write_text(str(self.training / "checkpoint-2"))
+        output.mkdir()
+        pointer = output / "next_stage_model.txt"
+        pointer.write_text("prior-successful-model\n")
+        with patch("scripts.train.instruction.finish.check", return_value=(True, {}, "mock-quality-only")), \
+             patch("scripts.train.instruction.template_export.build_jinja", return_value="wrong"):
+            with self.assertRaisesRegex(ValueError, "differs"):
                 finish(self.base, adapter_root, output, self.dev)
         self.assertEqual(pointer.read_text(), "prior-successful-model\n")
 

@@ -91,7 +91,9 @@ Base A/B已执行并[分析](experiment/p0_03_eos_ab/analysis/v0/report.md)：�
 
 按后续授权已完成AMP清理修复和学校[v1只读复评分析](experiment/p0_03_eos_ab/analysis/v1/report.md)：0次优化器更新，AMP重构/裸HF重载在实际模型上分别逐位一致，验证器问题闭环、roundtrip通过；48条新自由生成与v0逐Token相同，B仍14/16停止、104/128末端EOS，4项质量门槛失败。该轮收尾，无需再补精度实验；建议另行接入正式SFT训练/保存链路后开展完整修复版INS，当前B不正式发布、不自动续训或扩Shared。原run及失败记录保留。
 
-2026-11-29按用户分步授权完成[正式General-SFT EOS接入](Checkpoint/2026-11-29-general-sft-eos-integration.md)：LoRA外仅增加一个输入/输出共享EOS行；保存逐值、恢复、FP32 safe_merge和发布dtype落盘重载检查接入，失败阻止正式指针更新。8项CPU小模型生命周期检查通过，包括PGCA级联、两进程DDP和专项LoRA-only兼容；真实1.7B/GPU及正式质量验收未执行。当前等待用户审阅第一件，第二件导出Jinja对齐尚未开始，不自动训练。
+2026-11-29按用户分步授权完成[正式General-SFT EOS接入](Checkpoint/2026-11-29-general-sft-eos-integration.md)：LoRA外仅增加一个输入/输出共享EOS行；保存逐值、恢复、FP32 safe_merge和发布dtype落盘重载检查接入，失败阻止正式指针更新。8项CPU小模型生命周期检查通过，包括PGCA级联、两进程DDP和专项LoRA-only兼容；真实1.7B/GPU及正式质量验收未执行。用户随后授权第二件导出Jinja对齐，见下一条；不自动训练。
+
+第二件[General-SFT导出Jinja对齐](Checkpoint/2026-11-29-general-sft-jinja-export.md)已接入：只修改新导出副本，保留实际Swift训练协议；保存重载后核对完整渲染文本及固定案例/抽查Dev的各轮推理Prompt IDs，失败阻止正式指针更新。6项模板检查、9项EOS/导出生命周期回归通过；真实Base/Shared Tokenizer各18个正常/冻结Dev前缀逐ID一致。历史Assistant以换行开头时存在Swift分段与HF整段Tokenize差异，报告单列该限制；实际Dev前缀若不一致仍拒绝发布，不删换行或改训练。旧模型目录、Char/PGCA构建及CPT未改，真实模型外部生成质量未验收。
 
 ## **04. 调研并确定 CLUE 的正式 LLM 评测协议**
 

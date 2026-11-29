@@ -58,6 +58,7 @@ outputs/train/M-INS/
 ├── vN/
 │   ├── instruction_selection.json
 │   ├── eos_merge_check.json      # EOS保留、FP32合并与发布dtype落盘重载检查
+│   ├── chat_template_check.json  # 原生HF Jinja与保存的Swift协议对照
 │   ├── candidate_checks/
 │   ├── merged_check/
 │   └── merged/                 # 完整模型、Tokenizer、EOS 配置及模板参数
@@ -66,7 +67,11 @@ outputs/train/M-INS/
 
 合并的 `generation_config.json` 配置 im_end/endoftext 停止，不继承 checkpoint 的全局 `max_new_tokens`。`DEV_CHECK_MODE=report` 仅供隔离冒烟/排障，报告明确标注 `smoke_only`，不能当作正式生成验收通过。
 
-本轮仅接入EOS训练/保存/合并检查，继续保存原有Tokenizer/Jinja。其与实际Swift训练协议的导出对齐另行处理，尚未完成；本轮验证不将该问题标为已修复。
+导出时根据实际保存的 `cc_llm_instruction` Swift协议生成 `chat_template.jinja`，替换发布副本继承的混合思考模板。原生HF默认直接从 `<|im_start|>assistant\n` 接答案，不追加空think块；默认System文本嵌入模板，显式System或空System按训练协议覆盖，消息内容、空白和字面think标记保留。源模型目录和训练模板不改。当前导出支持已核查的纯文本System/User/Assistant对话，不静默套用未验证的工具schema或多模态模板。
+
+保存后独立重载Tokenizer，检查词表和Jinja一致，并以7个固定案例及最多10条本轮Dev对话逐轮比较Swift/HF推理Prompt IDs、完整渲染文本，写入 `chat_template_check.json`。模板结构不受支持、落盘不一致或实际Dev前缀不一致都阻止正式指针更新，report模式也不能绕过。
+
+**分词边界限制：** Swift会在训练loss边界分段Tokenize；历史Assistant答案以换行开头时，HF整段Tokenize可能合并相邻换行。因此相同文本不保证所有输入都逐Token一致，原生Jinja不替代Swift训练labels构造。报告单列完整训练IDs是否相同及该边界案例，不删换行或改训练编码来追认通过；若实际抽查Dev推理前缀遇到不一致则拒绝发布。当前核查不等于全量对话或外部后端质量验收。
 
 ## 本地生命周期检查
 
@@ -74,9 +79,13 @@ outputs/train/M-INS/
 PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 \
 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
   .venv/train/bin/python -B -m scripts.train.instruction.test_eos
+
+PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 \
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  .venv/train/bin/python -B -m scripts.train.instruction.test_template_export
 ```
 
-使用临时小型Qwen3进行真实Swift训练、保存、恢复、完整模型合并重载和两进程CPU DDP；另检查PGCA级联分支与辅助头冻结、EOS损坏/缺失拒绝、失败不更新正式指针，以及专项训练继续LoRA-only。它验证代码生命周期，不证明真实1.7B模型或正式生成质量通过。测试也核对当前Jinja未被改写。
+使用临时小型Qwen3进行真实Swift训练、保存、恢复、完整模型合并重载和两进程CPU DDP；另检查PGCA级联分支与辅助头冻结、EOS损坏/缺失拒绝、失败不更新正式指针，以及专项训练继续LoRA-only。模板测试检查原生保存重载、默认System自包含、空白保留、协议漂移拒绝和真实BPE换行边界的失败守卫。源模型Jinja保持不变，只有发布副本对齐；它验证代码生命周期，不证明真实1.7B模型或正式生成质量通过。
 
 ## 接续专项训练与评测
 

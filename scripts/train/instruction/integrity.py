@@ -21,6 +21,7 @@ def bare_state(model):
 
 def points(processor, base, adapter, dev):
     import json
+    from scripts.train.downstream import plugin  # noqa: F401 -- finish runs outside the training process
     from scripts.evaluation.inference import training_contract, training_template
     from scripts.train.downstream.dev_check import encoded_case, fixed_samples
 

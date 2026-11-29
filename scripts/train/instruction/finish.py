@@ -51,6 +51,7 @@ def merge_model(base, adapter, destination, dev):
     from .eos import check_reloaded, eos_id
     from .integrity import (bare_state, cast_for_export, compare, logits, merged_row, points,
                             require_comparison)
+    from .template_export import export_template
 
     model, processor = get_model_processor(
         str(base), model_type="qwen3", device_map={"": "cpu"}, attn_impl="sdpa", download_model=False
@@ -94,7 +95,7 @@ def merge_model(base, adapter, destination, dev):
             shutil.copy2(file, destination / file.name)
     else:
         model.save_pretrained(destination, safe_serialization=True)
-    processor.save_pretrained(destination)
+    export_template(processor, base, adapter, dev, destination)
     model.generation_config.save_pretrained(destination)
     saved = json.loads((adapter.parent / "args.json").read_text())
     keys = (
@@ -217,6 +218,7 @@ def finish(base, adapter_root, output, dev):
     merged.mkdir()
     merge_model(base, qualified, merged, dev)
     report["eos_merge_check"] = str(destination / "eos_merge_check.json")
+    report["chat_template_check"] = str(destination / "chat_template_check.json")
     passed, _, location = check(merged, None, dev, destination / "merged_check")
     report.update(selected_adapter=str(qualified), merged=str(merged), merged_check=location, complete=passed)
     write_json(destination / "instruction_selection.json", report)
