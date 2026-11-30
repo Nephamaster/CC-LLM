@@ -1,0 +1,7 @@
+group: clue_core_v2
+group_alias: CLUE core v2 (4 of 9 tasks)
+task:
+  - clue_core_v2_tnews
+  - clue_core_v2_cmnli
+  - clue_core_v2_csl
+  - clue_core_v2_cmrc2018

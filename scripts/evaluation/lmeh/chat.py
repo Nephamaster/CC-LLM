@@ -3,8 +3,36 @@
 from __future__ import annotations
 
 import json
+import hashlib
 from pathlib import Path
 from types import MethodType
+
+
+def install_native_chat(backend, output):
+    """Explicit native non-thinking route; no Swift imports or training args."""
+    template = backend.tokenizer.get_chat_template()
+    state = {"checked_prompts": 0, "recorded_prompts": 0, "formatter": "native HF chat template",
+             "enable_thinking": False, "fewshot_as_multiturn": True,
+             "template_sha256": hashlib.sha256(template.encode()).hexdigest()}
+
+    def apply(self, chat_history, add_generation_prompt=True):
+        kwargs = {"enable_thinking": False, "add_generation_prompt": add_generation_prompt,
+                  "continue_final_message": not add_generation_prompt, "chat_template": template}
+        text = self.tokenizer.apply_chat_template(chat_history, tokenize=False, **kwargs)
+        ids = self.tokenizer.apply_chat_template(chat_history, tokenize=True, return_dict=False, **kwargs)
+        if self.tok_encode(text, add_special_tokens=False) != ids:
+            raise ValueError("native HF chat formatting and backend prompt IDs differ")
+        state["checked_prompts"] += 1
+        if state["recorded_prompts"] < 32:
+            with (output / "chat_prompts.jsonl").open("a", encoding="utf-8") as handle:
+                handle.write(json.dumps({"messages": chat_history, "prompt": text, "prompt_token_ids": ids,
+                                        "add_generation_prompt": add_generation_prompt}, ensure_ascii=False) + "\n")
+            state["recorded_prompts"] += 1
+        return text
+
+    backend.apply_chat_template = MethodType(apply, backend)
+    backend.instruct_protocol = state
+    return state
 
 
 def install_chat(backend, model_path, output):

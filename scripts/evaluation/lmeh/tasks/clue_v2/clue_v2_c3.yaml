@@ -1,0 +1,10 @@
+include: clue_v2_afqmc.yaml
+task: clue_v2_c3
+dataset_name: c3
+dataset_kwargs:
+  revision: 28178267a609dd08bdc703dd6c931dfc2c2f4431
+  data_files:
+    validation: c3/validation-*.parquet
+doc_to_text: !function adapters.c3_prompt
+doc_to_target: !function adapters.c3_target
+process_results: !function adapters.c3_score

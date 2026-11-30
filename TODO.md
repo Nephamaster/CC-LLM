@@ -6,6 +6,12 @@
 
 目前不建议直接重新进行大规模 CPT 或 General-SFT。
 
+**当前进度（2026-11-30）：** P0-01异常定位、P0-02固定样本官方参考、P0-03训练发布核查、P0-04协议调研与方案确定已完成，后续EOS正式链路接入、Jinja导出对齐也已完成代码及本地验证。“已完成”不等于现有INS生成质量通过；真实修复版1.7B/GPU生命周期与质量验收仍待完成。P0-05九任务代码与固定样例回归已完成，整体仍部分完成，待三模型真实重评；P0-06、P3-20也仅部分完成，具体边界见各项。
+
+**当前下一步：学校执行三模型九任务固定小样本。** [完整接入与学校命令](experiment/p0_05_clue_full/README.md)记录full-v2九任务协议、14项生产回归/1项归档检查与完整原validation守卫核查；保留[首批四项证据](experiment/p0_05_clue_core/README.md)。用户传官方/Base-INS/Shared-INS三份已有完整权重路径，顺序运行每任务8条（CHID为8个完整组），下载runs/vN.tar.gz后分析，再决定全量重评；不重训或干预BAAI训练。
+
+2026-11-30：[P0-02学校v0分析](experiment/p0_02_official/analysis/v0/report.md)完成，9题两路径输入/生成IDs逐位一致，每组8题EOS、1题换行停止，0重复/预算截断；CLUE48条/1144候选的编码、标签、argmax与计数独立核对通过。该轮不需补跑，下一步转P0-04。
+
 | 优先级 | 工作方向        | 核心目标                     |
 | --- | ----------- | ------------------------ |
 | P0  | 推理与评测正确性    | 确保当前实验结果可信               |
@@ -16,7 +22,7 @@
 
 # **P0：推理与评测正确性**
 
-## **01. 定位生成异常的根因**
+## **01. 定位生成异常的根因** — **已完成（定位阶段）**
 
 **目标：** 查明 GSM8K、CMRC2018、SQuAD v2 中大规模异常续写、重复输出和特殊字符生成的真实原因。
 
@@ -43,7 +49,9 @@
 
 本项不需要重新训练模型。
 
-## **02. 引入官方 Qwen3 指令模型作为评测正确性参考**
+**完成依据：** [P0-01最新对照](experiment/p0_01_generation/analysis/v2/report.md)完成两模型四路径固定样本收集，并实卡确认SQuAD greedy、engine/request seed=42及有效配置记录；后续[P0-03权重行证据](experiment/p0_03_token_rows/analysis/v0/report.md)确认EOS同分且冻结的结构性障碍，[小规模A/B复评](experiment/p0_03_eos_ab/analysis/v1/report.md)支持修复方向。剩余5个后端分歧转交P0-06，不将其算作本项已排除；未把所有答案错误或中文能力退化归因于EOS。
+
+## **02. 引入官方 Qwen3 指令模型作为评测正确性参考** — **已完成（固定样本参考）**
 
 **目标：** 判断异常生成是否为 CC-LLM 训练路线特有的问题，还是当前评测框架存在共性问题。
 
@@ -60,7 +68,9 @@
 
 该模型的主要作用是提供成熟指令模型的行为参考，而非作为严格受控的训练基线。
 
-## **03. 核查 General-SFT 的实际训练与模型发布链路**
+**完成依据：** [学校v0结果与内容分析](experiment/p0_02_official/analysis/v0/report.md)。官方原生非思考模板下，Harness-HF/native同9题生成IDs完全一致，每组8/9输出EOS、1/9被原换行规则截停，0/9重复/预算截断；仍有算术错误、输出过长及不可答题未完成判定，未计算正式全量分数。CLUE六类各8条中，官方TNEWS全news_story、CMNLI全中立、CSL全是，不能将固定类别预测单归因CC-LLM/PGCA。48条标签/argmax及1144候选编码独立复核通过；Shared仅32/48同题可用，不补旧版本。完成指本轮行为参考与分析，不表示CLUE协议已验收、官方模型每题正确或HF/vLLM全局一致。
+
+## **03. 核查 General-SFT 的实际训练与模型发布链路** — **已完成（核查阶段）**
 
 **目标：** 在不重新训练的前提下，确认本轮 Base-INS 和 Shared-INS 的指令微调过程是否正确。
 
@@ -83,19 +93,23 @@
 
 **只有确认训练监督或模型权重存在问题后，才决定是否重新进行 General-SFT。**
 
-2026-11-28本轮核查及约定收尾已完成：[验收结论](experiment/p0_03_closeout/analysis/v0/report.md)。发布权重内容和当前损失计入EOS核对通过；现有INS终止行为未通过，500步即复现，FP32也未恢复。特殊Token输出区分与冻结Embedding/LM head存在明确线索，精确权重/历史训练机制仍未知。停止自动追加诊断，不按原配置重训；后续修复与P0-06等任务分别立项。
+截至2026-11-29，当前有效状态如下；原始run、失败记录及阶段报告保留，不覆盖旧结果。
 
-后续明确授权的[EOS行/梯度专项](experiment/p0_03_token_rows/analysis/v0/report.md)已确认结构性根因：im_end与更小ID的im_start输出行完全相同且在原LoRA方案中冻结，主干LoRA无法使其原始logit分离。新增共享EOS行仅增加2048参数，初始输出不变并获得非零梯度；0次优化器更新，修复效果尚未验证。现已授权[Base小规模A/B修复验收](experiment/p0_03_eos_ab/README.md)，工具就绪、待学校执行，不原样全量重训。
+| 核查/后续专项 | 状态 | 结论与证据 |
+| --- | --- | --- |
+| 原视图Assistant/EOS标签、训练推理前缀、EOS概率与Cache诊断 | 已完成（核查） | [原始分析](experiment/p0_03_eos/analysis/v0/report.md)：保存参数下全视图重编码EOS监督100%、前缀对齐；未直接读取历史encoded缓存。Cache数值一致性未通过，不视为全局排除。 |
+| 原训练记录、LoRA合并/发布权重与当前EOS损失路径核对 | 已完成（核查） | [原训练/500步补证](experiment/p0_03_merge/analysis/v3/report.md)、[收尾结论](experiment/p0_03_closeout/analysis/v0/report.md)：发布内容与FP32合并参考一致，当前损失确实计入EOS；500步已出现终止异常，FP32不恢复。 |
+| 特殊Token输出行与梯度机制 | 已完成（根因确认） | [直接权重/梯度证据](experiment/p0_03_token_rows/analysis/v0/report.md)：im_end与更小ID的im_start输出行完全相同且被原LoRA冻结，主干LoRA不能打破原始logit同分；新增共享EOS行仅增加2048参数，初始函数不变、梯度可达。 |
+| Base EOS小规模A/B | 已完成（实验与分析，候选未通过验收） | [原A/B分析](experiment/p0_03_eos_ab/analysis/v0/report.md)、[当前v1复评](experiment/p0_03_eos_ab/analysis/v1/report.md)：同预算各100步，B停止14/16、参考末端EOS首选104/128，A均为0；仍有错误答案和2例循环，4项质量门槛失败，不发布当前B。 |
+| AMP验证器修复与已有adapter只读复评 | 已完成 | [v1实际模型对照](experiment/p0_03_eos_ab/analysis/v1/report.md)：显式AMP/裸HF分别逐位复现旧训练对象/裸重载，roundtrip通过；48条新自由生成与旧版逐Token相同，未重训。 |
+| 正式General-SFT共享EOS行、保存/恢复/合并检查接入 | 已完成（代码与CPU验证） | [实施记录](Checkpoint/2026-11-29-general-sft-eos-integration.md)：仅LoRA外增加共享EOS行，检查保存值、恢复、FP32 safe_merge与发布dtype重载；失败阻止正式指针更新，专项仍LoRA-only。 |
+| 保留训练协议并对齐导出Jinja | 已完成（代码与本地验证） | [实施记录](Checkpoint/2026-11-29-general-sft-jinja-export.md)：仅修改新导出副本；6项模板、9项生命周期检查通过，真实Base/Shared Tokenizer各18个已测前缀IDs一致。 |
 
-Base A/B已执行并[分析](experiment/p0_03_eos_ab/analysis/v0/report.md)：同预算各100步，B正常停止14/16、末端EOS首选104/128，A均为0；方向有效但未达到预设门槛，仍有错误回答及2例循环。adapter值/FP32合并落盘通过，BF16验证存在训练后AMP与裸HF上下文混杂，需统一方法后复用现有adapter复评；不重训、不正式发布、不自动扩Shared。
+**保留的边界：** 上述核查完成不等于现有Base-INS/Shared-INS生成质量通过，也不包办CMMLU/CLUE能力退化归因。Jinja在历史Assistant以换行开头时仍可能遇到Swift分段与HF整段Tokenize差异；报告单列该限制，实际抽查Dev前缀不一致就拒绝发布，不删换行或改训练。旧模型目录、Char/PGCA构建及CPT未因此修改。
 
-按后续授权已完成AMP清理修复和学校[v1只读复评分析](experiment/p0_03_eos_ab/analysis/v1/report.md)：0次优化器更新，AMP重构/裸HF重载在实际模型上分别逐位一致，验证器问题闭环、roundtrip通过；48条新自由生成与v0逐Token相同，B仍14/16停止、104/128末端EOS，4项质量门槛失败。该轮收尾，无需再补精度实验；建议另行接入正式SFT训练/保存链路后开展完整修复版INS，当前B不正式发布、不自动续训或扩Shared。原run及失败记录保留。
+**仍待完成：** 正式修复链路在真实1.7B/GPU上的训练—保存—恢复—合并导出验证，以及修复版INS完整训练与独立生成质量验收。它们属于后续修复验收，不将当前CPU检查或100步A/B候选当作已完成正式训练；本次不自动启动。
 
-2026-11-29按用户分步授权完成[正式General-SFT EOS接入](Checkpoint/2026-11-29-general-sft-eos-integration.md)：LoRA外仅增加一个输入/输出共享EOS行；保存逐值、恢复、FP32 safe_merge和发布dtype落盘重载检查接入，失败阻止正式指针更新。8项CPU小模型生命周期检查通过，包括PGCA级联、两进程DDP和专项LoRA-only兼容；真实1.7B/GPU及正式质量验收未执行。用户随后授权第二件导出Jinja对齐，见下一条；不自动训练。
-
-第二件[General-SFT导出Jinja对齐](Checkpoint/2026-11-29-general-sft-jinja-export.md)已接入：只修改新导出副本，保留实际Swift训练协议；保存重载后核对完整渲染文本及固定案例/抽查Dev的各轮推理Prompt IDs，失败阻止正式指针更新。6项模板检查、9项EOS/导出生命周期回归通过；真实Base/Shared Tokenizer各18个正常/冻结Dev前缀逐ID一致。历史Assistant以换行开头时存在Swift分段与HF整段Tokenize差异，报告单列该限制；实际Dev前缀若不一致仍拒绝发布，不删换行或改训练。旧模型目录、Char/PGCA构建及CPT未改，真实模型外部生成质量未验收。
-
-## **04. 调研并确定 CLUE 的正式 LLM 评测协议**
+## **04. 调研并确定 CLUE 的正式 LLM 评测协议** — **已完成（调研与方案确定）**
 
 **目标：** 替换当前未经充分验证的自定义 CLUE 评测方式，尽可能复用成熟实现。
 
@@ -124,7 +138,25 @@ Base A/B已执行并[分析](experiment/p0_03_eos_ab/analysis/v0/report.md)：�
 
 如果成熟框架没有覆盖某个任务，才进行必要的适配，并明确记录其与官方协议的差异。
 
-## **05. 完成 CLUE 评测代码整改与回归验证**
+**完成依据（2026-11-30）：** [研究报告](experiment/p0_04_clue_protocol/analysis/v0/report.md)、[具体协议](experiment/p0_04_clue_protocol/protocol_decision.json)、[精确Prompt](experiment/p0_04_clue_protocol/prompt_specification.json)、[复现证据](experiment/p0_04_clue_protocol/analysis/v0/audit.json)。官方任务定义/指标不等于统一LLM Prompt；OpenCompass的TNEWS/CSL/WSC/CHID来源为FewCLUE，不能替换原CLUE数据后冒称完全等价。继续保留含CMNLI的历史九项公开Dev，不声称当前官方榜单总分。
+
+- TNEWS官方15类与IFLYTEK119类现有映射核查一致；重点是显式表达候选并按语义桥接新选项，而非随意反转gold。CMNLI原Dev12426减185条无标签即12241，与HF有效Dev逐行文本/语义相同。
+- CSL应判论文真实/核心关键词，不是词是否出现在摘要；假关键词本就可从摘要产生。
+- CMRC当前EM清理和F1与官方不等价，已执行小数点/内部空格/NFKC/连续片段反例；新协议EM主、官方F1补充。
+- 原CLUE CHID为3218组/23011空/十候选，保留原组并明确选择官方baseline默认greedy，不将其冒称benchmark强制或Hungarian；C3有635道2/3选项题，不复制[NULL]补齐。
+- 选定有版本的零样本方案：8项生成式任务、CHID候选字母LL矩阵+所选组内greedy；IFLYTEK/原CHID/C3短选项单列适配，源码、数据版本、工程128Token/greedy/seed42参数及局限均明确。未跑新模型选择高分模板。
+
+**与P0-05的边界：** P0-04完成的是研究和方案，没有在研究阶段修改评测代码或改写旧成绩。其后P0-05九任务已接入并完成固定回归，状态见下一节；三模型真实新协议重评仍待实施。
+
+## **05. 完成 CLUE 评测代码整改与回归验证** — **部分完成（代码与固定回归已完成，真实重评待验收）**
+
+**首批实现与固定回归 — 已完成（2026-11-30）。** [记录](experiment/p0_05_clue_core/README.md)：CMRC按官方v5-special语义计算EM/F1；TNEWS、CMNLI、CSL按P0-04所选来源接入显式选项Gen、标签桥接和答案提取。新core-v2固定原CLUE数据revision，使用独立输出目录，保留旧九项为legacy复现；新增invalid/类别分布/混淆矩阵/Macro-F1诊断，正式指标不变。官方模型支持显式native非思考模板，CC-LLM默认恢复训练模板。
+
+**本地验证 — 已完成。** 8项回归通过，含真实Harness+HF/CPU BF16小模型四任务链路（固定数据夹具），另4项共享生成策略回归通过；24条冻结文档Prompt与源配置全文一致，256组固定输入的CMRC分数与官方函数一致。此证据不等于真实1.7B/GPU或完整数据验收。
+
+**其余五项接入与固定回归 — 已完成（2026-11-30）。** [完整记录](experiment/p0_05_clue_full/README.md)：AFQMC/WSC来源Prompt，IFLYTEK原119类精确中文名称，CHID完整组/十字母候选LL/来源greedy分配与按空位计分，C3原2..4选项及动态合法答案。full-v2复用四项已有定义，另存完整九项，不与legacy/core混分。14项生产回归（含8项core）、1项实验归档检查与4项共享回归通过；真实完整九项validation加载、标签顺序和结构守卫通过，源Prompt/官方Tokenizer证据见记录。
+
+**待完成：** 官方Qwen3-1.7B、Base-INS、Shared-INS真实GPU小样本及新协议全量重评。学校执行入口已备好，用户当前只需每项8条冒烟并下载归档；本地未启动服务器或实际模型，无新全量成绩。
 
 **目标：** 将第 04 项确定的协议真正落实到评测代码中。
 
@@ -144,7 +176,9 @@ Base A/B已执行并[分析](experiment/p0_03_eos_ab/analysis/v0/report.md)：�
 
 旧结果保留作为历史诊断记录，不与新协议结果混用。
 
-## **06. 核查通用评测后端的一致性**
+## **06. 核查通用评测后端的一致性** — **部分完成**
+
+**五个后端分歧样本及来源冻结 — 已完成。** [固定样本记录](experiment/p0_06_backend/README.md)保留相同Prompt、首处分歧前缀、两路Token及环境；候选Log-Likelihood/排序、批量/Padding/Cache与完整跨后端验收尚未完成。P0-03的局部Cache关联证据不代替本项验收。
 
 **目标：** 排除 Base/Char 使用 vLLM、PGCA 使用 HF 所造成的评测混杂因素。
 
@@ -448,7 +482,9 @@ Base-CPT-INS
 
 需要区分训练后干预与独立训练消融，不能将推理时屏蔽某类特征直接解释为该类特征在训练中没有价值。
 
-## **20. 验证 Hierarchical-12L 的工程实现**
+## **20. 验证 Hierarchical-12L 的工程实现** — **部分完成**
+
+**代码实现与CPU工程验证 — 已完成。** [工程报告](Checkpoint/architecture/Hierarchical-12L-implementation.md)覆盖三级串联/路由、梯度和冻结、独立Cache、兼容与迁移；后续General-SFT/EOS回归也包含级联小模型。真实规模GPU上的完整训练/推理、Cache和迁移验收仍未统一收齐证据，不将代码完成或已有训练产物直接标作整项验收通过。
 
 **目标：** 确保已经提出的三级级联因果编码器改造能够正确训练和推理。
 

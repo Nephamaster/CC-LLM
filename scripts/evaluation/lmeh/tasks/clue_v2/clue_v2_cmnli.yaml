@@ -1,0 +1,10 @@
+include: clue_core_v2_cmnli.yaml
+task: clue_v2_cmnli
+training_split: null
+dataset_kwargs:
+  revision: 28178267a609dd08bdc703dd6c931dfc2c2f4431
+  data_files:
+    validation: cmnli/validation-*.parquet
+metadata:
+  version: 2.0
+  protocol_id: cc-llm-clue9-public-dev-v2

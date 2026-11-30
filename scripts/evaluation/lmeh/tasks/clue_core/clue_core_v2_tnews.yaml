@@ -1,0 +1,13 @@
+include: _generate_template_yaml
+task: clue_core_v2_tnews
+dataset_name: tnews
+doc_to_text: !function utils.tnews_prompt
+doc_to_target: !function utils.tnews_target
+process_results: !function utils.tnews_score
+metric_list:
+  - metric: acc
+    aggregation: mean
+    higher_is_better: true
+  - metric: invalid
+    aggregation: mean
+    higher_is_better: false
