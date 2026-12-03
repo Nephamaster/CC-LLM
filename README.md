@@ -283,7 +283,7 @@ bash scripts/train/run.sh
 | Char CPT | 主干全参数 CLM | `scripts/train/cpt/char.sh` |
 | PGCA-A | 音形分支与辅助头，冻结主干 | `scripts/train/cpt/phase2_a.sh` |
 | PGCA-B | 主干、分支和辅助头联合训练 | `scripts/train/cpt/phase2_b.sh` |
-| General-SFT | 主干及 PGCA 的 LoRA，关闭辅助损失；验收后合并 | `scripts/train/instruction/run.sh` |
+| General-SFT | 主干及 PGCA 的 LoRA，关闭辅助损失；先合并后验收 | `scripts/train/instruction/run.sh` |
 | CSC/CGEC/Ancient | 主干及 PGCA 线性层的 LoRA，关闭辅助损失 | `scripts/train/downstream/{common,csc,cgec,ancient}.sh` |
 
 阶段参数放在各脚本顶部，同名环境变量优先。正式默认 batch 如下，8 卡数值不代表固定使用 8 个进程：
@@ -318,7 +318,7 @@ CPT 数据预处理默认 4 进程，每个编码批次 32 篇文档，可用 `D
 
 General-SFT 首轮目标为约 15 万条清洗后样本（默认约 14.7 万训练、3000 验证），单 Epoch 完整输入预计 0.12–0.23B Token；默认训练 1 Epoch，设置 `NUM_TRAIN_EPOCHS=2` 可训练两遍。输入量与 Assistant 监督量分开统计，估计范围不设为硬门槛，`SUPERVISED_TOKENS=0` 默认保留全部样本视图。
 
-General-SFT 的最终选模还要求完整生成验收通过，合并后复验；成功才发布 `outputs/train/M-INS/next_stage_model.txt`，专项训练从该完整权重出发。三路实际 Token 量以 Tokenizer 报告及训练日志核对，不把相同配置值当作实际监督量已经相等。
+General-SFT 按有限 Dev loss 选择最佳 checkpoint，先合并为完整模型，再执行完整生成验收。失败保留 `outputs/train/M-INS/vN/merged/` 和报告；成功才发布 `outputs/train/M-INS/next_stage_model.txt`，专项训练从该完整权重出发。三路实际 Token 量以 Tokenizer 报告及训练日志核对，不把相同配置值当作实际监督量已经相等。
 
 ## 7. 三条路线的正式评估
 

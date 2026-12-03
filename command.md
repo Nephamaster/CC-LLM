@@ -308,7 +308,7 @@ bash scripts/train/instruction/run.sh
 INS_MODEL="$(cat "$PROJECT_ROOT/outputs/train/$INS_NAME/next_stage_model.txt")"
 ```
 
-如果这里没有指针，先检查 INS 的 `candidate_checks`、`merged_check` 报告。
+如果这里没有指针，先检查 INS 本轮 `instruction_selection.json`、`eos_merge_check.json` 和 `merged_check` 报告。先合并再验收；合并成功但生成验收失败时，完整模型仍保留在 `vN/merged/`，正式指针不更新。
 
 **11. 三项下游 LoRA**
 

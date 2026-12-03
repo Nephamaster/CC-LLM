@@ -881,7 +881,7 @@ scripts/train/downstream/
 
 专项 SFT 之前，三条路线均先完成 General-SFT：Base → Base-INS，Char-CPT → Char-CPT-INS，PGCA-CPT → PGCA-CPT-INS。首轮目标为约 15 万条高质量样本池，默认约 14.7 万训练、3000 验证；单 Epoch 完整输入预计 0.12–0.23B Token，训练 1–2 Epoch（默认 1）。三路使用同一 COIG-CQIA/Tulu 3 清洗池；完整输入与 Assistant 有效监督量独立统计，以实际数据报告核对，估计不设为硬门槛。仅监督 Assistant 及 EOS，采用保存的 Qwen3 非思考 ChatML。
 
-入口为 `scripts/train/instruction/run.sh`。General-SFT 使用 LoRA，按有限 Dev loss 排序并要求完整生成/Adapter/Cache 验收，合并后复验，通过后发布完整 `M-INS` 权重。专项任务从该完整权重开始，各自训练独立 Adapter，不叠加 General-SFT Adapter。完整对话预算可能略超目标，必须用准备报告与实际训练日志对齐三路监督量，不能仅凭相同配置宣称严格相等。数据与执行细节见 [General-SFT](scripts/train/instruction/README.md)。
+入口为 `scripts/train/instruction/run.sh`。General-SFT 使用 LoRA，选择有限 Dev loss 最低的 checkpoint，先合并再对完整模型进行生成/EOS/Cache 验收。验收失败保留本轮 `vN/merged/` 和报告，通过后才更新正式 `M-INS` 模型指针。专项任务从该完整权重开始，各自训练独立 Adapter，不叠加 General-SFT Adapter。完整对话预算可能略超目标，必须用准备报告与实际训练日志对齐三路监督量，不能仅凭相同配置宣称严格相等。数据与执行细节见 [General-SFT](scripts/train/instruction/README.md)。
 
 正式入口直接使用数据包中的 `data/instruction/train.jsonl`、`dev.jsonl`。原始指令数据处理在 main 分支进行，master 不要求执行清洗或读取 prepared/latest 指针。
 

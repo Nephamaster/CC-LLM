@@ -1,6 +1,6 @@
 # 通用指令微调（General-SFT）
 
-主线是 Base → INS、Char-Align-CPT → INS、Char-PGCA-Align-CPT → INS，随后各自独立训练 CSC、CGEC、ACT Adapter。使用 all-linear LoRA 加一个可训练共享 EOS 行，PGCA 分支也参与，辅助损失关闭；验收后合并为完整 M-INS，再进行专项 LoRA。
+主线是 Base → INS、Char-Align-CPT → INS、Char-PGCA-Align-CPT → INS，随后各自独立训练 CSC、CGEC、ACT Adapter。使用 all-linear LoRA 加一个可训练共享 EOS 行，PGCA 分支也参与，辅助损失关闭；先合并为完整 M-INS，验收通过后再进行专项 LoRA。
 
 ## 成品数据
 
@@ -45,7 +45,7 @@ General-SFT入口自动选择 `cc_llm_instruction_lora` tuner，在创建优化�
 
 每次checkpoint保存后逐键值核对adapter文件与内存，并写出 `eos_training.json`，记录EOS ID、参数形状、共享关系、行值摘要和保存核对结果。新checkpoint支持完整断点恢复；旧LoRA-only或缺少该记录的checkpoint不能直接作为修复版General-SFT断点或正式候选，不会自动添参数后混用旧optimizer。已有历史adapter的一般读取和评估接口仍可使用。
 
-每次保存继续执行轻量固定 Dev 检查。训练结束后在保留的 checkpoint 中按有限 Dev loss 排序，逐个重新加载带EOS行的adapter，核对EOS契约、全部保存值，并做完整生成、EOS、Cache 和 Adapter 生效验收，选择第一个通过者。没有通过者则不发布新 INS 模型。默认门槛和 `DEV_CHECK_*` 配置见 [固定 Dev 验收](../downstream/README.md#固定-dev-生成验收)。
+每次保存继续执行轻量固定 Dev 检查。训练结束后，在保留的 checkpoint 中选择有限 Dev loss 最低者，直接合并；不再通过合并前的生成验收筛选 Adapter。合并完成后打印完整模型路径，再对该完整模型执行生成、EOS 和 Cache 验收。失败时保留 `vN/merged/` 和报告，但不更新正式 `next_stage_model.txt`。默认门槛和 `DEV_CHECK_*` 配置见 [固定 Dev 验收](../downstream/README.md#固定-dev-生成验收)。
 
 选中后以FP32进行 `safe_merge`，在同一裸HF上下文对照最多两个固定Dev参考末端的完整logits，并核对EOS行值和输入输出绑定；再转回源模型存储dtype，保存完整模型并独立重载，重复行值/绑定和同精度logits检查。结果写入 `eos_merge_check.json`。任一完整性检查失败都阻止正式指针更新，`DEV_CHECK_MODE=report`不能绕过EOS完整性；通过后仍执行原有合并模型生成验收。FP32合并在CPU进行，需要容纳完整FP32权重和合并操作的内存，不额外导出临时FP32整模型。
 
@@ -59,7 +59,6 @@ outputs/train/M-INS/
 │   ├── instruction_selection.json
 │   ├── eos_merge_check.json      # EOS保留、FP32合并与发布dtype落盘重载检查
 │   ├── chat_template_check.json  # 原生HF Jinja与保存的Swift协议对照
-│   ├── candidate_checks/
 │   ├── merged_check/
 │   └── merged/                 # 完整模型、Tokenizer、EOS 配置及模板参数
 └── next_stage_model.txt         # 仅在合并和验收成功后指向 merged/
