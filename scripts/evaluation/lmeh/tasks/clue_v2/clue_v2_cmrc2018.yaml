@@ -1,6 +1,7 @@
 include: clue_core_v2_cmrc2018.yaml
 task: clue_v2_cmrc2018
 training_split: null
+custom_dataset: !function scripts.evaluation.lmeh.protocol.clue_validation_dataset
 dataset_kwargs:
   revision: 28178267a609dd08bdc703dd6c931dfc2c2f4431
   data_files:

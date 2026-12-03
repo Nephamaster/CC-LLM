@@ -12,10 +12,11 @@ from pathlib import Path
 from ..common import ROOT
 from ..runs import new_run_directory
 from ..ppl.evaluate import checkpoint_identity, load_model, write_report
-from .protocol import (BENCHMARKS, CLUE_CORE_LABELS, CLUE_CORE_ROWS, benchmark_spec,
+from .protocol import (BENCHMARKS, CLUE_CORE_LABELS, CLUE_CORE_ROWS, CLUE_FULL_PROFILES, benchmark_spec,
                        CLUE_V2_LABELS, CLUE_V2_ROWS, build_bundle, clue_identity,
                        select_benchmarks, table_metrics, validate_full_structure)
 from ..generation_config import EVALUATION_SEED, GENERATION_PROTOCOL, GenerationConfigLog
+from ..inference import BACKEND_POLICY, resolve_backend as resolve_inference_backend
 
 
 def validate_component(value):
@@ -24,7 +25,9 @@ def validate_component(value):
     return value
 
 
-def output_directory(root, benchmark, model_name, run_name=None, clue_profile="legacy"):
+def output_directory(root, benchmark, model_name, run_name=None, clue_profile="legacy", backend="hf"):
+    if resolve_inference_backend(None, backend) == "vllm":
+        root = Path(root) / "supplementary" / "vllm"
     family, *subset = benchmark_spec(benchmark, clue_profile)["output"].split("/")
     path = Path(root) / family / validate_component(model_name)
     if subset:
@@ -56,8 +59,8 @@ def load_tasks(bundle, benchmark, clue_profile="legacy"):
                 raise ValueError(f"unlabelled CLUE data: {name}; validation is required")
         dataset = getattr(task, "dataset", {})
         revised_clue = benchmark == "clue" and clue_profile != "legacy"
-        labels = CLUE_V2_LABELS if clue_profile == "full-v2" else CLUE_CORE_LABELS
-        counts = CLUE_V2_ROWS if clue_profile == "full-v2" else CLUE_CORE_ROWS
+        labels = CLUE_V2_LABELS if clue_profile in CLUE_FULL_PROFILES else CLUE_CORE_LABELS
+        counts = CLUE_V2_ROWS if clue_profile in CLUE_FULL_PROFILES else CLUE_CORE_ROWS
         if revised_clue:
             if len(docs) != counts[task.DATASET_NAME]:
                 raise ValueError(f"frozen CLUE validation count mismatch: {name}")
@@ -73,20 +76,19 @@ def load_tasks(bundle, benchmark, clue_profile="legacy"):
         if revised_clue:
             inventory[name]["validation_fingerprint"] = docs._fingerprint
             inventory[name]["label_names"] = labels.get(task.DATASET_NAME)
-            if clue_profile == "full-v2":
+            if clue_profile in CLUE_FULL_PROFILES:
                 inventory[name]["structure"] = validate_full_structure(task.DATASET_NAME, docs)
+            if clue_profile == "full-v3":
+                inventory[name]["generation_kwargs"] = task.config.generation_kwargs
     return manager, loaded, inventory
 
 
 def resolve_backend(args):
-    if getattr(args, "clue_profile", "legacy") in {"core-v2", "full-v2"}:
-        if args.backend == "vllm":
+    backend = resolve_inference_backend(args.model, args.backend)
+    if getattr(args, "clue_profile", "legacy") in {"core-v2", *CLUE_FULL_PROFILES}:
+        if backend == "vllm":
             raise ValueError("revised CLUE profiles require the HF primary backend")
-        return "hf"
-    if args.backend != "auto":
-        return args.backend
-    config = json.loads((args.model / "config.json").read_text(encoding="utf-8"))
-    return "hf" if config.get("model_type") == "qwen3_pgca" else "vllm"
+    return backend
 
 
 def json_ready(value):
@@ -109,15 +111,17 @@ def evaluate_one(args, benchmark, backend):
 
     profile = getattr(args, "clue_profile", "legacy")
     spec = benchmark_spec(benchmark, profile)
-    output = output_directory(args.output_root, benchmark, args.model_name, args.run_name, profile).resolve()
+    backend_name = resolve_backend(args)
+    output = output_directory(args.output_root, benchmark, args.model_name, args.run_name, profile, backend_name).resolve()
     if output.is_relative_to(args.model.resolve()):
         raise ValueError("evaluation output must not be inside the model directory")
     output = new_run_directory(output)
     print(f"[evaluation][{benchmark}] output={output}", flush=True)
     model_identity = checkpoint_identity(args.model)
-    backend_name = resolve_backend(args)
     manifest = {"complete": False, "benchmark": benchmark, "protocol": spec,
                 "model": model_identity, "backend": backend_name,
+                "backend_requested": args.backend, "backend_policy": BACKEND_POLICY,
+                "result_role": "primary" if backend_name == "hf" else "supplementary",
                 "max_length": args.max_length, "dtype": args.dtype, "device": args.device,
                 "batch_size": args.batch_size, "limit": args.limit, "smoke_only": args.limit is not None,
                 "seed": EVALUATION_SEED, "generation_protocol": GENERATION_PROTOCOL,
@@ -134,7 +138,7 @@ def evaluate_one(args, benchmark, backend):
         manifest["task_protocol"] = clue_identity(profile)
         if profile == "legacy":
             print("[evaluation][clue] legacy nine-task reproduction (custom CMRC scorer); "
-                  "use --clue-profile full-v2 for the revised nine-task protocol", flush=True)
+                  "use --clue-profile full-v3 for the revised nine-task protocol", flush=True)
     manifest_path = output / "manifest.json"
     write_report(manifest_path, manifest)
     if benchmark == "clue" and profile != "legacy":
@@ -206,14 +210,14 @@ def evaluate_one(args, benchmark, backend):
         raise RuntimeError("harness returned no results")
     result = json_ready(result)
     samples = result.pop("samples")
-    if benchmark == "clue" and profile == "full-v2":
-        expected = {f'clue_v2_{task}' for task in CLUE_V2_ROWS}
+    if benchmark == "clue" and profile in CLUE_FULL_PROFILES:
+        expected = {f'{spec["task"]}_{task}' for task in CLUE_V2_ROWS}
         if set(samples) != expected:
-            raise ValueError('full-v2 must retain samples for all nine tasks')
+            raise ValueError(f'{profile} must retain samples for all nine tasks')
         for task, rows in samples.items():
             count = inventory[task]['evaluation_documents']
             if len(rows) != (min(count, args.limit) if args.limit is not None else count):
-                raise ValueError(f'incomplete full-v2 sample coverage: {task}')
+                raise ValueError(f'incomplete {profile} sample coverage: {task}')
     samples_dir = output / "samples"
     samples_dir.mkdir()
     for name, rows in samples.items():
@@ -226,13 +230,14 @@ def evaluate_one(args, benchmark, backend):
         from .tasks.clue_core.utils import diagnostics
         write_report(output / "diagnostics.json", {name: diagnostics(rows, name) for name, rows in samples.items()
                      if name != "clue_core_v2_cmrc2018"})
-    elif benchmark == "clue" and profile == "full-v2":
+    elif benchmark == "clue" and profile in CLUE_FULL_PROFILES:
         from .tasks.clue_v2.adapters import diagnostics
         from .tasks.clue_v2.chid import prediction
-        write_report(output / "diagnostics.json", {name: diagnostics(rows, name) for name, rows in samples.items()
-                     if name not in {"clue_v2_cmrc2018", "clue_v2_chid"}})
+        prefix = spec['task']
+        write_report(output / "diagnostics.json", {name: diagnostics(rows, name.replace(prefix + '_', 'clue_v2_', 1))
+                     for name, rows in samples.items() if name not in {f"{prefix}_cmrc2018", f"{prefix}_chid"}})
         with (output / 'chid_predictions.jsonl').open('x', encoding='utf-8') as handle:
-            for row in samples['clue_v2_chid']:
+            for row in samples[f'{prefix}_chid']:
                 record = prediction(row['doc'], row['filtered_resps'])
                 handle.write(json.dumps(record, ensure_ascii=False, allow_nan=False) + '\n')
     manifest.update(complete=True, elapsed_seconds=time.monotonic() - started)
@@ -244,7 +249,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--benchmark", default="all")
     parser.add_argument("--mode", choices=("base", "instruct"), default="instruct")
-    parser.add_argument("--clue-profile", choices=("legacy", "core-v2", "full-v2"), default="legacy")
+    parser.add_argument("--clue-profile", choices=("legacy", "core-v2", *CLUE_FULL_PROFILES), default="legacy")
     parser.add_argument("--chat-template-source", choices=("training", "native"), default="training")
     parser.add_argument("--stage", choices=("inspect", "check", "run"), default="run")
     parser.add_argument("--model", type=Path)
@@ -255,7 +260,7 @@ def main(argv=None):
     parser.add_argument("--dtype", choices=("auto", "float32", "bfloat16", "float16"), default="bfloat16")
     parser.add_argument("--batch-size")
     parser.add_argument("--max-length", type=int, default=8192)
-    parser.add_argument("--backend", choices=("auto", "hf", "vllm"), default="auto")
+    parser.add_argument("--backend", choices=("auto", "hf", "vllm"), default="hf")
     parser.add_argument("--tensor-parallel-size", type=int, default=4)
     parser.add_argument("--limit", type=int, help="smoke only: examples per leaf task, NOT a corpus-wide limit")
     args = parser.parse_args(argv)
@@ -268,8 +273,6 @@ def main(argv=None):
     args.batch_size = args.batch_size or ("1" if core else "32")
     if core and args.batch_size != "1":
         parser.error("revised CLUE acceptance uses --batch-size 1")
-    if core:
-        args.backend = "hf"
     if args.limit is not None and args.limit < 1:
         parser.error("--limit must be positive")
     if args.max_length < 2:

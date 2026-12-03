@@ -1,0 +1,5 @@
+include: clue_v2_tnews.yaml
+task: clue_v3_tnews
+metadata:
+  version: 3.0
+  protocol_id: cc-llm-clue9-public-dev-v3

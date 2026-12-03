@@ -273,7 +273,7 @@ class GenerationConfigChecks(unittest.TestCase):
         source.write_text('{"id":"fixture","task":"csc","messages":[]}\n')
         output.write_text('{"id":"fixture","predict_raw":"existing","error":null}\n')
         output.with_suffix('.manifest.json').write_text(json.dumps({
-            'identity': {'generation_protocol': GENERATION_PROTOCOL}, 'complete':True}))
+            'identity': {'generation_protocol': GENERATION_PROTOCOL, 'backend': 'hf'}, 'complete':True}))
         with patch('scripts.evaluation.inference.training_contract', return_value={}):
             result = infer(source, output, self.root, predictor=lambda rows: self.fail('no inference needed'))
         self.assertEqual(result['reused'], 1)

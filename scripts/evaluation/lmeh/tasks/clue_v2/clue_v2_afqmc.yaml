@@ -2,6 +2,7 @@ include: _generate_template_yaml
 task: clue_v2_afqmc
 dataset_name: afqmc
 training_split: null
+custom_dataset: !function scripts.evaluation.lmeh.protocol.clue_validation_dataset
 dataset_kwargs:
   revision: 28178267a609dd08bdc703dd6c931dfc2c2f4431
   data_files:

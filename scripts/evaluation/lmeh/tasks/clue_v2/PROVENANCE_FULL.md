@@ -11,6 +11,14 @@ All nine read validation files only; zero-shot does not download training/test
 splits. HF/batch1, greedy/seed42, Cache On and 128 generated tokens remain the
 project's declared run choices. CHID uses conditional likelihood, not generation.
 
+`protocol.clue_validation_dataset` reads each task's single validation Parquet
+shard from this exact commit, preserving its embedded ClassLabel features.
+It uses the generic Parquet builder so datasets 4.8.4 does not attach the repo's
+three-split metadata to a validation-only selection. Cached immutable files are
+reused before Hub requests. Standard builder verification and the project's
+row-count/semantic-label/CHID/C3 checks remain enabled; train/test are not fetched.
+The manifest also records the loader source hash.
+
 Additional selected sources at
 [`open-compass/opencompass@4f3812d4a1fb7ab80ab1f91e04494881400a165b`](https://github.com/open-compass/opencompass/tree/4f3812d4a1fb7ab80ab1f91e04494881400a165b/opencompass/configs/datasets):
 

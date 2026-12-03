@@ -18,9 +18,13 @@ ancient/run.sh   C³Bench 与 Fùxì
 
 下游 LoRA 评估使用 `MODEL=完整基座` 和 `LORA=专项 adapter checkpoint`，正式新增路线从 Base-INS、Char-Align-CPT-INS、Char-PGCA-Align-CPT-INS 合并模型开始。总入口用 `MODEL_NAME` 区分路线，并读取 `outputs/train/<MODEL_NAME>-{CSC,CGEC,ACT}/next_stage_model.txt`；`TRAIN_ROOT` 可以更改训练根目录。`STAGE=prepare|infer|score|all` 可单独执行阶段，`RUN_DIR` 可接续指定版本。
 
-`INFERENCE_BACKEND=auto` 对标准模型使用 vLLM，对当前 PGCA 使用 HF。显式 `INFERENCE_BACKEND=vllm` 会通过 vLLM Transformers backend 加载本地自定义模型；未完成真实一致性验证前不能替代 PGCA 的 HF 正式结果。
+**主评测默认统一HF。** 通用LMEH、CSC、CGEC、Ancient及集中冒烟均默认`INFERENCE_BACKEND=hf`；旧参数`auto`保留为HF兼容别名，不再按Base/Char/PGCA/级联模型类型分流。PPL原本即为HF，保持不变。依据是[P0-06同卡同权重反例](../../experiment/p0_06_backend/analysis/v1/report.md)，这项策略不宣称HF是数值真值或消除了HF内部prefill/decode差异。
 
-正式评估默认 `BATCH_SIZE=32 TENSOR_PARALLEL_SIZE=4`，下游 vLLM 的 `max_num_seqs` 随 batch 取 32。TP 只对 vLLM 生效；HF 后端不会因此启用四卡张量并行。单卡使用 vLLM 时显式设置 `CUDA_VISIBLE_DEVICES=<索引> TENSOR_PARALLEL_SIZE=1`。集中冒烟继续显式使用 batch 1、TP 1。
+**vLLM保留显式补充入口：** 设置`INFERENCE_BACKEND=vllm`或Python CLI的`--backend vllm`。新结果标记`result_role=supplementary`、`backend_policy=hf-primary-v1`，默认输出根为`outputs/evaluation/supplementary/vllm/`，不会混入新的HF主结果目录。显式传入专项`OUT`/`RUN_DIR`或直接Python输出文件时保持用户路径，仍记录实际后端/角色。旧结果和历史实验不移动、不重标；旧vLLM预测不能在切换到HF后复用，新建运行后再推理。
+
+CLUE的core-v2/full-v2/full-v3正式任务继续锁定HF；本轮不为补充后端解除该协议守卫。其他已支持任务可显式vLLM补充；自定义PGCA/级联vLLM推理仍没有完整验收，保留入口不代表已证明兼容。
+
+既有参数默认`BATCH_SIZE=32 TENSOR_PARALLEL_SIZE=4`保持；版本化CLUE仍batch1。TP只对显式vLLM生效，HF不会因此启用四卡张量并行；补充vLLM的max_num_seqs仍随batch设置。单卡vLLM显式设置`CUDA_VISIBLE_DEVICES=<索引> TENSOR_PARALLEL_SIZE=1`。集中冒烟继续batch1、TP1。本轮没有修改采样、seed、预算或Cache策略，模型对照仍应固定相同批量与Padding条件。
 
 LMEH 默认 `EVAL_MODE=instruct`，实际使用保存的非思考 Swift 模板，并固定 few-shot 为多轮消息；原始模型对照使用 `EVAL_MODE=base`。详见 [通用协议](lmeh/README.md)。
 
@@ -76,3 +80,5 @@ LMEH 每次运行额外写入 `table_metrics.json`；其他评估的 `metrics.js
 LMEH 每轮保存 `generation_config.jsonl`，专项保存在 `predictions.generation.jsonl`。记录按真实 dispatch 分组，包含请求信息、关键生效配置和捕获状态；HF 在停止条件构造处观察，vLLM 在引擎默认值合入后观察。Swift 生成前的配置标为 `prepared`，与实际观察的 `effective` 分开。manifest/predictor 的 `generation_trace` 汇总只覆盖当前进程 dispatch，追加日志保留此前尝试；它不表示所有复用样本均在本次重新推理。
 
 专项预测身份新增 `generation_protocol`。已有预测若没有该标识，或与当前协议不同，推理入口会要求新建运行，不覆盖旧预测或把旧 seed 结果标成新协议。使用 `STAGE=all` 新建正式运行，或先 `STAGE=prepare` 再接续 `infer`；纯评分旧结果不经过此推理检查，旧成绩仍按原协议解释。
+
+后端默认切换后，专项还会在读取成功预测或retry journal前核对manifest的实际backend：不同或未记录时拒绝复用，即使旧预测已complete也不会改标HF。同backend的已有HF结果可继续复用。此处只补齐后端绑定，模型/数据/裁判缓存的完整身份审查仍属于P0-07，不将本次修改冒称为全部复用问题闭环。

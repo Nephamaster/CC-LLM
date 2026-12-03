@@ -6,9 +6,11 @@
 
 目前不建议直接重新进行大规模 CPT 或 General-SFT。
 
-**当前进度（2026-11-30）：** P0-01异常定位、P0-02固定样本官方参考、P0-03训练发布核查、P0-04协议调研与方案确定已完成，后续EOS正式链路接入、Jinja导出对齐也已完成代码及本地验证。“已完成”不等于现有INS生成质量通过；真实修复版1.7B/GPU生命周期与质量验收仍待完成。P0-05九任务代码与固定样例回归已完成，整体仍部分完成，待三模型真实重评；P0-06、P3-20也仅部分完成，具体边界见各项。
+**当前进度（2026-11-30）：** P0-01异常定位、P0-02固定样本官方参考、P0-03训练发布核查、P0-04协议调研与方案确定已完成，后续EOS正式链路接入、Jinja导出对齐也已完成代码及本地验证。“已完成”不等于现有INS生成质量通过；真实修复版1.7B/GPU生命周期与质量验收仍待完成。P0-05九任务代码、固定回归及学校v3三模型GPU小样本链路已完成，整体仍部分完成，待质量/全量验收；P0-06、P3-20也仅部分完成，具体边界见各项。
 
-**当前下一步：学校执行三模型九任务固定小样本。** [完整接入与学校命令](experiment/p0_05_clue_full/README.md)记录full-v2九任务协议、14项生产回归/1项归档检查与完整原validation守卫核查；保留[首批四项证据](experiment/p0_05_clue_core/README.md)。用户传官方/Base-INS/Shared-INS三份已有完整权重路径，顺序运行每任务8条（CHID为8个完整组），下载runs/vN.tar.gz后分析，再决定全量重评；不重训或干预BAAI训练。
+**当前阶段：P0-06反例核查完成，HF主后端策略已落地。** [学校v1分析](experiment/p0_06_backend/analysis/v1/report.md)确认同卡同权重下五对增量选择仍不同；已按用户决定将通用/专项/冒烟评测默认及auto统一HF，vLLM仅显式补充、独立默认目录与角色标签，旧vLLM预测不能切换HF复用。32项新旧回归通过，见[实施记录](Checkpoint/2026-11-30-p0-06-hf-primary.md)。未追认完整跨后端等价或具体算子根因；候选LL/批量/Padding等仍未验收。P0-05真实/全量继续等待级联权重，不重复旧模型生成或启动训练。
+
+**后续实验产物：** 按用户要求，当前两个P0-05入口已取消自动打包，只保留完整`runs/vN/`目录并打印路径；新实验及后续复用入口遵守此约定。已有历史压缩包保留，失败summary/status/log继续保存。5项定向保留/无打包检查通过。
 
 2026-11-30：[P0-02学校v0分析](experiment/p0_02_official/analysis/v0/report.md)完成，9题两路径输入/生成IDs逐位一致，每组8题EOS、1题换行停止，0重复/预算截断；CLUE48条/1144候选的编码、标签、argmax与计数独立核对通过。该轮不需补跑，下一步转P0-04。
 
@@ -148,7 +150,9 @@
 
 **与P0-05的边界：** P0-04完成的是研究和方案，没有在研究阶段修改评测代码或改写旧成绩。其后P0-05九任务已接入并完成固定回归，状态见下一节；三模型真实新协议重评仍待实施。
 
-## **05. 完成 CLUE 评测代码整改与回归验证** — **部分完成（代码与固定回归已完成，真实重评待验收）**
+## **05. 完成 CLUE 评测代码整改与回归验证** — **部分完成（工程核查完成；GPU/全量待级联模型）**
+
+**当前决定：** 用户要求继续完成05余项，随后明确Shared不再训练、改用级联模型，GPU/全量部分等训练完成再做。本地代码/回归/抽取边界核查先完成；剩余项保留待级联产物，旧Shared作为历史记录，不把未完成验收改成通过，也不转入06。
 
 **首批实现与固定回归 — 已完成（2026-11-30）。** [记录](experiment/p0_05_clue_core/README.md)：CMRC按官方v5-special语义计算EM/F1；TNEWS、CMNLI、CSL按P0-04所选来源接入显式选项Gen、标签桥接和答案提取。新core-v2固定原CLUE数据revision，使用独立输出目录，保留旧九项为legacy复现；新增invalid/类别分布/混淆矩阵/Macro-F1诊断，正式指标不变。官方模型支持显式native非思考模板，CC-LLM默认恢复训练模板。
 
@@ -156,7 +160,19 @@
 
 **其余五项接入与固定回归 — 已完成（2026-11-30）。** [完整记录](experiment/p0_05_clue_full/README.md)：AFQMC/WSC来源Prompt，IFLYTEK原119类精确中文名称，CHID完整组/十字母候选LL/来源greedy分配与按空位计分，C3原2..4选项及动态合法答案。full-v2复用四项已有定义，另存完整九项，不与legacy/core混分。14项生产回归（含8项core）、1项实验归档检查与4项共享回归通过；真实完整九项validation加载、标签顺序和结构守卫通过，源Prompt/官方Tokenizer证据见记录。
 
-**待完成：** 官方Qwen3-1.7B、Base-INS、Shared-INS真实GPU小样本及新协议全量重评。学校执行入口已备好，用户当前只需每项8条冒烟并下载归档；本地未启动服务器或实际模型，无新全量成绩。
+**三模型真实GPU小样本链路 — 已完成（学校v3）。** 官方Qwen3-1.7B、Base-INS1641、Shared-INS1000全部九任务完成，每路64条生成及CHID8组57空/570LL；配置64/64观测、121条Prompt IDs核对，三模型题目/gold/来源/资源相同。逐样本、汇总、诊断与CHID矩阵复算一致。详见[v3分析](experiment/p0_05_clue_full/analysis/v3/report.md)，当前无需再补跑同一整轮。
+
+**官方CMNLI预算/停止原因对照 — 已完成（学校独立v0）。** [报告](experiment/p0_05_cmnli_budget/analysis/v0/report.md)：128档8/8实际长度截断，512档185–401 Token全部EOS，7/8有效字母/4/8正确；同8题原始前缀/非预算配置一致并复现v3。剩余一条因正文Satyajit Ray先出现S而被既定抽取判invalid；不按人工末尾C补分。本组无需补跑。
+
+**CMNLI 512正式协议接入 — 已完成（代码与本地验证）。** 新full-v3继承full-v2九任务，仅CMNLI预算512；任务名/协议ID/输出目录独立、manifest记录实际预算及父协议，原full-v2/core/legacy保留。新增3项回归与原15项均通过，真实完整validation在datasets4.8.4加载成功；正式CMNLI任务的前8题/原生Prompt/IDs与学校诊断逐一一致。只改预算，不改first_capital；见[记录](Checkpoint/2026-11-30-p0-05-cmnli512-protocol.md)。
+
+**抽取来源与固定边界核查 — 已完成（源局限保留）。** [审计](experiment/p0_05_clue_full/analysis/extraction_boundary/report.md)确认当前first_capital与固定上游纯函数在152条响应上相同；14个固定边界入库，连同已有回归共19项通过。未改抽取规则，Satyajit Ray首个S/歧义多选/全角字母等仍按源规则处理，不能宣称消除了这些局限。
+
+**待完成、按用户决定等训练后再做：** full-v3真实GPU九任务验证、其他生成质量与停止问题、真实GPU C3短选项覆盖（此前run v3前8题全四选项）、正式全量复评。后续以级联模型及届时确认的对照模型/实际训练阶段组织，不再规划新Shared训练。旧权重小样本不视为正式EOS修复后权重验收，尚无新全量成绩；若要替换源抽取器，仍需独立协议决定。
+
+**学校v0预检失败及修复：** datasets4.8.4因validation-only加载带入train/test元数据而抛`ExpectedMoreSplitsError`，三模型均未启动。已改为同一固定快照的validation Parquet直接加载，保留标准和项目校验；隔离4.8.4已复现原错并通过修复后完整数据/15项回归。见[分析与补测](experiment/p0_05_clue_full/analysis/v0/report.md)。用户同步最新评测目录后沿用原命令重跑，真实GPU结果仍待验收。
+
+**学校v1进展与修复：** 数据预检已通过；official加载模型前被NLTK资源目录权限检查拦截，Base/Shared未启动。启动器默认校验并复制四个冻结资源至本轮私有目录，提前metric-check；真实权限拒绝→私有副本成功及归档3项检查通过。见[v1记录](experiment/p0_05_clue_full/analysis/v1/report.md)。用户同步实验run.py，unset NLTK_DATA后重跑原命令，GPU小样本仍待验收。
 
 **目标：** 将第 04 项确定的协议真正落实到评测代码中。
 
@@ -172,11 +188,21 @@
 
 同时增加类别预测分布、混淆矩阵、Macro-F1 等诊断指标，但不擅自替换 Benchmark 的正式指标。
 
-完成后，用官方 Qwen3-1.7B、Base-INS、Shared-INS 重新评估 CLUE。
+后续用官方参考及实际可用的Base/级联模型产物完成CLUE复评；训练阶段、评测模式和正式对照范围在级联训练完成后确认。Shared仅保留历史对照，不再列为待训练/新模型验收目标。
 
 旧结果保留作为历史诊断记录，不与新协议结果混用。
 
-## **06. 核查通用评测后端的一致性** — **部分完成**
+## **06. 核查通用评测后端的一致性** — **部分完成（五例实卡核查完成，生成等价不成立）**
+
+**学校v1五例核查与独立向量复算 — 已完成。** [报告](experiment/p0_06_backend/analysis/v1/report.md)、[审计](experiment/p0_06_backend/analysis/v1/audit.json)：环境/JIT及vLLM/结束哈希核对成功，HF复用v0；同GPU UUID、当前完整权重身份、相同前缀5/5对齐，20条完整向量与记录一致。HF完整Cache Off/On bit相同5/5，但HF full/incremental有4/5、vLLM prefill/decode有3/5选择变化；真实两后端decode选择0/5相同，分别5/5复现旧分歧。低精度网格和接近同分支持数值路径敏感解释，但不宣布某算子/Cache损坏或HF是真值。
+
+**统一HF主评测策略 — 已完成（代码/本地回归）。** [实施](Checkpoint/2026-11-30-p0-06-hf-primary.md)：通用LMEH、共用专项推理及其shell、集中冒烟默认HF，auto兼容为HF、不再读模型类型分流。显式vLLM保留为supplementary，默认单独目录；专项用户自定义路径保留并核对存量预测backend，拒绝旧vLLM或未记录后端混入新HF。CLUE正式HF约束、Batch/TP/采样/预算不变；32项回归通过，无新GPU/训练。
+
+**结论与余项：** 本组无需补跑，当前配置不能将两后端作为可互换主结果；默认路由策略已消除这层模型对照混杂。完整候选LL/排序、批量/Padding、其他模型/级联Cache与EOS一致性仍未验收，不从5个筛选反例外推全量差异率或精度损失。专项模型/输入等完整缓存身份仍归P0-07，当前只修后端切换复用。
+
+**五例最小对照工具 — 已完成（准备与本地验证，学校待运行）。** [命令与范围](experiment/p0_06_backend/README.md)：同一Base完整权重/Tokenizer和GPU，HF完整前缀Cache Off/On及逐Token Cache；vLLM完整前缀raw logits及到分歧点的有界greedy，前缀不同则不比较decode端点。准备/结束核对完整权重SHA，记录实际GPU/引擎配置；7项本地检查含真实CPU HF和vLLM API替身，未实际运行vLLM/GPU。只保留run目录，不训练、不跑全量，P0-05仍按用户决定等待级联权重。
+
+**学校v0部分完成及续跑修复：** prepare/HF成功，vLLM在初始化FlashInfer JIT时找不到ninja，尚无vLLM分数。HF JSON中完整前缀Off/On五例相同，逐Token路径四例argmax改变；本地缺pt原向量（SFTP忽略），不据JSON推断全词表误差或后端已一致。已补PATH/模型前编译预检、`--resume-from`保留原v0并仅补environment/vLLM/verify、新run无损npy向量；10项本地修复检查通过，真实编译与vLLM待学校续跑。见[v0分析与命令](experiment/p0_06_backend/analysis/v0/report.md)。
 
 **五个后端分歧样本及来源冻结 — 已完成。** [固定样本记录](experiment/p0_06_backend/README.md)保留相同Prompt、首处分歧前缀、两路Token及环境；候选Log-Likelihood/排序、批量/Padding/Cache与完整跨后端验收尚未完成。P0-03的局部Cache关联证据不代替本项验收。
 

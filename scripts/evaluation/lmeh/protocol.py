@@ -24,6 +24,12 @@ CLUE_CORE_ROWS = {"tnews": 10000, "cmnli": 12241, "csl": 3000, "cmrc2018": 3219}
 CLUE_CORE_LABELS = {"tnews": [str(100 + i) for i in range(17) if i not in (5, 11)],
                     "cmnli": ["neutral", "entailment", "contradiction"], "csl": ["0", "1"]}
 CLUE_V2_ID = "cc-llm-clue9-public-dev-v2"
+CLUE_V3_ID = "cc-llm-clue9-public-dev-v3"
+CLUE_FULL_PROFILES = {
+    "full-v2": {"task": "clue_v2", "protocol_id": CLUE_V2_ID},
+    "full-v3": {"task": "clue_v3", "protocol_id": CLUE_V3_ID},
+}
+CLUE_DATA_REVISION = "28178267a609dd08bdc703dd6c931dfc2c2f4431"
 CLUE_V2_ROWS = {**CLUE_CORE_ROWS, "afqmc": 4316, "iflytek": 2599,
                 "cluewsc2020": 304, "chid": 3218, "c3": 3816}
 CLUE_V2_LABELS = {**CLUE_CORE_LABELS, "afqmc": ["0", "1"],
@@ -33,29 +39,55 @@ CLUE_V2_C3_COUNTS = {2: 170, 3: 465, 4: 3181}
 
 
 def benchmark_spec(benchmark, clue_profile="legacy"):
-    if clue_profile not in {"legacy", "core-v2", "full-v2"}:
+    if clue_profile not in {"legacy", "core-v2", *CLUE_FULL_PROFILES}:
         raise ValueError(f"unknown CLUE profile: {clue_profile}")
     if benchmark == "clue" and clue_profile == "core-v2":
         return {"task": "clue_core_v2", "shots": 0, "leaves": 4, "output": "clue_core_v2",
                 "protocol_id": CLUE_CORE_ID, "full_clue9": False}
-    if benchmark == "clue" and clue_profile == "full-v2":
-        return {"task": "clue_v2", "shots": 0, "leaves": 9, "output": "clue_v2",
-                "protocol_id": CLUE_V2_ID, "full_clue9": True}
+    if benchmark == "clue" and clue_profile in CLUE_FULL_PROFILES:
+        profile = CLUE_FULL_PROFILES[clue_profile]
+        return {**profile, "shots": 0, "leaves": 9, "output": profile["task"], "full_clue9": True}
     return BENCHMARKS[benchmark]
 
 
 def clue_identity(clue_profile):
-    if clue_profile == "full-v2":
-        return {"profile": clue_profile, "protocol_id": CLUE_V2_ID, "full_clue9": True,
+    if clue_profile in CLUE_FULL_PROFILES:
+        folders = ("clue_core", "clue_v2", "clue_v3") if clue_profile == "full-v3" else ("clue_core", "clue_v2")
+        identity = {"profile": clue_profile, "protocol_id": CLUE_FULL_PROFILES[clue_profile]["protocol_id"], "full_clue9": True,
+                "loader_source_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                 "files_sha256": {f'{folder}/{path.name}': hashlib.sha256(path.read_bytes()).hexdigest()
-                    for folder in ("clue_core", "clue_v2")
+                    for folder in folders
                     for path in sorted((HERE / "tasks" / folder).iterdir()) if path.is_file()},
                 "scope": "nine-task public Dev protocol; per-task scores, not an official leaderboard aggregate"}
+        if clue_profile == "full-v3":
+            identity.update(parent_protocol_id=CLUE_V2_ID,
+                            change="CMNLI generation cap 128 -> 512 only; prompts and extractors unchanged")
+        return identity
     directory = HERE / "tasks" / ("clue_core" if clue_profile == "core-v2" else "clue")
     return {"profile": clue_profile, "protocol_id": CLUE_CORE_ID if clue_profile == "core-v2" else "legacy-custom-clue9",
             "full_clue9": clue_profile == "legacy", "files_sha256": {
                 path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in sorted(directory.iterdir()) if path.is_file()},
             "scope": "four-task staged implementation" if clue_profile == "core-v2" else "legacy reproduction; custom CMRC scoring, not official-equivalent"}
+
+
+def clue_validation_dataset(revision, data_files, **_metadata):
+    """Read the pinned parquet without importing the repo's train/test split info."""
+    from datasets import load_dataset
+    from huggingface_hub import hf_hub_download, try_to_load_from_cache
+
+    if revision != CLUE_DATA_REVISION or set(data_files) != {"validation"}:
+        raise ValueError("full CLUE profiles require the frozen validation snapshot")
+    pattern = data_files["validation"]
+    task = pattern.split("/")[0] if isinstance(pattern, str) else None
+    if task not in CLUE_V2_ROWS or pattern != f"{task}/validation-*.parquet":
+        raise ValueError("unexpected full CLUE validation file selection")
+    # This fixed snapshot has exactly one validation shard for each of the nine tasks.
+    filename = f"{task}/validation-00000-of-00001.parquet"
+    options = {"repo_id": "clue/clue", "repo_type": "dataset", "revision": revision}
+    cached = try_to_load_from_cache(filename=filename, **options)
+    path = cached if isinstance(cached, str) else hf_hub_download(
+        filename=filename, endpoint=os.environ.get("HF_ENDPOINT", "https://hf-mirror.com"), **options)
+    return load_dataset("parquet", data_files={"validation": path})
 
 
 def validate_full_structure(name, docs):
@@ -99,11 +131,12 @@ def table_metrics(benchmark, results, clue_profile="legacy"):
         return results.get(task, {}).get(f"{name},{filter_name}")
 
     if benchmark == "clue":
-        if clue_profile == "full-v2":
-            return {"protocol_id": CLUE_V2_ID, "full_clue9": True, "scale": "0..1",
-                    "scores": {task: metric(f"clue_v2_{task}", "exact_match" if task == "cmrc2018" else "acc")
+        if clue_profile in CLUE_FULL_PROFILES:
+            profile = CLUE_FULL_PROFILES[clue_profile]
+            return {"protocol_id": profile["protocol_id"], "full_clue9": True, "scale": "0..1",
+                    "scores": {task: metric(f"{profile['task']}_{task}", "exact_match" if task == "cmrc2018" else "acc")
                                for task in CLUE_V2_ROWS},
-                    "supplementary": {"cmrc2018_f1": metric("clue_v2_cmrc2018", "f1")},
+                    "supplementary": {"cmrc2018_f1": metric(f"{profile['task']}_cmrc2018", "f1")},
                     "note": "Per-task scores; CHID correct blanks/all blanks; no CLUE aggregate"}
         if clue_profile == "core-v2":
             return {"protocol_id": CLUE_CORE_ID, "full_clue9": False, "scale": "0..1",
@@ -157,8 +190,10 @@ def build_bundle(destination, benchmark, clue_profile="legacy"):
     destination.mkdir(parents=True, exist_ok=False)
     if benchmark == "clue":
         benchmark_spec(benchmark, clue_profile)
-        folders = ("clue_core", "clue_v2") if clue_profile == "full-v2" else (
+        folders = ("clue_core", "clue_v2") if clue_profile in CLUE_FULL_PROFILES else (
             "clue_core" if clue_profile == "core-v2" else "clue",)
+        if clue_profile == "full-v3":
+            folders += ("clue_v3",)
         for folder in folders:
             for path in (HERE / "tasks" / folder).iterdir():
                 if path.is_file():

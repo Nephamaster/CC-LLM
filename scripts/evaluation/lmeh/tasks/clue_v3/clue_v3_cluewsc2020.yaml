@@ -1,0 +1,5 @@
+include: clue_v2_cluewsc2020.yaml
+task: clue_v3_cluewsc2020
+metadata:
+  version: 3.0
+  protocol_id: cc-llm-clue9-public-dev-v3

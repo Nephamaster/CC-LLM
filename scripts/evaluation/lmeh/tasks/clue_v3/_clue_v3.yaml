@@ -1,0 +1,12 @@
+group: clue_v3
+group_alias: CLUE public Dev v3 (CMNLI 512 tokens)
+task:
+  - clue_v3_afqmc
+  - clue_v3_tnews
+  - clue_v3_iflytek
+  - clue_v3_cmnli
+  - clue_v3_cluewsc2020
+  - clue_v3_csl
+  - clue_v3_cmrc2018
+  - clue_v3_chid
+  - clue_v3_c3

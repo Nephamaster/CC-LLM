@@ -18,6 +18,7 @@ TEMPLATE_KEYS = (
     "system", "use_chat_template", "response_prefix", "enable_thinking", "preserve_thinking",
     "add_non_thinking_prefix", "template_backend", "agent_template", "norm_bbox",
 )
+BACKEND_POLICY = "hf-primary-v1"
 
 
 def enable_generation_cache(model):
@@ -86,15 +87,17 @@ def checkpoint_identity(path):
 
 
 def resolve_backend(model_path, requested):
-    if requested != "auto":
-        return requested
-    config = json.loads((Path(model_path) / "config.json").read_text(encoding="utf-8"))
-    return "hf" if config.get("model_type") == "qwen3_pgca" else "vllm"
+    """Keep auto as a model-independent HF alias for older callers."""
+    if requested in ("auto", "hf"):
+        return "hf"
+    if requested == "vllm":
+        return "vllm"
+    raise ValueError(f"unknown inference backend: {requested!r}")
 
 
 class TrainingTemplatePredictor:
     def __init__(self, model_path, adapter_path, contract, batch_size, max_new_tokens,
-                 backend="auto", tensor_parallel_size=4, generation_log=None):
+                 backend="hf", tensor_parallel_size=4, generation_log=None):
         from swift import InferRequest, RequestConfig, TransformersEngine
         from swift.model import get_model_processor
         from swift.utils import import_external_file
@@ -138,6 +141,7 @@ class TrainingTemplatePredictor:
         self.max_new_tokens = max_new_tokens
         self.config_log = GenerationConfigLog(generation_log, backend) if generation_log else None
         self.info = {"backend": backend, "model_class": type(model).__name__ if model is not None else None,
+                     "backend_policy": BACKEND_POLICY, "result_role": "primary" if backend == "hf" else "supplementary",
                      "template": contract, "use_cache": True,
                      "tensor_parallel_size": tensor_parallel_size, "generation_protocol": GENERATION_PROTOCOL,
                      "seeds": {"torch": EVALUATION_SEED, "engine": EVALUATION_SEED if backend == "vllm" else None,
@@ -179,7 +183,7 @@ class TrainingTemplatePredictor:
 
 
 def infer(input_path, output_path, model_path, adapter_path=None, batch_size=32, max_new_tokens=1024,
-          predictor=None, backend="auto", tensor_parallel_size=4):
+          predictor=None, backend="hf", tensor_parallel_size=4):
     from .csc.metrics import clean_prediction
 
     if batch_size < 1 or max_new_tokens < 1:
@@ -205,11 +209,14 @@ def infer(input_path, output_path, model_path, adapter_path=None, batch_size=32,
         manifest = json.loads(manifest_path.read_text())
         if manifest.get("identity", {}).get("generation_protocol") != GENERATION_PROTOCOL:
             raise ValueError("prediction decoding protocol differs or is unrecorded; start a new evaluation RUN_DIR")
+        if manifest.get("identity", {}).get("backend") != identity["backend"]:
+            raise ValueError("prediction backend differs or is unrecorded; start a new evaluation RUN_DIR")
     elif output.exists() or output.with_suffix(".retry.jsonl").exists():
         raise ValueError("predictions/journal exist without their identity manifest")
     else:
         ensure_dir(output.parent)
-        manifest = {"identity": identity, "complete": False}
+        manifest = {"identity": identity, "complete": False, "backend_policy": BACKEND_POLICY,
+                    "result_role": "primary" if identity["backend"] == "hf" else "supplementary"}
         write_json(manifest_path, manifest)
     if output.exists():
         previous = list(iter_jsonl(output))
@@ -287,6 +294,7 @@ def infer(input_path, output_path, model_path, adapter_path=None, batch_size=32,
     temporary.replace(output)
     failures = sum(bool(r.get("error")) for r in merged.values())
     report = {"identity": identity, "count": len(rows), "errors": failures, "complete": not failures,
+              "backend_policy": BACKEND_POLICY, "result_role": "primary" if identity["backend"] == "hf" else "supplementary",
               "predictor": predictor_info}
     write_json(manifest_path, report)
     print(f"[evaluation] inference finished: count={len(rows)} errors={failures}", flush=True)
@@ -301,7 +309,7 @@ def main():
     parser.add_argument("--adapter", type=Path)
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--max-new-tokens", type=int, default=1024)
-    parser.add_argument("--backend", choices=("auto", "hf", "vllm"), default="auto")
+    parser.add_argument("--backend", choices=("auto", "hf", "vllm"), default="hf")
     parser.add_argument("--tensor-parallel-size", type=int, default=4)
     args = parser.parse_args()
     report = infer(args.input, args.output, args.model, args.adapter, args.batch_size, args.max_new_tokens,

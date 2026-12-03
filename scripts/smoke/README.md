@@ -52,7 +52,7 @@ MAX_NEW_TOKENS=96 \
 bash scripts/smoke/run.sh /path/to/Qwen3-Base
 ```
 
-`DATA_ROOT`、`SMOKE_ROOT`、`TRAIN_PYTHON`、`EVAL_PYTHON` 可覆盖数据目录、输出根目录及两套解释器。默认 `INFERENCE_BACKEND=auto`：Base/Char 检查 vLLM，PGCA 检查 HF；显式设 `INFERENCE_BACKEND=hf` 会统一走 HF，此时不代表验证了 vLLM。
+`DATA_ROOT`、`SMOKE_ROOT`、`TRAIN_PYTHON`、`EVAL_PYTHON`可覆盖数据目录、输出根目录及两套解释器。默认`INFERENCE_BACKEND=hf`，旧`auto`也统一HF；不再按模型类型分流，此时不代表验证了vLLM。显式`INFERENCE_BACKEND=vllm`仅作补充能力检查，LMEH产物在本轮evaluation/lmeh/supplementary/vllm下，收集器按相同路径查找；专项显式RUN_DIR路径保持，manifest标记supplementary。集中冒烟会包含训练，修改默认路由不表示本轮实际启动过冒烟训练。
 
 通用 benchmark 通过 `HF_ENDPOINT=https://hf-mirror.com` 获取/复用缓存。首次下载完整数据集可能比少量推理耗时更长。
 

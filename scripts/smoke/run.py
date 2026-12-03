@@ -308,7 +308,10 @@ class Smoke:
                         for task in ("csc", "cgec", "ancient")}
             for benchmark in BENCHMARKS:
                 family = "arc" if benchmark == "arc" else benchmark
-                output = self.output / "evaluation/lmeh" / family / final_name
+                result_root = self.output / "evaluation/lmeh"
+                if self.args.backend == "vllm":
+                    result_root /= "supplementary/vllm"
+                output = result_root / family / final_name
                 if benchmark == "arc":
                     output /= "challenge"
 
@@ -389,7 +392,7 @@ def main():
     parser.add_argument("--eval-samples", type=int, default=1)
     parser.add_argument("--cpt-max-length", type=int, default=128)
     parser.add_argument("--max-new-tokens", type=int, default=64)
-    parser.add_argument("--backend", choices=("auto", "hf", "vllm"), default="auto")
+    parser.add_argument("--backend", choices=("auto", "hf", "vllm"), default="hf")
     args = parser.parse_args()
     for name in ("base_model", "data_root", "output_root"):
         setattr(args, name, getattr(args, name).resolve())

@@ -88,16 +88,16 @@ class FullClueChecks(unittest.TestCase):
         with self.assertRaises(ValueError):
             chid.greedy([[float('nan'), 0.]])
 
-    def fixture_dataset(self, path, name, **kwargs):
-        self.assertEqual(kwargs['data_files'], {'validation': f'{name}/validation-*.parquet'})
+    def fixture_dataset(self, path, **kwargs):
+        self.assertEqual(path, 'parquet')
+        name = Path(kwargs['data_files']['validation']).parent.name
+        revision = '28178267a609dd08bdc703dd6c931dfc2c2f4431'
         if name in self.reference['prompts']:
-            value = ClueCoreChecks.fixture_dataset(self, path, name, **kwargs)
+            value = ClueCoreChecks.fixture_dataset(self, 'clue/clue', name, revision=revision)
             del value['train']
             return value
         from datasets import ClassLabel, Dataset, DatasetDict, Features, Value
         from scripts.evaluation.lmeh.protocol import CLUE_V2_LABELS
-        self.assertEqual(path, 'clue/clue')
-        self.assertEqual(kwargs['revision'], '28178267a609dd08bdc703dd6c931dfc2c2f4431')
         doc = self.full_reference['prompts'][name]['document']
         dataset = Dataset.from_list([doc])
         if name in CLUE_V2_LABELS:
@@ -105,11 +105,35 @@ class FullClueChecks(unittest.TestCase):
             dataset = dataset.cast(features)
         return DatasetDict({'validation': dataset})
 
+    def test_validation_parquet_loader_preserves_features_and_never_disables_checks(self):
+        from datasets import ClassLabel, Dataset, Features, Value
+        from scripts.evaluation.lmeh.protocol import CLUE_DATA_REVISION, clue_validation_dataset
+        path = self.root / 'afqmc.parquet'
+        Dataset.from_dict({'sentence1': ['甲'], 'sentence2': ['乙'], 'label': [1]},
+                          features=Features({'sentence1': Value('string'), 'sentence2': Value('string'),
+                                             'label': ClassLabel(names=['0', '1'])})).to_parquet(path)
+        with patch('huggingface_hub.try_to_load_from_cache', return_value=str(path)), \
+             patch('huggingface_hub.hf_hub_download', side_effect=AssertionError('cached revision must not access network')):
+            data = clue_validation_dataset(CLUE_DATA_REVISION, {'validation': 'afqmc/validation-*.parquet'})
+        self.assertEqual(set(data), {'validation'})
+        self.assertEqual(data['validation'].features['label'].names, ['0', '1'])
+        self.assertEqual(data['validation'][0]['label'], 1)
+        for revision, files in [('main', {'validation': 'afqmc/validation-*.parquet'}),
+                                (CLUE_DATA_REVISION, {'test': 'afqmc/test-*.parquet'})]:
+            with self.assertRaises(ValueError):
+                clue_validation_dataset(revision, files)
+
     def test_real_nine_task_harness_hf_bf16_generation_and_group_likelihood(self):
         from scripts.evaluation.lmeh.run import main
         from scripts.evaluation.lmeh.protocol import CLUE_V2_ROWS
         output = self.root / 'full-results'
-        with patch('lm_eval.api.task.datasets.load_dataset', side_effect=self.fixture_dataset), \
+        def downloaded_file(**kwargs):
+            self.assertEqual(kwargs['repo_id'], 'clue/clue')
+            self.assertEqual(kwargs['revision'], '28178267a609dd08bdc703dd6c931dfc2c2f4431')
+            return '/fixture/' + kwargs['filename']
+        with patch('huggingface_hub.try_to_load_from_cache', return_value=None), \
+             patch('huggingface_hub.hf_hub_download', side_effect=downloaded_file), \
+             patch('lm_eval.api.task.datasets.load_dataset', side_effect=self.fixture_dataset), \
              patch('scripts.evaluation.lmeh.run.CLUE_V2_ROWS', {name: 1 for name in CLUE_V2_ROWS}), \
              patch('scripts.evaluation.lmeh.protocol.CLUE_V2_BLANKS', 3), \
              patch('scripts.evaluation.lmeh.protocol.CLUE_V2_C3_COUNTS', {4: 1}):
