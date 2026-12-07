@@ -1,0 +1,18 @@
+{
+  "source": "experiment/p0_05_clue_full/runs/v3/results/clue_v2/official/v0",
+  "source_files_sha256": {
+    "manifest.json": "0a29871493252274774725ed690c98e51eb79bbc79185158f212d8317c2a83c3",
+    "samples/clue_v2_cmnli.jsonl": "5a211690aa8bf74900d6e637fbb799d64a44857b6dae21ef67c6c5488a5bcb90",
+    "chat_prompts.jsonl": "86f3054b119204dd8082c067be95d2e0959c95111d50fc2beefbacaba37e303d"
+  },
+  "cases_sha256": "888f2ca1ffbf1798da39881065195cf951c2bdcb654b1da7c5eb0de27ac55279",
+  "cases": 8,
+  "budgets": [
+    128,
+    512
+  ],
+  "native_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+  "protocol_id": "cc-llm-clue9-public-dev-v2",
+  "cmnli_utils_sha256": "c518c6d317bdbbf75f8a649b672ea877578988596f97ccb1c04352f245d892fb",
+  "notice": "fixed diagnostic slice; no prompt, seed, gold or extractor changes; no formal budget change"
+}

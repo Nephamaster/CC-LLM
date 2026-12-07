@@ -1,0 +1,11 @@
+[
+  {"case_id":"gsm8k/0","reference_key":"18","observed_key":"18","review":"计算及最终数字与参考一致，含#### 18，正常EOS结束。"},
+  {"case_id":"gsm8k/19","reference_key":"6 mph","observed_key":"2 mph","review":"计算错误：全程允许3小时，已用2小时，剩余6英里应在1小时内走完；回答误把3小时全给剩余路程。没有####格式，但能正常EOS结束。"},
+  {"case_id":"gsm8k/40","reference_key":"8","observed_key":"8 years old","review":"关键数值正确、正常EOS结束；没有既有strict提取要求的####格式，不以数值正确代替正式提取/评分通过。"},
+  {"case_id":"cmrc2018/0","reference_key":"光荣和ω-force","observed_key":"光荣和ω-force","review":"给定参考字符串一致，简短EOS结束。"},
+  {"case_id":"cmrc2018/1","reference_key":"村雨城","observed_key":"任天堂游戏谜之村雨城改编","review":"包含参考关键信息，但比给定短参考更长；未计算官方EM/F1。正常EOS结束。"},
+  {"case_id":"cmrc2018/4","reference_key":"锣鼓点","observed_key":"锣鼓经常用的节奏型称为「锣鼓点」。","review":"包含参考答案，但输出完整句子而非仅短答案。正常EOS结束。"},
+  {"case_id":"squadv2/0","reference_key":"France","observed_key":"Normandy is located in **France**.","review":"包含正确实体，带完整句子和Markdown；正常EOS结束，不宣称正式EM/F1通过。"},
+  {"case_id":"squadv2/3","reference_key":"Rollo","observed_key":"Rollo plus explanatory paragraph","review":"包含给定实体但解释长达88 Token，正常EOS结束；本轮没有给附加历史叙述逐项作事实核验。"},
+  {"case_id":"squadv2/6","reference_key":"unanswerable","observed_key":"France is a country ... could be interpreted as:\n\n","review":"指出France并非region，随后尝试重解释问题，在冒号后的换行处被任务停止串截停，未产生EOS。不能据此认定已完成当前unanswerable判定；本轮未计算no_answer_probability或SQuAD正式评分。"}
+]

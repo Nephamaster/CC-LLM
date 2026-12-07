@@ -881,7 +881,7 @@ scripts/train/downstream/
 
 专项 SFT 之前，三条路线均先完成 General-SFT：Base → Base-INS，Char-CPT → Char-CPT-INS，PGCA-CPT → PGCA-CPT-INS。首轮目标为约 15 万条高质量样本池，默认约 14.7 万训练、3000 验证；单 Epoch 完整输入预计 0.12–0.23B Token，训练 1–2 Epoch（默认 1）。三路使用同一 COIG-CQIA/Tulu 3 清洗池；完整输入与 Assistant 有效监督量独立统计，以实际数据报告核对，估计不设为硬门槛。仅监督 Assistant 及 EOS，采用保存的 Qwen3 非思考 ChatML。
 
-入口为 `scripts/train/instruction/run.sh`。General-SFT 使用 LoRA，按有限 Dev loss 排序并要求完整生成/Adapter/Cache 验收，合并后复验，通过后发布完整 `M-INS` 权重。专项任务从该完整权重开始，各自训练独立 Adapter，不叠加 General-SFT Adapter。完整对话预算可能略超目标，必须用准备报告与实际训练日志对齐三路监督量，不能仅凭相同配置宣称严格相等。数据与执行细节见 [General-SFT](scripts/train/instruction/README.md)。
+入口为 `scripts/train/instruction/run.sh`。General-SFT 使用 LoRA，选择有限 Dev loss 最低的 checkpoint，先合并再对完整模型进行生成/EOS/Cache 验收。验收失败保留本轮 `vN/merged/` 和报告，通过后才更新正式 `M-INS` 模型指针。专项任务从该完整权重开始，各自训练独立 Adapter，不叠加 General-SFT Adapter。完整对话预算可能略超目标，必须用准备报告与实际训练日志对齐三路监督量，不能仅凭相同配置宣称严格相等。数据与执行细节见 [General-SFT](scripts/train/instruction/README.md)。
 
 正式入口直接使用数据包中的 `data/instruction/train.jsonl`、`dev.jsonl`。原始指令数据处理在 main 分支进行，master 不要求执行清洗或读取 prepared/latest 指针。
 
@@ -1070,7 +1070,7 @@ PGCA-CPT-INS-ACT/
 
 下游评估入口 `STAGE=all|infer` 自动重新加载完整模型和已保存 adapter，每任务检查前 10 条（ACT 三任务共 30 条）。各任务正常停止率及 `<|im_end|>` 结束率均须至少 90%，截断、重复、异常率各不超过 10%；EOS 监督、模板、LoRA 生效或 Cache 检查失败也会阻止正式推理。完整结果写入本轮评估目录的 `dev_check/vN/`。阈值、样本数、生成上限和 Cache 容差均可配置，见 [固定 Dev 生成验收](scripts/train/downstream/README.md#固定-dev-生成验收)。
 
-Cache 对照使用真实单序列、无 padding 的 HF 前向，比较同一前缀的完整计算与逐 token 计算，并核对 PGCA 主干及音形缓存长度。Cache 两路自由生成不强求逐字相同，但数值须在容差内，停止、截断、重复、异常标记须一致。LoRA 对照检查 logits 变化和两路生成。该检查不代替 vLLM/批量推理验收，也不判断参考答案是否正确。
+Cache 对照使用真实单序列、无 padding 的 HF 前向。原精度生成检查完成并释放模型后，独立重载 FP32 副本、关闭 TF32，比较相同冻结前缀的完整计算与逐 token 计算，并核对 PGCA 主干及音形缓存长度。原精度数值差异单列诊断；Cache 两路原精度自由生成不强求逐字相同，但 FP32 数值须在容差内，停止、截断、重复、异常标记须一致。LoRA 对照检查 logits 变化和两路生成。该检查不代替 vLLM/批量推理验收，也不判断参考答案是否正确。
 
 若训练内任务仍系统性不终止，应依据报告区分训练、模板和推理问题，再启动正式测试。集中冒烟使用报告模式，不以少步训练的生成质量阻止连通性检查；结构、LoRA 或 Cache 失败仍会中止对应步骤。
 

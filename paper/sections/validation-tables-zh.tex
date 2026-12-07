@@ -1,0 +1,40 @@
+\section{分词与分支干预的原始数值}
+表~\ref{tab:token-cost} 列出两套分词器在相同原文上的词元数，表~\ref{tab:interventions} 给出各干预条件下的绝对损失和配对差值。
+
+\begin{table}[!htbp]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrr}
+\toprule
+验证集 & 原词表 & 字符词表 & 增幅 \\
+\midrule
+阶段一 & 784,387 & 1,033,373 & $+31.7\%$ \\
+阶段二 & 7,847,558 & 10,021,186 & $+27.7\%$ \\
+\quad 含目标字 & 5,128,137 & 7,301,765 & $+42.4\%$ \\
+\quad 无目标字 & 2,719,421 & 2,719,421 & $0.0\%$ \\
+\bottomrule
+\end{tabular}
+\caption{验证文档的原文词元总数。阶段一共 566 篇，阶段二共 5,746 篇。末两行按是否出现目标汉字拆分阶段二文档。各行增幅的分母均为该行原词表的词元数。}
+\label{tab:token-cost}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrr}
+\toprule
+序列 & 条件 & NLL & 增量 [95\% CI] \\
+\midrule
+全部 512 条 & 学习权重 & 1.8943 & --- \\
+            & 旁路 & 2.0737 & .1795 [.1627, .1965] \\
+\midrule
+有读音目标 & 学习权重 & 1.9765 & --- \\
+的 314 条 & 均匀权重 & 2.0544 & .0780 [.0668, .0922] \\
+          & 旁路 & 2.2386 & .2621 [.2463, .2784] \\
+\bottomrule
+\end{tabular}
+\caption{同一检查点上的推理干预。NLL 为所有有效预测位置的损失之和除以位置数。全体序列有 789,238 个预测位置，含读音目标的子集有 540,315 个。以学习权重为参照，按序列配对重采样 2,000 次，计算增量的置信区间。}
+\label{tab:interventions}
+\end{table}

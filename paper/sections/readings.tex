@@ -1,0 +1,15 @@
+\section{Which reading receives the most attention?}
+\label{sec:polyphone}
+
+The loss intervention tests whether attention weights matter to next-token prediction. To test their linguistic interpretation, we hold the written character fixed and change the preceding text. Our probe contains 50 polyphones with two manually reviewed prefixes each. The intended reading differs within every pair. The model sees the prefix and target character, ending immediately before any following text. At each PGCA layer we average attention across heads, sum the weights of slots for the same reading, and ask whether the annotated reading has the unique highest weight among readings. The glyph slot participates in the forward pass and is excluded only when ranking pronunciations.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.97\textwidth]{figures/reading_pairs.pdf}
+\caption{Paired pronunciation probe. (A) Head-averaged attention to every candidate reading for two example characters. A box marks the annotated reading and an underline marks the highest weight. Percentages exclude the glyph slot from display and retain its mass in the denominator. (B) Each column tracks the same character in two contexts requiring different readings. The last column counts pairs correct in both contexts at each layer.}
+\label{fig:reading-pairs}
+\end{figure*}
+
+Across the six layers, the top reading matches the annotation in 38 to 46 of 100 contexts. For comparison, drawing uniformly from each character's listed readings gives 37.65 correct in expectation. Always choosing the first reading in the feature lexicon gives 49 correct. A fixed choice can get at most one member of each pair right. This makes getting \emph{both} right a more demanding test of contextual selection. Even at layer 16, the highest-scoring layer on these same examples, the preferred reading changes for only 24 of 50 characters. Eight changes match both annotations. For example, layer 16 switches correctly between the two readings of the character ending \emph{publicize} and \emph{autobiography}, but prefers \emph{xíng} in both \emph{bank} and \emph{operate} (Figure~\ref{fig:reading-pairs}A). Across all six layers, only 20 of the 50 characters have both readings selected correctly by at least one layer (Figure~\ref{fig:reading-pairs}B). Independent uniform guesses in the two contexts would get 7.74 pairs right in expectation. Appendix~\ref{sec:reading-details} gives the counts for every layer.
+
+Character identity offers another way these features could help prediction. We grouped the 28,134 dictionary entries by their complete set of reading attributes and their three glyph attributes, ignoring the order of reading slots. For 26,551 characters (94.4\%), no other entry has the same combination. A decoder can therefore recover information about which character was written even when it favors an unintended reading. The inventory count establishes the availability of this signal. Its contribution to the change in loss remains unknown.

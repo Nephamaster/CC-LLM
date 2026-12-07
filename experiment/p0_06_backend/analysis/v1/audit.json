@@ -1,0 +1,349 @@
+{
+  "scope": "local independent numeric audit of uploaded school vectors, not new inference",
+  "gpu_uuid": "83b5ef5f-9b55-cdb7-d3dc-24f0b203c46d",
+  "model_weight_sha256_reported_by_school": "a3b6c4318236122d712eac25b1cd4a0193826013c2689ae942a15363d293afc4",
+  "identity_limit": "local model weights not downloaded; before/after byte verification is school execution evidence",
+  "same_aligned_decode_prefixes": 5,
+  "same_decode_choices": 0,
+  "hf_historical_choice_matches": 5,
+  "vllm_historical_choice_matches": 5,
+  "hf_full_off_on_bit_equal": 5,
+  "hf_full_vs_incremental_choice_changes": 4,
+  "vllm_prefill_vs_decode_choice_changes": 3,
+  "all_20_full_vectors_on_bf16_grid": true,
+  "max_stored_FP32_vs_independent_FP64_logprob_rounding_difference": 5.424461117620183e-06,
+  "raw_vector_file_sha256": {
+    "hf/0.npy": "28d5e5d9bb5b36fdb6394287cc967d8528bb34909c2304b2f8260d9e3378b017",
+    "vllm/0.npy": "f5f34d82878752b5e3d47bed232c898ef94b083a2603d5892cda17a65e79d180",
+    "hf/1.npy": "2dbf776163956a032837dc9c19786896e89c1d1158bc549b4090efce6562fd74",
+    "vllm/1.npy": "ea0aebb70c604ff69a93d38e9c91744f2c232758e750be80dec09910e0ef65c1",
+    "hf/2.npy": "938acaa8e902285d1983ba54bed549f4be7064996f11ab56f160ada1ab3566e5",
+    "vllm/2.npy": "9f0a2ad7bb7414189e471ba1b2be3c2f2deda3169db7fa8c734d4a90c2c66a59",
+    "hf/3.npy": "dc2c2131b95e8dade885c01294ffe7d76111dcfd9e95dd085d010b4f3ffb5c9b",
+    "vllm/3.npy": "aa8c7832c5e280bdbe8e937e8713458f667b097e61a6b7f8107664fd93992f28",
+    "hf/4.npy": "f3a70b12c64ac6c19e846e6a32c4fb8ec9ac8c06a13530491dc84d32a08f13f1",
+    "vllm/4.npy": "1179a89d1893e576ef98dd7c1f90afa6c2c69e2e150e0324d59231a3b832b237"
+  },
+  "cases": [
+    {
+      "case_id": "gsm8k/19",
+      "choices": {
+        "full_cache_off": 1249,
+        "full_cache_on": 1249,
+        "incremental_cache": 1249,
+        "vllm_full_prefill": 1249,
+        "vllm_decode": 7941
+      },
+      "gaps": {
+        "full_cache_off": 0.0,
+        "full_cache_on": 0.0,
+        "incremental_cache": 0.0,
+        "vllm_full_prefill": 0.0,
+        "vllm_decode": 0.25
+      },
+      "top1_ties": {
+        "full_cache_off": 2,
+        "full_cache_on": 2,
+        "incremental_cache": 2,
+        "vllm_full_prefill": 2
+      },
+      "hf_historical_choice_matches": true,
+      "vllm_historical_choice_matches": true,
+      "same_decode_choice": false,
+      "all_full_vectors_on_bf16_grid": true,
+      "bf16_spacing_at_tracked_scores": 0.25,
+      "hf_incremental_pair_gap_in_bf16_units": 0.0,
+      "vllm_decode_pair_gap_in_bf16_units": 1.0,
+      "comparisons": {
+        "hf_off_vs_full_on": {
+          "argmax_same": true,
+          "raw_bit_equal": true,
+          "max_abs_raw_logit_difference": 0.0,
+          "max_abs_logprob_difference_fp64": 0.0,
+          "rms_logprob_difference_fp64": 0.0,
+          "method": "independent FP64 full-vocabulary log_softmax; not a pass/fail tolerance"
+        },
+        "hf_off_vs_incremental": {
+          "argmax_same": true,
+          "raw_bit_equal": false,
+          "max_abs_raw_logit_difference": 0.25,
+          "max_abs_logprob_difference_fp64": 0.23512852661843198,
+          "rms_logprob_difference_fp64": 0.04780115595524944,
+          "method": "independent FP64 full-vocabulary log_softmax; not a pass/fail tolerance"
+        },
+        "hf_off_vs_vllm_prefill": {
+          "argmax_same": true,
+          "raw_bit_equal": false,
+          "max_abs_raw_logit_difference": 0.25,
+          "max_abs_logprob_difference_fp64": 0.2617447873041492,
+          "rms_logprob_difference_fp64": 0.070273910027467,
+          "method": "independent FP64 full-vocabulary log_softmax; not a pass/fail tolerance"
+        },
+        "hf_incremental_vs_vllm_prefill": {
+          "argmax_same": true,
+          "raw_bit_equal": false,
+          "max_abs_raw_logit_difference": 0.25,
+          "max_abs_logprob_difference_fp64": 0.2233837393142828,
+          "rms_logprob_difference_fp64": 0.06501494238451726,
+          "method": "independent FP64 full-vocabulary log_softmax; not a pass/fail tolerance"
+        }
+      }
+    },
+    {
+      "case_id": "cmrc2018/1",
+      "choices": {
+        "full_cache_off": 100853,
+        "full_cache_on": 100853,
+        "incremental_cache": 117975,
+        "vllm_full_prefill": 100853,
+        "vllm_decode": 100853
+      },
+      "gaps": {
+        "full_cache_off": 0.125,
+        "full_cache_on": 0.125,
+        "incremental_cache": -0.0625,
+        "vllm_full_prefill": 0.0,
+        "vllm_decode": 0.0
+      },
+      "top1_ties": {
+        "full_cache_off": 1,
+        "full_cache_on": 1,
+        "incremental_cache": 1,
+        "vllm_full_prefill": 2
+      },
+      "hf_historical_choice_matches": true,
+      "vllm_historical_choice_matches": true,
+      "same_decode_choice": false,
+      "all_full_vectors_on_bf16_grid": true,
+      "bf16_spacing_at_tracked_scores": 0.0625,
+      "hf_incremental_pair_gap_in_bf16_units": -1.0,
+      "vllm_decode_pair_gap_in_bf16_units": 0.0,
+      "comparisons": {
+        "hf_off_vs_full_on": {
+          "argmax_same": true,
+          "raw_bit_equal": true,
+          "max_abs_raw_logit_difference": 0.0,
+          "max_abs_logprob_difference_fp64": 0.0,
+          "rms_logprob_difference_fp64": 0.0,
+          "method": "independent FP64 full-vocabulary log_softmax; not a pass/fail tolerance"
+        },
+        "hf_off_vs_incremental": {
+          "argmax_same": false,
+          "raw_bit_equal": false,
+          "max_abs_raw_logit_difference": 0.3125,
+          "max_abs_logprob_difference_fp64": 0.30397648408231603,
+          "rms_logprob_difference_fp64": 0.06379663827039415,
+          "method": "independent FP64 full-vocabulary log_softmax; not a pass/fail tolerance"
+        },
+        "hf_off_vs_vllm_prefill": {
+          "argmax_same": true,
+          "raw_bit_equal": false,
+          "max_abs_raw_logit_difference": 0.28125,
+          "max_abs_logprob_difference_fp64": 0.2996189381467289,
+          "rms_logprob_difference_fp64": 0.05619961520564811,
+          "method": "independent FP64 full-vocabulary log_softmax; not a pass/fail tolerance"
+        },
+        "hf_incremental_vs_vllm_prefill": {
+          "argmax_same": false,
+          "raw_bit_equal": false,
+          "max_abs_raw_logit_difference": 0.375,
+          "max_abs_logprob_difference_fp64": 0.38484542222904494,
+          "rms_logprob_difference_fp64": 0.08202436973012128,
+          "method": "independent FP64 full-vocabulary log_softmax; not a pass/fail tolerance"
+        }
+      }
+    },
+    {
+      "case_id": "squadv2/0",
+      "choices": {
+        "full_cache_off": 576,
+        "full_cache_on": 576,
+        "incremental_cache": 20317,
+        "vllm_full_prefill": 20317,
+        "vllm_decode": 576
+      },
+      "gaps": {
+        "full_cache_off": 0.0,
+        "full_cache_on": 0.0,
+        "incremental_cache": -0.0625,
+        "vllm_full_prefill": -0.0625,
+        "vllm_decode": 0.03125
+      },
+      "top1_ties": {
+        "full_cache_off": 2,
+        "full_cache_on": 2,
+        "incremental_cache": 1,
+        "vllm_full_prefill": 1
+      },
+      "hf_historical_choice_matches": true,
+      "vllm_historical_choice_matches": true,
+      "same_decode_choice": false,
+      "all_full_vectors_on_bf16_grid": true,
+      "bf16_spacing_at_tracked_scores": 0.03125,
+      "hf_incremental_pair_gap_in_bf16_units": -2.0,
+      "vllm_decode_pair_gap_in_bf16_units": 1.0,
+      "comparisons": {
+        "hf_off_vs_full_on": {
+          "argmax_same": true,
+          "raw_bit_equal": true,
+          "max_abs_raw_logit_difference": 0.0,
+          "max_abs_logprob_difference_fp64": 0.0,
+          "rms_logprob_difference_fp64": 0.0,
+          "method": "independent FP64 full-vocabulary log_softmax; not a pass/fail tolerance"
+        },
+        "hf_off_vs_incremental": {
+          "argmax_same": false,
+          "raw_bit_equal": false,
+          "max_abs_raw_logit_difference": 0.25,
+          "max_abs_logprob_difference_fp64": 0.18857183566335323,
+          "rms_logprob_difference_fp64": 0.042591697956937735,
+          "method": "independent FP64 full-vocabulary log_softmax; not a pass/fail tolerance"
+        },
+        "hf_off_vs_vllm_prefill": {
+          "argmax_same": false,
+          "raw_bit_equal": false,
+          "max_abs_raw_logit_difference": 0.25,
+          "max_abs_logprob_difference_fp64": 0.28207528215781963,
+          "rms_logprob_difference_fp64": 0.05264155005678652,
+          "method": "independent FP64 full-vocabulary log_softmax; not a pass/fail tolerance"
+        },
+        "hf_incremental_vs_vllm_prefill": {
+          "argmax_same": true,
+          "raw_bit_equal": false,
+          "max_abs_raw_logit_difference": 0.25,
+          "max_abs_logprob_difference_fp64": 0.22064711782117286,
+          "rms_logprob_difference_fp64": 0.052493716865142356,
+          "method": "independent FP64 full-vocabulary log_softmax; not a pass/fail tolerance"
+        }
+      }
+    },
+    {
+      "case_id": "squadv2/3",
+      "choices": {
+        "full_cache_off": 807,
+        "full_cache_on": 807,
+        "incremental_cache": 862,
+        "vllm_full_prefill": 807,
+        "vllm_decode": 807
+      },
+      "gaps": {
+        "full_cache_off": 0.0,
+        "full_cache_on": 0.0,
+        "incremental_cache": -0.25,
+        "vllm_full_prefill": 0.0,
+        "vllm_decode": 0.0
+      },
+      "top1_ties": {
+        "full_cache_off": 2,
+        "full_cache_on": 2,
+        "incremental_cache": 1,
+        "vllm_full_prefill": 2
+      },
+      "hf_historical_choice_matches": true,
+      "vllm_historical_choice_matches": true,
+      "same_decode_choice": false,
+      "all_full_vectors_on_bf16_grid": true,
+      "bf16_spacing_at_tracked_scores": 0.25,
+      "hf_incremental_pair_gap_in_bf16_units": -1.0,
+      "vllm_decode_pair_gap_in_bf16_units": 0.0,
+      "comparisons": {
+        "hf_off_vs_full_on": {
+          "argmax_same": true,
+          "raw_bit_equal": true,
+          "max_abs_raw_logit_difference": 0.0,
+          "max_abs_logprob_difference_fp64": 0.0,
+          "rms_logprob_difference_fp64": 0.0,
+          "method": "independent FP64 full-vocabulary log_softmax; not a pass/fail tolerance"
+        },
+        "hf_off_vs_incremental": {
+          "argmax_same": false,
+          "raw_bit_equal": false,
+          "max_abs_raw_logit_difference": 0.25,
+          "max_abs_logprob_difference_fp64": 0.3602332442055296,
+          "rms_logprob_difference_fp64": 0.12553821642514024,
+          "method": "independent FP64 full-vocabulary log_softmax; not a pass/fail tolerance"
+        },
+        "hf_off_vs_vllm_prefill": {
+          "argmax_same": true,
+          "raw_bit_equal": false,
+          "max_abs_raw_logit_difference": 0.25,
+          "max_abs_logprob_difference_fp64": 0.28655246795391065,
+          "rms_logprob_difference_fp64": 0.09472477574352477,
+          "method": "independent FP64 full-vocabulary log_softmax; not a pass/fail tolerance"
+        },
+        "hf_incremental_vs_vllm_prefill": {
+          "argmax_same": false,
+          "raw_bit_equal": false,
+          "max_abs_raw_logit_difference": 0.25,
+          "max_abs_logprob_difference_fp64": 0.32368077625161895,
+          "rms_logprob_difference_fp64": 0.06589795928324263,
+          "method": "independent FP64 full-vocabulary log_softmax; not a pass/fail tolerance"
+        }
+      }
+    },
+    {
+      "case_id": "squadv2/6",
+      "choices": {
+        "full_cache_off": 2337,
+        "full_cache_on": 2337,
+        "incremental_cache": 304,
+        "vllm_full_prefill": 304,
+        "vllm_decode": 2337
+      },
+      "gaps": {
+        "full_cache_off": 0.25,
+        "full_cache_on": 0.25,
+        "incremental_cache": 0.0,
+        "vllm_full_prefill": 0.0,
+        "vllm_decode": 0.25
+      },
+      "top1_ties": {
+        "full_cache_off": 1,
+        "full_cache_on": 1,
+        "incremental_cache": 2,
+        "vllm_full_prefill": 2
+      },
+      "hf_historical_choice_matches": true,
+      "vllm_historical_choice_matches": true,
+      "same_decode_choice": false,
+      "all_full_vectors_on_bf16_grid": true,
+      "bf16_spacing_at_tracked_scores": 0.25,
+      "hf_incremental_pair_gap_in_bf16_units": 0.0,
+      "vllm_decode_pair_gap_in_bf16_units": 1.0,
+      "comparisons": {
+        "hf_off_vs_full_on": {
+          "argmax_same": true,
+          "raw_bit_equal": true,
+          "max_abs_raw_logit_difference": 0.0,
+          "max_abs_logprob_difference_fp64": 0.0,
+          "rms_logprob_difference_fp64": 0.0,
+          "method": "independent FP64 full-vocabulary log_softmax; not a pass/fail tolerance"
+        },
+        "hf_off_vs_incremental": {
+          "argmax_same": false,
+          "raw_bit_equal": false,
+          "max_abs_raw_logit_difference": 0.28125,
+          "max_abs_logprob_difference_fp64": 0.39994480476280714,
+          "rms_logprob_difference_fp64": 0.2023705731877388,
+          "method": "independent FP64 full-vocabulary log_softmax; not a pass/fail tolerance"
+        },
+        "hf_off_vs_vllm_prefill": {
+          "argmax_same": false,
+          "raw_bit_equal": false,
+          "max_abs_raw_logit_difference": 0.375,
+          "max_abs_logprob_difference_fp64": 0.4838215215319934,
+          "rms_logprob_difference_fp64": 0.26517955345541083,
+          "method": "independent FP64 full-vocabulary log_softmax; not a pass/fail tolerance"
+        },
+        "hf_incremental_vs_vllm_prefill": {
+          "argmax_same": true,
+          "raw_bit_equal": false,
+          "max_abs_raw_logit_difference": 0.375,
+          "max_abs_logprob_difference_fp64": 0.3651267167691863,
+          "rms_logprob_difference_fp64": 0.08117753815978822,
+          "method": "independent FP64 full-vocabulary log_softmax; not a pass/fail tolerance"
+        }
+      }
+    }
+  ]
+}

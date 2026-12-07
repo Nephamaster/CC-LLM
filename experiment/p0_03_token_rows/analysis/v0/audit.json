@@ -1,0 +1,605 @@
+{
+  "models": {
+    "base": {
+      "rows": {
+        "source": {
+          "identical_candidates_including_eos": 94,
+          "eos_equals_im_start": true,
+          "bias_present": false,
+          "eos_softmax_upper_bound_using_verified_rows": 0.010638297872340425,
+          "eos_ce_lower_bound_using_verified_rows": 4.543294782270004
+        },
+        "published": {
+          "identical_candidates_including_eos": 94,
+          "eos_equals_im_start": true,
+          "bias_present": false,
+          "eos_softmax_upper_bound_using_verified_rows": 0.010638297872340425,
+          "eos_ce_lower_bound_using_verified_rows": 4.543294782270004
+        }
+      },
+      "source_to_published_selected_rows_equal": true,
+      "variants": {
+        "original": {
+          "metadata": {
+            "loading": {
+              "missing_keys": [],
+              "unexpected_keys": [],
+              "mismatched_keys": [],
+              "error_msgs": []
+            },
+            "original_adapter_keys_verified": 392,
+            "new_state_keys": [],
+            "row_parameter_names": [],
+            "base_weights_tied": true,
+            "row_parameter_shared": null,
+            "base_output_head_class": "Linear",
+            "base_output_bias": false,
+            "trainable_dtypes": [
+              "torch.float32"
+            ],
+            "trainable_elements": 17432576,
+            "runtime": {
+              "python": "3.12.9",
+              "executable": "/mnt/disk4t/heyuxuan/work/CC-LLM/.venv/train/bin/python",
+              "packages": {
+                "torch": "2.11.0+cu128",
+                "transformers": "5.19.0",
+                "ms-swift": "4.6.0",
+                "lm_eval": null,
+                "vllm": null,
+                "tokenizers": "0.23.3"
+              },
+              "CUDA_VISIBLE_DEVICES": "1",
+              "gpu": "NVIDIA RTX A6000",
+              "torch_cuda": "12.8",
+              "peft": "0.20.0"
+            },
+            "variant": "original",
+            "model_class": "PeftModelForCausalLM",
+            "dtype": "torch.bfloat16",
+            "device": "cuda:0",
+            "base_input_requires_grad": false,
+            "base_output_requires_grad": false,
+            "grad_checkpointing": {
+              "enabled": true,
+              "use_reentrant": false
+            }
+          },
+          "passes": {
+            "full_sft": {
+              "mode": "full_sft",
+              "loss": 1.1018495559692383,
+              "valid_targets": 501,
+              "eos_targets": 1,
+              "gradients": {
+                "lora_A": {
+                  "parameters": 196,
+                  "grad_present": 196,
+                  "grad_nonzero": 196,
+                  "max_abs": 0.05518617108464241,
+                  "nonfinite": [],
+                  "l2_norm": 0.2778680233116189
+                },
+                "lora_B": {
+                  "parameters": 196,
+                  "grad_present": 196,
+                  "grad_nonzero": 196,
+                  "max_abs": 0.04664349555969238,
+                  "nonfinite": [],
+                  "l2_norm": 1.0705445320099187
+                }
+              },
+              "gradients_finite": true,
+              "eos_target_output_branch": {
+                "eos_row_chain_rule_l2": 0.3012396376207724,
+                "im_start_row_chain_rule_l2": 0.00012126476347448793,
+                "row_gradient_difference_l2": 0.30136090238424684,
+                "finite": true,
+                "scope": "head output contribution at EOS-supervised positions; eos_only covers all loss positions"
+              },
+              "frozen_base_embedding_grad_is_none": true,
+              "frozen_base_head_grad_is_none": true
+            },
+            "eos_only": {
+              "mode": "eos_only",
+              "loss": 7.8167595863342285,
+              "valid_targets": 1,
+              "eos_targets": 1,
+              "gradients": {
+                "lora_A": {
+                  "parameters": 196,
+                  "grad_present": 196,
+                  "grad_nonzero": 196,
+                  "max_abs": 0.009988604113459587,
+                  "nonfinite": [],
+                  "l2_norm": 0.10212689165765264
+                },
+                "lora_B": {
+                  "parameters": 196,
+                  "grad_present": 196,
+                  "grad_nonzero": 196,
+                  "max_abs": 0.0340469591319561,
+                  "nonfinite": [],
+                  "l2_norm": 0.9025543756712384
+                }
+              },
+              "gradients_finite": true,
+              "eos_target_output_branch": {
+                "eos_row_chain_rule_l2": 150.70260222225144,
+                "im_start_row_chain_rule_l2": 0.06065034688738834,
+                "row_gradient_difference_l2": 150.7632525691389,
+                "finite": true,
+                "scope": "head output contribution at EOS-supervised positions; eos_only covers all loss positions"
+              },
+              "frozen_base_embedding_grad_is_none": true,
+              "frozen_base_head_grad_is_none": true
+            }
+          },
+          "parameters_unchanged": true
+        },
+        "eos_row": {
+          "metadata": {
+            "loading": {
+              "missing_keys": [],
+              "unexpected_keys": [],
+              "mismatched_keys": [],
+              "error_msgs": []
+            },
+            "original_adapter_keys_verified": 392,
+            "new_state_keys": [
+              "base_model.model.model.embed_tokens.token_adapter.trainable_tokens_delta"
+            ],
+            "row_parameter_names": [
+              "base_model.model.model.embed_tokens.token_adapter.trainable_tokens_delta.default"
+            ],
+            "base_weights_tied": true,
+            "row_parameter_shared": true,
+            "base_output_head_class": "Linear",
+            "base_output_bias": false,
+            "trainable_dtypes": [
+              "torch.float32"
+            ],
+            "trainable_elements": 17434624,
+            "runtime": {
+              "python": "3.12.9",
+              "executable": "/mnt/disk4t/heyuxuan/work/CC-LLM/.venv/train/bin/python",
+              "packages": {
+                "torch": "2.11.0+cu128",
+                "transformers": "5.19.0",
+                "ms-swift": "4.6.0",
+                "lm_eval": null,
+                "vllm": null,
+                "tokenizers": "0.23.3"
+              },
+              "CUDA_VISIBLE_DEVICES": "1",
+              "gpu": "NVIDIA RTX A6000",
+              "torch_cuda": "12.8",
+              "peft": "0.20.0"
+            },
+            "variant": "eos_row",
+            "model_class": "PeftModelForCausalLM",
+            "dtype": "torch.bfloat16",
+            "device": "cuda:0",
+            "base_input_requires_grad": false,
+            "base_output_requires_grad": false,
+            "grad_checkpointing": {
+              "enabled": true,
+              "use_reentrant": false
+            }
+          },
+          "passes": {
+            "full_sft": {
+              "mode": "full_sft",
+              "loss": 1.1018495559692383,
+              "valid_targets": 501,
+              "eos_targets": 1,
+              "gradients": {
+                "eos_row": {
+                  "parameters": 1,
+                  "grad_present": 1,
+                  "grad_nonzero": 1,
+                  "max_abs": 0.1109619140625,
+                  "nonfinite": [],
+                  "l2_norm": 0.3223058904716239
+                },
+                "lora_A": {
+                  "parameters": 196,
+                  "grad_present": 196,
+                  "grad_nonzero": 196,
+                  "max_abs": 0.05514419823884964,
+                  "nonfinite": [],
+                  "l2_norm": 0.27762840931410643
+                },
+                "lora_B": {
+                  "parameters": 196,
+                  "grad_present": 196,
+                  "grad_nonzero": 196,
+                  "max_abs": 0.04661699756979942,
+                  "nonfinite": [],
+                  "l2_norm": 1.070872314847864
+                }
+              },
+              "gradients_finite": true,
+              "eos_target_output_branch": {
+                "eos_row_chain_rule_l2": 0.3012396376207724,
+                "im_start_row_chain_rule_l2": 0.00012126476347448793,
+                "row_gradient_difference_l2": 0.30136090238424684,
+                "finite": true,
+                "scope": "head output contribution at EOS-supervised positions; eos_only covers all loss positions"
+              },
+              "frozen_base_embedding_grad_is_none": true,
+              "frozen_base_head_grad_is_none": true
+            },
+            "eos_only": {
+              "mode": "eos_only",
+              "loss": 7.8167595863342285,
+              "valid_targets": 1,
+              "eos_targets": 1,
+              "gradients": {
+                "eos_row": {
+                  "parameters": 1,
+                  "grad_present": 1,
+                  "grad_nonzero": 1,
+                  "max_abs": 51.26556396484375,
+                  "nonfinite": [],
+                  "l2_norm": 150.73545939725247
+                },
+                "lora_A": {
+                  "parameters": 196,
+                  "grad_present": 196,
+                  "grad_nonzero": 196,
+                  "max_abs": 0.009902719408273697,
+                  "nonfinite": [],
+                  "l2_norm": 0.10214775606562969
+                },
+                "lora_B": {
+                  "parameters": 196,
+                  "grad_present": 196,
+                  "grad_nonzero": 196,
+                  "max_abs": 0.0340469591319561,
+                  "nonfinite": [],
+                  "l2_norm": 0.9026221270027353
+                }
+              },
+              "gradients_finite": true,
+              "eos_target_output_branch": {
+                "eos_row_chain_rule_l2": 150.70260222225144,
+                "im_start_row_chain_rule_l2": 0.06065034688738834,
+                "row_gradient_difference_l2": 150.7632525691389,
+                "finite": true,
+                "scope": "head output contribution at EOS-supervised positions; eos_only covers all loss positions"
+              },
+              "frozen_base_embedding_grad_is_none": true,
+              "frozen_base_head_grad_is_none": true
+            }
+          },
+          "parameters_unchanged": true
+        }
+      },
+      "initial_comparisons": {
+        "train/1": {
+          "original_vs_eos_row_bits_equal": true,
+          "prior_closeout_bits_equal": true
+        },
+        "dev/4": {
+          "original_vs_eos_row_bits_equal": true,
+          "prior_closeout_bits_equal": true
+        }
+      },
+      "conclusion": "identical frozen im_end/im_start output rows impose a raw-greedy selection constraint; row intervention has gradients, repair not yet tested"
+    },
+    "shared": {
+      "rows": {
+        "source": {
+          "identical_candidates_including_eos": 23,
+          "eos_equals_im_start": true,
+          "bias_present": false,
+          "eos_softmax_upper_bound_using_verified_rows": 0.043478260869565216,
+          "eos_ce_lower_bound_using_verified_rows": 3.1354942159291497
+        },
+        "published": {
+          "identical_candidates_including_eos": 23,
+          "eos_equals_im_start": true,
+          "bias_present": false,
+          "eos_softmax_upper_bound_using_verified_rows": 0.043478260869565216,
+          "eos_ce_lower_bound_using_verified_rows": 3.1354942159291497
+        }
+      },
+      "source_to_published_selected_rows_equal": true,
+      "variants": {
+        "original": {
+          "metadata": {
+            "loading": {
+              "missing_keys": [],
+              "unexpected_keys": [],
+              "mismatched_keys": [],
+              "error_msgs": []
+            },
+            "original_adapter_keys_verified": 542,
+            "new_state_keys": [],
+            "row_parameter_names": [],
+            "base_weights_tied": true,
+            "row_parameter_shared": null,
+            "base_output_head_class": "Linear",
+            "base_output_bias": false,
+            "trainable_dtypes": [
+              "torch.float32"
+            ],
+            "trainable_elements": 20549632,
+            "runtime": {
+              "python": "3.12.9",
+              "executable": "/mnt/disk4t/heyuxuan/work/CC-LLM/.venv/train/bin/python",
+              "packages": {
+                "torch": "2.11.0+cu128",
+                "transformers": "5.19.0",
+                "ms-swift": "4.6.0",
+                "lm_eval": null,
+                "vllm": null,
+                "tokenizers": "0.23.3"
+              },
+              "CUDA_VISIBLE_DEVICES": "1",
+              "gpu": "NVIDIA RTX A6000",
+              "torch_cuda": "12.8",
+              "peft": "0.20.0"
+            },
+            "variant": "original",
+            "model_class": "PeftModelForCausalLM",
+            "dtype": "torch.bfloat16",
+            "device": "cuda:0",
+            "base_input_requires_grad": false,
+            "base_output_requires_grad": false,
+            "grad_checkpointing": {
+              "enabled": true,
+              "use_reentrant": false
+            }
+          },
+          "passes": {
+            "full_sft": {
+              "mode": "full_sft",
+              "loss": 1.1269199848175049,
+              "valid_targets": 501,
+              "eos_targets": 1,
+              "gradients": {
+                "lora_A": {
+                  "parameters": 268,
+                  "grad_present": 268,
+                  "grad_nonzero": 196,
+                  "max_abs": 0.05457381531596184,
+                  "nonfinite": [],
+                  "l2_norm": 0.30046383201100296
+                },
+                "lora_B": {
+                  "parameters": 268,
+                  "grad_present": 268,
+                  "grad_nonzero": 196,
+                  "max_abs": 0.04621710628271103,
+                  "nonfinite": [],
+                  "l2_norm": 1.1449590295097067
+                }
+              },
+              "gradients_finite": true,
+              "eos_target_output_branch": {
+                "eos_row_chain_rule_l2": 0.28358254444183745,
+                "im_start_row_chain_rule_l2": 0.0001426960710119277,
+                "row_gradient_difference_l2": 0.28372524051284953,
+                "finite": true,
+                "scope": "head output contribution at EOS-supervised positions; eos_only covers all loss positions"
+              },
+              "frozen_base_embedding_grad_is_none": true,
+              "frozen_base_head_grad_is_none": true
+            },
+            "eos_only": {
+              "mode": "eos_only",
+              "loss": 7.594169616699219,
+              "valid_targets": 1,
+              "eos_targets": 1,
+              "gradients": {
+                "lora_A": {
+                  "parameters": 268,
+                  "grad_present": 268,
+                  "grad_nonzero": 196,
+                  "max_abs": 0.008612333796918392,
+                  "nonfinite": [],
+                  "l2_norm": 0.09372178592907182
+                },
+                "lora_B": {
+                  "parameters": 268,
+                  "grad_present": 268,
+                  "grad_nonzero": 196,
+                  "max_abs": 0.03363338112831116,
+                  "nonfinite": [],
+                  "l2_norm": 0.8151402205669017
+                }
+              },
+              "gradients_finite": true,
+              "eos_target_output_branch": {
+                "eos_row_chain_rule_l2": 141.86920330183403,
+                "im_start_row_chain_rule_l2": 0.07143682417237127,
+                "row_gradient_difference_l2": 141.94064012600649,
+                "finite": true,
+                "scope": "head output contribution at EOS-supervised positions; eos_only covers all loss positions"
+              },
+              "frozen_base_embedding_grad_is_none": true,
+              "frozen_base_head_grad_is_none": true
+            }
+          },
+          "parameters_unchanged": true
+        },
+        "eos_row": {
+          "metadata": {
+            "loading": {
+              "missing_keys": [],
+              "unexpected_keys": [],
+              "mismatched_keys": [],
+              "error_msgs": []
+            },
+            "original_adapter_keys_verified": 542,
+            "new_state_keys": [
+              "base_model.model.model.embed_tokens.token_adapter.trainable_tokens_delta"
+            ],
+            "row_parameter_names": [
+              "base_model.model.model.embed_tokens.token_adapter.trainable_tokens_delta.default"
+            ],
+            "base_weights_tied": true,
+            "row_parameter_shared": true,
+            "base_output_head_class": "Linear",
+            "base_output_bias": false,
+            "trainable_dtypes": [
+              "torch.float32"
+            ],
+            "trainable_elements": 20551680,
+            "runtime": {
+              "python": "3.12.9",
+              "executable": "/mnt/disk4t/heyuxuan/work/CC-LLM/.venv/train/bin/python",
+              "packages": {
+                "torch": "2.11.0+cu128",
+                "transformers": "5.19.0",
+                "ms-swift": "4.6.0",
+                "lm_eval": null,
+                "vllm": null,
+                "tokenizers": "0.23.3"
+              },
+              "CUDA_VISIBLE_DEVICES": "1",
+              "gpu": "NVIDIA RTX A6000",
+              "torch_cuda": "12.8",
+              "peft": "0.20.0"
+            },
+            "variant": "eos_row",
+            "model_class": "PeftModelForCausalLM",
+            "dtype": "torch.bfloat16",
+            "device": "cuda:0",
+            "base_input_requires_grad": false,
+            "base_output_requires_grad": false,
+            "grad_checkpointing": {
+              "enabled": true,
+              "use_reentrant": false
+            }
+          },
+          "passes": {
+            "full_sft": {
+              "mode": "full_sft",
+              "loss": 1.1269199848175049,
+              "valid_targets": 501,
+              "eos_targets": 1,
+              "gradients": {
+                "eos_row": {
+                  "parameters": 1,
+                  "grad_present": 1,
+                  "grad_nonzero": 1,
+                  "max_abs": 0.071380615234375,
+                  "nonfinite": [],
+                  "l2_norm": 0.29624893324157653
+                },
+                "lora_A": {
+                  "parameters": 268,
+                  "grad_present": 268,
+                  "grad_nonzero": 196,
+                  "max_abs": 0.05457381531596184,
+                  "nonfinite": [],
+                  "l2_norm": 0.300212426342905
+                },
+                "lora_B": {
+                  "parameters": 268,
+                  "grad_present": 268,
+                  "grad_nonzero": 196,
+                  "max_abs": 0.0463380441069603,
+                  "nonfinite": [],
+                  "l2_norm": 1.1451856256457484
+                }
+              },
+              "gradients_finite": true,
+              "eos_target_output_branch": {
+                "eos_row_chain_rule_l2": 0.28358254444183745,
+                "im_start_row_chain_rule_l2": 0.0001426960710119277,
+                "row_gradient_difference_l2": 0.28372524051284953,
+                "finite": true,
+                "scope": "head output contribution at EOS-supervised positions; eos_only covers all loss positions"
+              },
+              "frozen_base_embedding_grad_is_none": true,
+              "frozen_base_head_grad_is_none": true
+            },
+            "eos_only": {
+              "mode": "eos_only",
+              "loss": 7.594169616699219,
+              "valid_targets": 1,
+              "eos_targets": 1,
+              "gradients": {
+                "eos_row": {
+                  "parameters": 1,
+                  "grad_present": 1,
+                  "grad_nonzero": 1,
+                  "max_abs": 38.2711181640625,
+                  "nonfinite": [],
+                  "l2_norm": 141.86753170798758
+                },
+                "lora_A": {
+                  "parameters": 268,
+                  "grad_present": 268,
+                  "grad_nonzero": 196,
+                  "max_abs": 0.008612333796918392,
+                  "nonfinite": [],
+                  "l2_norm": 0.09373966089590609
+                },
+                "lora_B": {
+                  "parameters": 268,
+                  "grad_present": 268,
+                  "grad_nonzero": 196,
+                  "max_abs": 0.03363338112831116,
+                  "nonfinite": [],
+                  "l2_norm": 0.8151756805898176
+                }
+              },
+              "gradients_finite": true,
+              "eos_target_output_branch": {
+                "eos_row_chain_rule_l2": 141.86920330183403,
+                "im_start_row_chain_rule_l2": 0.07143682417237127,
+                "row_gradient_difference_l2": 141.94064012600649,
+                "finite": true,
+                "scope": "head output contribution at EOS-supervised positions; eos_only covers all loss positions"
+              },
+              "frozen_base_embedding_grad_is_none": true,
+              "frozen_base_head_grad_is_none": true
+            }
+          },
+          "parameters_unchanged": true
+        }
+      },
+      "initial_comparisons": {
+        "train/1": {
+          "original_vs_eos_row_bits_equal": true,
+          "prior_closeout_bits_equal": true
+        },
+        "dev/4": {
+          "original_vs_eos_row_bits_equal": true,
+          "prior_closeout_bits_equal": true
+        }
+      },
+      "conclusion": "identical frozen im_end/im_start output rows impose a raw-greedy selection constraint; row intervention has gradients, repair not yet tested"
+    }
+  },
+  "scope": "reports plus independent initial-vector audit; original weight rows and raw gradients were measured on school server",
+  "counts": {
+    "stages": 6,
+    "backward_passes": 8,
+    "initial_vectors": 8,
+    "original_vs_intervention_pairs": 4,
+    "optimizer_steps": 0
+  },
+  "runtime": {
+    "python": "3.12.9",
+    "executable": "/mnt/disk4t/heyuxuan/work/CC-LLM/.venv/train/bin/python",
+    "packages": {
+      "torch": "2.11.0+cu128",
+      "transformers": "5.19.0",
+      "ms-swift": "4.6.0",
+      "lm_eval": null,
+      "vllm": null,
+      "tokenizers": "0.23.3"
+    },
+    "CUDA_VISIBLE_DEVICES": "1",
+    "gpu": "NVIDIA RTX A6000",
+    "torch_cuda": "12.8",
+    "peft": "0.20.0"
+  },
+  "checks": "passed: implemented report, identity, gradient accounting, no-update and independent vector assertions"
+}

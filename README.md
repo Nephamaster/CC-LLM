@@ -1,5 +1,9 @@
 # CC-LLM（main：研究与数据处理）
 
+本分支 `main` 保存研究开发内容：数据处理、验证、诊断、消融、历史协议、论文源码及正式实验代码。只运行从词表构建到下游评估的标准实验，请使用 `master`；master仅提供HF与CLUE full-v3主流程。
+
+研究代码位于 `experiment/`，研究记录位于 `Checkpoint/`、`checkpoint/`、`agent/`，论文源码及必要图资源位于 `paper/`。模型、完整数据、运行结果、外部证据包和环境仍需本地提供，不随源码提交。
+
 CC-LLM 在 Qwen3 Base 上构建单汉字语义词表，并加入音形特征、因果上下文编码器和 PGCA 分支。本仓库包含模型构建、继续预训练、下游 LoRA 微调与评估入口；数据和模型权重单独准备。
 
 `master` 用于使用成品数据运行正常实验；`main` 用于数据处理、诊断、消融及探索，并同步正常实验代码。原始指令数据的清洗、去污染入口仅在 main 的 `scripts/data_factory/instruction/` 中维护。
@@ -7,10 +11,12 @@ CC-LLM 在 Qwen3 Base 上构建单汉字语义词表，并加入音形特征、�
 | 路线 | 正式训练顺序 | 下游产物 |
 | --- | --- | --- |
 | Base | 原基座 → General-SFT → 三项专项 LoRA | `B-INS-{CSC,CGEC,ACT}` |
-| Char | 字符模型 → Phase1 → Char CPT → General-SFT → 三项专项 LoRA | `B-Char-CPT-INS-{CSC,CGEC,ACT}` |
-| PGCA | 完整模型 → Phase1 → Phase2-A → Phase2-B → General-SFT → 三项专项 LoRA | `B-PGCA-CPT-INS-{CSC,CGEC,ACT}` |
+| Char | 字符模型 → Phase1 → Char CPT → General-SFT → 三项专项 LoRA | `B-Char-Align-CPT-INS-{CSC,CGEC,ACT}` |
+| PGCA | 完整模型 → Phase1 → Phase2-A → Phase2-B → General-SFT → 三项专项 LoRA | `B-Char-PGCA-Align-CPT-INS-{CSC,CGEC,ACT}` |
 
 `B` 为原基座名称。构建从模型配置推导隐藏维度、注意力头维度和 PGCA 层位置，不绑定参数规模；其他架构需要单独适配。以下以 Qwen3-4B-Base 为例，完成后更换模型变量即可进行 Qwen3-8B-Base 或其他 Qwen3 Base 实验。
+
+名称累计实际经历的步骤。构建的 `-Char`、`-Char-PGCA`、`-PGCA` 分别表示字符改造、字符改造后加入 PGCA、原词表上加入 PGCA 的命名。当前默认入口构建 `-Char-PGCA`。训练依次追加 `-Align`、`-CPT`、`-INS`，例如 `B-Char-PGCA-Align-CPT-INS`；仅对齐后做指令微调则为 `B-Char-PGCA-Align-INS`。
 
 所有命令均在仓库根目录执行。按下列编号顺序操作；环境和数据准备一次，模型相关步骤按规模分别执行。`pipeline.md` 描述研究方法，实际执行以本文与 `scripts/` 为准。
 
@@ -219,12 +225,24 @@ bash scripts/model_build/run.sh
 
 ```text
 models/<B>-Char/
-models/<B>-PGCA/
+models/<B>-Char-PGCA/
 ```
 
 维度和层号从所选 Base 配置推导。模型构建允许输出目录已经存在，会覆盖同名构建产物；训练依赖这些模型时不要再次向同一路径构建。
 
 构建会更新 `models/model_name.txt` 与 `models/next_stage_model.txt`。它们只指向最近一次构建，多个规模的实验应像下文一样显式传入模型名称和路径。`MODEL_ROOT` 可整体更改构建输出与指针位置。
+
+上述默认命令构建的是 **Hierarchical-12L**：三个四层编码器串行级联，仍使用主线名称 `models/<B>-Char-PGCA/`，无需额外指定 CONTEXT_MODE 或 PGCA_MODEL。三级边界自动取实际 PGCA 首层、首尾索引均值向下取整、末层。
+
+旧 Shared-4L 仅作显式对照，另指定模型路径：
+
+```bash
+BASE_MODEL="$BASE" BASE_MODEL_NAME="$B" \
+CONTEXT_MODE=shared PGCA_MODEL="$PWD/models/${B}-Char-PGCA-Shared-4L" \
+bash scripts/model_build/run.sh
+```
+
+Shared 对照训练也应使用独立的 MODEL_NAME，并让 PHASE1_MODEL 指向该目录，避免混用两种结构的训练产物。旧 checkpoint 仍按其保存的结构加载；缺少新字段时按 Shared 解释，不自动增加编码器。显式升级使用 `src.pgca.upgrade_context`，不会擅自改变源 PGCA 层位。完整命令、初始化和 Cache/训练测试结果见 [Hierarchical-12L 工程报告](Checkpoint/architecture/Hierarchical-12L-implementation.md)。
 
 ## 5. 集中冒烟
 
@@ -255,8 +273,8 @@ PHASE1_MODEL="$PWD/models/${B}-Char" \
 bash scripts/train/run.sh
 
 # PGCA：Phase1 → Phase2-A → Phase2-B → General-SFT → 三项专项 LoRA。
-MODEL_VARIANT=pgca MODEL_NAME="${B}-PGCA" \
-PHASE1_MODEL="$PWD/models/${B}-PGCA" \
+MODEL_VARIANT=pgca MODEL_NAME="${B}-Char-PGCA" \
+PHASE1_MODEL="$PWD/models/${B}-Char-PGCA" \
 bash scripts/train/run.sh
 ```
 
@@ -269,7 +287,7 @@ bash scripts/train/run.sh
 | Char CPT | 主干全参数 CLM | `scripts/train/cpt/char.sh` |
 | PGCA-A | 音形分支与辅助头，冻结主干 | `scripts/train/cpt/phase2_a.sh` |
 | PGCA-B | 主干、分支和辅助头联合训练 | `scripts/train/cpt/phase2_b.sh` |
-| General-SFT | 主干及 PGCA 的 LoRA，关闭辅助损失；验收后合并 | `scripts/train/instruction/run.sh` |
+| General-SFT | 主干及 PGCA 的 LoRA，关闭辅助损失；先合并后验收 | `scripts/train/instruction/run.sh` |
 | CSC/CGEC/Ancient | 主干及 PGCA 线性层的 LoRA，关闭辅助损失 | `scripts/train/downstream/{common,csc,cgec,ancient}.sh` |
 
 阶段参数放在各脚本顶部，同名环境变量优先。正式默认 batch 如下，8 卡数值不代表固定使用 8 个进程：
@@ -278,23 +296,25 @@ bash scripts/train/run.sh
 | --- | ---: | ---: | ---: |
 | Phase1 / Char CPT | 8 | 4 | 256 |
 | PGCA-A | 8 | 1 | 64 |
-| PGCA-B | 16 | 2 | 256 |
+| PGCA-B | 1 | 32（按卡数自动调整） | 256 |
 | General-SFT | 2 | 8 | 128 |
 | CSC / CGEC | 8 | 1 | 64 |
 | Ancient | 2 | 4 | 64 |
 
-有效 batch = 实际 GPU 数 × `TRAIN_BATCH_SIZE` × `GRAD_ACCUMULATION`。例如四卡每卡 batch 1、累积 64，对应有效 batch 256。修改卡数时按公式调整，不能将表中每卡 batch 直接当作全局 batch。显存是否容纳还需实卡验证，不因模型能成功加载就视为可以训练。
+有效 batch = 实际 GPU 数 × `TRAIN_BATCH_SIZE` × `GRAD_ACCUMULATION`。Phase2-B 默认以 `TARGET_EFFECTIVE_BATCH=256` 自动计算梯度累积步数，除不尽时向上取整，显式设置 `GRAD_ACCUMULATION` 优先。两卡每卡 batch 1 时默认累积 128 步。Phase2-B 默认 warmup 为 1%，按完整数据训练一遍。其他阶段修改卡数时可按公式调整梯度累积。显存是否容纳还需实卡验证，不因模型能成功加载就视为可以训练。
 
 选择非连续显卡也可以：
 
 ```bash
 CUDA_VISIBLE_DEVICES=1,3 \
-MODEL_VARIANT=pgca MODEL_NAME="${B}-PGCA" \
+MODEL_VARIANT=pgca MODEL_NAME="${B}-Char-PGCA" \
 STAGES=phase2_b \
 bash scripts/train/run.sh
 ```
 
 默认按可见卡数推导 `NPROC_PER_NODE`；手动指定时应与选卡数一致。需要覆盖参数时可在阶段命令前加 `TRAIN_BATCH_SIZE=1 GRAD_ACCUMULATION=... DATASET_NUM_PROC=1`，或修改对应脚本顶部。不要把本轮实验的参数改动当作不影响比较的透明优化。
+
+CPT 数据预处理默认 4 进程，每个编码批次 32 篇文档，可用 `DATASET_NUM_PROC`、`ENCODING_BATCH_SIZE` 分别调整。后者用于控制长文档切分时的中间结果内存，与 GPU 训练 batch 无关。编码启动时会打印实际设置；增加进程不保证更快，尤其在内存或磁盘受限时。Phase2-A 默认也复用原生预处理缓存。
 
 训练日志在启动时打印的 `.log` 文件中。每个版本目录包含 `checkpoint_selection.json`，记录 best/last、选择原因、验证指标及有效目标统计。Phase2-A 选择 last，其他阶段优先选择具有有限指标的 best，否则记录回退到 last。出现 NaN 时应检查选优报告，不能把正常退出当作验证通过。
 
@@ -302,7 +322,7 @@ bash scripts/train/run.sh
 
 General-SFT 首轮目标为约 15 万条清洗后样本（默认约 14.7 万训练、3000 验证），单 Epoch 完整输入预计 0.12–0.23B Token；默认训练 1 Epoch，设置 `NUM_TRAIN_EPOCHS=2` 可训练两遍。输入量与 Assistant 监督量分开统计，估计范围不设为硬门槛，`SUPERVISED_TOKENS=0` 默认保留全部样本视图。
 
-General-SFT 的最终选模还要求完整生成验收通过，合并后复验；成功才发布 `outputs/train/M-INS/next_stage_model.txt`，专项训练从该完整权重出发。三路实际 Token 量以 Tokenizer 报告及训练日志核对，不把相同配置值当作实际监督量已经相等。
+General-SFT 按有限 Dev loss 选择最佳 checkpoint，先合并为完整模型，再执行完整生成验收。失败保留 `outputs/train/M-INS/vN/merged/` 和报告；成功才发布 `outputs/train/M-INS/next_stage_model.txt`，专项训练从该完整权重出发。三路实际 Token 量以 Tokenizer 报告及训练日志核对，不把相同配置值当作实际监督量已经相等。
 
 ## 7. 三条路线的正式评估
 
@@ -315,10 +335,10 @@ export TENSOR_PARALLEL_SIZE=4
 MODEL_NAME="${B}-INS" \
 bash scripts/evaluation/run.sh
 
-MODEL_NAME="${B}-Char-CPT-INS" \
+MODEL_NAME="${B}-Char-Align-CPT-INS" \
 bash scripts/evaluation/run.sh
 
-MODEL_NAME="${B}-PGCA-CPT-INS" \
+MODEL_NAME="${B}-Char-PGCA-Align-CPT-INS" \
 bash scripts/evaluation/run.sh
 ```
 
@@ -342,7 +362,7 @@ export JUDGE_BASE_URL=http://127.0.0.1:8000/v1
 
 未配置裁判的任务保留 pending，不填零分；普通评分不会自动调用未指定的裁判服务。GSM8K/SQuAD v2 的生成预算分别是 512/256；本地 `MAX_NEW_TOKENS` 不覆盖这些 LMEH 预算。
 
-CSC、CGEC、Ancient 的正式推理会先自动重新加载基座和 adapter，按真实训练模板执行固定 Dev 验收：每任务 10 条，ACT 三任务共 30 条。每任务正常停止率及 `<|im_end|>` 结束率均须至少 90%，截断、重复、异常率各不超过 10%；同时检查结束符 label、LoRA 实际生效、Cache 数值与生成状态。失败会阻止该项下游 benchmark 推理，报告写入本轮 `dev_check/vN/{report.json,samples.jsonl}`。PPL/LMEH 不受此 SFT 门槛影响。
+CSC、CGEC、Ancient 的正式推理会先自动重新加载基座和 adapter，按真实训练模板执行固定 Dev 验收：每任务 10 条，ACT 三任务共 30 条。每任务正常停止率及 `<|im_end|>` 结束率均须至少 90%，截断、重复、异常率各不超过 10%；同时检查结束符 label、LoRA 实际生效与 Cache 生成状态。Cache 数值完整性使用释放原模型后的独立 FP32 重载对照，BF16 等原精度差异保留为诊断，正式生成精度不变。失败会阻止该项下游 benchmark 推理，报告写入本轮 `dev_check/vN/{report.json,samples.jsonl}`。PPL/LMEH 不受此 SFT 门槛影响。
 
 采样量和阈值可通过 `DEV_CHECK_*` 配置，完整说明和独立验收命令见 [固定 Dev 生成验收](scripts/train/downstream/README.md#固定-dev-生成验收)。迁移数据后如原 Dev 路径失效，设置 `DEV_CHECK_DEV`。集中冒烟只报告生成质量，正式评估默认启用硬门槛。
 
@@ -358,8 +378,8 @@ MODEL="$BASE" MODEL_NAME="$B" bash scripts/evaluation/ppl/run.sh
 MODEL="$PWD/models/${B}-Char" MODEL_NAME="${B}-Char" \
 bash scripts/evaluation/ppl/run.sh
 
-IFS= read -r ALIGN_MODEL < "outputs/train/${B}-PGCA-ALIGN/next_stage_model.txt"
-MODEL="$ALIGN_MODEL" MODEL_NAME="${B}-PGCA-ALIGN" \
+IFS= read -r ALIGN_MODEL < "outputs/train/${B}-Char-PGCA-Align/next_stage_model.txt"
+MODEL="$ALIGN_MODEL" MODEL_NAME="${B}-Char-PGCA-Align" \
 bash scripts/evaluation/ppl/run.sh
 ```
 
@@ -401,14 +421,14 @@ BASE="$PWD/models/$B"
 例如跳过已完成的 PGCA Phase1，接着运行 A/B：
 
 ```bash
-MODEL_VARIANT=pgca MODEL_NAME="${B}-PGCA" \
+MODEL_VARIANT=pgca MODEL_NAME="${B}-Char-PGCA" \
 STAGES=phase2_a,phase2_b bash scripts/train/run.sh
 ```
 
 指定某个完整 INS 模型做 CSC：
 
 ```bash
-MODEL_VARIANT=pgca MODEL_NAME="${B}-PGCA" \
+MODEL_VARIANT=pgca MODEL_NAME="${B}-Char-PGCA" \
 CSC_MODEL=/absolute/path/to/ins/vN/merged \
 STAGES=csc bash scripts/train/run.sh
 ```
@@ -416,7 +436,7 @@ STAGES=csc bash scripts/train/run.sh
 恢复 PGCA-B 的同一次训练：
 
 ```bash
-MODEL_NAME="${B}-PGCA" \
+MODEL_NAME="${B}-Char-PGCA-Align" \
 MODEL=/absolute/path/to/joint/vN/checkpoint-N \
 RESUME_FROM_CHECKPOINT=/absolute/path/to/joint/vN/checkpoint-N \
 bash scripts/train/cpt/phase2_b.sh
@@ -425,7 +445,7 @@ bash scripts/train/cpt/phase2_b.sh
 恢复 CSC LoRA 时，脚本可从 adapter 配置读取原基座：
 
 ```bash
-MODEL_NAME="${B}-PGCA-CPT-INS" \
+MODEL_NAME="${B}-Char-PGCA-Align-CPT-INS" \
 RESUME_FROM_CHECKPOINT=/absolute/path/to/CSC/vN/checkpoint-N \
 bash scripts/train/downstream/csc.sh
 ```
@@ -436,9 +456,9 @@ bash scripts/train/downstream/csc.sh
 
 | 产物 | 默认位置 |
 | --- | --- |
-| 模型源码、词表、权重 | `models/<B>-Char`、`models/<B>-PGCA` |
-| Char 训练 | `outputs/train/<B>-Char-ALIGN`、`outputs/train/<B>-Char-CPT` |
-| PGCA 训练 | `outputs/train/<B>-PGCA-ALIGN`、`outputs/train/<B>-PGCA-CPT/{adaptation,joint}` |
+| 模型源码、词表、权重 | `models/<B>-Char`、`models/<B>-Char-PGCA` |
+| Char 训练 | `outputs/train/<B>-Char-Align`、`outputs/train/<B>-Char-Align-CPT` |
+| PGCA 训练 | `outputs/train/<B>-Char-PGCA-Align`、`outputs/train/<B>-Char-PGCA-Align-CPT/{adaptation,joint}` |
 | General-SFT 与合并 | `outputs/train/<输入模型名称>-INS/{adapters,inputs,vN/merged}` |
 | 下游 adapter | `outputs/train/<输入模型名称>-{CSC,CGEC,ACT}` |
 | 缓存 | `outputs/cache/<模型名称>/` |
@@ -446,18 +466,9 @@ bash scripts/train/downstream/csc.sh
 
 `TRAIN_ROOT` 可整体修改训练根目录，评估时需传同一个值以读取指针。单阶段可通过 `OUT` 修改输出目录；模型名称与检查点路径分开填写，不能将 `checkpoint-N` 当成模型名称。
 
-PGCA-A/B 共用 `phase2_<长度>.raw` 原始编码，分别使用 `phase2_<长度>_adaptation` 和 `phase2_<长度>_joint` prepared 视图。缓存记录卡数、每卡 batch、长度、种子和预算；改变这些设置会触发校验。显式指定 `CACHE_DIR` 时默认 RAW 为它后面的 `.raw`，需要复用其他原始缓存时应显式设置 `RAW_CACHE`。
+PGCA-A/B 共用 `phase2_<长度>.raw` 原始编码，分别使用 `phase2_<长度>_adaptation` 和 `phase2_<长度>_joint` prepared 视图。只改变卡数或每卡 batch 时，脚本自动复用原始编码、重建视图的末尾补齐，无需手动删除缓存或更换目录；配置一致时直接复用。重建失败会保留已有视图。
 
-只改变卡数/batch、需要新的 prepared 视图时，可按当前阶段设置两个路径，例如：
-
-```bash
-MODEL_NAME="${B}-PGCA" \
-RAW_CACHE="$PWD/outputs/cache/${B}-PGCA/phase2_4096.raw" \
-CACHE_DIR="$PWD/outputs/cache/${B}-PGCA/phase2_4096_joint_new" \
-bash scripts/train/cpt/phase2_b.sh
-```
-
-该例还需沿用所需的 GPU、batch、种子、预算，并确保 adaptation 指针存在，或显式指定 `MODEL`。如果更换 tokenizer、输入数据或切分长度，应重新导出原始编码，不能只换 prepared 路径。
+显式指定 `CACHE_DIR` 时默认 RAW 为它后面的 `.raw`，需要复用其他原始缓存时应显式设置 `RAW_CACHE`。长度、种子或 Token 预算变化仍需使用对应的新 prepared 目录。如果更换 tokenizer、输入数据或切分长度，应重新导出原始编码，不能只换 prepared 路径。
 
 ## 常见意外与处理
 
@@ -471,15 +482,16 @@ bash scripts/train/cpt/phase2_b.sh
 | DNS、连接镜像超时 | 检查国内端点连通性；环境脚本已隔离额外包索引。模型与数据下载重试同一目录，或准备离线 wheel/数据缓存。 |
 | 训练提示没有 JSONL | 完成外层数据解压及预训练分片解压，排除 data/data 嵌套。损坏的包先重新取得。 |
 | 构建校验失败 | 查看 Char/PGCA 输出中的 reports；确认原基座、汉字资源、词表/embedding/特殊 token 映射。修正原因后重建，不绕过校验继续训练。 |
-| CUDA OOM | 区分训练或推理；先减对应的 TRAIN_BATCH_SIZE、EVAL_BATCH_SIZE 或 BATCH_SIZE。训练需按目标有效 batch 调整梯度累积；卡数/batch 改变时准备新的缓存视图。模型状态本身仍装不下时需分片训练适配，当前没有可直接生效的 ZeRO/FSDP 开关。 |
-| Map 阶段退出 / Killed | 查看实际阶段 .log 的退出码、信号和容器 OOM 增量；尝试 DATASET_NUM_PROC=1。CPT 单进程编码会在当前进程执行。不能仅凭进度条判断是内存还是崩溃。 |
-| prepared cache geometry mismatch | 保持原卡数/batch，或按上面示例新建 prepared 视图，复用正确的 RAW_CACHE。 |
+| CUDA OOM | 区分训练或推理；先减对应的 TRAIN_BATCH_SIZE、EVAL_BATCH_SIZE 或 BATCH_SIZE。训练需按目标有效 batch 调整梯度累积；卡数/batch 改变时自动重建缓存视图。模型状态本身仍装不下时需分片训练适配，当前没有可直接生效的 ZeRO/FSDP 开关。 |
+| Map 阶段退出 / Killed | 查看实际阶段 .log 的退出码、信号和容器 OOM 增量。CPT 可同时降低 DATASET_NUM_PROC 和 ENCODING_BATCH_SIZE，控制并发与单批中间结果；单进程编码会在当前进程执行。不能仅凭进度条判断是内存还是崩溃。 |
+| 修改卡数/batch 后重新准备缓存 | 正常行为：自动复用 RAW_CACHE 重建 prepared 视图，不重新编码。若仍提示 geometry mismatch，请同步最新的 prepare_data.py。 |
 | raw cache incomplete | 保留原目录，用 RAW_CACHE 指向一个新的导出位置重试；完整 raw 的准备失败可直接重试。 |
 | address already in use | 默认端口自动分配；需要手动指定时换 MASTER_PORT。不要终止不属于本任务的进程。 |
 | device ordinal / TP 卡数错误 | 检查 CUDA_VISIBLE_DEVICES、NPROC_PER_NODE、TENSOR_PARALLEL_SIZE。进程内 cuda:0 是可见列表中的第一张卡。单卡 vLLM 设置 TP=1；HF 不使用该 TP。 |
 | checkpoint 指针缺失 | 确认上游阶段成功、MODEL_NAME 与 TRAIN_ROOT 一致。需要从已有结果继续时显式传对应阶段的输入变量。 |
 | 验证 loss 为 NaN | 查看有效监督数、标签切分与 logits 是否有限；无效监督和数值问题分开定位。检查选优报告，不能依赖无效 eval_loss 选 best。 |
 | 生成持续重复、全部 length 结束 / Dev 验收失败 | 先看本轮 `dev_check/vN/report.json` 与 `samples.jsonl`，区分 EOS 监督、adapter、Cache 和生成质量失败。检查参考是否超过预算；不能只增大生成上限解决模型重复。 |
+| CSC 推理完成但评分退出 | 保留已有预测，修复评分问题后以 `RUN_DIR=原结果目录 STAGE=score` 重跑 `scripts/evaluation/csc/run.sh`。评分自动从 raw 重建清理视图，无须重新推理；长输出按原样计入评分。 |
 | 评估缺 args.json / 插件路径失效 | 使用对应 SFT adapter，保留其训练参数及可访问的插件源码。迁移后修正插件路径，不能用猜测模板替代。 |
 | FCGEC test 没有分数 | 公开 test 无本地 gold，只导出提交文件；本地评分用 valid。 |
 | Fuxi 结果 pending | 补充裁判接口后对原 RUN_DIR 执行 judge，再执行 score；不需要重新训练。 |

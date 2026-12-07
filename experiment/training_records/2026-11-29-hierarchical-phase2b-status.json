@@ -1,0 +1,184 @@
+{
+  "date": "2026-11-29",
+  "source": "outputs/train/Qwen3-1.7B-Base-Char-PGCA-Align-CPT/joint/v0-20261127-181722/logging.jsonl",
+  "last_record": {
+    "loss": 1.90292282,
+    "grad_norm": 0.54296875,
+    "learning_rate": 6.9e-06,
+    "auxiliary_glyph_grad_norm": 0.0,
+    "auxiliary_phonetic_grad_norm": 0.0,
+    "backbone_grad_norm": 0.49955725,
+    "branch_grad_norm": 0.0994177,
+    "clm_loss": 1.90308241,
+    "clm_tokens": 3882204.0,
+    "context_encoder_c2_grad_norm": 0.01206395,
+    "context_encoder_c3_grad_norm": 0.00347664,
+    "context_encoder_grad_norm": 0.03835394,
+    "feature_embedding_grad_norm": 0.06530692,
+    "pgca_k_proj_grad_norm": 0.01533743,
+    "pgca_norms_grad_norm": 0.00055063,
+    "pgca_o_proj_grad_norm": 0.05590941,
+    "pgca_q_proj_grad_norm": 0.02087562,
+    "pgca_v_proj_grad_norm": 0.00859728,
+    "token_acc": 0.59134425,
+    "total_loss": 1.90308241,
+    "epoch": 0.31650898,
+    "global_step/max_steps": "8060/25466",
+    "elapsed_time": "21h 27m 40s",
+    "remaining_time": "3d 20h 0m 28s",
+    "memory(GiB)": 34.86,
+    "train_speed(s/it)": 19.029556
+  },
+  "resume_step": 4000,
+  "replayed_log_windows": 23,
+  "replayed_token_counts_equal": true,
+  "replayed_clm_loss_max_difference": 6.3200000000041e-05,
+  "replayed_learning_rate_max_difference": 0.0,
+  "validations": [
+    {
+      "segment": 0,
+      "step": 0,
+      "loss": 1.89960981,
+      "token_accuracy": 0.59123648,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 18.44
+    },
+    {
+      "segment": 0,
+      "step": 500,
+      "loss": 1.88097922,
+      "token_accuracy": 0.59394358,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 36.59
+    },
+    {
+      "segment": 0,
+      "step": 1000,
+      "loss": 1.8692561,
+      "token_accuracy": 0.59580849,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 37.07
+    },
+    {
+      "segment": 0,
+      "step": 1500,
+      "loss": 1.86244268,
+      "token_accuracy": 0.59683809,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 37.07
+    },
+    {
+      "segment": 0,
+      "step": 2000,
+      "loss": 1.85787717,
+      "token_accuracy": 0.59764395,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 37.07
+    },
+    {
+      "segment": 0,
+      "step": 2500,
+      "loss": 1.85441153,
+      "token_accuracy": 0.5981627,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 37.07
+    },
+    {
+      "segment": 0,
+      "step": 3000,
+      "loss": 1.85178231,
+      "token_accuracy": 0.59859462,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 37.07
+    },
+    {
+      "segment": 0,
+      "step": 3500,
+      "loss": 1.84962455,
+      "token_accuracy": 0.59899261,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 37.07
+    },
+    {
+      "segment": 0,
+      "step": 4000,
+      "loss": 1.84791271,
+      "token_accuracy": 0.59929529,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 37.59
+    },
+    {
+      "segment": 1,
+      "step": 4000,
+      "loss": 1.84791271,
+      "token_accuracy": 0.59929529,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 21.54
+    },
+    {
+      "segment": 1,
+      "step": 4500,
+      "loss": 1.84642148,
+      "token_accuracy": 0.5995853,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 34.86
+    },
+    {
+      "segment": 1,
+      "step": 5000,
+      "loss": 1.84521366,
+      "token_accuracy": 0.59975935,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 34.86
+    },
+    {
+      "segment": 1,
+      "step": 5500,
+      "loss": 1.8442058,
+      "token_accuracy": 0.59996054,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 34.86
+    },
+    {
+      "segment": 1,
+      "step": 6000,
+      "loss": 1.8433221,
+      "token_accuracy": 0.60007221,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 34.86
+    },
+    {
+      "segment": 1,
+      "step": 6500,
+      "loss": 1.84260894,
+      "token_accuracy": 0.60010864,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 34.86
+    },
+    {
+      "segment": 1,
+      "step": 7000,
+      "loss": 1.84189875,
+      "token_accuracy": 0.60034755,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 34.86
+    },
+    {
+      "segment": 1,
+      "step": 7500,
+      "loss": 1.84140226,
+      "token_accuracy": 0.60032979,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 34.86
+    },
+    {
+      "segment": 1,
+      "step": 8000,
+      "loss": 1.84086071,
+      "token_accuracy": 0.60048058,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 34.86
+    }
+  ],
+  "conclusion": "Training and validation remain finite; resume continuity supported; no validation-loss reversal; current logged peak reserved memory stable. Other ranks not independently measured."
+}

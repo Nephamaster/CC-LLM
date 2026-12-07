@@ -1,0 +1,182 @@
+{
+  "opencompass_ref": "4f3812d4a1fb7ab80ab1f91e04494881400a165b",
+  "cmrc_reference": "CLUEbenchmark/CLUE@9e61ddd3659ddb57ed82b4d0ba0a8613dfb55a2e",
+  "cmrc_source_sha256": "4cd1a6fd3829a1601c0b6a4cd578b2546c3eafb06d4d65613e41e5f55e6a6260",
+  "prompts": {
+    "tnews": {
+      "document": {
+        "sentence": "示例新闻标题，保留引号“甲”与换行\n下一行",
+        "label": 2
+      },
+      "prompt_sha256": "25c9303980c598e895b930ae79d735611b1c4035cc68e83f9ea7cc0105da1c8f",
+      "source": "opencompass/configs/datasets/FewCLUE_tnews/FewCLUE_tnews_gen_b90e4a.py"
+    },
+    "cmnli": {
+      "document": {
+        "sentence1": "有人正在读书。",
+        "sentence2": "有人阅读。",
+        "label": 1
+      },
+      "prompt_sha256": "66bf6f76cb4f11e2ad35075644a4a1cc8398b769c8632ecdc53b9450265965cc",
+      "source": "opencompass/configs/datasets/CLUE_cmnli/CLUE_cmnli_gen_1abf97.py"
+    },
+    "csl": {
+      "document": {
+        "abst": "讨论水声学与FFT。",
+        "keyword": [
+          "水声学",
+          "FFT"
+        ],
+        "label": 1
+      },
+      "prompt_sha256": "976b2ce9380e33274eb91f8c35799a97a8839e8efadbbeddfc6f964fbeb83992",
+      "source": "opencompass/configs/datasets/FewCLUE_csl/FewCLUE_csl_gen_28b223.py"
+    },
+    "cmrc2018": {
+      "document": {
+        "id": "fixture",
+        "context": "北京是中国的首都。",
+        "question": "中国的首都是什么？",
+        "answers": {
+          "text": [
+            "北京"
+          ]
+        }
+      },
+      "prompt_sha256": "a966816169c39e93fbf2dc03ccd2cc0a338a136b4c02cb48d0018ef3cf4bab70",
+      "source": "opencompass/configs/datasets/CLUE_CMRC/CLUE_CMRC_gen_1bd3c8.py"
+    }
+  },
+  "cmrc_scores": [
+    {
+      "prediction": "78.1",
+      "answers": [
+        "781"
+      ],
+      "exact_match": 0.0,
+      "f1": 0
+    },
+    {
+      "prediction": "北 京",
+      "answers": [
+        "北京"
+      ],
+      "exact_match": 0.0,
+      "f1": 1.0
+    },
+    {
+      "prediction": "Ａ",
+      "answers": [
+        "A"
+      ],
+      "exact_match": 0.0,
+      "f1": 0
+    },
+    {
+      "prediction": "甲丙乙",
+      "answers": [
+        "甲乙"
+      ],
+      "exact_match": 0.0,
+      "f1": 0.4
+    },
+    {
+      "prediction": "a-b",
+      "answers": [
+        "ab"
+      ],
+      "exact_match": 1.0,
+      "f1": 1.0
+    },
+    {
+      "prediction": "Hello, world!",
+      "answers": [
+        "Hello world"
+      ],
+      "exact_match": 0.0,
+      "f1": 0.3333333333333333
+    },
+    {
+      "prediction": "U.S.A.",
+      "answers": [
+        "USA"
+      ],
+      "exact_match": 0.0,
+      "f1": 0
+    },
+    {
+      "prediction": "can't",
+      "answers": [
+        "cannot"
+      ],
+      "exact_match": 0.0,
+      "f1": 0
+    },
+    {
+      "prediction": "",
+      "answers": [
+        "北京"
+      ],
+      "exact_match": 0.0,
+      "f1": 0
+    },
+    {
+      "prediction": "甲乙",
+      "answers": [
+        "甲乙",
+        "另一个答案"
+      ],
+      "exact_match": 1.0,
+      "f1": 1.0
+    },
+    {
+      "prediction": "北京",
+      "answers": [
+        "上海",
+        "北京"
+      ],
+      "exact_match": 1.0,
+      "f1": 1.0
+    },
+    {
+      "prediction": "答案是北京",
+      "answers": [
+        "北京"
+      ],
+      "exact_match": 1.0,
+      "f1": 1.0
+    },
+    {
+      "prediction": "答案：北京\n更多",
+      "answers": [
+        "北京"
+      ],
+      "exact_match": 0.0,
+      "f1": 0.5
+    },
+    {
+      "prediction": "答案是北京\n更多",
+      "answers": [
+        "北京"
+      ],
+      "exact_match": 0.0,
+      "f1": 0.6666666666666666
+    },
+    {
+      "prediction": "……",
+      "answers": [
+        ""
+      ],
+      "exact_match": 0.0,
+      "f1": 0
+    },
+    {
+      "prediction": "",
+      "answers": [
+        ""
+      ],
+      "exact_match": 1.0,
+      "f1": 0
+    }
+  ]
+}

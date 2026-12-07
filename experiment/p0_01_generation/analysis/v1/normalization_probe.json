@@ -1,0 +1,86 @@
+{
+  "source": "/tmp/cc-p0-01-20261126-env/lib/python3.14/site-packages/lm_eval/models/utils.py",
+  "package": "lm_eval",
+  "version": "0.4.13",
+  "function": "normalize_gen_kwargs",
+  "lines": [
+    657,
+    749
+  ],
+  "method": "compile the actual function AST with GenKwargs=dict; no model, GPU or vLLM process",
+  "cases": [
+    {
+      "input": {
+        "until": [
+          "\n"
+        ],
+        "max_gen_toks": 256
+      },
+      "normalized": {
+        "until": [
+          "\n"
+        ],
+        "do_sample": false,
+        "max_gen_toks": 256
+      },
+      "after_vllm_removes_do_sample": {
+        "until": [
+          "\n"
+        ],
+        "max_gen_toks": 256
+      }
+    },
+    {
+      "input": {
+        "until": [
+          "\n"
+        ],
+        "max_gen_toks": 256,
+        "do_sample": false
+      },
+      "normalized": {
+        "until": [
+          "\n"
+        ],
+        "do_sample": false,
+        "temperature": 0.0,
+        "max_gen_toks": 256
+      },
+      "after_vllm_removes_do_sample": {
+        "until": [
+          "\n"
+        ],
+        "temperature": 0.0,
+        "max_gen_toks": 256
+      }
+    },
+    {
+      "input": {
+        "until": [
+          "\n"
+        ],
+        "max_gen_toks": 256,
+        "do_sample": false,
+        "temperature": 0.0
+      },
+      "normalized": {
+        "until": [
+          "\n"
+        ],
+        "do_sample": false,
+        "temperature": 0.0,
+        "max_gen_toks": 256
+      },
+      "after_vllm_removes_do_sample": {
+        "until": [
+          "\n"
+        ],
+        "temperature": 0.0,
+        "max_gen_toks": 256
+      }
+    }
+  ],
+  "checks": "missing temperature reproduced; explicit false or explicit false plus zero preserved temperature=0",
+  "server_source_file_identity": "unverified; runtime package version is the same",
+  "runtime_temperature_evidence": "runs/v0/base/A/v1/generations.jsonl lines 7-9 effective_sampling.temperature=1; lines 1-6 temperature=0"
+}

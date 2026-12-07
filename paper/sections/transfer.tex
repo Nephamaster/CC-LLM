@@ -1,0 +1,29 @@
+\section{Transfer after instruction tuning}
+\label{sec:general_eval}
+
+Does better next-token prediction within a checkpoint translate into better task performance? The two instruction-tuned routes in Section~\ref{sec:setup} offer a partial test. They differ in vocabulary, pretraining, instruction-tuning exposure, and inference backend. Each score characterizes a particular trained checkpoint evaluated with its recorded inference setup.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Benchmark & Base & Shared & $\Delta$ & 95\% CI \\
+\midrule
+MMLU & 63.00 & 63.22 & $+0.23$ & $[-0.16,0.62]$ \\
+ARC-C & 44.37 & 45.22 & $+0.85$ & $[-0.51,2.21]$ \\
+GSM8K & 67.55 & 68.23 & $+0.68$ & --- \\
+CMMLU & 66.53 & 62.52 & $-4.01$ & $[-4.68,-3.33]$ \\
+\bottomrule
+\end{tabular}
+\caption{Instruction-tuned routes. MMLU and CMMLU use five-shot accuracy, ARC-Challenge zero-shot length-normalized accuracy, and GSM8K five-shot strict answer match. $\Delta$ is Shared-INS minus Base-INS in percentage points, computed before rounding. Intervals use question-level pairs. A paired interval was not estimated for GSM8K.}
+\label{tab:general_bench}
+\end{table}
+
+The clearest difference is on CMMLU. Among 11,582 questions with identical prompt text and targets, Base-INS alone answered 1,030 correctly and Shared-INS alone answered 566, a net loss of 464 answers (Table~\ref{tab:general_bench}). The paired 95\% interval for the difference is $[-4.68,-3.33]$ percentage points. MMLU and ARC-Challenge differences have intervals spanning zero (Appendix~\ref{sec:transfer-appendix}). The subject inventories of MMLU and CMMLU differ, which precludes interpreting their score differences as an isolated effect of evaluation language. A claim about PGCA's net contribution to transfer requires a character-only model with comparable training. Spelling correction, grammatical error correction, and Classical Chinese remain direct tests of the character-level motivation for which we lack a matched benchmark comparison.
+
+\paragraph{Why answer extraction can conceal a failure.}
+On GSM8K, the strictly extracted answer matched the reference for 900 of 1,319 Shared-INS outputs and 891 Base-INS outputs. Yet among the first 89 questions for which both full outputs were available, 85 outputs per model had repetitive tails. Both checkpoints had identical output rows for the message-start and message-end tokens. The output layer had no bias, and LoRA tuning left these rows frozen. Changing the hidden state gives these two tokens exactly the same raw logit for any prefix. In the audited greedy configuration the lower-ID start token wins the tie.
+
+Starting from Base-INS, we compared two additional 100-step runs with the same training examples and order. Both updated the original LoRA parameters. One also learned the 2,048-dimensional message-end embedding, shared with its output row. Ordinary LoRA selected the end token at 0/128 reference endpoints and stopped with it on 0/16 free generations. Updating the row raised those counts to 104/128 and 14/16. The two remaining generations repeated until the 512-token limit, and some normally terminated answers were wrong. This intervention isolates a failure of the original instruction-tuning setup. CMMLU scores candidate answers directly, so the stop-token result cannot account for its 464-answer deficit.

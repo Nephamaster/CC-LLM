@@ -1,0 +1,26 @@
+{
+  "scope": "local synthetic CPU reproduction; not rerun of school checkpoint",
+  "torch": "2.15.0+cpu",
+  "native_amp": true,
+  "environment": {
+    "python": "3.14.6",
+    "accelerate": "1.16.0",
+    "transformers": "5.19.0",
+    "ms-swift": "4.6.0",
+    "peft": "0.20.0"
+  },
+  "trained_object_had_original_forward": true,
+  "trained_object_still_has_original_forward_after_unwrap": false,
+  "points": {
+    "train/1": {
+      "wrapped_vs_bare_max_abs": 0.0009765625,
+      "wrapped_equals_explicit_amp": true,
+      "unwrapped_equals_bare_reload": true
+    },
+    "dev/4": {
+      "wrapped_vs_bare_max_abs": 0.0009765625,
+      "wrapped_equals_explicit_amp": true,
+      "unwrapped_equals_bare_reload": true
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "afqmc": {
+    "source": "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/CLUE_afqmc/CLUE_afqmc_gen_901306.py",
+    "kind": "frozen upstream prompt text",
+    "prompt": "语句一：“{sentence1}”\n语句二：“{sentence2}”\n语句一与语句二是关于蚂蚁金融产品的疑问，两者所询问的内容是否完全一致？\nA. 不完全一致\nB. 完全一致\n请从“A”，“B”中进行选择。\n答："
+  },
+  "cmnli": {
+    "source": "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/CLUE_cmnli/CLUE_cmnli_gen_1abf97.py",
+    "kind": "frozen upstream prompt text",
+    "prompt": "语句一：“{sentence1}”\n语句二：“{sentence2}”\n请问这两句话是什么关系？\nA. 蕴含\nB. 矛盾\nC. 无关\n请从“A”，“B”，“C”中进行选择。\n答："
+  },
+  "csl": {
+    "source": "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/FewCLUE_csl/FewCLUE_csl_gen_28b223.py",
+    "kind": "frozen upstream prompt text",
+    "prompt": "摘要是对论文内容不加注释和评论的简短陈述，要求扼要地说明研究工作的目的、研究方法和最终结论等。\n关键词是一篇学术论文的核心词汇，一般由一系列名词组成。关键词在全文中应有较高出现频率，且能起到帮助文献检索的作用。\n摘要：{abst}\n关键词：{keywords}\n请问上述关键词是否匹配摘要且符合要求？\nA. 否\nB. 是\n请从”A“，”B“中进行选择。\n答："
+  },
+  "cluewsc2020": {
+    "source": "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/FewCLUE_cluewsc/FewCLUE_cluewsc_gen_c68933.py",
+    "kind": "frozen upstream prompt text",
+    "prompt": "{text}\n此处，“{span2}”是否指代“{span1}“？\nA. 是\nB. 否\n请从”A“，”B“中进行选择。\n答："
+  },
+  "cmrc2018": {
+    "source": "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/CLUE_CMRC/CLUE_CMRC_gen_1bd3c8.py",
+    "kind": "frozen upstream prompt text",
+    "prompt": "根据文章回答问题。你的答案应该尽可能简练，请以 ‘答案是’ 开头的句式作答。\n文章：{context}\n问：{question}\n答："
+  },
+  "c3_four_choices": {
+    "source": "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/CLUE_C3/CLUE_C3_gen_8c358f.py",
+    "kind": "frozen upstream prompt text",
+    "prompt": "{content}\n问：{question}\nA. {choice0}\nB. {choice1}\nC. {choice2}\nD. {choice3}\n请从“A”，“B”，“C”，“D”中进行选择。\n答："
+  },
+  "tnews": {
+    "source": "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/FewCLUE_tnews/FewCLUE_tnews_gen_b90e4a.py",
+    "kind": "frozen upstream prompt text",
+    "prompt": "{sentence}\n请判断上述内容属于什么新闻？\nA. 农业新闻\nB. 旅游新闻\nC. 游戏新闻\nD. 科技类别公司新闻\nE. 体育类别新闻\nF. 初升高教育新闻\nG. 娱乐圈新闻\nH. 投资资讯\nI. 军事类别常识\nJ. 车辆新闻\nK. 楼市新闻\nL. 环球不含中国类别新闻\nM. 书籍文化历史类别新闻\nN. 故事类别新闻\nO. 股票市场类别新闻\n请从“A”，“B”，“C”，“D”，“E”，“F”，“G”，“H”，“I”，“J”，“K”，“L”，“M”，“N”，“O”中进行选择。\n答："
+  },
+  "iflytek": {
+    "kind": "explicit full-CLUE adaptation; pCLUE choice-list pattern, official 119 names",
+    "prompt": "哪个类别最好的描述了下面这段应用描述？\n{sentence}\n选项：打车，地图导航，免费WIFI，租车，同城服务，快递物流，婚庆，家政，公共交通，政务，社区服务，薅羊毛，魔幻，仙侠，卡牌，飞行空战，射击游戏，休闲益智，动作类，体育竞技，棋牌中心，经营养成，策略，MOBA，辅助工具，约会社交，即时通讯，工作社交，论坛圈子，婚恋社交，情侣社交，社交工具，生活社交，微博博客，新闻，漫画，小说，技术，教辅，问答交流，搞笑，杂志，百科，影视娱乐，求职，兼职，视频，短视频，音乐，直播，电台，K歌，成人，中小学，职考，公务员，英语，视频教育，高等教育，成人教育，艺术，语言(非英语)，旅游资讯，综合预定，民航，铁路，酒店，行程管理，民宿短租，出国，工具，亲子儿童，母婴，驾校，违章，汽车咨询，汽车交易，日常养车，行车辅助，租房，买房，装修家居，电子产品，问诊挂号，养生保健，医疗服务，减肥瘦身，美妆美业，菜谱，餐饮店，体育咨讯，运动健身，支付，保险，股票，借贷，理财，彩票，记账，银行，美颜，影像剪辑，摄影修图，相机，绘画，二手，电商，团购，外卖，电影票务，社区超市，购物咨询，笔记，办公，日程管理，女性，经营，收款，其他\n请只输出一个选项的完整类别名称。\n答案："
+  },
+  "chid_target": {
+    "kind": "explicit full-CLUE 10-candidate/group adapter",
+    "prompt": "{content_with_only_target_replaced_by______}\n请选择______处所填的词\nA. {candidate_0}\nB. {candidate_1}\nC. {candidate_2}\nD. {candidate_3}\nE. {candidate_4}\nF. {candidate_5}\nG. {candidate_6}\nH. {candidate_7}\nI. {candidate_8}\nJ. {candidate_9}\n请从”A“，”B“，”C“，”D“，”E“，”F“，”G“，”H“，”I“，”J“中进行选择。答：",
+    "score": "HFLM conditional loglikelihood of displayed letter A..J; official baseline group greedy, not generation extraction"
+  },
+  "c3_short_choices": {
+    "kind": "explicit variable-option adaptation of the same source",
+    "rule": "Use original options only; emit A..B/A..C/A..D and list only those letters in the source request. No [NULL] or duplicated distractor. Preserve original option order."
+  }
+}

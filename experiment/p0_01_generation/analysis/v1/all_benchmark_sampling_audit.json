@@ -1,0 +1,4596 @@
+{
+  "date": "2026-11-27",
+  "local_head": "d5bcc588fcd33b1676d42a945732d92d01c4e0f0",
+  "scope": "read-only current source, latest formal local run per model/family excluding smoke; no older files fill missing newest data",
+  "units": "JSON sample rows can repeat a doc per filter; generation request entries are occurrences in saved rows, not independent GPU calls",
+  "summary": {
+    "selected_family_runs": 12,
+    "completed_family_runs": 11,
+    "task_configs": 271,
+    "task_output_types": {
+      "multiple_choice": 266,
+      "generate_until": 5
+    },
+    "sample_files": 267,
+    "complete_sample_json_rows": 129866,
+    "invalid_sample_lines": 6,
+    "generation_request_entries": 3734,
+    "p0_records_with_actual_config": 72,
+    "p0_sampling_records": 3,
+    "downstream_result_directories": []
+  },
+  "runs": [
+    {
+      "path": "outputs/evaluation/arc/Qwen3-1.7B-Base-INS/challenge/checkpoint-1641-vllm/v0",
+      "benchmark": "arc_challenge",
+      "backend": "vllm",
+      "complete": true,
+      "manifest_seed": 42,
+      "config_count": 1,
+      "configs": {
+        "arc_challenge": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 0,
+          "generation_kwargs": null
+        }
+      },
+      "samples": [
+        {
+          "path": "outputs/evaluation/arc/Qwen3-1.7B-Base-INS/challenge/checkpoint-1641-vllm/v0/samples/arc_challenge.jsonl",
+          "complete_json_rows": 1172,
+          "distinct_doc_ids": 1172,
+          "invalid_lines": [],
+          "request_variants": []
+        }
+      ],
+      "missing_sample_tasks": []
+    },
+    {
+      "path": "outputs/evaluation/arc/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/challenge/checkpoint-1000-hf/v0",
+      "benchmark": "arc_challenge",
+      "backend": "hf",
+      "complete": true,
+      "manifest_seed": 42,
+      "config_count": 1,
+      "configs": {
+        "arc_challenge": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 0,
+          "generation_kwargs": null
+        }
+      },
+      "samples": [
+        {
+          "path": "outputs/evaluation/arc/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/challenge/checkpoint-1000-hf/v0/samples/arc_challenge.jsonl",
+          "complete_json_rows": 1172,
+          "distinct_doc_ids": 1172,
+          "invalid_lines": [],
+          "request_variants": []
+        }
+      ],
+      "missing_sample_tasks": []
+    },
+    {
+      "path": "outputs/evaluation/clue/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0",
+      "benchmark": "clue",
+      "backend": "vllm",
+      "complete": true,
+      "manifest_seed": 42,
+      "config_count": 9,
+      "configs": {
+        "clue_afqmc": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 0,
+          "generation_kwargs": null
+        },
+        "clue_c3": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 0,
+          "generation_kwargs": null
+        },
+        "clue_chid": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 0,
+          "generation_kwargs": null
+        },
+        "clue_cmnli": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 0,
+          "generation_kwargs": null
+        },
+        "clue_cmrc2018": {
+          "output_type": "generate_until",
+          "num_fewshot": 0,
+          "generation_kwargs": {
+            "until": [
+              "\n"
+            ],
+            "do_sample": false,
+            "temperature": 0.0,
+            "max_gen_toks": 64
+          }
+        },
+        "clue_csl": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 0,
+          "generation_kwargs": null
+        },
+        "clue_iflytek": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 0,
+          "generation_kwargs": null
+        },
+        "clue_tnews": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 0,
+          "generation_kwargs": null
+        },
+        "clue_wsc2020": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 0,
+          "generation_kwargs": null
+        }
+      },
+      "samples": [
+        {
+          "path": "outputs/evaluation/clue/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/clue_afqmc.jsonl",
+          "complete_json_rows": 4316,
+          "distinct_doc_ids": 4316,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/clue/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/clue_c3.jsonl",
+          "complete_json_rows": 3816,
+          "distinct_doc_ids": 3816,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/clue/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/clue_chid.jsonl",
+          "complete_json_rows": 23011,
+          "distinct_doc_ids": 23011,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/clue/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/clue_cmnli.jsonl",
+          "complete_json_rows": 12241,
+          "distinct_doc_ids": 12241,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/clue/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/clue_cmrc2018.jsonl",
+          "complete_json_rows": 3219,
+          "distinct_doc_ids": 3219,
+          "invalid_lines": [],
+          "request_variants": [
+            {
+              "options": {
+                "do_sample": false,
+                "max_gen_toks": 64,
+                "temperature": 0.0,
+                "until": [
+                  "\n",
+                  "<|im_end|>",
+                  "<|endoftext|>"
+                ]
+              },
+              "sample_request_entries": 3219
+            }
+          ]
+        },
+        {
+          "path": "outputs/evaluation/clue/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/clue_csl.jsonl",
+          "complete_json_rows": 3000,
+          "distinct_doc_ids": 3000,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/clue/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/clue_iflytek.jsonl",
+          "complete_json_rows": 2599,
+          "distinct_doc_ids": 2599,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/clue/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/clue_tnews.jsonl",
+          "complete_json_rows": 10000,
+          "distinct_doc_ids": 10000,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/clue/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/clue_wsc2020.jsonl",
+          "complete_json_rows": 304,
+          "distinct_doc_ids": 304,
+          "invalid_lines": [],
+          "request_variants": []
+        }
+      ],
+      "missing_sample_tasks": []
+    },
+    {
+      "path": "outputs/evaluation/clue/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1",
+      "benchmark": "clue",
+      "backend": "hf",
+      "complete": true,
+      "manifest_seed": 42,
+      "config_count": 9,
+      "configs": {
+        "clue_afqmc": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 0,
+          "generation_kwargs": null
+        },
+        "clue_c3": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 0,
+          "generation_kwargs": null
+        },
+        "clue_chid": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 0,
+          "generation_kwargs": null
+        },
+        "clue_cmnli": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 0,
+          "generation_kwargs": null
+        },
+        "clue_cmrc2018": {
+          "output_type": "generate_until",
+          "num_fewshot": 0,
+          "generation_kwargs": {
+            "until": [
+              "\n"
+            ],
+            "do_sample": false,
+            "temperature": 0.0,
+            "max_gen_toks": 64
+          }
+        },
+        "clue_csl": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 0,
+          "generation_kwargs": null
+        },
+        "clue_iflytek": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 0,
+          "generation_kwargs": null
+        },
+        "clue_tnews": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 0,
+          "generation_kwargs": null
+        },
+        "clue_wsc2020": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 0,
+          "generation_kwargs": null
+        }
+      },
+      "samples": [
+        {
+          "path": "outputs/evaluation/clue/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/clue_cmnli.jsonl",
+          "complete_json_rows": 9824,
+          "distinct_doc_ids": 9824,
+          "invalid_lines": [
+            {
+              "line": 9825,
+              "error": "JSONDecodeError"
+            }
+          ],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/clue/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/clue_cmrc2018.jsonl",
+          "complete_json_rows": 131,
+          "distinct_doc_ids": 131,
+          "invalid_lines": [
+            {
+              "line": 132,
+              "error": "UnicodeDecodeError"
+            }
+          ],
+          "request_variants": [
+            {
+              "options": {
+                "do_sample": false,
+                "max_gen_toks": 64,
+                "temperature": 0.0,
+                "until": [
+                  "\n",
+                  "<|im_end|>",
+                  "<|endoftext|>"
+                ]
+              },
+              "sample_request_entries": 131
+            }
+          ]
+        },
+        {
+          "path": "outputs/evaluation/clue/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/clue_csl.jsonl",
+          "complete_json_rows": 3000,
+          "distinct_doc_ids": 3000,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/clue/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/clue_iflytek.jsonl",
+          "complete_json_rows": 125,
+          "distinct_doc_ids": 125,
+          "invalid_lines": [
+            {
+              "line": 126,
+              "error": "UnicodeDecodeError"
+            }
+          ],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/clue/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/clue_wsc2020.jsonl",
+          "complete_json_rows": 304,
+          "distinct_doc_ids": 304,
+          "invalid_lines": [],
+          "request_variants": []
+        }
+      ],
+      "missing_sample_tasks": [
+        "clue_afqmc",
+        "clue_c3",
+        "clue_chid",
+        "clue_tnews"
+      ]
+    },
+    {
+      "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0",
+      "benchmark": "cmmlu",
+      "backend": "vllm",
+      "complete": true,
+      "manifest_seed": 42,
+      "config_count": 67,
+      "configs": {
+        "cmmlu_agronomy": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_anatomy": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_ancient_chinese": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_arts": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_astronomy": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_business_ethics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_chinese_civil_service_exam": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_chinese_driving_rule": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_chinese_food_culture": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_chinese_foreign_policy": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_chinese_history": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_chinese_literature": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_chinese_teacher_qualification": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_clinical_knowledge": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_college_actuarial_science": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_college_education": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_college_engineering_hydrology": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_college_law": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_college_mathematics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_college_medical_statistics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_college_medicine": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_computer_science": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_computer_security": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_conceptual_physics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_construction_project_management": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_economics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_education": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_electrical_engineering": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_elementary_chinese": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_elementary_commonsense": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_elementary_information_and_technology": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_elementary_mathematics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_ethnology": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_food_science": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_genetics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_global_facts": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_high_school_biology": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_high_school_chemistry": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_high_school_geography": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_high_school_mathematics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_high_school_physics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_high_school_politics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_human_sexuality": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_international_law": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_journalism": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_jurisprudence": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_legal_and_moral_basis": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_logical": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_machine_learning": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_management": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_marketing": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_marxist_theory": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_modern_chinese": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_nutrition": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_philosophy": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_professional_accounting": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_professional_law": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_professional_medicine": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_professional_psychology": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_public_relations": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_security_study": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_sociology": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_sports_science": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_traditional_chinese_medicine": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_virology": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_world_history": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_world_religions": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        }
+      },
+      "samples": [
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_agronomy.jsonl",
+          "complete_json_rows": 169,
+          "distinct_doc_ids": 169,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_anatomy.jsonl",
+          "complete_json_rows": 148,
+          "distinct_doc_ids": 148,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_ancient_chinese.jsonl",
+          "complete_json_rows": 164,
+          "distinct_doc_ids": 164,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_arts.jsonl",
+          "complete_json_rows": 160,
+          "distinct_doc_ids": 160,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_astronomy.jsonl",
+          "complete_json_rows": 165,
+          "distinct_doc_ids": 165,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_business_ethics.jsonl",
+          "complete_json_rows": 209,
+          "distinct_doc_ids": 209,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_chinese_civil_service_exam.jsonl",
+          "complete_json_rows": 160,
+          "distinct_doc_ids": 160,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_chinese_driving_rule.jsonl",
+          "complete_json_rows": 131,
+          "distinct_doc_ids": 131,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_chinese_food_culture.jsonl",
+          "complete_json_rows": 136,
+          "distinct_doc_ids": 136,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_chinese_foreign_policy.jsonl",
+          "complete_json_rows": 107,
+          "distinct_doc_ids": 107,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_chinese_history.jsonl",
+          "complete_json_rows": 323,
+          "distinct_doc_ids": 323,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_chinese_literature.jsonl",
+          "complete_json_rows": 204,
+          "distinct_doc_ids": 204,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_chinese_teacher_qualification.jsonl",
+          "complete_json_rows": 179,
+          "distinct_doc_ids": 179,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_clinical_knowledge.jsonl",
+          "complete_json_rows": 237,
+          "distinct_doc_ids": 237,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_college_actuarial_science.jsonl",
+          "complete_json_rows": 106,
+          "distinct_doc_ids": 106,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_college_education.jsonl",
+          "complete_json_rows": 107,
+          "distinct_doc_ids": 107,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_college_engineering_hydrology.jsonl",
+          "complete_json_rows": 106,
+          "distinct_doc_ids": 106,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_college_law.jsonl",
+          "complete_json_rows": 108,
+          "distinct_doc_ids": 108,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_college_mathematics.jsonl",
+          "complete_json_rows": 105,
+          "distinct_doc_ids": 105,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_college_medical_statistics.jsonl",
+          "complete_json_rows": 106,
+          "distinct_doc_ids": 106,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_college_medicine.jsonl",
+          "complete_json_rows": 273,
+          "distinct_doc_ids": 273,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_computer_science.jsonl",
+          "complete_json_rows": 204,
+          "distinct_doc_ids": 204,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_computer_security.jsonl",
+          "complete_json_rows": 171,
+          "distinct_doc_ids": 171,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_conceptual_physics.jsonl",
+          "complete_json_rows": 147,
+          "distinct_doc_ids": 147,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_construction_project_management.jsonl",
+          "complete_json_rows": 139,
+          "distinct_doc_ids": 139,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_economics.jsonl",
+          "complete_json_rows": 159,
+          "distinct_doc_ids": 159,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_education.jsonl",
+          "complete_json_rows": 163,
+          "distinct_doc_ids": 163,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_electrical_engineering.jsonl",
+          "complete_json_rows": 172,
+          "distinct_doc_ids": 172,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_elementary_chinese.jsonl",
+          "complete_json_rows": 252,
+          "distinct_doc_ids": 252,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_elementary_commonsense.jsonl",
+          "complete_json_rows": 198,
+          "distinct_doc_ids": 198,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_elementary_information_and_technology.jsonl",
+          "complete_json_rows": 238,
+          "distinct_doc_ids": 238,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_elementary_mathematics.jsonl",
+          "complete_json_rows": 230,
+          "distinct_doc_ids": 230,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_ethnology.jsonl",
+          "complete_json_rows": 135,
+          "distinct_doc_ids": 135,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_food_science.jsonl",
+          "complete_json_rows": 143,
+          "distinct_doc_ids": 143,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_genetics.jsonl",
+          "complete_json_rows": 176,
+          "distinct_doc_ids": 176,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_global_facts.jsonl",
+          "complete_json_rows": 149,
+          "distinct_doc_ids": 149,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_high_school_biology.jsonl",
+          "complete_json_rows": 169,
+          "distinct_doc_ids": 169,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_high_school_chemistry.jsonl",
+          "complete_json_rows": 132,
+          "distinct_doc_ids": 132,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_high_school_geography.jsonl",
+          "complete_json_rows": 118,
+          "distinct_doc_ids": 118,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_high_school_mathematics.jsonl",
+          "complete_json_rows": 164,
+          "distinct_doc_ids": 164,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_high_school_physics.jsonl",
+          "complete_json_rows": 110,
+          "distinct_doc_ids": 110,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_high_school_politics.jsonl",
+          "complete_json_rows": 143,
+          "distinct_doc_ids": 143,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_human_sexuality.jsonl",
+          "complete_json_rows": 126,
+          "distinct_doc_ids": 126,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_international_law.jsonl",
+          "complete_json_rows": 185,
+          "distinct_doc_ids": 185,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_journalism.jsonl",
+          "complete_json_rows": 172,
+          "distinct_doc_ids": 172,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_jurisprudence.jsonl",
+          "complete_json_rows": 411,
+          "distinct_doc_ids": 411,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_legal_and_moral_basis.jsonl",
+          "complete_json_rows": 214,
+          "distinct_doc_ids": 214,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_logical.jsonl",
+          "complete_json_rows": 123,
+          "distinct_doc_ids": 123,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_machine_learning.jsonl",
+          "complete_json_rows": 122,
+          "distinct_doc_ids": 122,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_management.jsonl",
+          "complete_json_rows": 210,
+          "distinct_doc_ids": 210,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_marketing.jsonl",
+          "complete_json_rows": 180,
+          "distinct_doc_ids": 180,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_marxist_theory.jsonl",
+          "complete_json_rows": 189,
+          "distinct_doc_ids": 189,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_modern_chinese.jsonl",
+          "complete_json_rows": 116,
+          "distinct_doc_ids": 116,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_nutrition.jsonl",
+          "complete_json_rows": 145,
+          "distinct_doc_ids": 145,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_philosophy.jsonl",
+          "complete_json_rows": 105,
+          "distinct_doc_ids": 105,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_professional_accounting.jsonl",
+          "complete_json_rows": 175,
+          "distinct_doc_ids": 175,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_professional_law.jsonl",
+          "complete_json_rows": 211,
+          "distinct_doc_ids": 211,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_professional_medicine.jsonl",
+          "complete_json_rows": 376,
+          "distinct_doc_ids": 376,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_professional_psychology.jsonl",
+          "complete_json_rows": 232,
+          "distinct_doc_ids": 232,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_public_relations.jsonl",
+          "complete_json_rows": 174,
+          "distinct_doc_ids": 174,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_security_study.jsonl",
+          "complete_json_rows": 135,
+          "distinct_doc_ids": 135,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_sociology.jsonl",
+          "complete_json_rows": 226,
+          "distinct_doc_ids": 226,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_sports_science.jsonl",
+          "complete_json_rows": 165,
+          "distinct_doc_ids": 165,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_traditional_chinese_medicine.jsonl",
+          "complete_json_rows": 185,
+          "distinct_doc_ids": 185,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_virology.jsonl",
+          "complete_json_rows": 169,
+          "distinct_doc_ids": 169,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_world_history.jsonl",
+          "complete_json_rows": 161,
+          "distinct_doc_ids": 161,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/cmmlu_world_religions.jsonl",
+          "complete_json_rows": 160,
+          "distinct_doc_ids": 160,
+          "invalid_lines": [],
+          "request_variants": []
+        }
+      ],
+      "missing_sample_tasks": []
+    },
+    {
+      "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0",
+      "benchmark": "cmmlu",
+      "backend": "hf",
+      "complete": true,
+      "manifest_seed": 42,
+      "config_count": 67,
+      "configs": {
+        "cmmlu_agronomy": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_anatomy": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_ancient_chinese": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_arts": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_astronomy": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_business_ethics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_chinese_civil_service_exam": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_chinese_driving_rule": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_chinese_food_culture": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_chinese_foreign_policy": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_chinese_history": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_chinese_literature": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_chinese_teacher_qualification": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_clinical_knowledge": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_college_actuarial_science": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_college_education": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_college_engineering_hydrology": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_college_law": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_college_mathematics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_college_medical_statistics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_college_medicine": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_computer_science": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_computer_security": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_conceptual_physics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_construction_project_management": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_economics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_education": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_electrical_engineering": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_elementary_chinese": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_elementary_commonsense": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_elementary_information_and_technology": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_elementary_mathematics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_ethnology": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_food_science": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_genetics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_global_facts": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_high_school_biology": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_high_school_chemistry": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_high_school_geography": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_high_school_mathematics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_high_school_physics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_high_school_politics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_human_sexuality": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_international_law": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_journalism": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_jurisprudence": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_legal_and_moral_basis": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_logical": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_machine_learning": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_management": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_marketing": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_marxist_theory": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_modern_chinese": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_nutrition": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_philosophy": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_professional_accounting": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_professional_law": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_professional_medicine": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_professional_psychology": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_public_relations": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_security_study": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_sociology": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_sports_science": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_traditional_chinese_medicine": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_virology": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_world_history": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "cmmlu_world_religions": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        }
+      },
+      "samples": [
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_agronomy.jsonl",
+          "complete_json_rows": 169,
+          "distinct_doc_ids": 169,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_anatomy.jsonl",
+          "complete_json_rows": 148,
+          "distinct_doc_ids": 148,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_ancient_chinese.jsonl",
+          "complete_json_rows": 164,
+          "distinct_doc_ids": 164,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_arts.jsonl",
+          "complete_json_rows": 160,
+          "distinct_doc_ids": 160,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_astronomy.jsonl",
+          "complete_json_rows": 165,
+          "distinct_doc_ids": 165,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_business_ethics.jsonl",
+          "complete_json_rows": 209,
+          "distinct_doc_ids": 209,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_chinese_civil_service_exam.jsonl",
+          "complete_json_rows": 160,
+          "distinct_doc_ids": 160,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_chinese_driving_rule.jsonl",
+          "complete_json_rows": 131,
+          "distinct_doc_ids": 131,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_chinese_food_culture.jsonl",
+          "complete_json_rows": 136,
+          "distinct_doc_ids": 136,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_chinese_foreign_policy.jsonl",
+          "complete_json_rows": 107,
+          "distinct_doc_ids": 107,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_chinese_history.jsonl",
+          "complete_json_rows": 323,
+          "distinct_doc_ids": 323,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_chinese_literature.jsonl",
+          "complete_json_rows": 204,
+          "distinct_doc_ids": 204,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_chinese_teacher_qualification.jsonl",
+          "complete_json_rows": 179,
+          "distinct_doc_ids": 179,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_clinical_knowledge.jsonl",
+          "complete_json_rows": 237,
+          "distinct_doc_ids": 237,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_college_actuarial_science.jsonl",
+          "complete_json_rows": 106,
+          "distinct_doc_ids": 106,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_college_education.jsonl",
+          "complete_json_rows": 107,
+          "distinct_doc_ids": 107,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_college_engineering_hydrology.jsonl",
+          "complete_json_rows": 106,
+          "distinct_doc_ids": 106,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_college_law.jsonl",
+          "complete_json_rows": 108,
+          "distinct_doc_ids": 108,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_college_mathematics.jsonl",
+          "complete_json_rows": 105,
+          "distinct_doc_ids": 105,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_college_medical_statistics.jsonl",
+          "complete_json_rows": 106,
+          "distinct_doc_ids": 106,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_college_medicine.jsonl",
+          "complete_json_rows": 273,
+          "distinct_doc_ids": 273,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_computer_science.jsonl",
+          "complete_json_rows": 204,
+          "distinct_doc_ids": 204,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_computer_security.jsonl",
+          "complete_json_rows": 171,
+          "distinct_doc_ids": 171,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_conceptual_physics.jsonl",
+          "complete_json_rows": 147,
+          "distinct_doc_ids": 147,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_construction_project_management.jsonl",
+          "complete_json_rows": 139,
+          "distinct_doc_ids": 139,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_economics.jsonl",
+          "complete_json_rows": 159,
+          "distinct_doc_ids": 159,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_education.jsonl",
+          "complete_json_rows": 163,
+          "distinct_doc_ids": 163,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_electrical_engineering.jsonl",
+          "complete_json_rows": 172,
+          "distinct_doc_ids": 172,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_elementary_chinese.jsonl",
+          "complete_json_rows": 252,
+          "distinct_doc_ids": 252,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_elementary_commonsense.jsonl",
+          "complete_json_rows": 198,
+          "distinct_doc_ids": 198,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_elementary_information_and_technology.jsonl",
+          "complete_json_rows": 238,
+          "distinct_doc_ids": 238,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_elementary_mathematics.jsonl",
+          "complete_json_rows": 230,
+          "distinct_doc_ids": 230,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_ethnology.jsonl",
+          "complete_json_rows": 135,
+          "distinct_doc_ids": 135,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_food_science.jsonl",
+          "complete_json_rows": 143,
+          "distinct_doc_ids": 143,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_genetics.jsonl",
+          "complete_json_rows": 176,
+          "distinct_doc_ids": 176,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_global_facts.jsonl",
+          "complete_json_rows": 149,
+          "distinct_doc_ids": 149,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_high_school_biology.jsonl",
+          "complete_json_rows": 169,
+          "distinct_doc_ids": 169,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_high_school_chemistry.jsonl",
+          "complete_json_rows": 132,
+          "distinct_doc_ids": 132,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_high_school_geography.jsonl",
+          "complete_json_rows": 118,
+          "distinct_doc_ids": 118,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_high_school_mathematics.jsonl",
+          "complete_json_rows": 164,
+          "distinct_doc_ids": 164,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_high_school_physics.jsonl",
+          "complete_json_rows": 110,
+          "distinct_doc_ids": 110,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_high_school_politics.jsonl",
+          "complete_json_rows": 143,
+          "distinct_doc_ids": 143,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_human_sexuality.jsonl",
+          "complete_json_rows": 126,
+          "distinct_doc_ids": 126,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_international_law.jsonl",
+          "complete_json_rows": 185,
+          "distinct_doc_ids": 185,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_journalism.jsonl",
+          "complete_json_rows": 172,
+          "distinct_doc_ids": 172,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_jurisprudence.jsonl",
+          "complete_json_rows": 411,
+          "distinct_doc_ids": 411,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_legal_and_moral_basis.jsonl",
+          "complete_json_rows": 214,
+          "distinct_doc_ids": 214,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_logical.jsonl",
+          "complete_json_rows": 123,
+          "distinct_doc_ids": 123,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_machine_learning.jsonl",
+          "complete_json_rows": 122,
+          "distinct_doc_ids": 122,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_management.jsonl",
+          "complete_json_rows": 210,
+          "distinct_doc_ids": 210,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_marketing.jsonl",
+          "complete_json_rows": 180,
+          "distinct_doc_ids": 180,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_marxist_theory.jsonl",
+          "complete_json_rows": 189,
+          "distinct_doc_ids": 189,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_modern_chinese.jsonl",
+          "complete_json_rows": 116,
+          "distinct_doc_ids": 116,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_nutrition.jsonl",
+          "complete_json_rows": 145,
+          "distinct_doc_ids": 145,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_philosophy.jsonl",
+          "complete_json_rows": 105,
+          "distinct_doc_ids": 105,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_professional_accounting.jsonl",
+          "complete_json_rows": 175,
+          "distinct_doc_ids": 175,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_professional_law.jsonl",
+          "complete_json_rows": 211,
+          "distinct_doc_ids": 211,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_professional_medicine.jsonl",
+          "complete_json_rows": 376,
+          "distinct_doc_ids": 376,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_professional_psychology.jsonl",
+          "complete_json_rows": 232,
+          "distinct_doc_ids": 232,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_public_relations.jsonl",
+          "complete_json_rows": 174,
+          "distinct_doc_ids": 174,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_security_study.jsonl",
+          "complete_json_rows": 135,
+          "distinct_doc_ids": 135,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_sociology.jsonl",
+          "complete_json_rows": 226,
+          "distinct_doc_ids": 226,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_sports_science.jsonl",
+          "complete_json_rows": 165,
+          "distinct_doc_ids": 165,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_traditional_chinese_medicine.jsonl",
+          "complete_json_rows": 185,
+          "distinct_doc_ids": 185,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_virology.jsonl",
+          "complete_json_rows": 169,
+          "distinct_doc_ids": 169,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_world_history.jsonl",
+          "complete_json_rows": 161,
+          "distinct_doc_ids": 161,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/cmmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/cmmlu_world_religions.jsonl",
+          "complete_json_rows": 160,
+          "distinct_doc_ids": 160,
+          "invalid_lines": [],
+          "request_variants": []
+        }
+      ],
+      "missing_sample_tasks": []
+    },
+    {
+      "path": "outputs/evaluation/gsm8k/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0",
+      "benchmark": "gsm8k",
+      "backend": "vllm",
+      "complete": true,
+      "manifest_seed": 42,
+      "config_count": 1,
+      "configs": {
+        "gsm8k": {
+          "output_type": "generate_until",
+          "num_fewshot": 5,
+          "generation_kwargs": {
+            "until": [
+              "Question:",
+              "</s>",
+              "<|im_end|>"
+            ],
+            "do_sample": false,
+            "temperature": 0.0,
+            "max_gen_toks": 512
+          }
+        }
+      },
+      "samples": [
+        {
+          "path": "outputs/evaluation/gsm8k/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/gsm8k.jsonl",
+          "complete_json_rows": 89,
+          "distinct_doc_ids": 89,
+          "invalid_lines": [
+            {
+              "line": 90,
+              "error": "JSONDecodeError"
+            }
+          ],
+          "request_variants": [
+            {
+              "options": {
+                "do_sample": false,
+                "max_gen_toks": 512,
+                "temperature": 0.0,
+                "until": [
+                  "Question:",
+                  "</s>",
+                  "<|im_end|>",
+                  "<|endoftext|>"
+                ]
+              },
+              "sample_request_entries": 89
+            }
+          ]
+        }
+      ],
+      "missing_sample_tasks": []
+    },
+    {
+      "path": "outputs/evaluation/gsm8k/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0",
+      "benchmark": "gsm8k",
+      "backend": "hf",
+      "complete": true,
+      "manifest_seed": 42,
+      "config_count": 1,
+      "configs": {
+        "gsm8k": {
+          "output_type": "generate_until",
+          "num_fewshot": 5,
+          "generation_kwargs": {
+            "until": [
+              "Question:",
+              "</s>",
+              "<|im_end|>"
+            ],
+            "do_sample": false,
+            "temperature": 0.0,
+            "max_gen_toks": 512
+          }
+        }
+      },
+      "samples": [
+        {
+          "path": "outputs/evaluation/gsm8k/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0/samples/gsm8k.jsonl",
+          "complete_json_rows": 169,
+          "distinct_doc_ids": 169,
+          "invalid_lines": [
+            {
+              "line": 170,
+              "error": "JSONDecodeError"
+            }
+          ],
+          "request_variants": [
+            {
+              "options": {
+                "do_sample": false,
+                "max_gen_toks": 512,
+                "temperature": 0.0,
+                "until": [
+                  "Question:",
+                  "</s>",
+                  "<|im_end|>",
+                  "<|endoftext|>"
+                ]
+              },
+              "sample_request_entries": 169
+            }
+          ]
+        }
+      ],
+      "missing_sample_tasks": []
+    },
+    {
+      "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1",
+      "benchmark": "mmlu",
+      "backend": "vllm",
+      "complete": true,
+      "manifest_seed": 42,
+      "config_count": 57,
+      "configs": {
+        "mmlu_abstract_algebra": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_anatomy": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_astronomy": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_business_ethics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_clinical_knowledge": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_college_biology": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_college_chemistry": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_college_computer_science": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_college_mathematics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_college_medicine": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_college_physics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_computer_security": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_conceptual_physics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_econometrics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_electrical_engineering": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_elementary_mathematics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_formal_logic": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_global_facts": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_high_school_biology": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_high_school_chemistry": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_high_school_computer_science": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_high_school_european_history": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_high_school_geography": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_high_school_government_and_politics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_high_school_macroeconomics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_high_school_mathematics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_high_school_microeconomics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_high_school_physics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_high_school_psychology": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_high_school_statistics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_high_school_us_history": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_high_school_world_history": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_human_aging": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_human_sexuality": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_international_law": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_jurisprudence": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_logical_fallacies": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_machine_learning": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_management": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_marketing": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_medical_genetics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_miscellaneous": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_moral_disputes": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_moral_scenarios": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_nutrition": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_philosophy": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_prehistory": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_professional_accounting": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_professional_law": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_professional_medicine": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_professional_psychology": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_public_relations": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_security_studies": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_sociology": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_us_foreign_policy": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_virology": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_world_religions": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        }
+      },
+      "samples": [
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_abstract_algebra.jsonl",
+          "complete_json_rows": 100,
+          "distinct_doc_ids": 100,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_anatomy.jsonl",
+          "complete_json_rows": 135,
+          "distinct_doc_ids": 135,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_astronomy.jsonl",
+          "complete_json_rows": 152,
+          "distinct_doc_ids": 152,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_business_ethics.jsonl",
+          "complete_json_rows": 100,
+          "distinct_doc_ids": 100,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_clinical_knowledge.jsonl",
+          "complete_json_rows": 265,
+          "distinct_doc_ids": 265,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_college_biology.jsonl",
+          "complete_json_rows": 144,
+          "distinct_doc_ids": 144,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_college_chemistry.jsonl",
+          "complete_json_rows": 100,
+          "distinct_doc_ids": 100,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_college_computer_science.jsonl",
+          "complete_json_rows": 100,
+          "distinct_doc_ids": 100,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_college_mathematics.jsonl",
+          "complete_json_rows": 100,
+          "distinct_doc_ids": 100,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_college_medicine.jsonl",
+          "complete_json_rows": 173,
+          "distinct_doc_ids": 173,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_college_physics.jsonl",
+          "complete_json_rows": 102,
+          "distinct_doc_ids": 102,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_computer_security.jsonl",
+          "complete_json_rows": 100,
+          "distinct_doc_ids": 100,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_conceptual_physics.jsonl",
+          "complete_json_rows": 235,
+          "distinct_doc_ids": 235,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_econometrics.jsonl",
+          "complete_json_rows": 114,
+          "distinct_doc_ids": 114,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_electrical_engineering.jsonl",
+          "complete_json_rows": 145,
+          "distinct_doc_ids": 145,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_elementary_mathematics.jsonl",
+          "complete_json_rows": 378,
+          "distinct_doc_ids": 378,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_formal_logic.jsonl",
+          "complete_json_rows": 126,
+          "distinct_doc_ids": 126,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_global_facts.jsonl",
+          "complete_json_rows": 100,
+          "distinct_doc_ids": 100,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_high_school_biology.jsonl",
+          "complete_json_rows": 310,
+          "distinct_doc_ids": 310,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_high_school_chemistry.jsonl",
+          "complete_json_rows": 203,
+          "distinct_doc_ids": 203,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_high_school_computer_science.jsonl",
+          "complete_json_rows": 100,
+          "distinct_doc_ids": 100,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_high_school_european_history.jsonl",
+          "complete_json_rows": 165,
+          "distinct_doc_ids": 165,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_high_school_geography.jsonl",
+          "complete_json_rows": 198,
+          "distinct_doc_ids": 198,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_high_school_government_and_politics.jsonl",
+          "complete_json_rows": 193,
+          "distinct_doc_ids": 193,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_high_school_macroeconomics.jsonl",
+          "complete_json_rows": 390,
+          "distinct_doc_ids": 390,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_high_school_mathematics.jsonl",
+          "complete_json_rows": 270,
+          "distinct_doc_ids": 270,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_high_school_microeconomics.jsonl",
+          "complete_json_rows": 238,
+          "distinct_doc_ids": 238,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_high_school_physics.jsonl",
+          "complete_json_rows": 151,
+          "distinct_doc_ids": 151,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_high_school_psychology.jsonl",
+          "complete_json_rows": 545,
+          "distinct_doc_ids": 545,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_high_school_statistics.jsonl",
+          "complete_json_rows": 216,
+          "distinct_doc_ids": 216,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_high_school_us_history.jsonl",
+          "complete_json_rows": 204,
+          "distinct_doc_ids": 204,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_high_school_world_history.jsonl",
+          "complete_json_rows": 237,
+          "distinct_doc_ids": 237,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_human_aging.jsonl",
+          "complete_json_rows": 223,
+          "distinct_doc_ids": 223,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_human_sexuality.jsonl",
+          "complete_json_rows": 131,
+          "distinct_doc_ids": 131,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_international_law.jsonl",
+          "complete_json_rows": 121,
+          "distinct_doc_ids": 121,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_jurisprudence.jsonl",
+          "complete_json_rows": 108,
+          "distinct_doc_ids": 108,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_logical_fallacies.jsonl",
+          "complete_json_rows": 163,
+          "distinct_doc_ids": 163,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_machine_learning.jsonl",
+          "complete_json_rows": 112,
+          "distinct_doc_ids": 112,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_management.jsonl",
+          "complete_json_rows": 103,
+          "distinct_doc_ids": 103,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_marketing.jsonl",
+          "complete_json_rows": 234,
+          "distinct_doc_ids": 234,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_medical_genetics.jsonl",
+          "complete_json_rows": 100,
+          "distinct_doc_ids": 100,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_miscellaneous.jsonl",
+          "complete_json_rows": 783,
+          "distinct_doc_ids": 783,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_moral_disputes.jsonl",
+          "complete_json_rows": 346,
+          "distinct_doc_ids": 346,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_moral_scenarios.jsonl",
+          "complete_json_rows": 895,
+          "distinct_doc_ids": 895,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_nutrition.jsonl",
+          "complete_json_rows": 306,
+          "distinct_doc_ids": 306,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_philosophy.jsonl",
+          "complete_json_rows": 311,
+          "distinct_doc_ids": 311,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_prehistory.jsonl",
+          "complete_json_rows": 324,
+          "distinct_doc_ids": 324,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_professional_accounting.jsonl",
+          "complete_json_rows": 282,
+          "distinct_doc_ids": 282,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_professional_law.jsonl",
+          "complete_json_rows": 1534,
+          "distinct_doc_ids": 1534,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_professional_medicine.jsonl",
+          "complete_json_rows": 272,
+          "distinct_doc_ids": 272,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_professional_psychology.jsonl",
+          "complete_json_rows": 612,
+          "distinct_doc_ids": 612,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_public_relations.jsonl",
+          "complete_json_rows": 110,
+          "distinct_doc_ids": 110,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_security_studies.jsonl",
+          "complete_json_rows": 245,
+          "distinct_doc_ids": 245,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_sociology.jsonl",
+          "complete_json_rows": 201,
+          "distinct_doc_ids": 201,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_us_foreign_policy.jsonl",
+          "complete_json_rows": 100,
+          "distinct_doc_ids": 100,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_virology.jsonl",
+          "complete_json_rows": 166,
+          "distinct_doc_ids": 166,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v1/samples/mmlu_world_religions.jsonl",
+          "complete_json_rows": 171,
+          "distinct_doc_ids": 171,
+          "invalid_lines": [],
+          "request_variants": []
+        }
+      ],
+      "missing_sample_tasks": []
+    },
+    {
+      "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1",
+      "benchmark": "mmlu",
+      "backend": "hf",
+      "complete": true,
+      "manifest_seed": 42,
+      "config_count": 57,
+      "configs": {
+        "mmlu_abstract_algebra": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_anatomy": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_astronomy": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_business_ethics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_clinical_knowledge": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_college_biology": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_college_chemistry": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_college_computer_science": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_college_mathematics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_college_medicine": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_college_physics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_computer_security": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_conceptual_physics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_econometrics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_electrical_engineering": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_elementary_mathematics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_formal_logic": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_global_facts": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_high_school_biology": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_high_school_chemistry": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_high_school_computer_science": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_high_school_european_history": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_high_school_geography": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_high_school_government_and_politics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_high_school_macroeconomics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_high_school_mathematics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_high_school_microeconomics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_high_school_physics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_high_school_psychology": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_high_school_statistics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_high_school_us_history": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_high_school_world_history": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_human_aging": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_human_sexuality": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_international_law": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_jurisprudence": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_logical_fallacies": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_machine_learning": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_management": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_marketing": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_medical_genetics": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_miscellaneous": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_moral_disputes": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_moral_scenarios": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_nutrition": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_philosophy": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_prehistory": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_professional_accounting": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_professional_law": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_professional_medicine": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_professional_psychology": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_public_relations": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_security_studies": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_sociology": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_us_foreign_policy": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_virology": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        },
+        "mmlu_world_religions": {
+          "output_type": "multiple_choice",
+          "num_fewshot": 5,
+          "generation_kwargs": null
+        }
+      },
+      "samples": [
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_abstract_algebra.jsonl",
+          "complete_json_rows": 100,
+          "distinct_doc_ids": 100,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_anatomy.jsonl",
+          "complete_json_rows": 135,
+          "distinct_doc_ids": 135,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_astronomy.jsonl",
+          "complete_json_rows": 152,
+          "distinct_doc_ids": 152,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_business_ethics.jsonl",
+          "complete_json_rows": 100,
+          "distinct_doc_ids": 100,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_clinical_knowledge.jsonl",
+          "complete_json_rows": 265,
+          "distinct_doc_ids": 265,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_college_biology.jsonl",
+          "complete_json_rows": 144,
+          "distinct_doc_ids": 144,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_college_chemistry.jsonl",
+          "complete_json_rows": 100,
+          "distinct_doc_ids": 100,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_college_computer_science.jsonl",
+          "complete_json_rows": 100,
+          "distinct_doc_ids": 100,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_college_mathematics.jsonl",
+          "complete_json_rows": 100,
+          "distinct_doc_ids": 100,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_college_medicine.jsonl",
+          "complete_json_rows": 173,
+          "distinct_doc_ids": 173,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_college_physics.jsonl",
+          "complete_json_rows": 102,
+          "distinct_doc_ids": 102,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_computer_security.jsonl",
+          "complete_json_rows": 100,
+          "distinct_doc_ids": 100,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_conceptual_physics.jsonl",
+          "complete_json_rows": 235,
+          "distinct_doc_ids": 235,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_econometrics.jsonl",
+          "complete_json_rows": 114,
+          "distinct_doc_ids": 114,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_electrical_engineering.jsonl",
+          "complete_json_rows": 145,
+          "distinct_doc_ids": 145,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_elementary_mathematics.jsonl",
+          "complete_json_rows": 378,
+          "distinct_doc_ids": 378,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_formal_logic.jsonl",
+          "complete_json_rows": 126,
+          "distinct_doc_ids": 126,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_global_facts.jsonl",
+          "complete_json_rows": 100,
+          "distinct_doc_ids": 100,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_high_school_biology.jsonl",
+          "complete_json_rows": 310,
+          "distinct_doc_ids": 310,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_high_school_chemistry.jsonl",
+          "complete_json_rows": 203,
+          "distinct_doc_ids": 203,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_high_school_computer_science.jsonl",
+          "complete_json_rows": 100,
+          "distinct_doc_ids": 100,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_high_school_european_history.jsonl",
+          "complete_json_rows": 165,
+          "distinct_doc_ids": 165,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_high_school_geography.jsonl",
+          "complete_json_rows": 198,
+          "distinct_doc_ids": 198,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_high_school_government_and_politics.jsonl",
+          "complete_json_rows": 193,
+          "distinct_doc_ids": 193,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_high_school_macroeconomics.jsonl",
+          "complete_json_rows": 390,
+          "distinct_doc_ids": 390,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_high_school_mathematics.jsonl",
+          "complete_json_rows": 270,
+          "distinct_doc_ids": 270,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_high_school_microeconomics.jsonl",
+          "complete_json_rows": 238,
+          "distinct_doc_ids": 238,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_high_school_physics.jsonl",
+          "complete_json_rows": 151,
+          "distinct_doc_ids": 151,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_high_school_psychology.jsonl",
+          "complete_json_rows": 545,
+          "distinct_doc_ids": 545,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_high_school_statistics.jsonl",
+          "complete_json_rows": 216,
+          "distinct_doc_ids": 216,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_high_school_us_history.jsonl",
+          "complete_json_rows": 204,
+          "distinct_doc_ids": 204,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_high_school_world_history.jsonl",
+          "complete_json_rows": 237,
+          "distinct_doc_ids": 237,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_human_aging.jsonl",
+          "complete_json_rows": 223,
+          "distinct_doc_ids": 223,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_human_sexuality.jsonl",
+          "complete_json_rows": 131,
+          "distinct_doc_ids": 131,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_international_law.jsonl",
+          "complete_json_rows": 121,
+          "distinct_doc_ids": 121,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_jurisprudence.jsonl",
+          "complete_json_rows": 108,
+          "distinct_doc_ids": 108,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_logical_fallacies.jsonl",
+          "complete_json_rows": 163,
+          "distinct_doc_ids": 163,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_machine_learning.jsonl",
+          "complete_json_rows": 112,
+          "distinct_doc_ids": 112,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_management.jsonl",
+          "complete_json_rows": 103,
+          "distinct_doc_ids": 103,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_marketing.jsonl",
+          "complete_json_rows": 234,
+          "distinct_doc_ids": 234,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_medical_genetics.jsonl",
+          "complete_json_rows": 100,
+          "distinct_doc_ids": 100,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_miscellaneous.jsonl",
+          "complete_json_rows": 783,
+          "distinct_doc_ids": 783,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_moral_disputes.jsonl",
+          "complete_json_rows": 346,
+          "distinct_doc_ids": 346,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_moral_scenarios.jsonl",
+          "complete_json_rows": 895,
+          "distinct_doc_ids": 895,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_nutrition.jsonl",
+          "complete_json_rows": 306,
+          "distinct_doc_ids": 306,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_philosophy.jsonl",
+          "complete_json_rows": 311,
+          "distinct_doc_ids": 311,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_prehistory.jsonl",
+          "complete_json_rows": 324,
+          "distinct_doc_ids": 324,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_professional_accounting.jsonl",
+          "complete_json_rows": 282,
+          "distinct_doc_ids": 282,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_professional_law.jsonl",
+          "complete_json_rows": 1534,
+          "distinct_doc_ids": 1534,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_professional_medicine.jsonl",
+          "complete_json_rows": 272,
+          "distinct_doc_ids": 272,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_professional_psychology.jsonl",
+          "complete_json_rows": 612,
+          "distinct_doc_ids": 612,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_public_relations.jsonl",
+          "complete_json_rows": 110,
+          "distinct_doc_ids": 110,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_security_studies.jsonl",
+          "complete_json_rows": 245,
+          "distinct_doc_ids": 245,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_sociology.jsonl",
+          "complete_json_rows": 201,
+          "distinct_doc_ids": 201,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_us_foreign_policy.jsonl",
+          "complete_json_rows": 100,
+          "distinct_doc_ids": 100,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_virology.jsonl",
+          "complete_json_rows": 166,
+          "distinct_doc_ids": 166,
+          "invalid_lines": [],
+          "request_variants": []
+        },
+        {
+          "path": "outputs/evaluation/mmlu/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v1/samples/mmlu_world_religions.jsonl",
+          "complete_json_rows": 171,
+          "distinct_doc_ids": 171,
+          "invalid_lines": [],
+          "request_variants": []
+        }
+      ],
+      "missing_sample_tasks": []
+    },
+    {
+      "path": "outputs/evaluation/squadv2/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0",
+      "benchmark": "squadv2",
+      "backend": "vllm",
+      "complete": true,
+      "manifest_seed": 42,
+      "config_count": 1,
+      "configs": {
+        "squadv2": {
+          "output_type": "generate_until",
+          "num_fewshot": 0,
+          "generation_kwargs": {
+            "temperature": 0.0,
+            "do_sample": false,
+            "max_gen_toks": 256,
+            "until": [
+              "\n\n"
+            ]
+          }
+        }
+      },
+      "samples": [
+        {
+          "path": "outputs/evaluation/squadv2/Qwen3-1.7B-Base-INS/checkpoint-1641-vllm/v0/samples/squadv2.jsonl",
+          "complete_json_rows": 126,
+          "distinct_doc_ids": 126,
+          "invalid_lines": [
+            {
+              "line": 127,
+              "error": "JSONDecodeError"
+            }
+          ],
+          "request_variants": [
+            {
+              "options": {
+                "max_gen_toks": 256,
+                "until": [
+                  "\n",
+                  "<|im_end|>",
+                  "<|endoftext|>"
+                ]
+              },
+              "sample_request_entries": 126
+            }
+          ]
+        }
+      ],
+      "missing_sample_tasks": []
+    },
+    {
+      "path": "outputs/evaluation/squadv2/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/checkpoint-1000-hf/v0",
+      "benchmark": "squadv2",
+      "backend": "hf",
+      "complete": false,
+      "manifest_seed": 42,
+      "config_count": 0,
+      "configs": {},
+      "samples": [],
+      "missing_sample_tasks": []
+    }
+  ],
+  "generation_source_calls": [
+    {
+      "path": "scripts/evaluation/inference.py",
+      "line": 121,
+      "call": "VllmEngine",
+      "keywords": {
+        "template": "template",
+        "adapters": "adapters",
+        "tensor_parallel_size": "tensor_parallel_size",
+        "max_model_len": "context_length",
+        "max_num_seqs": "batch_size",
+        "engine_kwargs": "{'model_impl': 'transformers', 'trust_remote_code': True}"
+      }
+    },
+    {
+      "path": "scripts/evaluation/inference.py",
+      "line": 145,
+      "call": "self.engine.infer",
+      "keywords": {
+        "use_tqdm": "False"
+      }
+    },
+    {
+      "path": "scripts/evaluation/inference.py",
+      "line": 145,
+      "call": "self.config_cls",
+      "keywords": {
+        "max_tokens": "budget",
+        "temperature": "0",
+        "stream": "False"
+      }
+    },
+    {
+      "path": "scripts/evaluation/lmeh/backend.py",
+      "line": 57,
+      "call": "StrictVLLM",
+      "keywords": {
+        "pretrained": "str(Path(model_path).resolve())",
+        "dtype": "dtype",
+        "trust_remote_code": "True",
+        "tensor_parallel_size": "tensor_parallel_size",
+        "batch_size": "batch_size",
+        "max_model_len": "max_length",
+        "add_bos_token": "False",
+        "model_impl": "model_impl"
+      }
+    },
+    {
+      "path": "scripts/evaluation/lmeh/run.py",
+      "line": 114,
+      "call": "build_vllm_backend",
+      "keywords": {
+        "dtype": "args.dtype",
+        "batch_size": "args.batch_size",
+        "max_length": "args.max_length",
+        "tensor_parallel_size": "args.tensor_parallel_size"
+      }
+    },
+    {
+      "path": "scripts/train/downstream/dev_check.py",
+      "line": 110,
+      "call": "RequestConfig",
+      "keywords": {
+        "max_tokens": "budget",
+        "temperature": "0",
+        "stream": "False"
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/worker.py",
+      "line": 127,
+      "call": "build_vllm_backend",
+      "keywords": {
+        "dtype": "'bfloat16'",
+        "batch_size": "1",
+        "max_length": "8192",
+        "tensor_parallel_size": "1"
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/worker.py",
+      "line": 193,
+      "call": "RequestConfig",
+      "keywords": {
+        "max_tokens": "case['budget']",
+        "temperature": "0",
+        "stream": "False",
+        "stop": "case['generation'].get('until', [])",
+        "return_details": "True"
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/worker.py",
+      "line": 172,
+      "call": "model.generate",
+      "keywords": {
+        "input_ids": "ids",
+        "attention_mask": "torch.ones_like(ids)",
+        "generation_config": "config",
+        "stopping_criteria": "criteria"
+      }
+    }
+  ],
+  "p0_effective_config_records": [
+    {
+      "path": "experiment/p0_01_generation/runs/v0/base/A/v1/generations.jsonl",
+      "line": 1,
+      "model": "base",
+      "group": "A",
+      "case": "gsm8k/0",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 0.0,
+        "seed": null,
+        "engine_seed": 1234,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/base/A/v1/generations.jsonl",
+      "line": 2,
+      "model": "base",
+      "group": "A",
+      "case": "gsm8k/19",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 0.0,
+        "seed": null,
+        "engine_seed": 1234,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/base/A/v1/generations.jsonl",
+      "line": 3,
+      "model": "base",
+      "group": "A",
+      "case": "gsm8k/40",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 0.0,
+        "seed": null,
+        "engine_seed": 1234,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/base/A/v1/generations.jsonl",
+      "line": 4,
+      "model": "base",
+      "group": "A",
+      "case": "cmrc2018/0",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 0.0,
+        "seed": null,
+        "engine_seed": 1234,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/base/A/v1/generations.jsonl",
+      "line": 5,
+      "model": "base",
+      "group": "A",
+      "case": "cmrc2018/1",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 0.0,
+        "seed": null,
+        "engine_seed": 1234,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/base/A/v1/generations.jsonl",
+      "line": 6,
+      "model": "base",
+      "group": "A",
+      "case": "cmrc2018/4",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 0.0,
+        "seed": null,
+        "engine_seed": 1234,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/base/A/v1/generations.jsonl",
+      "line": 7,
+      "model": "base",
+      "group": "A",
+      "case": "squadv2/0",
+      "effective_decoding": {
+        "do_sample": true,
+        "temperature": 1.0,
+        "seed": null,
+        "engine_seed": 1234,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/base/A/v1/generations.jsonl",
+      "line": 8,
+      "model": "base",
+      "group": "A",
+      "case": "squadv2/3",
+      "effective_decoding": {
+        "do_sample": true,
+        "temperature": 1.0,
+        "seed": null,
+        "engine_seed": 1234,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/base/A/v1/generations.jsonl",
+      "line": 9,
+      "model": "base",
+      "group": "A",
+      "case": "squadv2/6",
+      "effective_decoding": {
+        "do_sample": true,
+        "temperature": 1.0,
+        "seed": null,
+        "engine_seed": 1234,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/base/B/v0/generations.jsonl",
+      "line": 1,
+      "model": "base",
+      "group": "B",
+      "case": "gsm8k/0",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/base/B/v0/generations.jsonl",
+      "line": 2,
+      "model": "base",
+      "group": "B",
+      "case": "gsm8k/19",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/base/B/v0/generations.jsonl",
+      "line": 3,
+      "model": "base",
+      "group": "B",
+      "case": "gsm8k/40",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/base/B/v0/generations.jsonl",
+      "line": 4,
+      "model": "base",
+      "group": "B",
+      "case": "cmrc2018/0",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/base/B/v0/generations.jsonl",
+      "line": 5,
+      "model": "base",
+      "group": "B",
+      "case": "cmrc2018/1",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/base/B/v0/generations.jsonl",
+      "line": 6,
+      "model": "base",
+      "group": "B",
+      "case": "cmrc2018/4",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/base/B/v0/generations.jsonl",
+      "line": 7,
+      "model": "base",
+      "group": "B",
+      "case": "squadv2/0",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/base/B/v0/generations.jsonl",
+      "line": 8,
+      "model": "base",
+      "group": "B",
+      "case": "squadv2/3",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/base/B/v0/generations.jsonl",
+      "line": 9,
+      "model": "base",
+      "group": "B",
+      "case": "squadv2/6",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/base/C/v0/generations.jsonl",
+      "line": 1,
+      "model": "base",
+      "group": "C",
+      "case": "gsm8k/0",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/base/C/v0/generations.jsonl",
+      "line": 2,
+      "model": "base",
+      "group": "C",
+      "case": "gsm8k/19",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/base/C/v0/generations.jsonl",
+      "line": 3,
+      "model": "base",
+      "group": "C",
+      "case": "gsm8k/40",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/base/C/v0/generations.jsonl",
+      "line": 4,
+      "model": "base",
+      "group": "C",
+      "case": "cmrc2018/0",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/base/C/v0/generations.jsonl",
+      "line": 5,
+      "model": "base",
+      "group": "C",
+      "case": "cmrc2018/1",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/base/C/v0/generations.jsonl",
+      "line": 6,
+      "model": "base",
+      "group": "C",
+      "case": "cmrc2018/4",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/base/C/v0/generations.jsonl",
+      "line": 7,
+      "model": "base",
+      "group": "C",
+      "case": "squadv2/0",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/base/C/v0/generations.jsonl",
+      "line": 8,
+      "model": "base",
+      "group": "C",
+      "case": "squadv2/3",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/base/C/v0/generations.jsonl",
+      "line": 9,
+      "model": "base",
+      "group": "C",
+      "case": "squadv2/6",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/base/D/v0/generations.jsonl",
+      "line": 1,
+      "model": "base",
+      "group": "D",
+      "case": "gsm8k/0",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/base/D/v0/generations.jsonl",
+      "line": 2,
+      "model": "base",
+      "group": "D",
+      "case": "gsm8k/19",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/base/D/v0/generations.jsonl",
+      "line": 3,
+      "model": "base",
+      "group": "D",
+      "case": "gsm8k/40",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/base/D/v0/generations.jsonl",
+      "line": 4,
+      "model": "base",
+      "group": "D",
+      "case": "cmrc2018/0",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/base/D/v0/generations.jsonl",
+      "line": 5,
+      "model": "base",
+      "group": "D",
+      "case": "cmrc2018/1",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/base/D/v0/generations.jsonl",
+      "line": 6,
+      "model": "base",
+      "group": "D",
+      "case": "cmrc2018/4",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/base/D/v0/generations.jsonl",
+      "line": 7,
+      "model": "base",
+      "group": "D",
+      "case": "squadv2/0",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/base/D/v0/generations.jsonl",
+      "line": 8,
+      "model": "base",
+      "group": "D",
+      "case": "squadv2/3",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/base/D/v0/generations.jsonl",
+      "line": 9,
+      "model": "base",
+      "group": "D",
+      "case": "squadv2/6",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/shared/A/v0/generations.jsonl",
+      "line": 1,
+      "model": "shared",
+      "group": "A",
+      "case": "gsm8k/0",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/shared/A/v0/generations.jsonl",
+      "line": 2,
+      "model": "shared",
+      "group": "A",
+      "case": "gsm8k/19",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/shared/A/v0/generations.jsonl",
+      "line": 3,
+      "model": "shared",
+      "group": "A",
+      "case": "gsm8k/40",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/shared/A/v0/generations.jsonl",
+      "line": 4,
+      "model": "shared",
+      "group": "A",
+      "case": "cmrc2018/0",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/shared/A/v0/generations.jsonl",
+      "line": 5,
+      "model": "shared",
+      "group": "A",
+      "case": "cmrc2018/1",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/shared/A/v0/generations.jsonl",
+      "line": 6,
+      "model": "shared",
+      "group": "A",
+      "case": "cmrc2018/4",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/shared/A/v0/generations.jsonl",
+      "line": 7,
+      "model": "shared",
+      "group": "A",
+      "case": "squadv2/0",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/shared/A/v0/generations.jsonl",
+      "line": 8,
+      "model": "shared",
+      "group": "A",
+      "case": "squadv2/3",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/shared/A/v0/generations.jsonl",
+      "line": 9,
+      "model": "shared",
+      "group": "A",
+      "case": "squadv2/6",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/shared/B/v0/generations.jsonl",
+      "line": 1,
+      "model": "shared",
+      "group": "B",
+      "case": "gsm8k/0",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/shared/B/v0/generations.jsonl",
+      "line": 2,
+      "model": "shared",
+      "group": "B",
+      "case": "gsm8k/19",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/shared/B/v0/generations.jsonl",
+      "line": 3,
+      "model": "shared",
+      "group": "B",
+      "case": "gsm8k/40",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/shared/B/v0/generations.jsonl",
+      "line": 4,
+      "model": "shared",
+      "group": "B",
+      "case": "cmrc2018/0",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/shared/B/v0/generations.jsonl",
+      "line": 5,
+      "model": "shared",
+      "group": "B",
+      "case": "cmrc2018/1",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/shared/B/v0/generations.jsonl",
+      "line": 6,
+      "model": "shared",
+      "group": "B",
+      "case": "cmrc2018/4",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/shared/B/v0/generations.jsonl",
+      "line": 7,
+      "model": "shared",
+      "group": "B",
+      "case": "squadv2/0",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/shared/B/v0/generations.jsonl",
+      "line": 8,
+      "model": "shared",
+      "group": "B",
+      "case": "squadv2/3",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/shared/B/v0/generations.jsonl",
+      "line": 9,
+      "model": "shared",
+      "group": "B",
+      "case": "squadv2/6",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/shared/C/v0/generations.jsonl",
+      "line": 1,
+      "model": "shared",
+      "group": "C",
+      "case": "gsm8k/0",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/shared/C/v0/generations.jsonl",
+      "line": 2,
+      "model": "shared",
+      "group": "C",
+      "case": "gsm8k/19",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/shared/C/v0/generations.jsonl",
+      "line": 3,
+      "model": "shared",
+      "group": "C",
+      "case": "gsm8k/40",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/shared/C/v0/generations.jsonl",
+      "line": 4,
+      "model": "shared",
+      "group": "C",
+      "case": "cmrc2018/0",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/shared/C/v0/generations.jsonl",
+      "line": 5,
+      "model": "shared",
+      "group": "C",
+      "case": "cmrc2018/1",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/shared/C/v0/generations.jsonl",
+      "line": 6,
+      "model": "shared",
+      "group": "C",
+      "case": "cmrc2018/4",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/shared/C/v0/generations.jsonl",
+      "line": 7,
+      "model": "shared",
+      "group": "C",
+      "case": "squadv2/0",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/shared/C/v0/generations.jsonl",
+      "line": 8,
+      "model": "shared",
+      "group": "C",
+      "case": "squadv2/3",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/shared/C/v0/generations.jsonl",
+      "line": 9,
+      "model": "shared",
+      "group": "C",
+      "case": "squadv2/6",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/shared/D/v0/generations.jsonl",
+      "line": 1,
+      "model": "shared",
+      "group": "D",
+      "case": "gsm8k/0",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/shared/D/v0/generations.jsonl",
+      "line": 2,
+      "model": "shared",
+      "group": "D",
+      "case": "gsm8k/19",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/shared/D/v0/generations.jsonl",
+      "line": 3,
+      "model": "shared",
+      "group": "D",
+      "case": "gsm8k/40",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/shared/D/v0/generations.jsonl",
+      "line": 4,
+      "model": "shared",
+      "group": "D",
+      "case": "cmrc2018/0",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/shared/D/v0/generations.jsonl",
+      "line": 5,
+      "model": "shared",
+      "group": "D",
+      "case": "cmrc2018/1",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/shared/D/v0/generations.jsonl",
+      "line": 6,
+      "model": "shared",
+      "group": "D",
+      "case": "cmrc2018/4",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/shared/D/v0/generations.jsonl",
+      "line": 7,
+      "model": "shared",
+      "group": "D",
+      "case": "squadv2/0",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/shared/D/v0/generations.jsonl",
+      "line": 8,
+      "model": "shared",
+      "group": "D",
+      "case": "squadv2/3",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "path": "experiment/p0_01_generation/runs/v0/shared/D/v0/generations.jsonl",
+      "line": 9,
+      "model": "shared",
+      "group": "D",
+      "case": "squadv2/6",
+      "effective_decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "num_beams": 1,
+        "repetition_penalty": 1.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+\section{Reading and feature diagnostics}
+\label{sec:reading-details}
+
+Table~\ref{tab:pairs} gives the counts behind the paired reading test. The probe contains 42 contexts with two candidate readings, 34 with three, 14 with four, six with five, two with six, and two with seven. Uniform random choice among each context's distinct readings therefore gives $42/2+34/3+14/4+6/5+2/6+2/7\approx37.65$ expected correct answers, rounded to two decimals. A character with $K$ candidates contributes $1/K^2$ expected correct pairs under independent guesses. Summing over 50 characters yields 7.74. All 100 candidate sets matched the feature lexicon and all head-averaged maxima were unique. Choosing the first listed reading is a deterministic, context-independent comparison. The ordering has no privileged status in the attention computation. The reading baseline is a decision rule for this probe. The uniform-attention intervention in Table~\ref{tab:interventions} changes the neural computation at every valid position and includes the glyph slot.
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular}{rrrr}
+\toprule
+Layer & Correct & Change & Both correct \\
+ & /100 & /50 & /50 \\
+\midrule
+11 & 42 & 14 & 6 \\
+12 & 38 & 17 & 5 \\
+13 & 39 &  9 & 1 \\
+14 & 39 & 14 & 3 \\
+15 & 38 & 14 & 4 \\
+16 & 46 & 24 & 8 \\
+\bottomrule
+\end{tabular}
+\caption{A correct context has the annotated reading ranked first. A change means that the top reading differs between the two prefixes for a character. Both correct requires that each choice also matches its own annotation. All layers see the same 50 pairs.}
+\label{tab:pairs}
+\end{table}
+
+\paragraph{Layer and gradient measurements.}
+Across 457,507 input positions with an active feature slot, the mean ratio of PGCA output norm to self-attention output norm was 0.324 at layer 11 and 0.770 at layer 16. The intermediate values were 0.571, 0.534, 0.611, and 0.537. To examine how the training objectives interact, we also compared gradients on a single training sequence with 282 prediction targets, 254 of which had phonetic supervision. On the branch query projections, the cosine between the language-model gradient and each unweighted auxiliary gradient was $-0.273$ for pronunciation and $-0.196$ for glyphs. On the output projections the cosines were $+0.103$ and $+0.118$. These measurements vary by parameter group and provide no estimate of the average effect of auxiliary losses over training.

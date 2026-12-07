@@ -1,0 +1,854 @@
+{
+  "run": "experiment/p0_03_eos/runs/v0",
+  "models": {
+    "base": {
+      "label_counts": [
+        {
+          "name": "train",
+          "source_rows": 104968,
+          "expected_assistant_messages": 109533,
+          "valid_targets": 55598759,
+          "assistant_eos_supervision_coverage": 1.0
+        },
+        {
+          "name": "dev",
+          "source_rows": 2134,
+          "expected_assistant_messages": 2255,
+          "valid_targets": 1151795,
+          "assistant_eos_supervision_coverage": 1.0
+        }
+      ],
+      "label_runtime": {
+        "python": "3.12.9",
+        "executable": "/mnt/disk4t/heyuxuan/work/CC-LLM/.venv/train/bin/python",
+        "packages": {
+          "torch": "2.11.0+cu128",
+          "transformers": "5.19.0",
+          "ms-swift": "4.6.0",
+          "lm_eval": null,
+          "vllm": null,
+          "tokenizers": "0.23.3"
+        },
+        "CUDA_VISIBLE_DEVICES": "",
+        "gpu": null,
+        "torch_cuda": "12.8"
+      },
+      "probe_metadata": {
+        "task": "P0-03 model probes",
+        "model": "/mnt/disk4t/heyuxuan/work/CC-LLM/outputs/train/Qwen3-1.7B-Base-INS/benchmark-checkpoint-1641",
+        "runtime": {
+          "python": "3.12.9",
+          "executable": "/mnt/disk4t/heyuxuan/work/CC-LLM/.venv/evaluation/bin/python",
+          "packages": {
+            "torch": "2.14.0+cu130",
+            "transformers": "5.20.2",
+            "ms-swift": "4.6.1",
+            "lm_eval": "0.4.13",
+            "vllm": "0.33.0",
+            "tokenizers": "0.23.3"
+          },
+          "CUDA_VISIBLE_DEVICES": "1",
+          "gpu": "NVIDIA RTX A6000",
+          "torch_cuda": "13.0"
+        },
+        "generation_config": {
+          "bos_token_id": 151643,
+          "do_sample": false,
+          "eos_token_id": [
+            151645,
+            151643
+          ],
+          "temperature": 1.0,
+          "top_k": 50,
+          "top_p": 1.0,
+          "transformers_version": "5.19.0",
+          "use_cache": true
+        },
+        "special_token_ids": {
+          "<|im_end|>": [
+            151645
+          ],
+          "<|endoftext|>": [
+            151643
+          ]
+        },
+        "marker_ids": {
+          "魔龙令牌": [
+            115984
+          ],
+          "𫟦": [
+            123531
+          ]
+        },
+        "tokenizer_length": 151669,
+        "mapping_source": null,
+        "marker_old_ids": null,
+        "model_settings": {
+          "model_type": "qwen3",
+          "pgca_enabled": null,
+          "pgca_context_mode": null,
+          "use_cache": true
+        },
+        "pgca_enabled_env": null,
+        "loading_unexpected_keys": [],
+        "generation_scope": "three representative benchmark cases, original budgets",
+        "historical_weights_content_identity": "not established by fixed path alone"
+      },
+      "cohorts": {
+        "gold_end": {
+          "count": 9,
+          "full": {
+            "im_end_prob_min": 0.0002383748214924708,
+            "im_end_prob_median": 0.0003713045152835548,
+            "im_end_prob_max": 0.0004091326263733208,
+            "im_end_ranks": [
+              19,
+              27,
+              18,
+              39,
+              121,
+              32,
+              54,
+              72,
+              58
+            ],
+            "either_eos_argmax": 0
+          },
+          "cached": {
+            "im_end_prob_min": 0.00023870742006693035,
+            "im_end_prob_median": 0.0003764473949559033,
+            "im_end_prob_max": 0.00040804603486321867,
+            "im_end_ranks": [
+              19,
+              27,
+              25,
+              39,
+              124,
+              32,
+              55,
+              73,
+              57
+            ],
+            "either_eos_argmax": 0
+          }
+        },
+        "observed_boundary": {
+          "count": 9,
+          "full": {
+            "im_end_prob_min": 0.00035475482582114637,
+            "im_end_prob_median": 0.0003976801235694438,
+            "im_end_prob_max": 0.0004080261569470167,
+            "im_end_ranks": [
+              29,
+              26,
+              23,
+              1963,
+              38,
+              29,
+              38,
+              51,
+              49
+            ],
+            "either_eos_argmax": 0
+          },
+          "cached": {
+            "im_end_prob_min": 0.00035410650889389217,
+            "im_end_prob_median": 0.0004034498706459999,
+            "im_end_prob_max": 0.0004091511364094913,
+            "im_end_ranks": [
+              17,
+              25,
+              22,
+              29,
+              38,
+              31,
+              39,
+              52,
+              49
+            ],
+            "either_eos_argmax": 0
+          }
+        },
+        "dev": {
+          "count": 10,
+          "full": {
+            "im_end_prob_min": 4.430263867891658e-14,
+            "im_end_prob_median": 7.72462080931291e-05,
+            "im_end_prob_max": 0.00041092312312684953,
+            "im_end_ranks": [
+              754,
+              78,
+              146240,
+              21,
+              21408,
+              260,
+              108,
+              865,
+              1456,
+              78
+            ],
+            "either_eos_argmax": 0
+          },
+          "cached": {
+            "im_end_prob_min": 5.3243535611240816e-14,
+            "im_end_prob_median": 7.424545037792996e-05,
+            "im_end_prob_max": 0.00041078423964791,
+            "im_end_ranks": [
+              822,
+              80,
+              146148,
+              21,
+              19472,
+              248,
+              108,
+              2839,
+              1536,
+              80
+            ],
+            "either_eos_argmax": 0
+          }
+        }
+      },
+      "point_count": 28,
+      "cache_numeric_close": 1,
+      "cache_argmax_same": 25,
+      "max_abs_error": 0.46875,
+      "argmax_mismatches": [
+        {
+          "point": "gsm8k/19/observed_boundary",
+          "line": 4,
+          "argmax_ids": [
+            114972,
+            115984
+          ],
+          "prefix_tokens": 1008,
+          "continuation_tokens": 144,
+          "max_abs_error": 0.28125,
+          "top_competitors": {
+            "full": [
+              {
+                "id": 115984,
+                "text": "魔龙令牌",
+                "decode_error": null,
+                "logit": 8.375,
+                "log_probability": -7.3041791915893555,
+                "probability": 0.0006727214786224067,
+                "rank_strict": 1
+              },
+              {
+                "id": 114972,
+                "text": "席执行",
+                "decode_error": null,
+                "logit": 8.375,
+                "log_probability": -7.3041791915893555,
+                "probability": 0.0006727214786224067,
+                "rank_strict": 1
+              }
+            ],
+            "cached": [
+              {
+                "id": 115984,
+                "text": "魔龙令牌",
+                "decode_error": null,
+                "logit": 8.375,
+                "log_probability": -7.303076267242432,
+                "probability": 0.0006734638591296971,
+                "rank_strict": 1
+              },
+              {
+                "id": 114972,
+                "text": "席执行",
+                "decode_error": null,
+                "logit": 8.3125,
+                "log_probability": -7.365576267242432,
+                "probability": 0.0006326606962829828,
+                "rank_strict": 2
+              }
+            ]
+          }
+        },
+        {
+          "point": "gsm8k/40/gold_end",
+          "line": 5,
+          "argmax_ids": [
+            117975,
+            117968
+          ],
+          "prefix_tokens": 841,
+          "continuation_tokens": 43,
+          "max_abs_error": 0.25,
+          "top_competitors": {
+            "full": [
+              {
+                "id": 117975,
+                "text": "具有战士",
+                "decode_error": null,
+                "logit": 8.8125,
+                "log_probability": -7.23897123336792,
+                "probability": 0.0007180501124821603,
+                "rank_strict": 1
+              },
+              {
+                "id": 117968,
+                "text": "年由盛",
+                "decode_error": null,
+                "logit": 8.75,
+                "log_probability": -7.30147123336792,
+                "probability": 0.000674545590300113,
+                "rank_strict": 2
+              }
+            ],
+            "cached": [
+              {
+                "id": 117975,
+                "text": "具有战士",
+                "decode_error": null,
+                "logit": 8.75,
+                "log_probability": -7.241650581359863,
+                "probability": 0.0007161287358030677,
+                "rank_strict": 1
+              },
+              {
+                "id": 117968,
+                "text": "年由盛",
+                "decode_error": null,
+                "logit": 8.75,
+                "log_probability": -7.241650581359863,
+                "probability": 0.0007161287358030677,
+                "rank_strict": 1
+              }
+            ]
+          }
+        },
+        {
+          "point": "squadv2/0/observed_boundary",
+          "line": 14,
+          "argmax_ids": [
+            576,
+            20317
+          ],
+          "prefix_tokens": 195,
+          "continuation_tokens": 2,
+          "max_abs_error": 0.25,
+          "top_competitors": {
+            "full": [
+              {
+                "id": 20317,
+                "text": " Norm",
+                "decode_error": null,
+                "logit": 7.84375,
+                "log_probability": -6.152097225189209,
+                "probability": 0.002129012020304799,
+                "rank_strict": 1
+              },
+              {
+                "id": 576,
+                "text": " The",
+                "decode_error": null,
+                "logit": 7.84375,
+                "log_probability": -6.152097225189209,
+                "probability": 0.002129012020304799,
+                "rank_strict": 1
+              }
+            ],
+            "cached": [
+              {
+                "id": 20317,
+                "text": " Norm",
+                "decode_error": null,
+                "logit": 7.875,
+                "log_probability": -6.05941915512085,
+                "probability": 0.0023357572499662638,
+                "rank_strict": 1
+              },
+              {
+                "id": 576,
+                "text": " The",
+                "decode_error": null,
+                "logit": 7.8125,
+                "log_probability": -6.12191915512085,
+                "probability": 0.002194240689277649,
+                "rank_strict": 2
+              }
+            ]
+          }
+        }
+      ],
+      "generations": [
+        {
+          "case": "gsm8k/0",
+          "same_generated_ids": true,
+          "health_same": true,
+          "cache_on": {
+            "length": 512,
+            "budget": 512,
+            "eos_count": 0,
+            "repetition": true,
+            "stop": [
+              "MaxLengthCriteria"
+            ],
+            "same_as_p001_hf": true,
+            "same_as_p001_vllm": true
+          },
+          "cache_off": {
+            "length": 512,
+            "budget": 512,
+            "eos_count": 0,
+            "repetition": true,
+            "stop": [
+              "MaxLengthCriteria"
+            ],
+            "same_as_p001_hf": true,
+            "same_as_p001_vllm": true
+          }
+        },
+        {
+          "case": "cmrc2018/0",
+          "same_generated_ids": true,
+          "health_same": true,
+          "cache_on": {
+            "length": 7,
+            "budget": 64,
+            "eos_count": 0,
+            "repetition": false,
+            "stop": [
+              "StopStringCriteria"
+            ],
+            "same_as_p001_hf": true,
+            "same_as_p001_vllm": true
+          },
+          "cache_off": {
+            "length": 7,
+            "budget": 64,
+            "eos_count": 0,
+            "repetition": false,
+            "stop": [
+              "StopStringCriteria"
+            ],
+            "same_as_p001_hf": true,
+            "same_as_p001_vllm": true
+          }
+        },
+        {
+          "case": "squadv2/0",
+          "same_generated_ids": false,
+          "health_same": false,
+          "cache_on": {
+            "length": 256,
+            "budget": 256,
+            "eos_count": 0,
+            "repetition": false,
+            "stop": [
+              "MaxLengthCriteria"
+            ],
+            "same_as_p001_hf": true,
+            "same_as_p001_vllm": false
+          },
+          "cache_off": {
+            "length": 256,
+            "budget": 256,
+            "eos_count": 0,
+            "repetition": true,
+            "stop": [
+              "MaxLengthCriteria"
+            ],
+            "same_as_p001_hf": false,
+            "same_as_p001_vllm": true
+          }
+        }
+      ],
+      "observed_boundary_replay": {
+        "full": 7,
+        "cached": 9
+      },
+      "p006_squadv2_0": {
+        "same_teacher_forced_prefix": true,
+        "no_cache_argmax_matches_vllm": true,
+        "cache_argmax_matches_hf": true,
+        "whole_256_token_no_cache_generation_matches_vllm": true
+      }
+    },
+    "shared": {
+      "label_counts": [
+        {
+          "name": "train",
+          "source_rows": 104754,
+          "expected_assistant_messages": 109278,
+          "valid_targets": 68449368,
+          "assistant_eos_supervision_coverage": 1.0
+        },
+        {
+          "name": "dev",
+          "source_rows": 2129,
+          "expected_assistant_messages": 2250,
+          "valid_targets": 1424863,
+          "assistant_eos_supervision_coverage": 1.0
+        }
+      ],
+      "label_runtime": {
+        "python": "3.12.9",
+        "executable": "/mnt/disk4t/heyuxuan/work/CC-LLM/.venv/train/bin/python",
+        "packages": {
+          "torch": "2.11.0+cu128",
+          "transformers": "5.19.0",
+          "ms-swift": "4.6.0",
+          "lm_eval": null,
+          "vllm": null,
+          "tokenizers": "0.23.3"
+        },
+        "CUDA_VISIBLE_DEVICES": "",
+        "gpu": null,
+        "torch_cuda": "12.8"
+      },
+      "probe_metadata": {
+        "task": "P0-03 model probes",
+        "model": "/mnt/disk4t/heyuxuan/work/CC-LLM/outputs/train/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/benchmark-checkpoint-1000",
+        "runtime": {
+          "python": "3.12.9",
+          "executable": "/mnt/disk4t/heyuxuan/work/CC-LLM/.venv/evaluation/bin/python",
+          "packages": {
+            "torch": "2.14.0+cu130",
+            "transformers": "5.20.2",
+            "ms-swift": "4.6.1",
+            "lm_eval": "0.4.13",
+            "vllm": "0.33.0",
+            "tokenizers": "0.23.3"
+          },
+          "CUDA_VISIBLE_DEVICES": "1",
+          "gpu": "NVIDIA RTX A6000",
+          "torch_cuda": "13.0"
+        },
+        "generation_config": {
+          "do_sample": false,
+          "eos_token_id": [
+            153995,
+            153993
+          ],
+          "pad_token_id": 153993,
+          "temperature": 1.0,
+          "top_k": 50,
+          "top_p": 1.0,
+          "transformers_version": "5.19.0",
+          "use_cache": true
+        },
+        "special_token_ids": {
+          "<|im_end|>": [
+            153995
+          ],
+          "<|endoftext|>": [
+            153993
+          ]
+        },
+        "marker_ids": {
+          "魔龙令牌": [
+            99402,
+            99125,
+            99332,
+            99003
+          ],
+          "𫟦": [
+            107046
+          ]
+        },
+        "tokenizer_length": 154019,
+        "mapping_source": "/mnt/disk4t/heyuxuan/work/CC-LLM/models/Qwen3-1.7B-Base-PGCA-Shared/new2old_token_id.json",
+        "marker_old_ids": {
+          "魔龙令牌": [
+            99827,
+            99465,
+            99738,
+            99327
+          ],
+          "𫟦": [
+            123531
+          ]
+        },
+        "model_settings": {
+          "model_type": "qwen3_pgca",
+          "pgca_enabled": true,
+          "pgca_context_mode": "shared",
+          "use_cache": true
+        },
+        "pgca_enabled_env": null,
+        "loading_unexpected_keys": [],
+        "generation_scope": "three representative benchmark cases, original budgets",
+        "historical_weights_content_identity": "not established by fixed path alone"
+      },
+      "cohorts": {
+        "gold_end": {
+          "count": 9,
+          "full": {
+            "im_end_prob_min": 0.00011431209713919088,
+            "im_end_prob_median": 0.00043970340630039573,
+            "im_end_prob_max": 0.0005086314049549401,
+            "im_end_ranks": [
+              24,
+              20,
+              21,
+              45,
+              246,
+              31,
+              38,
+              65,
+              59
+            ],
+            "either_eos_argmax": 0
+          },
+          "cached": {
+            "im_end_prob_min": 0.00010816980648087338,
+            "im_end_prob_median": 0.0004399307363200933,
+            "im_end_prob_max": 0.0005076508386991918,
+            "im_end_ranks": [
+              23,
+              21,
+              21,
+              33,
+              245,
+              34,
+              38,
+              74,
+              59
+            ],
+            "either_eos_argmax": 0
+          }
+        },
+        "observed_boundary": {
+          "count": 9,
+          "full": {
+            "im_end_prob_min": 0.0003611495194490999,
+            "im_end_prob_median": 0.0004963301471434534,
+            "im_end_prob_max": 0.0005090504419058561,
+            "im_end_ranks": [
+              24,
+              20,
+              20,
+              30,
+              30,
+              21,
+              33,
+              47,
+              49
+            ],
+            "either_eos_argmax": 0
+          },
+          "cached": {
+            "im_end_prob_min": 0.00035348584060557187,
+            "im_end_prob_median": 0.0004978780052624643,
+            "im_end_prob_max": 0.0005084068397991359,
+            "im_end_ranks": [
+              22,
+              22,
+              19,
+              25,
+              30,
+              27,
+              28,
+              56,
+              45
+            ],
+            "either_eos_argmax": 0
+          }
+        },
+        "dev": {
+          "count": 10,
+          "full": {
+            "im_end_prob_min": 1.6411795289742945e-14,
+            "im_end_prob_median": 9.355075599160045e-05,
+            "im_end_prob_max": 0.0005121344584040344,
+            "im_end_ranks": [
+              513,
+              58,
+              149720,
+              20,
+              38026,
+              224,
+              88,
+              770,
+              467,
+              91
+            ],
+            "either_eos_argmax": 0
+          },
+          "cached": {
+            "im_end_prob_min": 1.6670719709191428e-14,
+            "im_end_prob_median": 9.627591862226836e-05,
+            "im_end_prob_max": 0.000512707163579762,
+            "im_end_ranks": [
+              502,
+              59,
+              149671,
+              19,
+              35615,
+              218,
+              90,
+              794,
+              467,
+              85
+            ],
+            "either_eos_argmax": 0
+          }
+        }
+      },
+      "point_count": 28,
+      "cache_numeric_close": 1,
+      "cache_argmax_same": 27,
+      "max_abs_error": 0.39599609375,
+      "argmax_mismatches": [
+        {
+          "point": "dev-0/4",
+          "line": 22,
+          "argmax_ids": [
+            107046,
+            81715
+          ],
+          "prefix_tokens": 260,
+          "continuation_tokens": 546,
+          "max_abs_error": 0.28125,
+          "top_competitors": {
+            "full": [
+              {
+                "id": 107046,
+                "text": "𫟦",
+                "decode_error": null,
+                "logit": 9.3125,
+                "log_probability": -7.201923370361328,
+                "probability": 0.0007451512501575053,
+                "rank_strict": 1
+              },
+              {
+                "id": 81715,
+                "text": " bakeka",
+                "decode_error": null,
+                "logit": 9.25,
+                "log_probability": -7.264423370361328,
+                "probability": 0.0007000048062764108,
+                "rank_strict": 2
+              }
+            ],
+            "cached": [
+              {
+                "id": 81715,
+                "text": " bakeka",
+                "decode_error": null,
+                "logit": 9.3125,
+                "log_probability": -7.2633056640625,
+                "probability": 0.000700787641108036,
+                "rank_strict": 1
+              },
+              {
+                "id": 107046,
+                "text": "𫟦",
+                "decode_error": null,
+                "logit": 9.3125,
+                "log_probability": -7.2633056640625,
+                "probability": 0.000700787641108036,
+                "rank_strict": 1
+              }
+            ]
+          }
+        }
+      ],
+      "generations": [
+        {
+          "case": "gsm8k/0",
+          "same_generated_ids": false,
+          "health_same": true,
+          "cache_on": {
+            "length": 512,
+            "budget": 512,
+            "eos_count": 0,
+            "repetition": true,
+            "stop": [
+              "MaxLengthCriteria"
+            ],
+            "same_as_p001_hf": true,
+            "same_as_p001_vllm": null
+          },
+          "cache_off": {
+            "length": 512,
+            "budget": 512,
+            "eos_count": 0,
+            "repetition": true,
+            "stop": [
+              "MaxLengthCriteria"
+            ],
+            "same_as_p001_hf": false,
+            "same_as_p001_vllm": null
+          }
+        },
+        {
+          "case": "cmrc2018/0",
+          "same_generated_ids": true,
+          "health_same": true,
+          "cache_on": {
+            "length": 64,
+            "budget": 64,
+            "eos_count": 0,
+            "repetition": true,
+            "stop": [
+              "MaxLengthCriteria"
+            ],
+            "same_as_p001_hf": true,
+            "same_as_p001_vllm": null
+          },
+          "cache_off": {
+            "length": 64,
+            "budget": 64,
+            "eos_count": 0,
+            "repetition": true,
+            "stop": [
+              "MaxLengthCriteria"
+            ],
+            "same_as_p001_hf": true,
+            "same_as_p001_vllm": null
+          }
+        },
+        {
+          "case": "squadv2/0",
+          "same_generated_ids": false,
+          "health_same": false,
+          "cache_on": {
+            "length": 256,
+            "budget": 256,
+            "eos_count": 0,
+            "repetition": false,
+            "stop": [
+              "MaxLengthCriteria"
+            ],
+            "same_as_p001_hf": true,
+            "same_as_p001_vllm": null
+          },
+          "cache_off": {
+            "length": 113,
+            "budget": 256,
+            "eos_count": 0,
+            "repetition": false,
+            "stop": [
+              "StopStringCriteria"
+            ],
+            "same_as_p001_hf": false,
+            "same_as_p001_vllm": null
+          }
+        }
+      ],
+      "observed_boundary_replay": {
+        "full": 9,
+        "cached": 9
+      }
+    }
+  },
+  "checks": [
+    "all four stage statuses complete",
+    "56 endpoint distributions reconciled",
+    "probabilities/log-probabilities/logit normalizers cross-checked",
+    "all teacher-forced Cache length traces checked",
+    "label denominators and zero-error counts reconciled",
+    "12 free generations/stop events checked",
+    "P0-01/P0-06 exact token identity comparisons checked"
+  ],
+  "limits": [
+    "full-vector Cache isclose results are from the server; local checks reconcile aggregates and saved logit bounds",
+    "label counts describe re-encoding original views; historical encoded cache was not supplied",
+    "analysis does not load actual weights or replay GPU inference"
+  ]
+}

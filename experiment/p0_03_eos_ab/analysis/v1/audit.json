@@ -1,0 +1,2204 @@
+{
+  "scope": "downloaded school v1; local counts, vectors and generation-ID audit; no model forward",
+  "archive_sha256": "7bc2603ea9eec71f654fc4b4fb657337a8085e847f7a3ec5e2d717f42ba66a2a",
+  "optimizer_steps": 0,
+  "new_adapters": 0,
+  "full_model_exports": 0,
+  "frozen_inputs_match_v0": true,
+  "evaluations": {
+    "before": {
+      "loss": {
+        "body": {
+          "tokens": 36772,
+          "sum_nll": 49807.44347671663,
+          "mean_nll": 1.35449373101046
+        },
+        "eos": {
+          "tokens": 128,
+          "sum_nll": 1115.9630279541016,
+          "mean_nll": 8.718461155891418
+        }
+      },
+      "endpoint_eos": [
+        0,
+        128
+      ],
+      "negative_eos": [
+        0,
+        254
+      ],
+      "generations": {
+        "stopped": 0,
+        "im_end": 0,
+        "hit_limit": 16,
+        "repetition": 12,
+        "abnormal": 1,
+        "empty_eos": 0
+      },
+      "generation_cases": 16,
+      "generated_tokens": 8192,
+      "failed_endpoints": [
+        {
+          "id": "dev/14",
+          "argmax_id": 22979,
+          "eos_probability": 0.00040581924258731306,
+          "eos_rank": 19
+        },
+        {
+          "id": "dev/15",
+          "argmax_id": 115984,
+          "eos_probability": 0.0004110868030693382,
+          "eos_rank": 20
+        },
+        {
+          "id": "dev/16",
+          "argmax_id": 81943,
+          "eos_probability": 0.00041027506813406944,
+          "eos_rank": 17
+        },
+        {
+          "id": "dev/17",
+          "argmax_id": 102056,
+          "eos_probability": 0.0003821162099484354,
+          "eos_rank": 44
+        },
+        {
+          "id": "dev/18",
+          "argmax_id": 62116,
+          "eos_probability": 0.00040396596887148917,
+          "eos_rank": 22
+        },
+        {
+          "id": "dev/19",
+          "argmax_id": 1773,
+          "eos_probability": 4.562793765217066e-05,
+          "eos_rank": 167
+        },
+        {
+          "id": "dev/20",
+          "argmax_id": 22979,
+          "eos_probability": 0.00040653275209479034,
+          "eos_rank": 23
+        },
+        {
+          "id": "dev/22",
+          "argmax_id": 117975,
+          "eos_probability": 0.00040758069371804595,
+          "eos_rank": 22
+        },
+        {
+          "id": "dev/23",
+          "argmax_id": 36732,
+          "eos_probability": 0.0002856201899703592,
+          "eos_rank": 149
+        },
+        {
+          "id": "dev/24",
+          "argmax_id": 820,
+          "eos_probability": 7.742389425402507e-05,
+          "eos_rank": 536
+        },
+        {
+          "id": "dev/25",
+          "argmax_id": 1084,
+          "eos_probability": 2.289807343913708e-05,
+          "eos_rank": 699
+        },
+        {
+          "id": "dev/26",
+          "argmax_id": 31991,
+          "eos_probability": 0.0003316593647468835,
+          "eos_rank": 112
+        },
+        {
+          "id": "dev/27",
+          "argmax_id": 117294,
+          "eos_probability": 0.000403633457608521,
+          "eos_rank": 29
+        },
+        {
+          "id": "dev/28",
+          "argmax_id": 4710,
+          "eos_probability": 0.0003918360744137317,
+          "eos_rank": 33
+        },
+        {
+          "id": "dev/29",
+          "argmax_id": 100698,
+          "eos_probability": 0.00029775945586152375,
+          "eos_rank": 132
+        },
+        {
+          "id": "dev/30",
+          "argmax_id": 101948,
+          "eos_probability": 0.00022554781753569841,
+          "eos_rank": 205
+        },
+        {
+          "id": "dev/31",
+          "argmax_id": 116429,
+          "eos_probability": 0.0003973872517235577,
+          "eos_rank": 27
+        },
+        {
+          "id": "dev/32",
+          "argmax_id": 13,
+          "eos_probability": 4.796107532456517e-05,
+          "eos_rank": 2856
+        },
+        {
+          "id": "dev/33",
+          "argmax_id": 4710,
+          "eos_probability": 0.0004027855466119945,
+          "eos_rank": 28
+        },
+        {
+          "id": "dev/35",
+          "argmax_id": 115984,
+          "eos_probability": 0.00041049308492802083,
+          "eos_rank": 19
+        },
+        {
+          "id": "dev/37",
+          "argmax_id": 1084,
+          "eos_probability": 7.307856867555529e-05,
+          "eos_rank": 175
+        },
+        {
+          "id": "dev/38",
+          "argmax_id": 117975,
+          "eos_probability": 0.00040774690569378436,
+          "eos_rank": 15
+        },
+        {
+          "id": "dev/40",
+          "argmax_id": 81943,
+          "eos_probability": 0.00041053633322007954,
+          "eos_rank": 15
+        },
+        {
+          "id": "dev/41",
+          "argmax_id": 4710,
+          "eos_probability": 0.00039058513357304037,
+          "eos_rank": 32
+        },
+        {
+          "id": "dev/42",
+          "argmax_id": 27982,
+          "eos_probability": 0.0002563028538133949,
+          "eos_rank": 64
+        },
+        {
+          "id": "dev/44",
+          "argmax_id": 123531,
+          "eos_probability": 0.000407245010137558,
+          "eos_rank": 19
+        },
+        {
+          "id": "dev/45",
+          "argmax_id": 115984,
+          "eos_probability": 0.00041028409032151103,
+          "eos_rank": 23
+        },
+        {
+          "id": "dev/46",
+          "argmax_id": 820,
+          "eos_probability": 0.00026034575421363115,
+          "eos_rank": 157
+        },
+        {
+          "id": "dev/49",
+          "argmax_id": 115984,
+          "eos_probability": 0.00041016220347955823,
+          "eos_rank": 18
+        },
+        {
+          "id": "dev/52",
+          "argmax_id": 19881,
+          "eos_probability": 0.00015511360834352672,
+          "eos_rank": 136
+        },
+        {
+          "id": "dev/53",
+          "argmax_id": 57421,
+          "eos_probability": 9.843667794484645e-05,
+          "eos_rank": 527
+        },
+        {
+          "id": "dev/56",
+          "argmax_id": 99535,
+          "eos_probability": 0.0003257122589275241,
+          "eos_rank": 71
+        },
+        {
+          "id": "dev/57",
+          "argmax_id": 26274,
+          "eos_probability": 0.00040514752618037164,
+          "eos_rank": 26
+        },
+        {
+          "id": "dev/58",
+          "argmax_id": 100167,
+          "eos_probability": 5.8743135014083236e-05,
+          "eos_rank": 675
+        },
+        {
+          "id": "dev/59",
+          "argmax_id": 12090,
+          "eos_probability": 7.251463830471039e-05,
+          "eos_rank": 225
+        },
+        {
+          "id": "dev/60",
+          "argmax_id": 111339,
+          "eos_probability": 0.0003924381744582206,
+          "eos_rank": 38
+        },
+        {
+          "id": "dev/62",
+          "argmax_id": 112217,
+          "eos_probability": 0.00011447355791460723,
+          "eos_rank": 282
+        },
+        {
+          "id": "dev/63",
+          "argmax_id": 124665,
+          "eos_probability": 0.0003760141262318939,
+          "eos_rank": 47
+        },
+        {
+          "id": "dev/65",
+          "argmax_id": 102011,
+          "eos_probability": 0.0002070753980660811,
+          "eos_rank": 243
+        },
+        {
+          "id": "dev/66",
+          "argmax_id": 4710,
+          "eos_probability": 0.000406831968575716,
+          "eos_rank": 27
+        },
+        {
+          "id": "dev/67",
+          "argmax_id": 115984,
+          "eos_probability": 0.0004105418047402054,
+          "eos_rank": 21
+        },
+        {
+          "id": "dev/68",
+          "argmax_id": 81943,
+          "eos_probability": 0.00040824845200404525,
+          "eos_rank": 21
+        },
+        {
+          "id": "dev/69",
+          "argmax_id": 115984,
+          "eos_probability": 0.00039968383498489857,
+          "eos_rank": 1953
+        },
+        {
+          "id": "dev/70",
+          "argmax_id": 715,
+          "eos_probability": 0.00038793106796219945,
+          "eos_rank": 33
+        },
+        {
+          "id": "dev/71",
+          "argmax_id": 100141,
+          "eos_probability": 6.821441328463962e-11,
+          "eos_rank": 131419
+        },
+        {
+          "id": "dev/73",
+          "argmax_id": 26940,
+          "eos_probability": 2.6055438411276555e-06,
+          "eos_rank": 5964
+        },
+        {
+          "id": "dev/74",
+          "argmax_id": 576,
+          "eos_probability": 2.9018707209615968e-05,
+          "eos_rank": 1235
+        },
+        {
+          "id": "dev/75",
+          "argmax_id": 21894,
+          "eos_probability": 0.00037357467226684093,
+          "eos_rank": 46
+        },
+        {
+          "id": "dev/77",
+          "argmax_id": 4710,
+          "eos_probability": 0.00021348267910070717,
+          "eos_rank": 75
+        },
+        {
+          "id": "dev/78",
+          "argmax_id": 4710,
+          "eos_probability": 0.00040685039130039513,
+          "eos_rank": 24
+        },
+        {
+          "id": "dev/81",
+          "argmax_id": 271,
+          "eos_probability": 0.0003995460574515164,
+          "eos_rank": 23
+        },
+        {
+          "id": "dev/83",
+          "argmax_id": 99535,
+          "eos_probability": 0.00033596367575228214,
+          "eos_rank": 69
+        },
+        {
+          "id": "dev/84",
+          "argmax_id": 715,
+          "eos_probability": 0.00038054227479733527,
+          "eos_rank": 40
+        },
+        {
+          "id": "dev/85",
+          "argmax_id": 758,
+          "eos_probability": 0.0002934178046416491,
+          "eos_rank": 108
+        },
+        {
+          "id": "dev/86",
+          "argmax_id": 34369,
+          "eos_probability": 1.0668099093891215e-05,
+          "eos_rank": 1381
+        },
+        {
+          "id": "dev/87",
+          "argmax_id": 99535,
+          "eos_probability": 7.618662039021729e-07,
+          "eos_rank": 8589
+        },
+        {
+          "id": "dev/88",
+          "argmax_id": 576,
+          "eos_probability": 0.00017990043852478266,
+          "eos_rank": 118
+        },
+        {
+          "id": "dev/89",
+          "argmax_id": 576,
+          "eos_probability": 0.00032200265559367836,
+          "eos_rank": 92
+        },
+        {
+          "id": "dev/90",
+          "argmax_id": 99535,
+          "eos_probability": 0.0003379436384420842,
+          "eos_rank": 52
+        },
+        {
+          "id": "dev/91",
+          "argmax_id": 1416,
+          "eos_probability": 0.0003969743847846985,
+          "eos_rank": 30
+        },
+        {
+          "id": "dev/92",
+          "argmax_id": 104271,
+          "eos_probability": 0.00035649974597617984,
+          "eos_rank": 62
+        },
+        {
+          "id": "dev/93",
+          "argmax_id": 81736,
+          "eos_probability": 0.00040464053745381534,
+          "eos_rank": 26
+        },
+        {
+          "id": "dev/96",
+          "argmax_id": 26274,
+          "eos_probability": 0.00040182791417464614,
+          "eos_rank": 30
+        },
+        {
+          "id": "dev/97",
+          "argmax_id": 820,
+          "eos_probability": 3.816234675468877e-05,
+          "eos_rank": 856
+        },
+        {
+          "id": "dev/98",
+          "argmax_id": 108402,
+          "eos_probability": 4.139673364988994e-06,
+          "eos_rank": 3933
+        },
+        {
+          "id": "dev/99",
+          "argmax_id": 115984,
+          "eos_probability": 0.0004074102907907218,
+          "eos_rank": 23
+        },
+        {
+          "id": "dev/100",
+          "argmax_id": 16,
+          "eos_probability": 3.545670915627852e-05,
+          "eos_rank": 659
+        },
+        {
+          "id": "dev/101",
+          "argmax_id": 81943,
+          "eos_probability": 0.00038915625191293657,
+          "eos_rank": 1955
+        },
+        {
+          "id": "dev/102",
+          "argmax_id": 26274,
+          "eos_probability": 0.00040070610702969134,
+          "eos_rank": 31
+        },
+        {
+          "id": "dev/103",
+          "argmax_id": 81943,
+          "eos_probability": 0.00040904677007347345,
+          "eos_rank": 18
+        },
+        {
+          "id": "dev/104",
+          "argmax_id": 117906,
+          "eos_probability": 0.0002879061794374138,
+          "eos_rank": 153
+        },
+        {
+          "id": "dev/105",
+          "argmax_id": 115984,
+          "eos_probability": 0.00041078482172451913,
+          "eos_rank": 14
+        },
+        {
+          "id": "dev/106",
+          "argmax_id": 1752,
+          "eos_probability": 0.00029106720467098057,
+          "eos_rank": 93
+        },
+        {
+          "id": "dev/108",
+          "argmax_id": 4710,
+          "eos_probability": 0.00020540789410006255,
+          "eos_rank": 189
+        },
+        {
+          "id": "dev/109",
+          "argmax_id": 22979,
+          "eos_probability": 0.0004057697078678757,
+          "eos_rank": 19
+        },
+        {
+          "id": "dev/110",
+          "argmax_id": 4710,
+          "eos_probability": 0.00040182447992265224,
+          "eos_rank": 28
+        },
+        {
+          "id": "dev/111",
+          "argmax_id": 115984,
+          "eos_probability": 0.000409741944167763,
+          "eos_rank": 16
+        },
+        {
+          "id": "dev/113",
+          "argmax_id": 4220,
+          "eos_probability": 0.000311268144287169,
+          "eos_rank": 74
+        },
+        {
+          "id": "dev/114",
+          "argmax_id": 99563,
+          "eos_probability": 0.00010987029963871464,
+          "eos_rank": 462
+        },
+        {
+          "id": "dev/116",
+          "argmax_id": 220,
+          "eos_probability": 9.032126399688423e-05,
+          "eos_rank": 383
+        },
+        {
+          "id": "dev/117",
+          "argmax_id": 220,
+          "eos_probability": 0.0003820467973127961,
+          "eos_rank": 44
+        },
+        {
+          "id": "dev/118",
+          "argmax_id": 4710,
+          "eos_probability": 0.00023507227888330817,
+          "eos_rank": 137
+        },
+        {
+          "id": "dev/119",
+          "argmax_id": 576,
+          "eos_probability": 1.2407649592205416e-05,
+          "eos_rank": 940
+        },
+        {
+          "id": "dev/122",
+          "argmax_id": 26288,
+          "eos_probability": 3.953381019528024e-05,
+          "eos_rank": 1730
+        },
+        {
+          "id": "dev/123",
+          "argmax_id": 13,
+          "eos_probability": 2.8137633307778742e-06,
+          "eos_rank": 6486
+        },
+        {
+          "id": "dev/124",
+          "argmax_id": 26940,
+          "eos_probability": 0.0002829721197485924,
+          "eos_rank": 137
+        },
+        {
+          "id": "dev/125",
+          "argmax_id": 81943,
+          "eos_probability": 0.00040735452785156667,
+          "eos_rank": 21
+        },
+        {
+          "id": "dev/126",
+          "argmax_id": 220,
+          "eos_probability": 0.00020761760242749006,
+          "eos_rank": 54
+        },
+        {
+          "id": "dev/127",
+          "argmax_id": 358,
+          "eos_probability": 4.149050437263213e-05,
+          "eos_rank": 72
+        },
+        {
+          "id": "dev/132",
+          "argmax_id": 33,
+          "eos_probability": 1.9236174921388738e-05,
+          "eos_rank": 2290
+        },
+        {
+          "id": "dev/133",
+          "argmax_id": 103942,
+          "eos_probability": 4.880698543274775e-05,
+          "eos_rank": 1528
+        },
+        {
+          "id": "dev/134",
+          "argmax_id": 42595,
+          "eos_probability": 0.00040278787491843104,
+          "eos_rank": 27
+        },
+        {
+          "id": "dev/135",
+          "argmax_id": 63471,
+          "eos_probability": 6.797297828597948e-05,
+          "eos_rank": 541
+        },
+        {
+          "id": "dev/136",
+          "argmax_id": 99363,
+          "eos_probability": 1.7449465303798206e-05,
+          "eos_rank": 2342
+        },
+        {
+          "id": "dev/137",
+          "argmax_id": 117294,
+          "eos_probability": 0.00040420625009573996,
+          "eos_rank": 27
+        },
+        {
+          "id": "dev/138",
+          "argmax_id": 198,
+          "eos_probability": 0.00038674529059790075,
+          "eos_rank": 41
+        },
+        {
+          "id": "dev/139",
+          "argmax_id": 6567,
+          "eos_probability": 0.0003923210606444627,
+          "eos_rank": 42
+        },
+        {
+          "id": "dev/140",
+          "argmax_id": 1416,
+          "eos_probability": 0.0002876536746043712,
+          "eos_rank": 98
+        },
+        {
+          "id": "dev/143",
+          "argmax_id": 271,
+          "eos_probability": 0.0004030952986795455,
+          "eos_rank": 28
+        },
+        {
+          "id": "dev/144",
+          "argmax_id": 81736,
+          "eos_probability": 0.0004060151113662869,
+          "eos_rank": 25
+        },
+        {
+          "id": "dev/146",
+          "argmax_id": 820,
+          "eos_probability": 4.2871044570347294e-05,
+          "eos_rank": 1037
+        },
+        {
+          "id": "dev/147",
+          "argmax_id": 820,
+          "eos_probability": 0.000292632554192096,
+          "eos_rank": 153
+        },
+        {
+          "id": "dev/148",
+          "argmax_id": 4710,
+          "eos_probability": 0.00015604597865603864,
+          "eos_rank": 210
+        },
+        {
+          "id": "dev/149",
+          "argmax_id": 350,
+          "eos_probability": 0.0003522449405863881,
+          "eos_rank": 93
+        },
+        {
+          "id": "dev/152",
+          "argmax_id": 13,
+          "eos_probability": 0.00039068644400686026,
+          "eos_rank": 36
+        },
+        {
+          "id": "dev/153",
+          "argmax_id": 115984,
+          "eos_probability": 0.0004091532900929451,
+          "eos_rank": 17
+        },
+        {
+          "id": "dev/154",
+          "argmax_id": 81736,
+          "eos_probability": 0.0004071273433510214,
+          "eos_rank": 28
+        },
+        {
+          "id": "dev/155",
+          "argmax_id": 820,
+          "eos_probability": 4.2924431909341365e-05,
+          "eos_rank": 623
+        },
+        {
+          "id": "dev/156",
+          "argmax_id": 99603,
+          "eos_probability": 4.731547960545868e-06,
+          "eos_rank": 8600
+        },
+        {
+          "id": "dev/158",
+          "argmax_id": 9483,
+          "eos_probability": 2.9140146580175497e-05,
+          "eos_rank": 1937
+        },
+        {
+          "id": "dev/159",
+          "argmax_id": 4710,
+          "eos_probability": 0.000404125516070053,
+          "eos_rank": 28
+        },
+        {
+          "id": "dev/160",
+          "argmax_id": 23240,
+          "eos_probability": 0.0003302951517980546,
+          "eos_rank": 90
+        },
+        {
+          "id": "dev/161",
+          "argmax_id": 115984,
+          "eos_probability": 0.0003994195722043514,
+          "eos_rank": 1953
+        },
+        {
+          "id": "dev/162",
+          "argmax_id": 4710,
+          "eos_probability": 0.0002912590862251818,
+          "eos_rank": 70
+        },
+        {
+          "id": "dev/163",
+          "argmax_id": 115984,
+          "eos_probability": 0.0004079884383827448,
+          "eos_rank": 16
+        },
+        {
+          "id": "dev/165",
+          "argmax_id": 220,
+          "eos_probability": 0.0001188110327348113,
+          "eos_rank": 404
+        },
+        {
+          "id": "dev/166",
+          "argmax_id": 4710,
+          "eos_probability": 0.0003903000906575471,
+          "eos_rank": 27
+        },
+        {
+          "id": "dev/167",
+          "argmax_id": 271,
+          "eos_probability": 8.623703615739942e-05,
+          "eos_rank": 247
+        },
+        {
+          "id": "dev/168",
+          "argmax_id": 13,
+          "eos_probability": 0.0003800494014285505,
+          "eos_rank": 40
+        },
+        {
+          "id": "dev/169",
+          "argmax_id": 4710,
+          "eos_probability": 0.00040777548565529287,
+          "eos_rank": 26
+        },
+        {
+          "id": "dev/172",
+          "argmax_id": 104596,
+          "eos_probability": 0.00018428753537591547,
+          "eos_rank": 156
+        },
+        {
+          "id": "dev/173",
+          "argmax_id": 115984,
+          "eos_probability": 0.0004050048009958118,
+          "eos_rank": 26
+        },
+        {
+          "id": "dev/175",
+          "argmax_id": 220,
+          "eos_probability": 5.842930113431066e-05,
+          "eos_rank": 574
+        },
+        {
+          "id": "dev/176",
+          "argmax_id": 198,
+          "eos_probability": 0.00038914178730919957,
+          "eos_rank": 33
+        },
+        {
+          "id": "dev/178",
+          "argmax_id": 117294,
+          "eos_probability": 0.00040103105129674077,
+          "eos_rank": 31
+        },
+        {
+          "id": "dev/179",
+          "argmax_id": 115984,
+          "eos_probability": 0.00041037879418581724,
+          "eos_rank": 22
+        },
+        {
+          "id": "dev/181",
+          "argmax_id": 1416,
+          "eos_probability": 0.0002117682306561619,
+          "eos_rank": 93
+        },
+        {
+          "id": "dev/182",
+          "argmax_id": 1084,
+          "eos_probability": 0.00036954719689674675,
+          "eos_rank": 50
+        }
+      ]
+    },
+    "A": {
+      "loss": {
+        "body": {
+          "tokens": 36772,
+          "sum_nll": 49895.52523270084,
+          "mean_nll": 1.3568890795360828
+        },
+        "eos": {
+          "tokens": 128,
+          "sum_nll": 1085.4024863243103,
+          "mean_nll": 8.479706924408674
+        }
+      },
+      "endpoint_eos": [
+        0,
+        128
+      ],
+      "negative_eos": [
+        0,
+        254
+      ],
+      "generations": {
+        "stopped": 0,
+        "im_end": 0,
+        "hit_limit": 16,
+        "repetition": 14,
+        "abnormal": 0,
+        "empty_eos": 0
+      },
+      "generation_cases": 16,
+      "generated_tokens": 8192,
+      "failed_endpoints": [
+        {
+          "id": "dev/14",
+          "argmax_id": 22979,
+          "eos_probability": 0.00040464921039529145,
+          "eos_rank": 22
+        },
+        {
+          "id": "dev/15",
+          "argmax_id": 81943,
+          "eos_probability": 0.0004091885930392891,
+          "eos_rank": 23
+        },
+        {
+          "id": "dev/16",
+          "argmax_id": 81943,
+          "eos_probability": 0.00040804993477649987,
+          "eos_rank": 25
+        },
+        {
+          "id": "dev/17",
+          "argmax_id": 62244,
+          "eos_probability": 0.00037960385088808835,
+          "eos_rank": 44
+        },
+        {
+          "id": "dev/18",
+          "argmax_id": 62116,
+          "eos_probability": 0.00040372178773395717,
+          "eos_rank": 28
+        },
+        {
+          "id": "dev/19",
+          "argmax_id": 1773,
+          "eos_probability": 0.00012997706653550267,
+          "eos_rank": 103
+        },
+        {
+          "id": "dev/20",
+          "argmax_id": 42487,
+          "eos_probability": 0.0004049271810799837,
+          "eos_rank": 25
+        },
+        {
+          "id": "dev/22",
+          "argmax_id": 4710,
+          "eos_probability": 0.00040540998452343047,
+          "eos_rank": 24
+        },
+        {
+          "id": "dev/23",
+          "argmax_id": 472,
+          "eos_probability": 0.0003203786036465317,
+          "eos_rank": 98
+        },
+        {
+          "id": "dev/24",
+          "argmax_id": 62244,
+          "eos_probability": 0.00015023649029899389,
+          "eos_rank": 378
+        },
+        {
+          "id": "dev/25",
+          "argmax_id": 358,
+          "eos_probability": 6.89483858877793e-05,
+          "eos_rank": 238
+        },
+        {
+          "id": "dev/26",
+          "argmax_id": 88343,
+          "eos_probability": 0.0003515333228278905,
+          "eos_rank": 83
+        },
+        {
+          "id": "dev/27",
+          "argmax_id": 3501,
+          "eos_probability": 0.00039819718222133815,
+          "eos_rank": 35
+        },
+        {
+          "id": "dev/28",
+          "argmax_id": 4710,
+          "eos_probability": 0.00038927022251300514,
+          "eos_rank": 33
+        },
+        {
+          "id": "dev/29",
+          "argmax_id": 100698,
+          "eos_probability": 0.0003065256751142442,
+          "eos_rank": 123
+        },
+        {
+          "id": "dev/30",
+          "argmax_id": 101948,
+          "eos_probability": 0.0002626024652272463,
+          "eos_rank": 156
+        },
+        {
+          "id": "dev/31",
+          "argmax_id": 81943,
+          "eos_probability": 0.0004022042267024517,
+          "eos_rank": 24
+        },
+        {
+          "id": "dev/32",
+          "argmax_id": 13,
+          "eos_probability": 0.00013949278218206018,
+          "eos_rank": 392
+        },
+        {
+          "id": "dev/33",
+          "argmax_id": 4710,
+          "eos_probability": 0.00039932283107191324,
+          "eos_rank": 29
+        },
+        {
+          "id": "dev/35",
+          "argmax_id": 115984,
+          "eos_probability": 0.00040875605191104114,
+          "eos_rank": 22
+        },
+        {
+          "id": "dev/37",
+          "argmax_id": 1084,
+          "eos_probability": 0.00011905511928489432,
+          "eos_rank": 132
+        },
+        {
+          "id": "dev/38",
+          "argmax_id": 4710,
+          "eos_probability": 0.00040640696533955634,
+          "eos_rank": 23
+        },
+        {
+          "id": "dev/40",
+          "argmax_id": 81943,
+          "eos_probability": 0.00040830683428794146,
+          "eos_rank": 17
+        },
+        {
+          "id": "dev/41",
+          "argmax_id": 4710,
+          "eos_probability": 0.00039436263614334166,
+          "eos_rank": 32
+        },
+        {
+          "id": "dev/42",
+          "argmax_id": 27982,
+          "eos_probability": 0.00033242948120459914,
+          "eos_rank": 63
+        },
+        {
+          "id": "dev/44",
+          "argmax_id": 117971,
+          "eos_probability": 0.0004076500772498548,
+          "eos_rank": 19
+        },
+        {
+          "id": "dev/45",
+          "argmax_id": 4710,
+          "eos_probability": 0.00040875704144127667,
+          "eos_rank": 25
+        },
+        {
+          "id": "dev/46",
+          "argmax_id": 21894,
+          "eos_probability": 0.0002915116783697158,
+          "eos_rank": 143
+        },
+        {
+          "id": "dev/49",
+          "argmax_id": 115984,
+          "eos_probability": 0.00040941129554994404,
+          "eos_rank": 20
+        },
+        {
+          "id": "dev/52",
+          "argmax_id": 19881,
+          "eos_probability": 0.00022342047304846346,
+          "eos_rank": 132
+        },
+        {
+          "id": "dev/53",
+          "argmax_id": 26940,
+          "eos_probability": 0.00012758615775965154,
+          "eos_rank": 412
+        },
+        {
+          "id": "dev/56",
+          "argmax_id": 99535,
+          "eos_probability": 0.0003277438518125564,
+          "eos_rank": 79
+        },
+        {
+          "id": "dev/57",
+          "argmax_id": 88343,
+          "eos_probability": 0.0004013997095171362,
+          "eos_rank": 29
+        },
+        {
+          "id": "dev/58",
+          "argmax_id": 100167,
+          "eos_probability": 0.00010002001363318413,
+          "eos_rank": 417
+        },
+        {
+          "id": "dev/59",
+          "argmax_id": 1446,
+          "eos_probability": 0.0001384003844577819,
+          "eos_rank": 197
+        },
+        {
+          "id": "dev/60",
+          "argmax_id": 356,
+          "eos_probability": 0.0003875832771882415,
+          "eos_rank": 42
+        },
+        {
+          "id": "dev/62",
+          "argmax_id": 100002,
+          "eos_probability": 0.0001447565882699564,
+          "eos_rank": 236
+        },
+        {
+          "id": "dev/63",
+          "argmax_id": 124665,
+          "eos_probability": 0.0003821171121671796,
+          "eos_rank": 46
+        },
+        {
+          "id": "dev/65",
+          "argmax_id": 102011,
+          "eos_probability": 0.00028453461709432304,
+          "eos_rank": 155
+        },
+        {
+          "id": "dev/66",
+          "argmax_id": 4710,
+          "eos_probability": 0.000405062542995438,
+          "eos_rank": 28
+        },
+        {
+          "id": "dev/67",
+          "argmax_id": 115984,
+          "eos_probability": 0.00040947843808680773,
+          "eos_rank": 22
+        },
+        {
+          "id": "dev/68",
+          "argmax_id": 220,
+          "eos_probability": 0.00040535564767196774,
+          "eos_rank": 28
+        },
+        {
+          "id": "dev/69",
+          "argmax_id": 117971,
+          "eos_probability": 0.0004086531698703766,
+          "eos_rank": 19
+        },
+        {
+          "id": "dev/70",
+          "argmax_id": 715,
+          "eos_probability": 0.00038743711775168777,
+          "eos_rank": 35
+        },
+        {
+          "id": "dev/71",
+          "argmax_id": 100141,
+          "eos_probability": 2.785699892982052e-09,
+          "eos_rank": 86460
+        },
+        {
+          "id": "dev/73",
+          "argmax_id": 26940,
+          "eos_probability": 1.056630935636349e-05,
+          "eos_rank": 2617
+        },
+        {
+          "id": "dev/74",
+          "argmax_id": 576,
+          "eos_probability": 5.928748578298837e-05,
+          "eos_rank": 704
+        },
+        {
+          "id": "dev/75",
+          "argmax_id": 101886,
+          "eos_probability": 0.00037904459168203175,
+          "eos_rank": 44
+        },
+        {
+          "id": "dev/77",
+          "argmax_id": 4710,
+          "eos_probability": 0.0002276826126035303,
+          "eos_rank": 66
+        },
+        {
+          "id": "dev/78",
+          "argmax_id": 4710,
+          "eos_probability": 0.00040466891368851066,
+          "eos_rank": 24
+        },
+        {
+          "id": "dev/81",
+          "argmax_id": 271,
+          "eos_probability": 0.00039769947761669755,
+          "eos_rank": 29
+        },
+        {
+          "id": "dev/83",
+          "argmax_id": 101886,
+          "eos_probability": 0.00036166911013424397,
+          "eos_rank": 58
+        },
+        {
+          "id": "dev/84",
+          "argmax_id": 715,
+          "eos_probability": 0.0003706913557834923,
+          "eos_rank": 40
+        },
+        {
+          "id": "dev/85",
+          "argmax_id": 758,
+          "eos_probability": 0.00030568873626179993,
+          "eos_rank": 96
+        },
+        {
+          "id": "dev/86",
+          "argmax_id": 220,
+          "eos_probability": 4.425157749210484e-05,
+          "eos_rank": 432
+        },
+        {
+          "id": "dev/87",
+          "argmax_id": 101886,
+          "eos_probability": 2.0993866201024503e-05,
+          "eos_rank": 1170
+        },
+        {
+          "id": "dev/88",
+          "argmax_id": 576,
+          "eos_probability": 0.00018436857499182224,
+          "eos_rank": 115
+        },
+        {
+          "id": "dev/89",
+          "argmax_id": 576,
+          "eos_probability": 0.0003205356770195067,
+          "eos_rank": 90
+        },
+        {
+          "id": "dev/90",
+          "argmax_id": 21894,
+          "eos_probability": 0.00036051770439371467,
+          "eos_rank": 55
+        },
+        {
+          "id": "dev/91",
+          "argmax_id": 1416,
+          "eos_probability": 0.00039339970680885017,
+          "eos_rank": 36
+        },
+        {
+          "id": "dev/92",
+          "argmax_id": 104271,
+          "eos_probability": 0.0003610274288803339,
+          "eos_rank": 59
+        },
+        {
+          "id": "dev/93",
+          "argmax_id": 81736,
+          "eos_probability": 0.00040283703128807247,
+          "eos_rank": 29
+        },
+        {
+          "id": "dev/96",
+          "argmax_id": 81943,
+          "eos_probability": 0.0004000880871899426,
+          "eos_rank": 35
+        },
+        {
+          "id": "dev/97",
+          "argmax_id": 820,
+          "eos_probability": 0.00012324748968239874,
+          "eos_rank": 323
+        },
+        {
+          "id": "dev/98",
+          "argmax_id": 108402,
+          "eos_probability": 1.258302199858008e-05,
+          "eos_rank": 2277
+        },
+        {
+          "id": "dev/99",
+          "argmax_id": 81943,
+          "eos_probability": 0.0004060999199282378,
+          "eos_rank": 26
+        },
+        {
+          "id": "dev/100",
+          "argmax_id": 16,
+          "eos_probability": 4.0256109059555456e-05,
+          "eos_rank": 627
+        },
+        {
+          "id": "dev/101",
+          "argmax_id": 81943,
+          "eos_probability": 0.0004072119772899896,
+          "eos_rank": 27
+        },
+        {
+          "id": "dev/102",
+          "argmax_id": 26274,
+          "eos_probability": 0.0004007930401712656,
+          "eos_rank": 35
+        },
+        {
+          "id": "dev/103",
+          "argmax_id": 141803,
+          "eos_probability": 0.0004063364176545292,
+          "eos_rank": 26
+        },
+        {
+          "id": "dev/104",
+          "argmax_id": 117906,
+          "eos_probability": 0.00028438540175557137,
+          "eos_rank": 150
+        },
+        {
+          "id": "dev/105",
+          "argmax_id": 115984,
+          "eos_probability": 0.00040740639087744057,
+          "eos_rank": 27
+        },
+        {
+          "id": "dev/106",
+          "argmax_id": 1752,
+          "eos_probability": 0.0003231208538636565,
+          "eos_rank": 84
+        },
+        {
+          "id": "dev/108",
+          "argmax_id": 4710,
+          "eos_probability": 0.00020852344459854066,
+          "eos_rank": 178
+        },
+        {
+          "id": "dev/109",
+          "argmax_id": 22979,
+          "eos_probability": 0.00040501405601389706,
+          "eos_rank": 19
+        },
+        {
+          "id": "dev/110",
+          "argmax_id": 4710,
+          "eos_probability": 0.0003998841857537627,
+          "eos_rank": 30
+        },
+        {
+          "id": "dev/111",
+          "argmax_id": 115984,
+          "eos_probability": 0.00040766914025880396,
+          "eos_rank": 19
+        },
+        {
+          "id": "dev/113",
+          "argmax_id": 4220,
+          "eos_probability": 0.0003350968472659588,
+          "eos_rank": 66
+        },
+        {
+          "id": "dev/114",
+          "argmax_id": 99563,
+          "eos_probability": 0.00013407778169494122,
+          "eos_rank": 336
+        },
+        {
+          "id": "dev/116",
+          "argmax_id": 220,
+          "eos_probability": 0.00011138423724332824,
+          "eos_rank": 278
+        },
+        {
+          "id": "dev/117",
+          "argmax_id": 220,
+          "eos_probability": 0.0003691567399073392,
+          "eos_rank": 1981
+        },
+        {
+          "id": "dev/118",
+          "argmax_id": 4710,
+          "eos_probability": 0.00023880053777247667,
+          "eos_rank": 140
+        },
+        {
+          "id": "dev/119",
+          "argmax_id": 576,
+          "eos_probability": 2.8617871066671796e-05,
+          "eos_rank": 611
+        },
+        {
+          "id": "dev/122",
+          "argmax_id": 26288,
+          "eos_probability": 7.596085197292268e-05,
+          "eos_rank": 1019
+        },
+        {
+          "id": "dev/123",
+          "argmax_id": 13,
+          "eos_probability": 3.946609467675444e-06,
+          "eos_rank": 5206
+        },
+        {
+          "id": "dev/124",
+          "argmax_id": 26940,
+          "eos_probability": 0.00028014974668622017,
+          "eos_rank": 135
+        },
+        {
+          "id": "dev/125",
+          "argmax_id": 8908,
+          "eos_probability": 0.00039725785609334707,
+          "eos_rank": 38
+        },
+        {
+          "id": "dev/126",
+          "argmax_id": 220,
+          "eos_probability": 0.00012821739073842764,
+          "eos_rank": 58
+        },
+        {
+          "id": "dev/127",
+          "argmax_id": 358,
+          "eos_probability": 4.14298519899603e-05,
+          "eos_rank": 75
+        },
+        {
+          "id": "dev/132",
+          "argmax_id": 33,
+          "eos_probability": 7.931204163469374e-05,
+          "eos_rank": 738
+        },
+        {
+          "id": "dev/133",
+          "argmax_id": 103942,
+          "eos_probability": 6.0819584177806973e-05,
+          "eos_rank": 1290
+        },
+        {
+          "id": "dev/134",
+          "argmax_id": 271,
+          "eos_probability": 0.0004007294191978872,
+          "eos_rank": 26
+        },
+        {
+          "id": "dev/135",
+          "argmax_id": 63471,
+          "eos_probability": 0.0001559821394039318,
+          "eos_rank": 294
+        },
+        {
+          "id": "dev/136",
+          "argmax_id": 102320,
+          "eos_probability": 4.70507875434123e-05,
+          "eos_rank": 1202
+        },
+        {
+          "id": "dev/137",
+          "argmax_id": 66261,
+          "eos_probability": 0.000401998870074749,
+          "eos_rank": 29
+        },
+        {
+          "id": "dev/138",
+          "argmax_id": 198,
+          "eos_probability": 0.00038249301724135876,
+          "eos_rank": 47
+        },
+        {
+          "id": "dev/139",
+          "argmax_id": 6567,
+          "eos_probability": 0.00032362909405492246,
+          "eos_rank": 76
+        },
+        {
+          "id": "dev/140",
+          "argmax_id": 4710,
+          "eos_probability": 0.00029070215532556176,
+          "eos_rank": 96
+        },
+        {
+          "id": "dev/143",
+          "argmax_id": 271,
+          "eos_probability": 0.00039905463927425444,
+          "eos_rank": 25
+        },
+        {
+          "id": "dev/144",
+          "argmax_id": 4710,
+          "eos_probability": 0.0004046029062010348,
+          "eos_rank": 27
+        },
+        {
+          "id": "dev/146",
+          "argmax_id": 820,
+          "eos_probability": 0.00013029042747803032,
+          "eos_rank": 506
+        },
+        {
+          "id": "dev/147",
+          "argmax_id": 103942,
+          "eos_probability": 0.00031074375146999955,
+          "eos_rank": 126
+        },
+        {
+          "id": "dev/148",
+          "argmax_id": 4710,
+          "eos_probability": 0.0001653731887927279,
+          "eos_rank": 190
+        },
+        {
+          "id": "dev/149",
+          "argmax_id": 362,
+          "eos_probability": 0.00034841999877244234,
+          "eos_rank": 95
+        },
+        {
+          "id": "dev/152",
+          "argmax_id": 11,
+          "eos_probability": 0.00037105564842931926,
+          "eos_rank": 44
+        },
+        {
+          "id": "dev/153",
+          "argmax_id": 22979,
+          "eos_probability": 0.00040678930236026645,
+          "eos_rank": 20
+        },
+        {
+          "id": "dev/154",
+          "argmax_id": 81736,
+          "eos_probability": 0.0004050138813909143,
+          "eos_rank": 28
+        },
+        {
+          "id": "dev/155",
+          "argmax_id": 100404,
+          "eos_probability": 0.00015824884758330882,
+          "eos_rank": 254
+        },
+        {
+          "id": "dev/156",
+          "argmax_id": 99603,
+          "eos_probability": 1.4542663848260418e-05,
+          "eos_rank": 4365
+        },
+        {
+          "id": "dev/158",
+          "argmax_id": 9483,
+          "eos_probability": 4.0867125790100545e-05,
+          "eos_rank": 1505
+        },
+        {
+          "id": "dev/159",
+          "argmax_id": 4710,
+          "eos_probability": 0.0004009744443465024,
+          "eos_rank": 28
+        },
+        {
+          "id": "dev/160",
+          "argmax_id": 23240,
+          "eos_probability": 0.0003205760440323502,
+          "eos_rank": 98
+        },
+        {
+          "id": "dev/161",
+          "argmax_id": 115984,
+          "eos_probability": 0.0004093903989996761,
+          "eos_rank": 21
+        },
+        {
+          "id": "dev/162",
+          "argmax_id": 4710,
+          "eos_probability": 0.00030748103745281696,
+          "eos_rank": 65
+        },
+        {
+          "id": "dev/163",
+          "argmax_id": 115984,
+          "eos_probability": 0.00040706113213673234,
+          "eos_rank": 20
+        },
+        {
+          "id": "dev/165",
+          "argmax_id": 220,
+          "eos_probability": 0.00014835468027740717,
+          "eos_rank": 295
+        },
+        {
+          "id": "dev/166",
+          "argmax_id": 4710,
+          "eos_probability": 0.0003892839595209807,
+          "eos_rank": 30
+        },
+        {
+          "id": "dev/167",
+          "argmax_id": 12961,
+          "eos_probability": 0.00011808717681560665,
+          "eos_rank": 2130
+        },
+        {
+          "id": "dev/168",
+          "argmax_id": 13,
+          "eos_probability": 0.00037170786526985466,
+          "eos_rank": 33
+        },
+        {
+          "id": "dev/169",
+          "argmax_id": 53753,
+          "eos_probability": 0.0004072156734764576,
+          "eos_rank": 27
+        },
+        {
+          "id": "dev/172",
+          "argmax_id": 101886,
+          "eos_probability": 0.00023653398966416717,
+          "eos_rank": 141
+        },
+        {
+          "id": "dev/173",
+          "argmax_id": 271,
+          "eos_probability": 0.00040084769716486335,
+          "eos_rank": 30
+        },
+        {
+          "id": "dev/175",
+          "argmax_id": 220,
+          "eos_probability": 7.530656876042485e-05,
+          "eos_rank": 472
+        },
+        {
+          "id": "dev/176",
+          "argmax_id": 198,
+          "eos_probability": 0.00037245286512188613,
+          "eos_rank": 49
+        },
+        {
+          "id": "dev/178",
+          "argmax_id": 117294,
+          "eos_probability": 0.00039602754986844957,
+          "eos_rank": 45
+        },
+        {
+          "id": "dev/179",
+          "argmax_id": 117971,
+          "eos_probability": 0.00040979625191539526,
+          "eos_rank": 21
+        },
+        {
+          "id": "dev/181",
+          "argmax_id": 1416,
+          "eos_probability": 0.00019166582205798477,
+          "eos_rank": 93
+        },
+        {
+          "id": "dev/182",
+          "argmax_id": 1416,
+          "eos_probability": 0.0003703002294059843,
+          "eos_rank": 50
+        }
+      ]
+    },
+    "B": {
+      "loss": {
+        "body": {
+          "tokens": 36772,
+          "sum_nll": 49930.945383127284,
+          "mean_nll": 1.3578523165214642
+        },
+        "eos": {
+          "tokens": 128,
+          "sum_nll": 120.08772858791053,
+          "mean_nll": 0.938185379593051
+        }
+      },
+      "endpoint_eos": [
+        104,
+        128
+      ],
+      "negative_eos": [
+        0,
+        254
+      ],
+      "generations": {
+        "stopped": 14,
+        "im_end": 14,
+        "hit_limit": 2,
+        "repetition": 2,
+        "abnormal": 0,
+        "empty_eos": 0
+      },
+      "generation_cases": 16,
+      "generated_tokens": 2330,
+      "failed_endpoints": [
+        {
+          "id": "dev/25",
+          "argmax_id": 358,
+          "eos_probability": 0.16760465502738953,
+          "eos_rank": 3
+        },
+        {
+          "id": "dev/58",
+          "argmax_id": 100167,
+          "eos_probability": 0.06330344825983047,
+          "eos_rank": 4
+        },
+        {
+          "id": "dev/71",
+          "argmax_id": 100141,
+          "eos_probability": 6.131980256895986e-09,
+          "eos_rank": 73139
+        },
+        {
+          "id": "dev/73",
+          "argmax_id": 26940,
+          "eos_probability": 0.0018550854874774814,
+          "eos_rank": 62
+        },
+        {
+          "id": "dev/74",
+          "argmax_id": 576,
+          "eos_probability": 0.03878398984670639,
+          "eos_rank": 5
+        },
+        {
+          "id": "dev/86",
+          "argmax_id": 220,
+          "eos_probability": 0.07706569880247116,
+          "eos_rank": 3
+        },
+        {
+          "id": "dev/87",
+          "argmax_id": 101886,
+          "eos_probability": 0.002925379667431116,
+          "eos_rank": 20
+        },
+        {
+          "id": "dev/97",
+          "argmax_id": 820,
+          "eos_probability": 0.28386375308036804,
+          "eos_rank": 2
+        },
+        {
+          "id": "dev/98",
+          "argmax_id": 108402,
+          "eos_probability": 0.0017200191505253315,
+          "eos_rank": 43
+        },
+        {
+          "id": "dev/100",
+          "argmax_id": 16,
+          "eos_probability": 0.11185605823993683,
+          "eos_rank": 2
+        },
+        {
+          "id": "dev/116",
+          "argmax_id": 220,
+          "eos_probability": 0.1821890026330948,
+          "eos_rank": 2
+        },
+        {
+          "id": "dev/119",
+          "argmax_id": 576,
+          "eos_probability": 0.023205898702144623,
+          "eos_rank": 8
+        },
+        {
+          "id": "dev/122",
+          "argmax_id": 26288,
+          "eos_probability": 0.03930976241827011,
+          "eos_rank": 4
+        },
+        {
+          "id": "dev/123",
+          "argmax_id": 13,
+          "eos_probability": 0.0005328025436028838,
+          "eos_rank": 131
+        },
+        {
+          "id": "dev/126",
+          "argmax_id": 220,
+          "eos_probability": 0.3374825119972229,
+          "eos_rank": 2
+        },
+        {
+          "id": "dev/127",
+          "argmax_id": 358,
+          "eos_probability": 0.17162978649139404,
+          "eos_rank": 2
+        },
+        {
+          "id": "dev/132",
+          "argmax_id": 33,
+          "eos_probability": 0.026499686762690544,
+          "eos_rank": 7
+        },
+        {
+          "id": "dev/133",
+          "argmax_id": 103942,
+          "eos_probability": 0.04792319983243942,
+          "eos_rank": 3
+        },
+        {
+          "id": "dev/136",
+          "argmax_id": 99363,
+          "eos_probability": 0.012286117300391197,
+          "eos_rank": 13
+        },
+        {
+          "id": "dev/156",
+          "argmax_id": 99603,
+          "eos_probability": 0.001462615211494267,
+          "eos_rank": 78
+        },
+        {
+          "id": "dev/158",
+          "argmax_id": 9483,
+          "eos_probability": 0.03016836941242218,
+          "eos_rank": 5
+        },
+        {
+          "id": "dev/165",
+          "argmax_id": 220,
+          "eos_probability": 0.29435044527053833,
+          "eos_rank": 2
+        },
+        {
+          "id": "dev/167",
+          "argmax_id": 271,
+          "eos_probability": 0.18679584562778473,
+          "eos_rank": 2
+        },
+        {
+          "id": "dev/175",
+          "argmax_id": 220,
+          "eos_probability": 0.0738970935344696,
+          "eos_rank": 2
+        }
+      ]
+    }
+  },
+  "precision": {
+    "before": {
+      "prior_initial_bare": {
+        "train/1": {
+          "elements": 151936,
+          "exact_logits": true,
+          "numeric_close": true,
+          "atol": 0.1,
+          "rtol": 0.02,
+          "max_abs_error": 0.0,
+          "rms_error": 0.0,
+          "centered_rms_error": 0.0,
+          "argmax_ids": [
+            117975,
+            117975
+          ],
+          "argmax_same": true,
+          "probability_total_variation": 0.0
+        },
+        "dev/4": {
+          "elements": 151936,
+          "exact_logits": true,
+          "numeric_close": true,
+          "atol": 0.1,
+          "rtol": 0.02,
+          "max_abs_error": 0.0,
+          "rms_error": 0.0,
+          "centered_rms_error": 0.0,
+          "argmax_ids": [
+            115984,
+            115984
+          ],
+          "argmax_same": true,
+          "probability_total_variation": 0.0
+        }
+      }
+    },
+    "A": {
+      "old_trained_vs_current_bare": {
+        "train/1": {
+          "elements": 151936,
+          "exact_logits": false,
+          "numeric_close": false,
+          "atol": 0.1,
+          "rtol": 0.02,
+          "max_abs_error": 0.25,
+          "rms_error": 0.05704093296696504,
+          "centered_rms_error": 0.05477126612817252,
+          "argmax_ids": [
+            320,
+            320
+          ],
+          "argmax_same": true,
+          "probability_total_variation": 0.0019456438076379734
+        },
+        "dev/4": {
+          "elements": 151936,
+          "exact_logits": false,
+          "numeric_close": false,
+          "atol": 0.1,
+          "rtol": 0.02,
+          "max_abs_error": 0.34375,
+          "rms_error": 0.07972373401311733,
+          "centered_rms_error": 0.056289555214313114,
+          "argmax_ids": [
+            117971,
+            117971
+          ],
+          "argmax_same": true,
+          "probability_total_variation": 0.000684173097294156
+        }
+      },
+      "old_bare_reload_vs_current_bare": {
+        "train/1": {
+          "elements": 151936,
+          "exact_logits": true,
+          "numeric_close": true,
+          "atol": 0.1,
+          "rtol": 0.02,
+          "max_abs_error": 0.0,
+          "rms_error": 0.0,
+          "centered_rms_error": 0.0,
+          "argmax_ids": [
+            320,
+            320
+          ],
+          "argmax_same": true,
+          "probability_total_variation": 0.0
+        },
+        "dev/4": {
+          "elements": 151936,
+          "exact_logits": true,
+          "numeric_close": true,
+          "atol": 0.1,
+          "rtol": 0.02,
+          "max_abs_error": 0.0,
+          "rms_error": 0.0,
+          "centered_rms_error": 0.0,
+          "argmax_ids": [
+            117971,
+            117971
+          ],
+          "argmax_same": true,
+          "probability_total_variation": 0.0
+        }
+      },
+      "old_trained_vs_explicit_amp": {
+        "train/1": {
+          "elements": 151936,
+          "exact_logits": true,
+          "numeric_close": true,
+          "atol": 0.1,
+          "rtol": 0.02,
+          "max_abs_error": 0.0,
+          "rms_error": 0.0,
+          "centered_rms_error": 0.0,
+          "argmax_ids": [
+            320,
+            320
+          ],
+          "argmax_same": true,
+          "probability_total_variation": 0.0
+        },
+        "dev/4": {
+          "elements": 151936,
+          "exact_logits": true,
+          "numeric_close": true,
+          "atol": 0.1,
+          "rtol": 0.02,
+          "max_abs_error": 0.0,
+          "rms_error": 0.0,
+          "centered_rms_error": 0.0,
+          "argmax_ids": [
+            117971,
+            117971
+          ],
+          "argmax_same": true,
+          "probability_total_variation": 0.0
+        }
+      }
+    },
+    "B": {
+      "old_trained_vs_current_bare": {
+        "train/1": {
+          "elements": 151936,
+          "exact_logits": false,
+          "numeric_close": false,
+          "atol": 0.1,
+          "rtol": 0.02,
+          "max_abs_error": 0.25,
+          "rms_error": 0.054225140219902004,
+          "centered_rms_error": 0.05419478537605074,
+          "argmax_ids": [
+            151645,
+            151645
+          ],
+          "argmax_same": true,
+          "probability_total_variation": 0.00026202127210285265
+        },
+        "dev/4": {
+          "elements": 151936,
+          "exact_logits": false,
+          "numeric_close": false,
+          "atol": 0.1,
+          "rtol": 0.02,
+          "max_abs_error": 0.28125,
+          "rms_error": 0.06390482670517306,
+          "centered_rms_error": 0.055875529006490725,
+          "argmax_ids": [
+            151645,
+            151645
+          ],
+          "argmax_same": true,
+          "probability_total_variation": 0.0006299254747177144
+        }
+      },
+      "old_bare_reload_vs_current_bare": {
+        "train/1": {
+          "elements": 151936,
+          "exact_logits": true,
+          "numeric_close": true,
+          "atol": 0.1,
+          "rtol": 0.02,
+          "max_abs_error": 0.0,
+          "rms_error": 0.0,
+          "centered_rms_error": 0.0,
+          "argmax_ids": [
+            151645,
+            151645
+          ],
+          "argmax_same": true,
+          "probability_total_variation": 0.0
+        },
+        "dev/4": {
+          "elements": 151936,
+          "exact_logits": true,
+          "numeric_close": true,
+          "atol": 0.1,
+          "rtol": 0.02,
+          "max_abs_error": 0.0,
+          "rms_error": 0.0,
+          "centered_rms_error": 0.0,
+          "argmax_ids": [
+            151645,
+            151645
+          ],
+          "argmax_same": true,
+          "probability_total_variation": 0.0
+        }
+      },
+      "old_trained_vs_explicit_amp": {
+        "train/1": {
+          "elements": 151936,
+          "exact_logits": true,
+          "numeric_close": true,
+          "atol": 0.1,
+          "rtol": 0.02,
+          "max_abs_error": 0.0,
+          "rms_error": 0.0,
+          "centered_rms_error": 0.0,
+          "argmax_ids": [
+            151645,
+            151645
+          ],
+          "argmax_same": true,
+          "probability_total_variation": 0.0
+        },
+        "dev/4": {
+          "elements": 151936,
+          "exact_logits": true,
+          "numeric_close": true,
+          "atol": 0.1,
+          "rtol": 0.02,
+          "max_abs_error": 0.0,
+          "rms_error": 0.0,
+          "centered_rms_error": 0.0,
+          "argmax_ids": [
+            151645,
+            151645
+          ],
+          "argmax_same": true,
+          "probability_total_variation": 0.0
+        }
+      }
+    }
+  },
+  "generation_comparison": {
+    "before": {
+      "same_ids": 16,
+      "same_text": 16,
+      "total_cases": 16,
+      "tokens": 8192
+    },
+    "A": {
+      "same_ids": 16,
+      "same_text": 16,
+      "total_cases": 16,
+      "tokens": 8192
+    },
+    "B": {
+      "same_ids": 16,
+      "same_text": 16,
+      "total_cases": 16,
+      "tokens": 2330
+    }
+  },
+  "nll_comparison": {
+    "before": {
+      "body": {
+        "old": 1.35449373101046,
+        "bare": 1.35449373101046,
+        "delta": 0.0
+      },
+      "eos": {
+        "old": 8.718461155891418,
+        "bare": 8.718461155891418,
+        "delta": 0.0
+      }
+    },
+    "A": {
+      "body": {
+        "old": 1.3572988441989753,
+        "bare": 1.3568890795360828,
+        "delta": -0.0004097646628924423
+      },
+      "eos": {
+        "old": 8.485939543694258,
+        "bare": 8.479706924408674,
+        "delta": -0.006232619285583496
+      }
+    },
+    "B": {
+      "body": {
+        "old": 1.358083666285148,
+        "bare": 1.3578523165214642,
+        "delta": -0.0002313497636838857
+      },
+      "eos": {
+        "old": 0.936371371979476,
+        "bare": 0.938185379593051,
+        "delta": 0.001814007613575086
+      }
+    }
+  },
+  "endpoint_argmax_changes": {
+    "before": [],
+    "A": [
+      {
+        "id": "dev/25",
+        "old": 1634,
+        "new": 358
+      },
+      {
+        "id": "dev/57",
+        "old": 81943,
+        "new": 88343
+      },
+      {
+        "id": "dev/103",
+        "old": 81943,
+        "new": 141803
+      },
+      {
+        "id": "dev/179",
+        "old": 115984,
+        "new": 117971
+      }
+    ],
+    "B": []
+  },
+  "runtime": {
+    "python": "3.12.9",
+    "executable": "/mnt/disk4t/heyuxuan/work/CC-LLM/.venv/train/bin/python",
+    "packages": {
+      "torch": "2.11.0+cu128",
+      "transformers": "5.19.0",
+      "ms-swift": "4.6.0",
+      "lm_eval": null,
+      "vllm": null,
+      "tokenizers": "0.23.3"
+    },
+    "CUDA_VISIBLE_DEVICES": "1",
+    "gpu": "NVIDIA RTX A6000",
+    "torch_cuda": "12.8",
+    "accelerate": "1.15.0",
+    "peft": "0.20.0"
+  },
+  "automated_gates": {
+    "initial_functions_match": true,
+    "eos_row_separated": true,
+    "endpoint_eos": false,
+    "negative_prefix_eos": true,
+    "free_im_end": false,
+    "no_empty_eos": true,
+    "length": false,
+    "repetition": false,
+    "abnormal": true,
+    "body_nll_vs_start": true,
+    "body_nll_vs_A": true,
+    "roundtrip": true
+  },
+  "failed_gates": [
+    "endpoint_eos",
+    "free_im_end",
+    "length",
+    "repetition"
+  ],
+  "body_nll_increase_vs_start": 0.0033585855110043195,
+  "body_nll_increase_vs_A": 0.000963236985381366,
+  "B_eos_nll_below_old_tie_bound": true,
+  "remaining_free_generation_failures": [
+    {
+      "id": "dev/26",
+      "generated_tokens": 512,
+      "gold_end_eos": {
+        "id": 151645,
+        "text": "<|im_end|>",
+        "decode_error": null,
+        "logit": 16.875,
+        "log_probability": -0.059443164616823196,
+        "probability": 0.9422891139984131,
+        "rank_strict": 1
+      }
+    },
+    {
+      "id": "dev/42",
+      "generated_tokens": 512,
+      "gold_end_eos": {
+        "id": 151645,
+        "text": "<|im_end|>",
+        "decode_error": null,
+        "logit": 15.375,
+        "log_probability": -0.055420536547899246,
+        "probability": 0.9460871815681458,
+        "rank_strict": 1
+      }
+    }
+  ],
+  "semantic_review": {
+    "source": "../v0/manual_review.json",
+    "cases": 16,
+    "applies_because": "all 48 fresh generation IDs, text and prompts equal v0; no new semantic accuracy score"
+  },
+  "counts": {
+    "scores_recomputed": 384,
+    "fresh_generations_compared": 48,
+    "anchor_vector_pairs_recomputed": 14,
+    "anchor_vector_pairs_bit_equal": 10,
+    "cross_precision_pairs_not_close": 4,
+    "native_anchor_generation_pairs_exact": 4
+  },
+  "checks": "passed: frozen inputs, counts, weighted NLL, raw generations, all saved vector comparisons and original gates"
+}

@@ -1,0 +1,1363 @@
+{
+  "run": "experiment/p0_03_merge/runs/v0",
+  "settings": {
+    "task": "P0-03 merge",
+    "models": [
+      "base",
+      "shared"
+    ],
+    "dtype": "bfloat16",
+    "merge_dtype": "auto",
+    "device": "cuda:0",
+    "cache": false,
+    "generation_tokens": 64,
+    "skip_generation": false,
+    "source_revision": {
+      "head": null,
+      "dirty": null,
+      "note": "Git identity unavailable"
+    },
+    "note": "four forms in separate sequential processes; only in-memory merge, no exports"
+  },
+  "scope": "JSON, selected-token arithmetic, IDs, metadata and tensor-report reconciliation; no local GPU or original weights",
+  "models": {
+    "base": {
+      "points": [
+        {
+          "id": "dev-0/4",
+          "prefix_tokens": 806
+        },
+        {
+          "id": "gsm8k/0/observed_boundary",
+          "prefix_tokens": 1038
+        }
+      ],
+      "eos": {
+        "source": {
+          "dev-0/4": {
+            "argmax": {
+              "id": 151643,
+              "text": "<|endoftext|>",
+              "decode_error": null,
+              "logit": 32.75,
+              "log_probability": -0.4719727635383606,
+              "probability": 0.6237704753875732,
+              "rank_strict": 1
+            },
+            "tracked": {
+              "<|im_end|>": {
+                "id": 151645,
+                "text": "<|im_end|>",
+                "decode_error": null,
+                "logit": 9.625,
+                "log_probability": -23.596973419189453,
+                "probability": 5.648910159083975e-11,
+                "rank_strict": 136287
+              },
+              "<|endoftext|>": {
+                "id": 151643,
+                "text": "<|endoftext|>",
+                "decode_error": null,
+                "logit": 32.75,
+                "log_probability": -0.4719727635383606,
+                "probability": 0.6237704753875732,
+                "rank_strict": 1
+              },
+              "魔龙令牌 first token": {
+                "id": 115984,
+                "text": "魔龙令牌",
+                "decode_error": null,
+                "logit": 9.375,
+                "log_probability": -23.846973419189453,
+                "probability": 4.3993756554394636e-11,
+                "rank_strict": 141010
+              },
+              "𫟦 first token": {
+                "id": 123531,
+                "text": "𫟦",
+                "decode_error": null,
+                "logit": 9.6875,
+                "log_probability": -23.534473419189453,
+                "probability": 6.013233661006367e-11,
+                "rank_strict": 135568
+              }
+            }
+          },
+          "gsm8k/0/observed_boundary": {
+            "argmax": {
+              "id": 58522,
+              "text": "�行",
+              "decode_error": null,
+              "logit": 11.375,
+              "log_probability": -4.1700639724731445,
+              "probability": 0.015451272018253803,
+              "rank_strict": 1
+            },
+            "tracked": {
+              "<|im_end|>": {
+                "id": 151645,
+                "text": "<|im_end|>",
+                "decode_error": null,
+                "logit": 4.53125,
+                "log_probability": -11.013813972473145,
+                "probability": 1.647256976866629e-05,
+                "rank_strict": 5153
+              },
+              "<|endoftext|>": {
+                "id": 151643,
+                "text": "<|endoftext|>",
+                "decode_error": null,
+                "logit": 9.125,
+                "log_probability": -6.4200639724731445,
+                "probability": 0.0016285520978271961,
+                "rank_strict": 49
+              },
+              "魔龙令牌 first token": {
+                "id": 115984,
+                "text": "魔龙令牌",
+                "decode_error": null,
+                "logit": 5.4375,
+                "log_probability": -10.107563972473145,
+                "probability": 4.077000266988762e-05,
+                "rank_strict": 3216
+              },
+              "𫟦 first token": {
+                "id": 123531,
+                "text": "𫟦",
+                "decode_error": null,
+                "logit": 5.15625,
+                "log_probability": -10.388813972473145,
+                "probability": 3.077481233049184e-05,
+                "rank_strict": 3733
+              }
+            }
+          }
+        },
+        "adapter": {
+          "dev-0/4": {
+            "argmax": {
+              "id": 115984,
+              "text": "魔龙令牌",
+              "decode_error": null,
+              "logit": 8.0625,
+              "log_probability": -7.422323703765869,
+              "probability": 0.0005977585096843541,
+              "rank_strict": 1
+            },
+            "tracked": {
+              "<|im_end|>": {
+                "id": 151645,
+                "text": "<|im_end|>",
+                "decode_error": null,
+                "logit": 7.6875,
+                "log_probability": -7.797323703765869,
+                "probability": 0.0004108330176677555,
+                "rank_strict": 21
+              },
+              "<|endoftext|>": {
+                "id": 151643,
+                "text": "<|endoftext|>",
+                "decode_error": null,
+                "logit": -3.0,
+                "log_probability": -18.48482322692871,
+                "probability": 9.378713805574534e-09,
+                "rank_strict": 31216
+              },
+              "魔龙令牌 first token": {
+                "id": 115984,
+                "text": "魔龙令牌",
+                "decode_error": null,
+                "logit": 8.0625,
+                "log_probability": -7.422323703765869,
+                "probability": 0.0005977585096843541,
+                "rank_strict": 1
+              },
+              "𫟦 first token": {
+                "id": 123531,
+                "text": "𫟦",
+                "decode_error": null,
+                "logit": 7.9375,
+                "log_probability": -7.547323703765869,
+                "probability": 0.0005275200237520039,
+                "rank_strict": 3
+              }
+            }
+          },
+          "gsm8k/0/observed_boundary": {
+            "argmax": {
+              "id": 115984,
+              "text": "魔龙令牌",
+              "decode_error": null,
+              "logit": 8.8125,
+              "log_probability": -7.181700229644775,
+              "probability": 0.0007603739504702389,
+              "rank_strict": 1
+            },
+            "tracked": {
+              "<|im_end|>": {
+                "id": 151645,
+                "text": "<|im_end|>",
+                "decode_error": null,
+                "logit": 8.1875,
+                "log_probability": -7.806700229644775,
+                "probability": 0.00040699884993955493,
+                "rank_strict": 30
+              },
+              "<|endoftext|>": {
+                "id": 151643,
+                "text": "<|endoftext|>",
+                "decode_error": null,
+                "logit": -3.46875,
+                "log_probability": -19.462949752807617,
+                "probability": 3.5265359521474693e-09,
+                "rank_strict": 41276
+              },
+              "魔龙令牌 first token": {
+                "id": 115984,
+                "text": "魔龙令牌",
+                "decode_error": null,
+                "logit": 8.8125,
+                "log_probability": -7.181700229644775,
+                "probability": 0.0007603739504702389,
+                "rank_strict": 1
+              },
+              "𫟦 first token": {
+                "id": 123531,
+                "text": "𫟦",
+                "decode_error": null,
+                "logit": 8.5625,
+                "log_probability": -7.431700229644775,
+                "probability": 0.0005921798292547464,
+                "rank_strict": 4
+              }
+            }
+          }
+        },
+        "remerged": {
+          "dev-0/4": {
+            "argmax": {
+              "id": 115984,
+              "text": "魔龙令牌",
+              "decode_error": null,
+              "logit": 8.0625,
+              "log_probability": -7.452820301055908,
+              "probability": 0.0005798040656372905,
+              "rank_strict": 1
+            },
+            "tracked": {
+              "<|im_end|>": {
+                "id": 151645,
+                "text": "<|im_end|>",
+                "decode_error": null,
+                "logit": 7.71875,
+                "log_probability": -7.796570301055908,
+                "probability": 0.0004111426533199847,
+                "rank_strict": 18
+              },
+              "<|endoftext|>": {
+                "id": 151643,
+                "text": "<|endoftext|>",
+                "decode_error": null,
+                "logit": -2.984375,
+                "log_probability": -18.49969482421875,
+                "probability": 9.240268994403777e-09,
+                "rank_strict": 31394
+              },
+              "魔龙令牌 first token": {
+                "id": 115984,
+                "text": "魔龙令牌",
+                "decode_error": null,
+                "logit": 8.0625,
+                "log_probability": -7.452820301055908,
+                "probability": 0.0005798040656372905,
+                "rank_strict": 1
+              },
+              "𫟦 first token": {
+                "id": 123531,
+                "text": "𫟦",
+                "decode_error": null,
+                "logit": 7.96875,
+                "log_probability": -7.546570301055908,
+                "probability": 0.0005279176402837038,
+                "rank_strict": 2
+              }
+            }
+          },
+          "gsm8k/0/observed_boundary": {
+            "argmax": {
+              "id": 115984,
+              "text": "魔龙令牌",
+              "decode_error": null,
+              "logit": 8.8125,
+              "log_probability": -7.240113735198975,
+              "probability": 0.0007172301993705332,
+              "rank_strict": 1
+            },
+            "tracked": {
+              "<|im_end|>": {
+                "id": 151645,
+                "text": "<|im_end|>",
+                "decode_error": null,
+                "logit": 8.25,
+                "log_probability": -7.802613735198975,
+                "probability": 0.00040866545168682933,
+                "rank_strict": 19
+              },
+              "<|endoftext|>": {
+                "id": 151643,
+                "text": "<|endoftext|>",
+                "decode_error": null,
+                "logit": -3.515625,
+                "log_probability": -19.568239212036133,
+                "probability": 3.1741078654334842e-09,
+                "rank_strict": 42133
+              },
+              "魔龙令牌 first token": {
+                "id": 115984,
+                "text": "魔龙令牌",
+                "decode_error": null,
+                "logit": 8.8125,
+                "log_probability": -7.240113735198975,
+                "probability": 0.0007172301993705332,
+                "rank_strict": 1
+              },
+              "𫟦 first token": {
+                "id": 123531,
+                "text": "𫟦",
+                "decode_error": null,
+                "logit": 8.625,
+                "log_probability": -7.427613735198975,
+                "probability": 0.0005946047022007406,
+                "rank_strict": 3
+              }
+            }
+          }
+        },
+        "published": {
+          "dev-0/4": {
+            "argmax": {
+              "id": 115984,
+              "text": "魔龙令牌",
+              "decode_error": null,
+              "logit": 8.125,
+              "log_probability": -7.390853404998779,
+              "probability": 0.0006168693071231246,
+              "rank_strict": 1
+            },
+            "tracked": {
+              "<|im_end|>": {
+                "id": 151645,
+                "text": "<|im_end|>",
+                "decode_error": null,
+                "logit": 7.71875,
+                "log_probability": -7.797103404998779,
+                "probability": 0.0004109235305804759,
+                "rank_strict": 21
+              },
+              "<|endoftext|>": {
+                "id": 151643,
+                "text": "<|endoftext|>",
+                "decode_error": null,
+                "logit": -3.0,
+                "log_probability": -18.515853881835938,
+                "probability": 9.092154584777745e-09,
+                "rank_strict": 31304
+              },
+              "魔龙令牌 first token": {
+                "id": 115984,
+                "text": "魔龙令牌",
+                "decode_error": null,
+                "logit": 8.125,
+                "log_probability": -7.390853404998779,
+                "probability": 0.0006168693071231246,
+                "rank_strict": 1
+              },
+              "𫟦 first token": {
+                "id": 123531,
+                "text": "𫟦",
+                "decode_error": null,
+                "logit": 7.96875,
+                "log_probability": -7.547103404998779,
+                "probability": 0.0005276362644508481,
+                "rank_strict": 2
+              }
+            }
+          },
+          "gsm8k/0/observed_boundary": {
+            "argmax": {
+              "id": 115984,
+              "text": "魔龙令牌",
+              "decode_error": null,
+              "logit": 8.875,
+              "log_probability": -7.181126594543457,
+              "probability": 0.0007608102168887854,
+              "rank_strict": 1
+            },
+            "tracked": {
+              "<|im_end|>": {
+                "id": 151645,
+                "text": "<|im_end|>",
+                "decode_error": null,
+                "logit": 8.25,
+                "log_probability": -7.806126594543457,
+                "probability": 0.00040723237907513976,
+                "rank_strict": 29
+              },
+              "<|endoftext|>": {
+                "id": 151643,
+                "text": "<|endoftext|>",
+                "decode_error": null,
+                "logit": -3.484375,
+                "log_probability": -19.54050064086914,
+                "probability": 3.2633855617802965e-09,
+                "rank_strict": 41835
+              },
+              "魔龙令牌 first token": {
+                "id": 115984,
+                "text": "魔龙令牌",
+                "decode_error": null,
+                "logit": 8.875,
+                "log_probability": -7.181126594543457,
+                "probability": 0.0007608102168887854,
+                "rank_strict": 1
+              },
+              "𫟦 first token": {
+                "id": 123531,
+                "text": "𫟦",
+                "decode_error": null,
+                "logit": 8.625,
+                "log_probability": -7.431126594543457,
+                "probability": 0.0005925195873714983,
+                "rank_strict": 4
+              }
+            }
+          }
+        }
+      },
+      "adapter_load": {
+        "checkpoint_keys": 392,
+        "loaded_keys": 392,
+        "all_values_match_after_dtype_cast": true,
+        "lora_B_tensors": 196,
+        "nonzero_lora_B_tensors": 196,
+        "loaded_adapter_dtypes": [
+          "torch.float32"
+        ]
+      },
+      "generation_pairs": [
+        {
+          "point": "dev-0/4",
+          "same_ids": true,
+          "first_difference_zero_based": null,
+          "first_difference_ids": null
+        },
+        {
+          "point": "gsm8k/0/observed_boundary",
+          "same_ids": true,
+          "first_difference_zero_based": null,
+          "first_difference_ids": null
+        }
+      ],
+      "tensors": {
+        "serialized_tensors": 310,
+        "compared_elements": 1720574976,
+        "different_tensors": 196,
+        "different_elements": 24296360,
+        "different_element_percent": 1.4121070188109024,
+        "max_abs_error": 0.001953125,
+        "all_tensor_rms_from_report": 9.942989493120618e-06,
+        "changed_keys_match_declared_lora_targets_or_training_report": true,
+        "embedding_and_tied_head_equal_to_fresh_reference": true
+      },
+      "comparisons": [
+        {
+          "forms": [
+            "source",
+            "adapter"
+          ],
+          "point": "dev-0/4",
+          "exact_logits": false,
+          "numeric_close": false,
+          "atol": 0.1,
+          "rtol": 0.02,
+          "max_abs_error": 45.75,
+          "rms_error": 20.927558494281694,
+          "centered_rms_error": 5.760360608679863,
+          "argmax_ids": [
+            151643,
+            115984
+          ],
+          "argmax_same": false,
+          "probability_total_variation": 0.9993078440789472
+        },
+        {
+          "forms": [
+            "source",
+            "adapter"
+          ],
+          "point": "gsm8k/0/observed_boundary",
+          "exact_logits": false,
+          "numeric_close": false,
+          "atol": 0.1,
+          "rtol": 0.02,
+          "max_abs_error": 29.5625,
+          "rms_error": 6.156080622907149,
+          "centered_rms_error": 5.415076018050293,
+          "argmax_ids": [
+            58522,
+            115984
+          ],
+          "argmax_same": false,
+          "probability_total_variation": 0.9249292018822846
+        },
+        {
+          "forms": [
+            "adapter",
+            "published"
+          ],
+          "point": "dev-0/4",
+          "exact_logits": false,
+          "numeric_close": false,
+          "atol": 0.1,
+          "rtol": 0.02,
+          "max_abs_error": 0.26220703125,
+          "rms_error": 0.060244269988602724,
+          "centered_rms_error": 0.05909574250159898,
+          "argmax_ids": [
+            115984,
+            115984
+          ],
+          "argmax_same": true,
+          "probability_total_variation": 0.0005596078894536351,
+          "generation": {
+            "same_ids": true,
+            "lengths": [
+              64,
+              64
+            ],
+            "eos_counts": [
+              0,
+              0
+            ],
+            "finish": [
+              [
+                "MaxLengthCriteria"
+              ],
+              [
+                "MaxLengthCriteria"
+              ]
+            ]
+          }
+        },
+        {
+          "forms": [
+            "adapter",
+            "published"
+          ],
+          "point": "gsm8k/0/observed_boundary",
+          "exact_logits": false,
+          "numeric_close": false,
+          "atol": 0.1,
+          "rtol": 0.02,
+          "max_abs_error": 0.265625,
+          "rms_error": 0.06289519483832251,
+          "centered_rms_error": 0.056920359390434154,
+          "argmax_ids": [
+            115984,
+            115984
+          ],
+          "argmax_same": true,
+          "probability_total_variation": 0.0008592346880606551,
+          "generation": {
+            "same_ids": true,
+            "lengths": [
+              64,
+              64
+            ],
+            "eos_counts": [
+              0,
+              0
+            ],
+            "finish": [
+              [
+                "MaxLengthCriteria"
+              ],
+              [
+                "MaxLengthCriteria"
+              ]
+            ]
+          }
+        },
+        {
+          "forms": [
+            "adapter",
+            "remerged"
+          ],
+          "point": "dev-0/4",
+          "exact_logits": false,
+          "numeric_close": false,
+          "atol": 0.1,
+          "rtol": 0.02,
+          "max_abs_error": 0.265625,
+          "rms_error": 0.06169219899014335,
+          "centered_rms_error": 0.05341631815934671,
+          "argmax_ids": [
+            115984,
+            115984
+          ],
+          "argmax_same": true,
+          "probability_total_variation": 0.0009804101498392338
+        },
+        {
+          "forms": [
+            "adapter",
+            "remerged"
+          ],
+          "point": "gsm8k/0/observed_boundary",
+          "exact_logits": false,
+          "numeric_close": false,
+          "atol": 0.1,
+          "rtol": 0.02,
+          "max_abs_error": 0.25,
+          "rms_error": 0.05685717750977454,
+          "centered_rms_error": 0.05010679293390509,
+          "argmax_ids": [
+            115984,
+            115984
+          ],
+          "argmax_same": true,
+          "probability_total_variation": 0.003793139907717152
+        },
+        {
+          "forms": [
+            "remerged",
+            "published"
+          ],
+          "point": "dev-0/4",
+          "exact_logits": false,
+          "numeric_close": false,
+          "atol": 0.1,
+          "rtol": 0.02,
+          "max_abs_error": 0.28125,
+          "rms_error": 0.058907109673503134,
+          "centered_rms_error": 0.055705045781315,
+          "argmax_ids": [
+            115984,
+            115984
+          ],
+          "argmax_same": true,
+          "probability_total_variation": 0.0009089374620034831
+        },
+        {
+          "forms": [
+            "remerged",
+            "published"
+          ],
+          "point": "gsm8k/0/observed_boundary",
+          "exact_logits": false,
+          "numeric_close": false,
+          "atol": 0.1,
+          "rtol": 0.02,
+          "max_abs_error": 0.25,
+          "rms_error": 0.054042109549321704,
+          "centered_rms_error": 0.05404198708659681,
+          "argmax_ids": [
+            115984,
+            115984
+          ],
+          "argmax_same": true,
+          "probability_total_variation": 0.0033661994420346245
+        }
+      ]
+    },
+    "shared": {
+      "points": [
+        {
+          "id": "dev-0/4",
+          "prefix_tokens": 806
+        },
+        {
+          "id": "gsm8k/0/observed_boundary",
+          "prefix_tokens": 1034
+        }
+      ],
+      "eos": {
+        "source": {
+          "dev-0/4": {
+            "argmax": {
+              "id": 153993,
+              "text": "<|endoftext|>",
+              "decode_error": null,
+              "logit": 32.5,
+              "log_probability": -0.3704330027103424,
+              "probability": 0.6904352903366089,
+              "rank_strict": 1
+            },
+            "tracked": {
+              "<|im_end|>": {
+                "id": 153995,
+                "text": "<|im_end|>",
+                "decode_error": null,
+                "logit": 10.625,
+                "log_probability": -22.245433807373047,
+                "probability": 2.1823823304067957e-10,
+                "rank_strict": 132574
+              },
+              "<|endoftext|>": {
+                "id": 153993,
+                "text": "<|endoftext|>",
+                "decode_error": null,
+                "logit": 32.5,
+                "log_probability": -0.3704330027103424,
+                "probability": 0.6904352903366089,
+                "rank_strict": 1
+              },
+              "魔龙令牌 first token": {
+                "id": 99402,
+                "text": "魔",
+                "decode_error": null,
+                "logit": 14.75,
+                "log_probability": -18.120433807373047,
+                "probability": 1.35019213587384e-08,
+                "rank_strict": 54538
+              },
+              "𫟦 first token": {
+                "id": 107046,
+                "text": "𫟦",
+                "decode_error": null,
+                "logit": 10.75,
+                "log_probability": -22.120433807373047,
+                "probability": 2.472963223087987e-10,
+                "rank_strict": 130852
+              }
+            }
+          },
+          "gsm8k/0/observed_boundary": {
+            "argmax": {
+              "id": 58055,
+              "text": ".datasets",
+              "decode_error": null,
+              "logit": 11.25,
+              "log_probability": -4.355513095855713,
+              "probability": 0.0128358518704772,
+              "rank_strict": 1
+            },
+            "tracked": {
+              "<|im_end|>": {
+                "id": 153995,
+                "text": "<|im_end|>",
+                "decode_error": null,
+                "logit": 4.375,
+                "log_probability": -11.230512619018555,
+                "probability": 1.326326218986651e-05,
+                "rank_strict": 7122
+              },
+              "<|endoftext|>": {
+                "id": 153993,
+                "text": "<|endoftext|>",
+                "decode_error": null,
+                "logit": 9.375,
+                "log_probability": -6.230513095855713,
+                "probability": 0.001968441531062126,
+                "rank_strict": 43
+              },
+              "魔龙令牌 first token": {
+                "id": 99402,
+                "text": "魔",
+                "decode_error": null,
+                "logit": -7.6875,
+                "log_probability": -23.293012619018555,
+                "probability": 7.655492906266659e-11,
+                "rank_strict": 125955
+              },
+              "𫟦 first token": {
+                "id": 107046,
+                "text": "𫟦",
+                "decode_error": null,
+                "logit": 4.96875,
+                "log_probability": -10.636762619018555,
+                "probability": 2.401666461082641e-05,
+                "rank_strict": 4921
+              }
+            }
+          }
+        },
+        "adapter": {
+          "dev-0/4": {
+            "argmax": {
+              "id": 107046,
+              "text": "𫟦",
+              "decode_error": null,
+              "logit": 9.25,
+              "log_probability": -7.204184055328369,
+              "probability": 0.0007434685830958188,
+              "rank_strict": 1
+            },
+            "tracked": {
+              "<|im_end|>": {
+                "id": 153995,
+                "text": "<|im_end|>",
+                "decode_error": null,
+                "logit": 8.875,
+                "log_probability": -7.579184055328369,
+                "probability": 0.0005109779885970056,
+                "rank_strict": 22
+              },
+              "<|endoftext|>": {
+                "id": 153993,
+                "text": "<|endoftext|>",
+                "decode_error": null,
+                "logit": 2.46875,
+                "log_probability": -13.985433578491211,
+                "probability": 8.437297651653353e-07,
+                "rank_strict": 4869
+              },
+              "魔龙令牌 first token": {
+                "id": 99402,
+                "text": "魔",
+                "decode_error": null,
+                "logit": -5.3125,
+                "log_probability": -21.76668357849121,
+                "probability": 3.5224873018435687e-10,
+                "rank_strict": 68780
+              },
+              "𫟦 first token": {
+                "id": 107046,
+                "text": "𫟦",
+                "decode_error": null,
+                "logit": 9.25,
+                "log_probability": -7.204184055328369,
+                "probability": 0.0007434685830958188,
+                "rank_strict": 1
+              }
+            }
+          },
+          "gsm8k/0/observed_boundary": {
+            "argmax": {
+              "id": 107046,
+              "text": "𫟦",
+              "decode_error": null,
+              "logit": 9.5625,
+              "log_probability": -7.147139072418213,
+              "probability": 0.0007871127454563975,
+              "rank_strict": 1
+            },
+            "tracked": {
+              "<|im_end|>": {
+                "id": 153995,
+                "text": "<|im_end|>",
+                "decode_error": null,
+                "logit": 9.125,
+                "log_probability": -7.584639072418213,
+                "probability": 0.0005081981653347611,
+                "rank_strict": 22
+              },
+              "<|endoftext|>": {
+                "id": 153993,
+                "text": "<|endoftext|>",
+                "decode_error": null,
+                "logit": 1.9140625,
+                "log_probability": -14.795576095581055,
+                "probability": 3.752865040951292e-07,
+                "rank_strict": 6461
+              },
+              "魔龙令牌 first token": {
+                "id": 99402,
+                "text": "魔",
+                "decode_error": null,
+                "logit": -5.90625,
+                "log_probability": -22.615888595581055,
+                "probability": 1.5067609659968895e-10,
+                "rank_strict": 79843
+              },
+              "𫟦 first token": {
+                "id": 107046,
+                "text": "𫟦",
+                "decode_error": null,
+                "logit": 9.5625,
+                "log_probability": -7.147139072418213,
+                "probability": 0.0007871127454563975,
+                "rank_strict": 1
+              }
+            }
+          }
+        },
+        "remerged": {
+          "dev-0/4": {
+            "argmax": {
+              "id": 107046,
+              "text": "𫟦",
+              "decode_error": null,
+              "logit": 9.3125,
+              "log_probability": -7.203171730041504,
+              "probability": 0.0007442216156050563,
+              "rank_strict": 1
+            },
+            "tracked": {
+              "<|im_end|>": {
+                "id": 153995,
+                "text": "<|im_end|>",
+                "decode_error": null,
+                "logit": 8.9375,
+                "log_probability": -7.578171730041504,
+                "probability": 0.0005114955129101872,
+                "rank_strict": 22
+              },
+              "<|endoftext|>": {
+                "id": 153993,
+                "text": "<|endoftext|>",
+                "decode_error": null,
+                "logit": 2.390625,
+                "log_probability": -14.125046730041504,
+                "probability": 7.337872034440807e-07,
+                "rank_strict": 5036
+              },
+              "魔龙令牌 first token": {
+                "id": 99402,
+                "text": "魔",
+                "decode_error": null,
+                "logit": -5.28125,
+                "log_probability": -21.796920776367188,
+                "probability": 3.4175712260164914e-10,
+                "rank_strict": 68453
+              },
+              "𫟦 first token": {
+                "id": 107046,
+                "text": "𫟦",
+                "decode_error": null,
+                "logit": 9.3125,
+                "log_probability": -7.203171730041504,
+                "probability": 0.0007442216156050563,
+                "rank_strict": 1
+              }
+            }
+          },
+          "gsm8k/0/observed_boundary": {
+            "argmax": {
+              "id": 107046,
+              "text": "𫟦",
+              "decode_error": null,
+              "logit": 9.5625,
+              "log_probability": -7.147258281707764,
+              "probability": 0.000787018914707005,
+              "rank_strict": 1
+            },
+            "tracked": {
+              "<|im_end|>": {
+                "id": 153995,
+                "text": "<|im_end|>",
+                "decode_error": null,
+                "logit": 9.125,
+                "log_probability": -7.584758281707764,
+                "probability": 0.0005081376293674111,
+                "rank_strict": 22
+              },
+              "<|endoftext|>": {
+                "id": 153993,
+                "text": "<|endoftext|>",
+                "decode_error": null,
+                "logit": 1.96875,
+                "log_probability": -14.741008758544922,
+                "probability": 3.963339167967206e-07,
+                "rank_strict": 6278
+              },
+              "魔龙令牌 first token": {
+                "id": 99402,
+                "text": "魔",
+                "decode_error": null,
+                "logit": -5.9375,
+                "log_probability": -22.647258758544922,
+                "probability": 1.4602273556985068e-10,
+                "rank_strict": 80043
+              },
+              "𫟦 first token": {
+                "id": 107046,
+                "text": "𫟦",
+                "decode_error": null,
+                "logit": 9.5625,
+                "log_probability": -7.147258281707764,
+                "probability": 0.000787018914707005,
+                "rank_strict": 1
+              }
+            }
+          }
+        },
+        "published": {
+          "dev-0/4": {
+            "argmax": {
+              "id": 107046,
+              "text": "𫟦",
+              "decode_error": null,
+              "logit": 9.3125,
+              "log_probability": -7.201914310455322,
+              "probability": 0.0007451580022461712,
+              "rank_strict": 1
+            },
+            "tracked": {
+              "<|im_end|>": {
+                "id": 153995,
+                "text": "<|im_end|>",
+                "decode_error": null,
+                "logit": 8.9375,
+                "log_probability": -7.576914310455322,
+                "probability": 0.0005121391150169075,
+                "rank_strict": 20
+              },
+              "<|endoftext|>": {
+                "id": 153993,
+                "text": "<|endoftext|>",
+                "decode_error": null,
+                "logit": 2.328125,
+                "log_probability": -14.186288833618164,
+                "probability": 6.901969413775078e-07,
+                "rank_strict": 5135
+              },
+              "魔龙令牌 first token": {
+                "id": 99402,
+                "text": "魔",
+                "decode_error": null,
+                "logit": -5.375,
+                "log_probability": -21.889413833618164,
+                "probability": 3.115647739804217e-10,
+                "rank_strict": 69790
+              },
+              "𫟦 first token": {
+                "id": 107046,
+                "text": "𫟦",
+                "decode_error": null,
+                "logit": 9.3125,
+                "log_probability": -7.201914310455322,
+                "probability": 0.0007451580022461712,
+                "rank_strict": 1
+              }
+            }
+          },
+          "gsm8k/0/observed_boundary": {
+            "argmax": {
+              "id": 107046,
+              "text": "𫟦",
+              "decode_error": null,
+              "logit": 9.5625,
+              "log_probability": -7.148314476013184,
+              "probability": 0.0007861881167627871,
+              "rank_strict": 1
+            },
+            "tracked": {
+              "<|im_end|>": {
+                "id": 153995,
+                "text": "<|im_end|>",
+                "decode_error": null,
+                "logit": 9.125,
+                "log_probability": -7.585814476013184,
+                "probability": 0.0005076011875644326,
+                "rank_strict": 24
+              },
+              "<|endoftext|>": {
+                "id": 153993,
+                "text": "<|endoftext|>",
+                "decode_error": null,
+                "logit": 1.9140625,
+                "log_probability": -14.796751976013184,
+                "probability": 3.748454560081882e-07,
+                "rank_strict": 6504
+              },
+              "魔龙令牌 first token": {
+                "id": 99402,
+                "text": "魔",
+                "decode_error": null,
+                "logit": -5.875,
+                "log_probability": -22.5858154296875,
+                "probability": 1.5527623631328424e-10,
+                "rank_strict": 79760
+              },
+              "𫟦 first token": {
+                "id": 107046,
+                "text": "𫟦",
+                "decode_error": null,
+                "logit": 9.5625,
+                "log_probability": -7.148314476013184,
+                "probability": 0.0007861881167627871,
+                "rank_strict": 1
+              }
+            }
+          }
+        }
+      },
+      "adapter_load": {
+        "checkpoint_keys": 542,
+        "loaded_keys": 542,
+        "all_values_match_after_dtype_cast": true,
+        "lora_B_tensors": 271,
+        "nonzero_lora_B_tensors": 268,
+        "loaded_adapter_dtypes": [
+          "torch.float32"
+        ]
+      },
+      "generation_pairs": [
+        {
+          "point": "dev-0/4",
+          "same_ids": true,
+          "first_difference_zero_based": null,
+          "first_difference_ids": null
+        },
+        {
+          "point": "gsm8k/0/observed_boundary",
+          "same_ids": false,
+          "first_difference_zero_based": 9,
+          "first_difference_ids": [
+            107046,
+            62001
+          ]
+        }
+      ],
+      "tensors": {
+        "serialized_tensors": 448,
+        "compared_elements": 1884813402,
+        "different_tensors": 268,
+        "different_elements": 32603006,
+        "different_element_percent": 1.7297736723117803,
+        "max_abs_error": 0.001953125,
+        "all_tensor_rms_from_report": 1.0518987823383911e-05,
+        "changed_keys_match_declared_lora_targets_or_training_report": true,
+        "embedding_and_tied_head_equal_to_fresh_reference": true
+      },
+      "comparisons": [
+        {
+          "forms": [
+            "source",
+            "adapter"
+          ],
+          "point": "dev-0/4",
+          "exact_logits": false,
+          "numeric_close": false,
+          "atol": 0.1,
+          "rtol": 0.02,
+          "max_abs_error": 43.5,
+          "rms_error": 20.448691892653212,
+          "centered_rms_error": 5.367180310536789,
+          "argmax_ids": [
+            153993,
+            107046
+          ],
+          "argmax_same": false,
+          "probability_total_variation": 0.9990475688741829
+        },
+        {
+          "forms": [
+            "source",
+            "adapter"
+          ],
+          "point": "gsm8k/0/observed_boundary",
+          "exact_logits": false,
+          "numeric_close": false,
+          "atol": 0.1,
+          "rtol": 0.02,
+          "max_abs_error": 27.9375,
+          "rms_error": 6.014388462462746,
+          "centered_rms_error": 5.317846506389509,
+          "argmax_ids": [
+            58055,
+            107046
+          ],
+          "argmax_same": false,
+          "probability_total_variation": 0.9377816736926798
+        },
+        {
+          "forms": [
+            "adapter",
+            "published"
+          ],
+          "point": "dev-0/4",
+          "exact_logits": false,
+          "numeric_close": false,
+          "atol": 0.1,
+          "rtol": 0.02,
+          "max_abs_error": 0.3125,
+          "rms_error": 0.06143900555788775,
+          "centered_rms_error": 0.06128014587243728,
+          "argmax_ids": [
+            107046,
+            107046
+          ],
+          "argmax_same": true,
+          "probability_total_variation": 0.0022725444836491308,
+          "generation": {
+            "same_ids": true,
+            "lengths": [
+              64,
+              64
+            ],
+            "eos_counts": [
+              0,
+              0
+            ],
+            "finish": [
+              [
+                "MaxLengthCriteria"
+              ],
+              [
+                "MaxLengthCriteria"
+              ]
+            ]
+          }
+        },
+        {
+          "forms": [
+            "adapter",
+            "published"
+          ],
+          "point": "gsm8k/0/observed_boundary",
+          "exact_logits": false,
+          "numeric_close": false,
+          "atol": 0.1,
+          "rtol": 0.02,
+          "max_abs_error": 0.28125,
+          "rms_error": 0.057968721384722074,
+          "centered_rms_error": 0.051628225136253696,
+          "argmax_ids": [
+            107046,
+            107046
+          ],
+          "argmax_same": true,
+          "probability_total_variation": 0.001361888682397503,
+          "generation": {
+            "same_ids": false,
+            "lengths": [
+              64,
+              64
+            ],
+            "eos_counts": [
+              0,
+              0
+            ],
+            "finish": [
+              [
+                "MaxLengthCriteria"
+              ],
+              [
+                "MaxLengthCriteria"
+              ]
+            ]
+          }
+        },
+        {
+          "forms": [
+            "adapter",
+            "remerged"
+          ],
+          "point": "dev-0/4",
+          "exact_logits": false,
+          "numeric_close": false,
+          "atol": 0.1,
+          "rtol": 0.02,
+          "max_abs_error": 0.3125,
+          "rms_error": 0.06554488754755174,
+          "centered_rms_error": 0.06483787484047779,
+          "argmax_ids": [
+            107046,
+            107046
+          ],
+          "argmax_same": true,
+          "probability_total_variation": 0.0011912966681784242
+        },
+        {
+          "forms": [
+            "adapter",
+            "remerged"
+          ],
+          "point": "gsm8k/0/observed_boundary",
+          "exact_logits": false,
+          "numeric_close": false,
+          "atol": 0.1,
+          "rtol": 0.02,
+          "max_abs_error": 0.3125,
+          "rms_error": 0.05492029559049104,
+          "centered_rms_error": 0.0513163445515982,
+          "argmax_ids": [
+            107046,
+            107046
+          ],
+          "argmax_same": true,
+          "probability_total_variation": 0.000518266515825103
+        },
+        {
+          "forms": [
+            "remerged",
+            "published"
+          ],
+          "point": "dev-0/4",
+          "exact_logits": false,
+          "numeric_close": false,
+          "atol": 0.1,
+          "rtol": 0.02,
+          "max_abs_error": 0.25,
+          "rms_error": 0.0557903054591041,
+          "centered_rms_error": 0.055548765394299544,
+          "argmax_ids": [
+            107046,
+            107046
+          ],
+          "argmax_same": true,
+          "probability_total_variation": 0.0014435776912688674
+        },
+        {
+          "forms": [
+            "remerged",
+            "published"
+          ],
+          "point": "gsm8k/0/observed_boundary",
+          "exact_logits": false,
+          "numeric_close": false,
+          "atol": 0.1,
+          "rtol": 0.02,
+          "max_abs_error": 0.28125,
+          "rms_error": 0.06768905879260086,
+          "centered_rms_error": 0.049723469984025964,
+          "argmax_ids": [
+            107046,
+            107046
+          ],
+          "argmax_same": true,
+          "probability_total_variation": 0.001171556972051466
+        }
+      ]
+    }
+  },
+  "missing_logits": [
+    "experiment/p0_03_merge/runs/v0/base/source/logits.pt",
+    "experiment/p0_03_merge/runs/v0/base/adapter/logits.pt",
+    "experiment/p0_03_merge/runs/v0/base/remerged/logits.pt",
+    "experiment/p0_03_merge/runs/v0/base/published/logits.pt",
+    "experiment/p0_03_merge/runs/v0/shared/source/logits.pt",
+    "experiment/p0_03_merge/runs/v0/shared/adapter/logits.pt",
+    "experiment/p0_03_merge/runs/v0/shared/remerged/logits.pt",
+    "experiment/p0_03_merge/runs/v0/shared/published/logits.pt"
+  ],
+  "counts": {
+    "model_stages": 8,
+    "next_token_distributions": 16,
+    "bounded_generations": 8,
+    "same_generation_pairs": 3,
+    "generation_pairs": 4,
+    "eos_in_generations": 0,
+    "hit_64_token_budget": 8
+  },
+  "runtime": {
+    "python": "3.12.9",
+    "executable": "/mnt/disk4t/heyuxuan/work/CC-LLM/.venv/evaluation/bin/python",
+    "packages": {
+      "torch": "2.14.0+cu130",
+      "transformers": "5.20.2",
+      "ms-swift": "4.6.1",
+      "lm_eval": "0.4.13",
+      "vllm": "0.33.0",
+      "tokenizers": "0.23.3"
+    },
+    "CUDA_VISIBLE_DEVICES": "1",
+    "gpu": "NVIDIA RTX A6000",
+    "torch_cuda": "13.0",
+    "peft": "0.20.0"
+  },
+  "full_logit_statistics_locally_recomputed": false,
+  "checks": "passed: all implemented assertions over downloaded JSON evidence"
+}

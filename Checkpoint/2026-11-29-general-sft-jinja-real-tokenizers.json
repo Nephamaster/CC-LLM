@@ -1,0 +1,545 @@
+{
+  "scope": "read-only actual Base/Shared tokenizer tests; frozen short Base Dev messages plus their reference, rendered under each saved Swift protocol; no model weights or forward",
+  "models": {
+    "base": {
+      "passed": true,
+      "checks": [
+        {
+          "case": "single",
+          "full_text_equal": true,
+          "training_input_ids_equal": true,
+          "training_tokens": 13,
+          "prompts": [
+            {
+              "assistant_index": 1,
+              "ids_equal": true,
+              "text_equal": true,
+              "tokens": 9
+            }
+          ]
+        },
+        {
+          "case": "system",
+          "full_text_equal": true,
+          "training_input_ids_equal": true,
+          "training_tokens": 26,
+          "prompts": [
+            {
+              "assistant_index": 2,
+              "ids_equal": true,
+              "text_equal": true,
+              "tokens": 23
+            }
+          ]
+        },
+        {
+          "case": "empty_system",
+          "full_text_equal": true,
+          "training_input_ids_equal": true,
+          "training_tokens": 12,
+          "prompts": [
+            {
+              "assistant_index": 2,
+              "ids_equal": true,
+              "text_equal": true,
+              "tokens": 9
+            }
+          ]
+        },
+        {
+          "case": "multiturn",
+          "full_text_equal": true,
+          "training_input_ids_equal": true,
+          "training_tokens": 35,
+          "prompts": [
+            {
+              "assistant_index": 1,
+              "ids_equal": true,
+              "text_equal": true,
+              "tokens": 10
+            },
+            {
+              "assistant_index": 3,
+              "ids_equal": true,
+              "text_equal": true,
+              "tokens": 30
+            }
+          ]
+        },
+        {
+          "case": "content",
+          "full_text_equal": true,
+          "training_input_ids_equal": true,
+          "training_tokens": 23,
+          "prompts": [
+            {
+              "assistant_index": 1,
+              "ids_equal": true,
+              "text_equal": true,
+              "tokens": 15
+            }
+          ]
+        },
+        {
+          "case": "merged_users",
+          "full_text_equal": true,
+          "training_input_ids_equal": true,
+          "training_tokens": 12,
+          "prompts": [
+            {
+              "assistant_index": 2,
+              "ids_equal": true,
+              "text_equal": true,
+              "tokens": 9
+            }
+          ]
+        },
+        {
+          "case": "merged_assistants",
+          "full_text_equal": true,
+          "training_input_ids_equal": true,
+          "training_tokens": 12,
+          "prompts": [
+            {
+              "assistant_index": 1,
+              "ids_equal": true,
+              "text_equal": true,
+              "tokens": 9
+            }
+          ]
+        },
+        {
+          "case": "dev/0",
+          "full_text_equal": true,
+          "training_input_ids_equal": true,
+          "training_tokens": 125,
+          "prompts": [
+            {
+              "assistant_index": 1,
+              "ids_equal": true,
+              "text_equal": true,
+              "tokens": 52
+            }
+          ]
+        },
+        {
+          "case": "dev/1",
+          "full_text_equal": true,
+          "training_input_ids_equal": true,
+          "training_tokens": 871,
+          "prompts": [
+            {
+              "assistant_index": 1,
+              "ids_equal": true,
+              "text_equal": true,
+              "tokens": 265
+            }
+          ]
+        },
+        {
+          "case": "dev/2",
+          "full_text_equal": true,
+          "training_input_ids_equal": true,
+          "training_tokens": 392,
+          "prompts": [
+            {
+              "assistant_index": 1,
+              "ids_equal": true,
+              "text_equal": true,
+              "tokens": 35
+            }
+          ]
+        },
+        {
+          "case": "dev/3",
+          "full_text_equal": true,
+          "training_input_ids_equal": true,
+          "training_tokens": 312,
+          "prompts": [
+            {
+              "assistant_index": 1,
+              "ids_equal": true,
+              "text_equal": true,
+              "tokens": 26
+            }
+          ]
+        },
+        {
+          "case": "dev/4",
+          "full_text_equal": true,
+          "training_input_ids_equal": true,
+          "training_tokens": 66,
+          "prompts": [
+            {
+              "assistant_index": 1,
+              "ids_equal": true,
+              "text_equal": true,
+              "tokens": 45
+            }
+          ]
+        },
+        {
+          "case": "dev/5",
+          "full_text_equal": true,
+          "training_input_ids_equal": true,
+          "training_tokens": 141,
+          "prompts": [
+            {
+              "assistant_index": 1,
+              "ids_equal": true,
+              "text_equal": true,
+              "tokens": 53
+            }
+          ]
+        },
+        {
+          "case": "dev/6",
+          "full_text_equal": true,
+          "training_input_ids_equal": true,
+          "training_tokens": 65,
+          "prompts": [
+            {
+              "assistant_index": 1,
+              "ids_equal": true,
+              "text_equal": true,
+              "tokens": 62
+            }
+          ]
+        },
+        {
+          "case": "dev/7",
+          "full_text_equal": true,
+          "training_input_ids_equal": true,
+          "training_tokens": 533,
+          "prompts": [
+            {
+              "assistant_index": 1,
+              "ids_equal": true,
+              "text_equal": true,
+              "tokens": 90
+            }
+          ]
+        },
+        {
+          "case": "dev/8",
+          "full_text_equal": true,
+          "training_input_ids_equal": true,
+          "training_tokens": 57,
+          "prompts": [
+            {
+              "assistant_index": 1,
+              "ids_equal": true,
+              "text_equal": true,
+              "tokens": 29
+            }
+          ]
+        },
+        {
+          "case": "dev/9",
+          "full_text_equal": true,
+          "training_input_ids_equal": true,
+          "training_tokens": 969,
+          "prompts": [
+            {
+              "assistant_index": 1,
+              "ids_equal": true,
+              "text_equal": true,
+              "tokens": 13
+            }
+          ]
+        }
+      ],
+      "tokenization_boundary": {
+        "full_text_equal": true,
+        "training_input_ids_equal": false,
+        "training_tokens": 25,
+        "prompts": [
+          {
+            "assistant_index": 1,
+            "ids_equal": true,
+            "text_equal": true,
+            "tokens": 9
+          },
+          {
+            "assistant_index": 3,
+            "ids_equal": false,
+            "text_equal": true,
+            "tokens": 22
+          }
+        ]
+      },
+      "gate_scope": "exact rendered text and all checked normal/Dev inference prompt IDs",
+      "limitation": "HF whole-string tokenization can differ from Swift at assistant loss boundaries; no whitespace normalization or training change"
+    },
+    "shared": {
+      "passed": true,
+      "checks": [
+        {
+          "case": "single",
+          "full_text_equal": true,
+          "training_input_ids_equal": true,
+          "training_tokens": 15,
+          "prompts": [
+            {
+              "assistant_index": 1,
+              "ids_equal": true,
+              "text_equal": true,
+              "tokens": 10
+            }
+          ]
+        },
+        {
+          "case": "system",
+          "full_text_equal": true,
+          "training_input_ids_equal": true,
+          "training_tokens": 26,
+          "prompts": [
+            {
+              "assistant_index": 2,
+              "ids_equal": true,
+              "text_equal": true,
+              "tokens": 23
+            }
+          ]
+        },
+        {
+          "case": "empty_system",
+          "full_text_equal": true,
+          "training_input_ids_equal": true,
+          "training_tokens": 12,
+          "prompts": [
+            {
+              "assistant_index": 2,
+              "ids_equal": true,
+              "text_equal": true,
+              "tokens": 9
+            }
+          ]
+        },
+        {
+          "case": "multiturn",
+          "full_text_equal": true,
+          "training_input_ids_equal": true,
+          "training_tokens": 40,
+          "prompts": [
+            {
+              "assistant_index": 1,
+              "ids_equal": true,
+              "text_equal": true,
+              "tokens": 11
+            },
+            {
+              "assistant_index": 3,
+              "ids_equal": true,
+              "text_equal": true,
+              "tokens": 34
+            }
+          ]
+        },
+        {
+          "case": "content",
+          "full_text_equal": true,
+          "training_input_ids_equal": true,
+          "training_tokens": 27,
+          "prompts": [
+            {
+              "assistant_index": 1,
+              "ids_equal": true,
+              "text_equal": true,
+              "tokens": 16
+            }
+          ]
+        },
+        {
+          "case": "merged_users",
+          "full_text_equal": true,
+          "training_input_ids_equal": true,
+          "training_tokens": 13,
+          "prompts": [
+            {
+              "assistant_index": 2,
+              "ids_equal": true,
+              "text_equal": true,
+              "tokens": 9
+            }
+          ]
+        },
+        {
+          "case": "merged_assistants",
+          "full_text_equal": true,
+          "training_input_ids_equal": true,
+          "training_tokens": 13,
+          "prompts": [
+            {
+              "assistant_index": 1,
+              "ids_equal": true,
+              "text_equal": true,
+              "tokens": 10
+            }
+          ]
+        },
+        {
+          "case": "dev/0",
+          "full_text_equal": true,
+          "training_input_ids_equal": true,
+          "training_tokens": 158,
+          "prompts": [
+            {
+              "assistant_index": 1,
+              "ids_equal": true,
+              "text_equal": true,
+              "tokens": 76
+            }
+          ]
+        },
+        {
+          "case": "dev/1",
+          "full_text_equal": true,
+          "training_input_ids_equal": true,
+          "training_tokens": 871,
+          "prompts": [
+            {
+              "assistant_index": 1,
+              "ids_equal": true,
+              "text_equal": true,
+              "tokens": 265
+            }
+          ]
+        },
+        {
+          "case": "dev/2",
+          "full_text_equal": true,
+          "training_input_ids_equal": true,
+          "training_tokens": 580,
+          "prompts": [
+            {
+              "assistant_index": 1,
+              "ids_equal": true,
+              "text_equal": true,
+              "tokens": 51
+            }
+          ]
+        },
+        {
+          "case": "dev/3",
+          "full_text_equal": true,
+          "training_input_ids_equal": true,
+          "training_tokens": 487,
+          "prompts": [
+            {
+              "assistant_index": 1,
+              "ids_equal": true,
+              "text_equal": true,
+              "tokens": 34
+            }
+          ]
+        },
+        {
+          "case": "dev/4",
+          "full_text_equal": true,
+          "training_input_ids_equal": true,
+          "training_tokens": 66,
+          "prompts": [
+            {
+              "assistant_index": 1,
+              "ids_equal": true,
+              "text_equal": true,
+              "tokens": 45
+            }
+          ]
+        },
+        {
+          "case": "dev/5",
+          "full_text_equal": true,
+          "training_input_ids_equal": true,
+          "training_tokens": 193,
+          "prompts": [
+            {
+              "assistant_index": 1,
+              "ids_equal": true,
+              "text_equal": true,
+              "tokens": 59
+            }
+          ]
+        },
+        {
+          "case": "dev/6",
+          "full_text_equal": true,
+          "training_input_ids_equal": true,
+          "training_tokens": 86,
+          "prompts": [
+            {
+              "assistant_index": 1,
+              "ids_equal": true,
+              "text_equal": true,
+              "tokens": 83
+            }
+          ]
+        },
+        {
+          "case": "dev/7",
+          "full_text_equal": true,
+          "training_input_ids_equal": true,
+          "training_tokens": 533,
+          "prompts": [
+            {
+              "assistant_index": 1,
+              "ids_equal": true,
+              "text_equal": true,
+              "tokens": 90
+            }
+          ]
+        },
+        {
+          "case": "dev/8",
+          "full_text_equal": true,
+          "training_input_ids_equal": true,
+          "training_tokens": 57,
+          "prompts": [
+            {
+              "assistant_index": 1,
+              "ids_equal": true,
+              "text_equal": true,
+              "tokens": 29
+            }
+          ]
+        },
+        {
+          "case": "dev/9",
+          "full_text_equal": true,
+          "training_input_ids_equal": true,
+          "training_tokens": 1450,
+          "prompts": [
+            {
+              "assistant_index": 1,
+              "ids_equal": true,
+              "text_equal": true,
+              "tokens": 19
+            }
+          ]
+        }
+      ],
+      "tokenization_boundary": {
+        "full_text_equal": true,
+        "training_input_ids_equal": false,
+        "training_tokens": 29,
+        "prompts": [
+          {
+            "assistant_index": 1,
+            "ids_equal": true,
+            "text_equal": true,
+            "tokens": 10
+          },
+          {
+            "assistant_index": 3,
+            "ids_equal": false,
+            "text_equal": true,
+            "tokens": 25
+          }
+        ]
+      },
+      "gate_scope": "exact rendered text and all checked normal/Dev inference prompt IDs",
+      "limitation": "HF whole-string tokenization can differ from Swift at assistant loss boundaries; no whitespace normalization or training change"
+    }
+  }
+}

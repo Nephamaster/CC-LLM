@@ -1,0 +1,81 @@
+\section{Corpus counts and training trajectories}
+\label{sec:cpt-appendix}
+
+\paragraph{Training sources.}
+The alignment mixture draws on CCI3-HQ, FineWeb-Edu-Chinese (V2.2), WanJuan 1.0, FineWeb-Edu (English), The Stack v3, OpenWebMath, FineWeb-zhtw, and Chinese Wikisource. The second mixture also draws on Chinese Cosmopedia, Chinese Wikipedia, ECT-KRP, multilingual FineWeb2, and peS2o v2. Of its 10.036B raw-text training tokens under Char, 2.997B come from general Chinese, 2.501B from Chinese knowledge text, 2.178B from English, multilingual, or mixed-language text, 1.332B from mathematics, code, or science, and 1.029B from material selected for coverage of newly added Hanzi. These are corpus composition counts. Appendix~\ref{sec:optimization} gives the targets actually processed in each run.
+
+\paragraph{Length measurement.}
+We used Tokenizers 0.23.2 to encode the raw text of each validation document with the tokenizer exported with Base-INS and the adapted tokenizer used by the six-layer PGCA probe. Each record contains a single text field inside an assistant message. We excluded the message wrapper and disabled truncation, padding, and special-token insertion. We summed lengths across documents before computing percentage changes. A document belongs to the target-character subset if its raw text contains at least one character in the 28,134-entry feature lexicon. Of the 3,876 eligible Phase~2 documents, 3,827 became longer, 33 shorter, and 16 had equal length. The other 1,870 also had equal length. Among the 566 Phase~1 documents, 363 contained a target character and all became longer. These counts cover the particular mixtures used for validation.
+
+\paragraph{Stage endpoints.}
+Table~\ref{tab:cpt} reports the first and last validation observations for the runs discussed in the paper. Alignment uses 1,033,087 next-token targets. Branch adaptation and joint training use a separate set of 10,020,339 targets. These are effective prediction targets after sequence construction, which accounts for their difference from the raw token counts in Table~\ref{tab:token-cost}. Comparing NLL across the alignment/adaptation boundary would conflate learning with a change of validation text.
+
+\begin{table}[!htbp]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrr}
+\toprule
+Encoder & Stage & Step & Start & End \\
+\midrule
+Shared (6) & Alignment  & 3,144  & 2.9439 & 2.0526 \\
+           & Adaptation & 1,027  & 1.9163 & 1.9017 \\
+           & Joint      & 12,500 & 1.9017 & 1.8492 \\
+\midrule
+Shared (9) & Alignment  & 4,500  & 2.9438 & 2.0515 \\
+           & Adaptation & 2,054  & 1.9164 & 1.8953 \\
+           & Joint      & 1,000  & 1.8953 & 1.8696 \\
+\midrule
+Cascade (9) & Joint     & 16,000 & 1.8996 & 1.8376 \\
+\bottomrule
+\end{tabular}
+\caption{Logged validation CLM loss (nats per token). Parentheses count decoder layers with PGCA. Step denotes the last recorded validation for the stage. The six-layer shared run used auxiliary losses during joint training. The other two joint runs disabled them.}
+\label{tab:cpt}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/joint_trajectories.pdf}
+\caption{Validation dynamics during joint pretraining. Each point is one evaluation on 10,020,339 next-token targets. Bars show the loss decrease since the preceding evaluation, 500 optimizer updates earlier. Within each row the three panels share a vertical scale. Each horizontal axis spans that run's observed updates in the manuscript snapshot. The shared models have 26 and three observations, respectively, and the cascade has 33, with its repeated step 4,000 evaluation counted once.}
+\label{fig:joint-trajectories}
+\end{figure*}
+
+The three runs cover different portions of joint training (Figure~\ref{fig:joint-trajectories}). The nine-insertion shared run has only two observed intervals, both early in training. In the cascade, which uses three successive four-layer feature encoders, validation loss fell by 0.05170 nats per token over the first 4,000 updates and by 0.00088 over updates 12,000--16,000. The cascade snapshot used in the paper extends through training step 16,330 of a planned 25,466, with its last validation at 16,000. Starting weights, auxiliary objectives, and training duration differ across runs, limiting what the endpoints say about encoder depth.
+
+\input{sections/optimization}
+
+\section{Evaluation details}
+\label{sec:transfer-appendix}
+
+\paragraph{Paired uncertainty.}
+We sampled 512 encoded sequences without replacement from the Phase~2 validation split (seed 42). The 314-sequence subset retained every sampled sequence with a next-token target that had a listed reading. The probe used PyTorch 2.10.0, Transformers 5.19.0, and scaled dot-product attention. To estimate uncertainty we resampled encoded sequences with replacement, keeping all conditions for a sequence together and recomputing total NLL divided by total effective targets. Multiple fragments may come from the same source document. The intervals describe variation across the available sequences and omit training-seed uncertainty. The uniform intervention used BF16 inference, one sequence per batch, with the cache disabled. A repeat of an anchor sequence recovered its original behavior after removing the intervention, and the model-state digest was identical before and after evaluation.
+
+For MMLU, ARC-Challenge, and CMMLU we matched the per-item prompt, target, and example hashes in the two systems' archived outputs. The approximate 95\% interval for each score difference uses the mean paired difference in binary correctness, plus or minus 1.96 times its standard error across questions. MMLU had 409 Shared-INS-only and 377 Base-INS-only successes out of 14,042 questions (interval $[-0.16,+0.62]$ points). ARC-Challenge had 38 and 28 out of 1,172 ($[-0.51,+2.21]$ points). The intervals describe question-level variation within these runs. Training-seed and inference-backend effects remain unmeasured by these intervals.
+
+\paragraph{Chinese understanding tasks.}
+On a legacy zero-shot local protocol for CLUE \citep{xu2020clue}, the direction of the difference varied by task (Table~\ref{tab:clue-historical}). For CSL, both models chose the affirmative label on all 3,000 examples of a balanced set. For WSC2020, Base-INS chose the affirmative label on 298 of 304 examples, compared with 223 for Shared-INS. These class preferences help interpret the score differences. The protocol scored locally defined verbalizers and used a local F1 implementation for CMRC2018. We report these as task-specific observations. A subsequent change to the prompts and output extraction defines a separate protocol.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{lrr}
+\toprule
+Task & Base-INS & Shared-INS \\
+\midrule
+AFQMC & 39.50 & 31.00 \\
+CMNLI & 57.59 & 46.89 \\
+WSC2020 & 38.49 & 59.87 \\
+TNEWS & 8.02 & 12.18 \\
+IFLYTEK & 25.78 & 13.20 \\
+CSL & 50.00 & 50.00 \\
+CHID & 42.65 & 34.54 \\
+C3 & 60.95 & 57.73 \\
+CMRC2018 & 32.01 & 40.62 \\
+\bottomrule
+\end{tabular}
+\caption{Separate development scores under the original local CLUE protocol. CMRC2018 uses F1 and the other tasks use accuracy, all on a 0--100 scale.}
+\label{tab:clue-historical}
+\end{table}
+
+\paragraph{End-token intervention.}
+The 100-step continuations started from the same existing Base-INS adapter. Evaluation used the same fixed 128 development examples in BF16, including 16 prompts for free generation. We computed reference-end loss over the 128 end tokens, and body loss over 36,772 preceding supervised tokens. The additional trainable end-token row reduced reference-end loss from 8.480 to 0.938 nats relative to the LoRA-only continuation. Corresponding body losses were 1.3569 and 1.3579. Neither run preferred the end token on any of 254 sampled initial or intermediate reference prefixes. Sixteen free generations and a previously inspected development set give limited evidence about answer quality or termination on new prompts.

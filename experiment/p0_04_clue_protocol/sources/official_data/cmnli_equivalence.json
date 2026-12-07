@@ -1,0 +1,14 @@
+{
+  "hf_revision": "28178267a609dd08bdc703dd6c931dfc2c2f4431",
+  "hf_file": "cmnli/validation-00000-of-00001.parquet",
+  "hf_sha256": "7e3c2cdb3f52da28117c24b5a15e261fad6be039cbac715dd2bed0e2ba70e8a7",
+  "official_raw_dev": 12426,
+  "invalid_label_dash": 185,
+  "valid_dev": 12241,
+  "all_valid_texts_and_label_semantics_equal": true,
+  "hf_names": [
+    "neutral",
+    "entailment",
+    "contradiction"
+  ]
+}

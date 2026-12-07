@@ -1,0 +1,34 @@
+\section{Tokenization and language modeling}
+\label{sec:results}
+
+\subsection{What does character alignment cost?}
+\label{sec:token-cost}
+
+The base tokenizer can split a rare character across several positions and compress a frequent word into one. Vocabulary surgery changes both behaviors. When we encode each of the 28,134 target characters in isolation, the base tokenizer uses one token for 8,805 characters, two for 15,659, three for 3,656, and four for 14. The adapted tokenizer encodes and decodes every target character as one token.
+
+In running text, the loss of multi-character merges outweighs the savings on fragmented characters. We tokenized the same raw validation documents with both vocabularies, without padding, truncation, or added delimiters (counts in Appendix Table~\ref{tab:token-cost}). The adapted tokenizer needs 27.7\% more positions for the Phase~2 corpus. Among documents that contain at least one target character, the increase is 42.4\%. All 1,870 remaining documents have the same length under both tokenizers. Figure~\ref{fig:token-lengths} shows the spread across documents. In the 3,242 documents where target characters make up more than 75\% of the text, the median increase is 48.8\%. Among all documents with a target character, 33 become shorter. A matched token budget can therefore expose the two models to different amounts of text.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/token_lengths.pdf}
+\caption{Character alignment in 5,746 Phase~2 documents. Each row bins documents by the percentage of Unicode code points in the target inventory. Points mark medians, boxes the 25th--75th percentiles, and whiskers the 10th--90th percentiles. Each document counts once.}
+\label{fig:token-lengths}
+\end{figure}
+
+\subsection{Does the trained model use the feature slots?}
+\label{sec:causal_probe}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/branch_interventions.pdf}
+\caption{Paired increases in next-token NLL relative to learned attention. (A)~Dots and squares show the target-weighted change with 95\% paired sequence-bootstrap intervals. The full probe uses 512 sequences. The eligible subset comprises the 314 with at least one target with a listed reading. (B)~At each threshold, the curves give the percentage of these 314 sequences whose mean per-token loss increased by more than that threshold.}
+\label{fig:branch-effects}
+\end{figure*}
+
+In a training run with six PGCA insertions, we first adapted the backbone to the new vocabulary with the feature branch bypassed. Validation next-token negative log-likelihood (NLL) fell from 2.9439 to 2.0526 nats per token during alignment. On the separate Phase~2 validation set, NLL fell from 1.9163 to 1.9017 during branch training with the backbone frozen. Training curves for each architecture appear in Appendix~\ref{sec:cpt-appendix}.
+
+A lower loss over training does not establish which part of the branch the model uses. For the intervention, we evaluated a six-insertion checkpoint on the same token sequences three ways, holding its weights fixed. The probe records the weight digest but leaves the optimizer step unspecified, so we keep its measurements separate from the endpoints in the training table. In the \emph{learned} condition the model used its usual attention weights. In the \emph{uniform} condition each head averaged the valid slots at each position, preserving the contextualized values, mask, and output projection. In the \emph{off} condition we bypassed the branch. Both interventions operated at all six PGCA layers.
+
+On the full 512-sequence probe, bypassing PGCA raised NLL by 0.1795 nats per token and lowered accuracy from 59.26\% to 55.80\% (Figure~\ref{fig:branch-effects}A, absolute losses in Appendix Table~\ref{tab:interventions}). All 198 sequences without a pronunciation target had identical summed loss with the branch on and off. In the other 314 sequences, disabling PGCA cost 0.2621 nats per token. Averaging valid slots recovered 0.1842 nats of that gap (95\% CI [0.1719, 0.1958]). Using learned weights recovered a further 0.0780, with lower NLL on 313 of the 314 sequences. Figure~\ref{fig:branch-effects}B shows how large these penalties are. Bypassing the branch raises loss by more than 0.20 nats per token on 255/314 sequences, compared with 12/314 when averaging the slots.
+
+The ordering distinguishes two effects in this checkpoint. Contextualized feature values carry predictive information even when averaged, and the decoder makes further use of how it weights them. Uniform weights change the balance between pronunciation and glyph slots as well as the balance among readings. The comparison therefore leaves open whether attention picks the correct reading of a polyphone. It also leaves open how well a character model trained from the outset without the branch would perform.

@@ -1,0 +1,12 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Choosing the unit of prediction.}
+ByT5 operates on UTF-8 bytes and documents the trade-off between longer sequences and robustness on spelling-sensitive tasks~\citep{xue2022byt5}.
+SubChar first transcribes each Hanzi into a sequence based on its pronunciation or shape, then learns subword units over that transcription. In the pronunciation-based variant, homophones can share a tokenization~\citep{si2023subchar}.
+For Chinese spelling correction, C-LLM makes character boundaries explicit so that copying a correct character and replacing a misspelling are both single-position decisions~\citep{li2024cllm}.
+We build on this alignment principle. Keeping a token for each target Hanzi gives a pretrained decoder a position at which to consult that character's dictionary entry, even when the entry lists several readings.
+
+\paragraph{Where sound and shape enter a model.}
+Glyce learns character representations from rendered glyphs~\citep{meng2019glyce}. ChineseBERT combines character, glyph and pinyin embeddings at the input to a masked language model~\citep{sun2021chinesebert}. SpellGCN uses similarities in sound and shape on the output side, linking the classifiers for characters that a writer might confuse~\citep{cheng2020spellgcn}. A closer precedent for handling ambiguity is RPGCM, which collects multiple possible readings and pools their representations with a convolutional network for classical Chinese~\citep{xiang2025rpgcm}.
+Pronunciation also has a role in autoregressive models. \citet{tan2022pinyingpt} condition Chinese GPT on a user's pinyin input to help choose among possible characters. In our setting the written character is given and its pronunciation may be unknown. We keep its readings separately accessible within the decoder and test how changing the weights assigned to its feature slots affects next-token likelihood.

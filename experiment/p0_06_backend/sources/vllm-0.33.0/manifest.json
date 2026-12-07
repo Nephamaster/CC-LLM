@@ -1,0 +1,27 @@
+[
+  {
+    "file": "vllm/sampling_params.py",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/v0.33.0/vllm/sampling_params.py",
+    "sha256": "deebc01732f3f7c14b9912dbed0190570015f5e0635c802c8293a508c36e4848"
+  },
+  {
+    "file": "vllm/v1/sample/sampler.py",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/v0.33.0/vllm/v1/sample/sampler.py",
+    "sha256": "7d3d001b8b6e1f25f02572df29609a4ab5c50abb023b48f5ebdb4752a2b5f7c5"
+  },
+  {
+    "file": "vllm/config/model.py",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/v0.33.0/vllm/config/model.py",
+    "sha256": "e35090bc42befb81217dbb42c1508531b5402a872f5b8a12f36ba772c604d654"
+  },
+  {
+    "file": "vllm/entrypoints/llm.py",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/v0.33.0/vllm/entrypoints/llm.py",
+    "sha256": "cbc2be337cfee11c2bb426e4645cd600487d418606de74652daad81657100172"
+  },
+  {
+    "file": "vllm/engine/arg_utils.py",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/v0.33.0/vllm/engine/arg_utils.py",
+    "sha256": "f97af20917395ae717976f6022a78dd996a63c564a31db98567dd979cf0e2aa8"
+  }
+]

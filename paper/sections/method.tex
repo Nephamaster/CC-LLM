@@ -1,0 +1,40 @@
+\section{Character-aligned feature attention}
+\label{sec:method}
+
+CC-LLM adapts a pretrained Qwen3 decoder \citep{yang2025qwen3} in two steps. First, it gives every character in a target Chinese inventory a single token. Second, it equips selected decoder layers with phonetic--glyph cross-attention (PGCA). The first change gives a dictionary entry an unambiguous position in the input. The second lets each layer choose which parts of that entry to read when predicting the next token.
+
+\subsection{One input position per target character}
+
+We start with Qwen3's byte-level BPE tokenizer. The target inventory contains 28,134 Han characters (Hanzi) from the basic CJK Unified Ideographs block, Extension~A, the 2013 Table of General Standard Chinese Characters, and a list of common traditional characters. We protect the merge dependencies of existing single-character tokens, remove 17,255 entries containing multiple Hanzi, mixed text, or non-target Hanzi, and promote the byte merges that form target characters. Non-Chinese subwords and special tokens retain their vocabulary entries. Characters outside the inventory can still be represented by byte pieces.
+
+The resulting vocabulary has 154,019 entries. We copy the tied input/output embedding rows for 134,414 retained tokens using a map from new to old IDs. We initialize the 19,605 new rows using the mean of the original embeddings recorded when constructing each character's byte-merge path. These rows cover 19,329 characters and 276 intermediate pieces. We call the migrated decoder \emph{Char}.
+
+\subsection{From dictionary entries to contextual slots}
+
+For each target character $x_t$, we collect Mandarin readings from \texttt{pypinyin} 0.55.0 and Unihan \citep{unicode2024unihan}. For each distinct reading, we concatenate learned embeddings of the tone-bearing syllable and its initial, final, and tone components, and project them through a two-layer MLP. A separate MLP embeds total stroke count, radical with residual stroke count, and character layout in a single glyph slot. The model allocates up to 16 reading slots. The inventory contains at most 11 readings for any one character, and 992 entries have no recorded reading. The validity mask excludes missing readings, padding, and slots of non-Hanzi tokens.
+
+To distinguish uses of the same character, a four-layer causal Transformer encodes the feature prefix. At each position its input combines the mean of the valid reading vectors, the glyph vector, a token-type embedding, and an indicator for missing readings. The encoder has width 512, eight heads, and a feed-forward width of 1,536. Its output at $t$ conditions a residual update to \emph{each} valid slot, preserving a separate memory vector $M_{t,s}$ for each reading and for the glyph. All reading slots use the same update function. Reordering the dictionary readings therefore only reorders their output vectors. Every PGCA layer reads the same contextual memory, but has its own attention parameters.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/architecture.pdf}
+  \caption{A forward pass for the prefix \emph{qù yínháng} (go to the bank). The causal encoder reads feature summaries of the three input positions. At the last character, five reading slots and one glyph slot receive the contextual update. The selected decoder layers share the resulting memory. Each layer queries it in parallel with self-attention and adds both outputs to the incoming residual before its feed-forward sublayer.}
+  \label{fig:arch}
+\end{figure*}
+
+\subsection{Reading the slots during prediction}
+
+Let $h_{\ell,t}$ denote the decoder state entering layer $\ell$ and $\tilde h_{\ell,t}$ its RMS-normalized value. In each PGCA head the decoder query $q_{\ell,t}$ scores keys $k_{\ell,t,s}$ from the valid slots $\mathcal S_t$ of the current token. The corresponding values are $v_{\ell,t,s}$. Suppressing the head index, the output is
+\begin{align}
+ a_{\ell,t,s} &=
+ \operatorname{softmax}_{s\in\mathcal S_t}
+       \left(q_{\ell,t}^{\top} k_{\ell,t,s}/\sqrt{d_h}\right), \nonumber\\[-1pt]
+ z_{\ell,t} &= \sum_{s\in\mathcal S_t}a_{\ell,t,s} v_{\ell,t,s}.
+ \label{eq:slots}
+\end{align}
+Queries and keys are normalized per head. The branch uses grouped-query attention with 16 query heads, eight key/value heads, and $d_h=128$ \citep{ainslie2023gqa}. If $\mathcal S_t$ is empty its output is zero. With $Z_{\ell,t}$ denoting the concatenated head outputs and $A_{\ell,t}$ ordinary causal self-attention on the normalized states, the input to the feed-forward sublayer is
+\begin{equation}
+ u_{\ell,t}=h_{\ell,t}+A_{\ell,t}+W^O_\ell Z_{\ell,t}.
+ \label{eq:parallel}
+\end{equation}
+We initialize $W^O_\ell$ to zero. At initialization the feature branch thus leaves Char's predictions intact, and training can change its contribution directly through $W^O_\ell$ (Figure~\ref{fig:arch}).

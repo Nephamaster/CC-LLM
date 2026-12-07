@@ -1,0 +1,28 @@
+\section{Pretraining optimization}
+\label{sec:optimization}
+
+Table~\ref{tab:optimization} gives the training exposure underlying the validation endpoints in Table~\ref{tab:cpt}. At each stage we summed logged next-token targets through the last training record at or before that endpoint. After a restart we kept the later record for each repeated step. These are realized counts over reporting intervals. A short interval between the last training record and validation can add further targets.
+
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrr}
+\toprule
+Model & Stage & Batch & LR & Step & Targets (M) \\
+\midrule
+6 & Align & 256 & 1 & 3,140 & 978.7 \\
+  & Adapt & 64  & 5 & 1,020 & 99.3 \\
+  & Joint & 256 & 1 & 12,500 & 4,860.4 \\
+\midrule
+9 & Align & 64 & 1 & 4,500 & 350.2 \\
+  & Adapt & 32 & 5 & 2,050 & 99.8 \\
+  & Joint & --- & $1^{*}$ & 1,000 & 388.5 \\
+\midrule
+C & Joint & 256 & 1 & 16,000 & 6,220.8 \\
+\bottomrule
+\end{tabular}
+\caption{Training updates and supervised targets. Models 6 and 9 use a shared encoder and differ in their number of PGCA insertions. C is the nine-insertion cascade. Batch is the global number of sequences per update. LR is the configured main learning rate in units of $10^{-5}$. $^{*}$Only the logged peak rate is available for this run.}
+\label{tab:optimization}
+\end{table}
+
+The six stages with saved optimizer settings used BF16, fused AdamW ($\beta_1=0.9$, $\beta_2=0.95$, $\epsilon=10^{-8}$), weight decay 0.01 on decay-eligible parameters, a gradient-norm cap of 1, and seed 42. The learning rate decayed linearly after a 3\% warmup for alignment and branch adaptation or a 1\% warmup for joint training. The six-layer model used eight processes and accumulated 32, 8, and 32 microbatches of one sequence per process in successive stages. The nine-layer shared model used two processes in its first two stages. The effective batches are smaller, especially during alignment. For its joint stage, the archive contains the training log but lacks the optimizer configuration. The joint-stage learning rate for the feature parameter group is also absent from the archived arguments.

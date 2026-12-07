@@ -1,0 +1,7 @@
+{
+  "source_run": "experiment/p0_01_generation/runs/v0",
+  "p003": "nine native-HF trajectories per checkpoint; models use their own tokenizer IDs",
+  "p006": "five Base A/v2 vs B/v0 first divergences; identical prompt IDs and greedy modes",
+  "p006_count": 5,
+  "weights_content_identity": "not recorded in original run"
+}

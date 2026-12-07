@@ -1,0 +1,111 @@
+% Build with XeLaTeX. Define \ChineseLabels before input for the Chinese edition.
+\documentclass[tikz,border=1bp]{standalone}
+\usepackage{fontspec,xeCJK}
+\setmainfont{Liberation Sans}
+\setCJKmainfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{203746}
+\definecolor{teal}{HTML}{157A78}
+\definecolor{clay}{HTML}{AA552D}
+\definecolor{soft}{HTML}{586A74}
+\definecolor{linegrey}{HTML}{C4CFD1}
+\definecolor{ice}{HTML}{E5F2F0}
+\definecolor{sand}{HTML}{F5EBE2}
+\definecolor{mist}{HTML}{F2F5F6}
+\ifdefined\ChineseLabels
+  \newcommand{\lang}[2]{#2}
+\else
+  \newcommand{\lang}[2]{#1}
+\fi
+\begin{document}
+\begin{tikzpicture}[x=1bp,y=-1bp,inner sep=0,outer sep=0,text=ink,
+  font=\fontsize{8.2}{9.6}\selectfont,
+  heading/.style={font=\fontsize{10.4}{12}\selectfont\bfseries,anchor=west},
+  micro/.style={font=\fontsize{7.6}{8.6}\selectfont,text=soft},
+  flow/.style={line width=.85bp,-{Stealth[length=3.4bp,width=3.0bp]},draw=ink,rounded corners=2bp},
+  stream/.style={flow,draw=teal},
+  pathline/.style={line width=.7bp,draw=ink,rounded corners=2bp},
+  token/.style={draw=linegrey,fill=white,rounded corners=2bp,
+                minimum width=20bp,minimum height=18bp,font=\fontsize{11.8}{13}\selectfont}]
+  \path[use as bounding box] (0,0) rectangle (454,175);
+  \draw[ink,line width=.9bp] (0,1)--(224,1) (243,1)--(454,1);
+  \node[heading] at (0,11) {\lang{(a) Contextual character memory}{(a) 带语境的字符记忆}};
+  \node[heading] at (243,11) {\lang{(b) One PGCA decoder layer}{(b) 一个含 PGCA 的解码层}};
+
+  % The illustration expands the current token. Every earlier position uses its own entry.
+  \node[anchor=west,micro] at (0,30) {\lang{Prefix through $t$}{截至 $t$ 的输入前缀}};
+  \node[token] at (12,47) {去};
+  \node[token] at (36,47) {银};
+  \node[token,fill=ice,draw=teal,text=teal] at (60,47) {行};
+  \draw[stream] (70,47)--(100,47);
+  \node[anchor=west,text=teal] at (104,34) {\lang{Readings}{读音}};
+  \node[anchor=west] at (104,47) {xíng, háng, héng, xìng, hàng};
+  \node[anchor=west,text=clay] at (104,62) {\lang{Glyph}{字形}};
+  \node[anchor=west] at (104,74) {\lang{6 strokes, radical 144, left--right}{6 画，部首编号 144，左右结构}};
+
+  \draw[pathline] (12,57)--(12,60)--(60,60)--(60,57);
+  \draw[flow] (36,60)--(36,75);
+  \node[anchor=west,micro] at (40,65.5) {\lang{features}{特征摘要}};
+  % A lower triangular attention mask illustrates prefix-only context.
+  \fill[ink,rounded corners=2bp] (1,77) rectangle (94,111);
+  \foreach \row in {0,1,2}{
+    \foreach \col in {0,1,2}{
+      \ifnum\col>\row
+        \fill[ink,draw=white!55,line width=.3bp] (5+4.3*\col,86+4.3*\row) rectangle ++(3.0,3.0);
+      \else
+        \fill[white] (5+4.3*\col,86+4.3*\row) rectangle ++(3.0,3.0);
+      \fi
+    }}
+  \node[white,align=center] at (55,94) {\lang{Causal encoder\\4 layers}{因果编码器\\4 层}};
+  % Exact inventory order for this character: five readings, eleven pads, one glyph.
+  \foreach \slot in {0,...,16}{
+    \pgfmathsetmacro{\leftedge}{105+6.65*\slot}
+    \ifnum\slot<5
+      \fill[teal] (\leftedge,88) rectangle ++(5.3,10);
+    \else\ifnum\slot=16
+      \fill[clay] (\leftedge,88) rectangle ++(5.3,10);
+    \else
+      \draw[fill=white,draw=linegrey,line width=.5bp] (\leftedge,88) rectangle ++(5.3,10);
+    \fi\fi
+  }
+  \node[micro] at (120,106) {\lang{5 active}{5 个读音}};
+  \node[micro] at (170,106) {\lang{11 masked}{11 个屏蔽}};
+  \node[micro] at (214,106) {\lang{1 glyph}{1 个字形}};
+
+  \draw[flow] (47,111)--(47,126);
+  \draw[teal,line width=.65bp] (120,112)--(120,115)--(214,115)--(214,112);
+  \draw[stream] (166,115)--(166,126);
+  \filldraw[fill=ice,draw=teal,rounded corners=2bp,line width=.8bp]
+    (1,128) rectangle (219,153);
+  \node[text=teal,font=\fontsize{9}{10}\selectfont\bfseries] at (110,141)
+    {\lang{Contextualize each valid slot at $t$}{用前缀状态更新 $t$ 处的各个有效槽}};
+  \node[anchor=west,micro] at (1,166) {\lang{The same memory feeds all PGCA layers.}{各 PGCA 层复用同一份上下文记忆。}};
+
+  % Both attention modules read the same normalized decoder input. The raw residual bypasses them.
+  \node at (343,32) {\lang{Decoder states}{解码器状态} \(\,h_{\ell,\le t}\)};
+  \draw[pathline] (343,40)--(343,46);
+  \fill[ink] (343,41) circle (1.2bp);
+  \draw[flow] (343,41)--(447,41)--(447,140)--(349,140);
+  \node[micro,anchor=east,fill=white,inner sep=1bp] at (445,65) {\(h_{\ell,t}\)};
+  \filldraw[fill=mist,draw=linegrey,rounded corners=2bp] (312,47) rectangle (374,64);
+  \node at (343,55.5) {RMSNorm};
+  \draw[pathline] (343,64)--(343,74);
+  \draw[flow] (343,74)--(286,74)--(286,91);
+  \draw[flow] (343,74)--(388,74)--(388,91);
+  \node[micro,anchor=west] at (292,83) {\lang{query at $t$}{位置 $t$ 的查询}};
+  \filldraw[fill=ice,draw=teal,line width=.9bp,rounded corners=2bp] (248,92) rectangle (325,118);
+  \node[text=teal,align=center] at (286.5,105) {\lang{\textbf{PGCA}\\over valid slots}{\textbf{PGCA}\\仅查询有效槽}};
+  \filldraw[fill=mist,draw=ink,line width=.7bp,rounded corners=2bp] (349,92) rectangle (428,118);
+  \node[align=center] at (388.5,105) {\lang{\textbf{Self-attention}\\over the prefix}{\textbf{自注意力}\\读取前缀}};
+  \draw[stream] (219,140.5)--(232,140.5)--(232,105)--(247,105);
+  \node[micro,anchor=west,text=teal] at (235,124) {\(K,V\)};
+  \draw[stream] (286.5,118)--(286.5,140)--(335,140);
+  \draw[flow] (388.5,118)--(388.5,125)--(342,125)--(342,133);
+  \node[micro,text=teal] at (302,131) {\(W^O_\ell Z_{\ell,t}\)};
+  \draw[ink,fill=white,line width=.85bp] (342,140) circle (6.2bp);
+  \draw[ink,line width=.9bp] (338.6,140)--(345.4,140) (342,136.6)--(342,143.4);
+  \draw[flow] (342,146.2)--(342,156);
+  \node[align=center] at (347,166)
+    {\lang{FFN $\to$ later layers $\to$ predict $x_{t+1}$}{前馈子层 $\to$ 后续层 $\to$ 预测 $x_{t+1}$}};
+\end{tikzpicture}
+\end{document}

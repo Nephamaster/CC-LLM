@@ -1,0 +1,15 @@
+{
+  "scope": "exact original _dfs extracted for a synthetic pure-insertion path; not a full ChERRANT scorer run",
+  "source": "scripts/evaluation/vendor/cherrant/modules/alignment.py",
+  "recursion_limit": 1000,
+  "results": [
+    {
+      "insertion_path_length": 64,
+      "result": "completed"
+    },
+    {
+      "insertion_path_length": 1024,
+      "result": "RecursionError"
+    }
+  ]
+}

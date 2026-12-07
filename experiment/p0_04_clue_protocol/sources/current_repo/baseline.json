@@ -1,0 +1,12 @@
+[
+  {
+    "path": "scripts/evaluation/lmeh/tasks/clue/utils.py",
+    "sha256": "788ee2089769c35cb083d9d67fc022c59f1984f49378f8455be1e354a70e7216",
+    "git_ref": "ca0493ee5f127cc396d36d5150ea224928b9f28d"
+  },
+  {
+    "path": "scripts/evaluation/lmeh/protocol.py",
+    "sha256": "42afe485c80a6cdd439189ecc5678725adac40ee32fbcd04788799aa25bf4ae3",
+    "git_ref": "ca0493ee5f127cc396d36d5150ea224928b9f28d"
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "sources": {
+    "ancient": "experiment/downstream_validation/runs/v2/ancient/cache_probe.json",
+    "csc": "experiment/downstream_validation/runs/v3/csc/cache_probe.json",
+    "cgec": "experiment/downstream_validation/runs/v4/cgec/cache_probe.json"
+  },
+  "cases": 20,
+  "fp32_cases": 10,
+  "fp32_passed": 10,
+  "bf16_cases": 10,
+  "bf16_passed": 0,
+  "full_cache_off_on_all_exact": true,
+  "old_topk_position_record_inconsistencies": [
+    {
+      "source": "experiment/downstream_validation/runs/v2/ancient/cache_probe.json",
+      "dtype": "bfloat16",
+      "pgca": true,
+      "channel": "c2m",
+      "original_argmax_agreement": 0.9411764740943909,
+      "topk_record_agreement": 1.0
+    },
+    {
+      "source": "experiment/downstream_validation/runs/v2/ancient/cache_probe.json",
+      "dtype": "bfloat16",
+      "pgca": false,
+      "channel": "punctuate",
+      "original_argmax_agreement": 1.0,
+      "topk_record_agreement": 0.9411764705882353
+    }
+  ],
+  "rare_probability_rows": 32,
+  "scope": "server-generated fixed-prefix controls; no local weight execution or new generation"
+}

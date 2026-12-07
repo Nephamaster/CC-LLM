@@ -16,11 +16,15 @@ cgec/run.sh      FCGEC 与 NaCGEC
 ancient/run.sh   C³Bench 与 Fùxì
 ```
 
-下游 LoRA 评估使用 `MODEL=完整基座` 和 `LORA=专项 adapter checkpoint`，正式新增路线从 Base-INS、Char-CPT-INS、PGCA-CPT-INS 合并模型开始。总入口用 `MODEL_NAME` 区分路线，并读取 `outputs/train/<MODEL_NAME>-{CSC,CGEC,ACT}/next_stage_model.txt`；`TRAIN_ROOT` 可以更改训练根目录。`STAGE=prepare|infer|score|all` 可单独执行阶段，`RUN_DIR` 可接续指定版本。
+下游 LoRA 评估使用 `MODEL=完整基座` 和 `LORA=专项 adapter checkpoint`，正式新增路线从 Base-INS、Char-Align-CPT-INS、Char-PGCA-Align-CPT-INS 合并模型开始。总入口用 `MODEL_NAME` 区分路线，并读取 `outputs/train/<MODEL_NAME>-{CSC,CGEC,ACT}/next_stage_model.txt`；`TRAIN_ROOT` 可以更改训练根目录。`STAGE=prepare|infer|score|all` 可单独执行阶段，`RUN_DIR` 可接续指定版本。
 
-`INFERENCE_BACKEND=auto` 对标准模型使用 vLLM，对当前 PGCA 使用 HF。显式 `INFERENCE_BACKEND=vllm` 会通过 vLLM Transformers backend 加载本地自定义模型；未完成真实一致性验证前不能替代 PGCA 的 HF 正式结果。
+**主评测默认统一HF。** 通用LMEH、CSC、CGEC、Ancient及集中冒烟均默认`INFERENCE_BACKEND=hf`；旧参数`auto`保留为HF兼容别名，不再按Base/Char/PGCA/级联模型类型分流。PPL原本即为HF，保持不变。依据是[P0-06同卡同权重反例](../../experiment/p0_06_backend/analysis/v1/report.md)，这项策略不宣称HF是数值真值或消除了HF内部prefill/decode差异。
 
-正式评估默认 `BATCH_SIZE=32 TENSOR_PARALLEL_SIZE=4`，下游 vLLM 的 `max_num_seqs` 随 batch 取 32。TP 只对 vLLM 生效；HF 后端不会因此启用四卡张量并行。单卡使用 vLLM 时显式设置 `CUDA_VISIBLE_DEVICES=<索引> TENSOR_PARALLEL_SIZE=1`。集中冒烟继续显式使用 batch 1、TP 1。
+**vLLM保留显式补充入口：** 设置`INFERENCE_BACKEND=vllm`或Python CLI的`--backend vllm`。新结果标记`result_role=supplementary`、`backend_policy=hf-primary-v1`，默认输出根为`outputs/evaluation/supplementary/vllm/`，不会混入新的HF主结果目录。显式传入专项`OUT`/`RUN_DIR`或直接Python输出文件时保持用户路径，仍记录实际后端/角色。旧结果和历史实验不移动、不重标；旧vLLM预测不能在切换到HF后复用，新建运行后再推理。
+
+CLUE的core-v2/full-v2/full-v3正式任务继续锁定HF；本轮不为补充后端解除该协议守卫。其他已支持任务可显式vLLM补充；自定义PGCA/级联vLLM推理仍没有完整验收，保留入口不代表已证明兼容。
+
+既有参数默认`BATCH_SIZE=32 TENSOR_PARALLEL_SIZE=4`保持；版本化CLUE仍batch1。TP只对显式vLLM生效，HF不会因此启用四卡张量并行；补充vLLM的max_num_seqs仍随batch设置。单卡vLLM显式设置`CUDA_VISIBLE_DEVICES=<索引> TENSOR_PARALLEL_SIZE=1`。集中冒烟继续batch1、TP1。本轮没有修改采样、seed、预算或Cache策略，模型对照仍应固定相同批量与Padding条件。
 
 LMEH 默认 `EVAL_MODE=instruct`，实际使用保存的非思考 Swift 模板，并固定 few-shot 为多轮消息；原始模型对照使用 `EVAL_MODE=base`。详见 [通用协议](lmeh/README.md)。
 
@@ -44,11 +48,27 @@ C³Bench 默认上限：分类 32、出处 128、NER 256、标点 512、翻译 1
 
 三类专项评分的 `inference` 均记录停止、截断、重复率及分任务统计，分母为全部样本，未知停止原因不会算作正常停止。后端 `finish_reason=stop` 不等于已证明生成了 im_end；精确 EOS ID 在固定 Dev 验收中检查。CSC 主表用完整 `predict_raw` 评分，第一行清理和 ChERRANT 调整结果单独保留，避免用清理掩盖多余生成。
 
+### CSC 已有预测补评分
+
+CSC 原样返回输入是合法输出，不作为 Prompt 回显删除；来源文本本身包含“输出：”等前缀时也保留。评分时总是从 `predict_raw` 重新生成补充清理视图，修复旧文件中被误删的 `predict_clean`，不覆盖原预测或重新推理。报告的 `cleanup` 记录重算/变化行数；`predictions_cherrant.jsonl` 保留重算后的清理视图与原始输出，主表仍来自 raw。
+
+ChERRANT 使用显式栈回溯，保持原 first/all 候选及操作顺序，长重复输出不截断、不丢样本，也不通过提高 Python 递归上限规避。若此前推理完成而评分退出，同步评分代码后指定原结果目录，只补评分：
+
+```bash
+PYTHON="$PWD/.venv/evaluation/bin/python" \
+RUN_DIR=/absolute/path/to/existing/csc/run/v1 \
+STAGE=score bash scripts/evaluation/csc/run.sh
+```
+
+这一步不加载模型、不执行 Dev 验收。可先在评估环境运行 `python -B -m unittest scripts.evaluation.csc.test_metrics -v`；依赖齐全时包含真实 ChERRANT 的原样、空输出与1024字长输出检查。
+
 ## 下游评估前的自动验收
 
-CSC、CGEC、Ancient 的 `STAGE=all|infer` 会先在当前可见的第一张卡上单独加载完整基座和已保存 LoRA，执行固定 Dev 检查，结束进程释放模型后才启动 benchmark 推理。PPL/LMEH 不受这项 SFT 检查影响；只准备输入、评分或补裁判也不需要重新加载模型。
+CSC、CGEC、Ancient 的 `STAGE=all|infer` 会先在当前可见的第一张卡上加载完整基座和已保存 LoRA，以原精度执行固定 Dev 生成检查；释放模型后独立重载 FP32 副本，关闭 TF32，对相同前缀检查 Cache 数值和长度。验收进程结束释放模型后才启动 benchmark 推理，正式推理精度不改变。PPL/LMEH 不受这项 SFT 检查影响；只准备输入、评分或补裁判也不需要重新加载模型。
 
 默认每任务 10 条（ACT 三任务共 30 条），正常停止及 `<|im_end|>` 结束率各至少 90%，截断、重复、异常率各不超过 10%，按任务分别判定。还检查真实模板中的 EOS label、LoRA 开关 logits，以及同一前缀在 Cache 开关下的数值、缓存长度和生成状态。任一要求未通过会在正式推理前退出；结果在本轮 `dev_check/vN/report.json` 和 `samples.jsonl`，原命令无需增加步骤。
+
+报告中 `probes[].cache` 是独立 FP32 数值检查，`cache_deployment` 是原精度数值诊断。BF16 超差不再单独阻断；FP32 数值失败、原精度生成健康不一致和异常输出仍按各自门槛处理。不会删除乱码或自动放宽异常率阈值。
 
 若迁移了训练数据，可在原评估命令前设置 `DEV_CHECK_DEV=/path/to/original-dev.jsonl`。阈值、采样量、生成上限、Cache 容差与独立验收命令见 [下游训练说明](../train/downstream/README.md#固定-dev-生成验收)。默认 `DEV_CHECK_MODE=required`；`report` 仅用于冒烟或排障，允许生成质量未达标继续运行，不能当作通过正式验收，结构、LoRA 或 Cache 失败仍阻止运行。推理 manifest 记录检查模式及报告位置。
 
@@ -68,3 +88,13 @@ LMEH 每次运行额外写入 `table_metrics.json`；其他评估的 `metrics.js
 | PPL | `domain_token_ppl` 按政务/影视/通用/游戏/科技/金融填六域；`avg_domain_token_ppl` 为六域算术平均，对应表内 AVERAGE。正式整体 PPL 仍按总 NLL/总目标数计算，不能与六域平均混淆。Base/Char tokenizer 不同，跨 tokenizer 比较还需查看 BPC/BPB。 |
 
 正式新实验三条路线均先完成 General-SFT，再训练独立专项 LoRA；模型名保留 INS 后缀。旧的原基座直接专项微调结果属于不同训练协议，应单独标注。C³Bench 的 `official_code_equivalence=false`：NER、层级出处、标点仍为内部重建口径，未经等价核验不得作为已确认官方分数。
+
+## 生效生成配置与预测复用
+
+自由生成统一 greedy，实验 seed 为42。LMEH 为 vLLM 引擎及每个生成请求显式设置 seed；专项 Swift 设置 Torch RNG、vLLM 引擎与 RequestConfig 的 seed。候选概率打分、PPL、任务预算与停止串不因这项修复而修改。
+
+LMEH 每轮保存 `generation_config.jsonl`，专项保存在 `predictions.generation.jsonl`。记录按真实 dispatch 分组，包含请求信息、关键生效配置和捕获状态；HF 在停止条件构造处观察，vLLM 在引擎默认值合入后观察。Swift 生成前的配置标为 `prepared`，与实际观察的 `effective` 分开。manifest/predictor 的 `generation_trace` 汇总只覆盖当前进程 dispatch，追加日志保留此前尝试；它不表示所有复用样本均在本次重新推理。
+
+专项预测身份新增 `generation_protocol`。已有预测若没有该标识，或与当前协议不同，推理入口会要求新建运行，不覆盖旧预测或把旧 seed 结果标成新协议。使用 `STAGE=all` 新建正式运行，或先 `STAGE=prepare` 再接续 `infer`；纯评分旧结果不经过此推理检查，旧成绩仍按原协议解释。
+
+后端默认切换后，专项还会在读取成功预测或retry journal前核对manifest的实际backend：不同或未记录时拒绝复用，即使旧预测已complete也不会改标HF。同backend的已有HF结果可继续复用。此处只补齐后端绑定，模型/数据/裁判缓存的完整身份审查仍属于P0-07，不将本次修改冒称为全部复用问题闭环。

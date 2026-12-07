@@ -1,0 +1,318 @@
+{
+  "source_files": 46,
+  "source_sha256": {
+    "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/CLUE_C3/CLUE_C3_gen.py": "ab33db389722922b59ba533a8086bb03bd3722f4130204cba0f6645f99606f11",
+    "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/CLUE_C3/CLUE_C3_gen_8c358f.py": "e50b3508f93578121fd2d865d2d8991692169186fb9873bb00fbf0885798efa9",
+    "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/CLUE_CMRC/CLUE_CMRC_gen.py": "23444ee5bb41db04e959e895997d001b433bd8ae779d6dbd5e6c5459cd2eac82",
+    "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/CLUE_CMRC/CLUE_CMRC_gen_1bd3c8.py": "58de000f499e808774a1883fb0f47cacb7135413acd5888a72aa6627ab10689e",
+    "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/CLUE_afqmc/CLUE_afqmc_gen.py": "5b0acac9c9589724a49974bf9f37bdf2edb7c35e275779ad986319e7d0f84074",
+    "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/CLUE_afqmc/CLUE_afqmc_gen_901306.py": "f399d0cd6e6fa92ced1f7e735cf84b9d679fa94a3198f299f7f86e09fdcb8fac",
+    "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/CLUE_cmnli/CLUE_cmnli_gen.py": "90ed1cd8d45d6594f19d8eaa4b0ecb7a602de8944695f477346df31c95d409d3",
+    "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/CLUE_cmnli/CLUE_cmnli_gen_1abf97.py": "c71b07810b87f0cf9f79f4f5e964cd5a69b08137ac1d4066c76f6ccf770db9f7",
+    "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/CLUE_cmnli/CLUE_cmnli_gen_51e956.py": "dcd78e6b55694cdfe5a53a9bce19c629e72e926de6152d4a522611703aecd226",
+    "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/CLUE_cmnli/CLUE_cmnli_ppl_98dd6e.py": "33082f9e1aff9162bec7d3814c725bc6e1bac62a6149bad2208c94af0d562d69",
+    "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/FewCLUE_chid/FewCLUE_chid_gen.py": "1f7126cd58db7e7c8574e97dc6e2d46ec82895e9da8fd7324620e5f0d7f6da90",
+    "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/FewCLUE_chid/FewCLUE_chid_gen_0a29a2.py": "7c8830d4887c8a7c25db97a58ab61d15fd68081881b7d1da196c53f4478604f1",
+    "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/FewCLUE_cluewsc/FewCLUE_cluewsc_gen.py": "cbe08b42b09ba963f7760a3faba8f8e68a8b5e408b65dbfa5050e21bc80cded1",
+    "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/FewCLUE_cluewsc/FewCLUE_cluewsc_gen_c68933.py": "b9b3635eee9baeb1e3c1bfe5e7dd7dc13639a38dd56d45a8ac7e6580b24b3438",
+    "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/FewCLUE_csl/FewCLUE_csl_gen.py": "f289ae0a44a8c17e0236e56886dc046d3f89114f15bcdbc2c9b5c164d010ea85",
+    "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/FewCLUE_csl/FewCLUE_csl_gen_28b223.py": "03047b50fb43edbb68e9151798af94a2516baf27790632c42324743ff1155a17",
+    "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/FewCLUE_csl/FewCLUE_csl_gen_87f4a8.py": "4b9e20178eb09c5e46a027cf2d0150fa697c2a2250a555512ce89e7f524183ea",
+    "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/FewCLUE_csl/FewCLUE_csl_ppl_769f8d.py": "9be8df6e8e26f1acf5f6c6c8370e326d849f41a3b4c10efbd6d3b3e4ca801b8b",
+    "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/FewCLUE_tnews/FewCLUE_tnews_gen.py": "c6c81f32c61567f7b878c666dc35f94ea0f7aa4c3491341135879af24cda481d",
+    "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/FewCLUE_tnews/FewCLUE_tnews_gen_b90e4a.py": "c95c0168edf26d346ab3808e53056eb384328f6233b53913fe9be152ffd98eda",
+    "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/FewCLUE_tnews/FewCLUE_tnews_ppl_fff486.py": "9fe62943ca2059a06bd9e245f88281addeee8e93574436893d3d0bba4095ebf5",
+    "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/datasets/afqmcd.py": "c7406be9aaadc90bc14e3bb429a60863b6ba0b7ee956f058002ababf45ec1fa3",
+    "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/datasets/c3.py": "8c8622cd86e83065af110fac96b5ed8fe0c310867f6fb5d575692407ce2cb53b",
+    "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/datasets/chid.py": "97d287269b1b8acbf0c1f51d911a1bce2006930d3369ef6e0727198656725282",
+    "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/datasets/cluewsc.py": "d5129288cb3469255ff1f873875722faf6a4a412d09afcd41023265ba77d80b7",
+    "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/datasets/cmnli.py": "f465225f2f4ab9474404281d75a72d0cbe5c9af3c80c8348f88c20d1407881ad",
+    "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/datasets/cmrc.py": "b6cc3c5ba395cc198f1b1e7b668c2efaef07e6132762e4ac05cc2fb9aff9053b",
+    "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/datasets/csl.py": "24307fbe844ac479c409862490f65c4bce5b1c0eaf578321981fe1927c6da87f",
+    "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/datasets/tnews.py": "2852faca5e139429e72cce7876af8430883e1b6d61787d267209ad0d75b877a6",
+    "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/openicl/icl_inferencer/icl_ppl_inferencer.py": "b2fe08418a09ffc2497c9f6d3753423903d6aad3c11b842d3f6f1098f145e5ee",
+    "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/utils/text_postprocessors.py": "45cbaec12b0c85706a8f7439a633a3c16f28a55263d0d8281f0a18f43bb6cac6",
+    "experiment/p0_04_clue_protocol/sources/clue/baselines/models_pytorch/classifier_pytorch/metrics/clue_compute_metrics.py": "c47a8c4e200d7483ee73b39706bdc357e07c42e9ea47f242523f4b79f6009ad9",
+    "experiment/p0_04_clue_protocol/sources/clue/baselines/models_pytorch/classifier_pytorch/processors/clue.py": "ddaab17fe90efebcad4fa0327300de203660ea63dfdad0fbd8d4aae9e8dc1e9f",
+    "experiment/p0_04_clue_protocol/sources/clue/baselines/models_pytorch/mrc_pytorch/README.md": "9534e25c58e8f525a02eeb6fd58c827176a9b4ced9a6f729f9a83dedb3a65854",
+    "experiment/p0_04_clue_protocol/sources/clue/baselines/models_pytorch/mrc_pytorch/preprocess/CHID_preprocess.py": "d4e5c76d05e0ed23409dad22858292c71141b35db83efab6912f1165baa31950",
+    "experiment/p0_04_clue_protocol/sources/clue/baselines/models_pytorch/mrc_pytorch/preprocess/cmrc2018_evaluate.py": "4cd1a6fd3829a1601c0b6a4cd578b2546c3eafb06d4d65613e41e5f55e6a6260",
+    "experiment/p0_04_clue_protocol/sources/clue/baselines/models_pytorch/mrc_pytorch/run_mrc_chid.sh": "a946ce8b4d88c1793a7cc1d9809f917cec276516d8cce41ecca47dd82261299b",
+    "experiment/p0_04_clue_protocol/sources/cmrc2018/README.md": "07047da7471a21f70b4fbe6756450fff761bf59cf4ccb8c1d5994724c661a436",
+    "experiment/p0_04_clue_protocol/sources/cmrc2018/squad-style-data/cmrc2018_evaluate.py": "56da606758e4d8607c37af6acecfb4811ede6eb10dd54031deb75231324ba783",
+    "experiment/p0_04_clue_protocol/sources/pclue/README.md": "a87bcfa39bb133beb01324baf355b74f26c2484a2c34a5e978b62dcbb610a476",
+    "experiment/p0_04_clue_protocol/sources/fewclue/README.md": "61c40b91a538ad031e3aabc2a6ca2e5a7c6dd8ac4eddbc9f97f59ec2fcd782f7",
+    "experiment/p0_04_clue_protocol/sources/clue/README.md": "5ad4912bd96f8b30c0b898b519ff7b2a3a2b5bb04d660d2aaf0798779e06108d",
+    "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/openicl/icl_inferencer/icl_gen_inferencer.py": "5667896debf931b6c51370b1df631cb7c30e730c276b1e6de6650f1d2ad22c0b",
+    "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/openicl/icl_evaluator/icl_hf_evaluator.py": "4e237537e0fbe2aed18f4f262e22c1da356c8ddc55cb17eb9316383bee5bd3fc",
+    "experiment/p0_04_clue_protocol/sources/clue/baselines/models_pytorch/mrc_pytorch/run_multichoice_mrc.py": "40962cdd6cfb16519502bc78d54f46575bea60a83241181349bb3654358dc80f",
+    "experiment/p0_04_clue_protocol/sources/hf_clue/README.md": "5261678d7b6060cd1c4d0584369525de420dfeaf1c1e089c7dce902d093eee27"
+  },
+  "current_utils_sha256": "788ee2089769c35cb083d9d67fc022c59f1984f49378f8455be1e354a70e7216",
+  "comparison_baseline": "frozen local ca0493ee source; future production metric changes do not rewrite these historical comparisons",
+  "data_validation_counts": {
+    "afqmc": 4316,
+    "c3": 3816,
+    "chid": 3218,
+    "cluewsc2020": 304,
+    "cmnli": 12241,
+    "cmrc2018": 3219,
+    "csl": 3000,
+    "drcd": 3524,
+    "iflytek": 2599,
+    "ocnli": 2950,
+    "tnews": 10000
+  },
+  "tnews_mapping": [
+    {
+      "hf_index": 0,
+      "official_id": "100",
+      "label_desc": "news_story",
+      "selected_option": "N",
+      "display_name": "故事类别新闻"
+    },
+    {
+      "hf_index": 1,
+      "official_id": "101",
+      "label_desc": "news_culture",
+      "selected_option": "M",
+      "display_name": "书籍文化历史类别新闻"
+    },
+    {
+      "hf_index": 2,
+      "official_id": "102",
+      "label_desc": "news_entertainment",
+      "selected_option": "G",
+      "display_name": "娱乐圈新闻"
+    },
+    {
+      "hf_index": 3,
+      "official_id": "103",
+      "label_desc": "news_sports",
+      "selected_option": "E",
+      "display_name": "体育类别新闻"
+    },
+    {
+      "hf_index": 4,
+      "official_id": "104",
+      "label_desc": "news_finance",
+      "selected_option": "H",
+      "display_name": "投资资讯"
+    },
+    {
+      "hf_index": 5,
+      "official_id": "106",
+      "label_desc": "news_house",
+      "selected_option": "K",
+      "display_name": "楼市新闻"
+    },
+    {
+      "hf_index": 6,
+      "official_id": "107",
+      "label_desc": "news_car",
+      "selected_option": "J",
+      "display_name": "车辆新闻"
+    },
+    {
+      "hf_index": 7,
+      "official_id": "108",
+      "label_desc": "news_edu",
+      "selected_option": "F",
+      "display_name": "初升高教育新闻"
+    },
+    {
+      "hf_index": 8,
+      "official_id": "109",
+      "label_desc": "news_tech",
+      "selected_option": "D",
+      "display_name": "科技类别公司新闻"
+    },
+    {
+      "hf_index": 9,
+      "official_id": "110",
+      "label_desc": "news_military",
+      "selected_option": "I",
+      "display_name": "军事类别常识"
+    },
+    {
+      "hf_index": 10,
+      "official_id": "112",
+      "label_desc": "news_travel",
+      "selected_option": "B",
+      "display_name": "旅游新闻"
+    },
+    {
+      "hf_index": 11,
+      "official_id": "113",
+      "label_desc": "news_world",
+      "selected_option": "L",
+      "display_name": "环球不含中国类别新闻"
+    },
+    {
+      "hf_index": 12,
+      "official_id": "114",
+      "label_desc": "news_stock",
+      "selected_option": "O",
+      "display_name": "股票市场类别新闻"
+    },
+    {
+      "hf_index": 13,
+      "official_id": "115",
+      "label_desc": "news_agriculture",
+      "selected_option": "A",
+      "display_name": "农业新闻"
+    },
+    {
+      "hf_index": 14,
+      "official_id": "116",
+      "label_desc": "news_game",
+      "selected_option": "C",
+      "display_name": "游戏新闻"
+    }
+  ],
+  "cmnli_mapping": {
+    "0": {
+      "semantic_label": "neutral",
+      "selected_option": "C"
+    },
+    "1": {
+      "semantic_label": "entailment",
+      "selected_option": "A"
+    },
+    "2": {
+      "semantic_label": "contradiction",
+      "selected_option": "B"
+    }
+  },
+  "wsc_hf_names": {
+    "0": "true",
+    "1": "false"
+  },
+  "iflytek_names_equal_official": 119,
+  "cmrc_counterexamples": [
+    {
+      "case": "decimal_point",
+      "prediction": "78.1",
+      "reference": "781",
+      "current_em": 1.0,
+      "official_em": 0
+    },
+    {
+      "case": "internal_space",
+      "prediction": "北 京",
+      "reference": "北京",
+      "current_em": 1.0,
+      "official_em": 0
+    },
+    {
+      "case": "unicode_nfkc",
+      "prediction": "Ａ",
+      "reference": "A",
+      "current_em": 1.0,
+      "official_em": 0
+    },
+    {
+      "case": "longest_common_substring",
+      "prediction": "甲丙乙",
+      "reference": "甲乙",
+      "current_em": 0.0,
+      "official_em": 0,
+      "current_f1": 0.8,
+      "official_f1": 0.4
+    },
+    {
+      "case": "private_cleanup",
+      "prediction": "答案：北京\n更多",
+      "reference": "北京",
+      "current_em": 1.0,
+      "official_em": 0
+    }
+  ],
+  "chid_counterexample": {
+    "scores": [
+      [
+        10.0,
+        9.0
+      ],
+      [
+        10.0,
+        8.0
+      ]
+    ],
+    "independent": [
+      [
+        "#idiom0#",
+        0
+      ],
+      [
+        "#idiom1#",
+        0
+      ]
+    ],
+    "official_default_greedy": [
+      [
+        "#idiom0#",
+        0
+      ],
+      [
+        "#idiom1#",
+        1
+      ]
+    ],
+    "note": "official baseline greedy is not Hungarian/maximum-sum assignment"
+  },
+  "chid_c3_structure": {
+    "chid": {
+      "hf_revision": "28178267a609dd08bdc703dd6c931dfc2c2f4431",
+      "file": "chid/validation-00000-of-00001.parquet",
+      "sha256": "41ac76386a396910ac99803634c4a80ed8bccd4e6c1e4795e0d965c889bfeb16",
+      "rows": 3218,
+      "blanks": 23011,
+      "candidate_counts": [
+        10
+      ],
+      "groups_with_repeated_gold_candidate": 0,
+      "structural_mismatches": 0
+    },
+    "c3": {
+      "hf_revision": "28178267a609dd08bdc703dd6c931dfc2c2f4431",
+      "file": "c3/validation-00000-of-00001.parquet",
+      "sha256": "0069ce2680aaad10d737c26d85b8a44b210d5195fa96d13e475d16117868f6fd",
+      "rows": 3816,
+      "option_count_histogram": {
+        "4": 3181,
+        "3": 465,
+        "2": 170
+      }
+    }
+  },
+  "cmnli_equivalence": {
+    "hf_revision": "28178267a609dd08bdc703dd6c931dfc2c2f4431",
+    "hf_file": "cmnli/validation-00000-of-00001.parquet",
+    "hf_sha256": "7e3c2cdb3f52da28117c24b5a15e261fad6be039cbac715dd2bed0e2ba70e8a7",
+    "official_raw_dev": 12426,
+    "invalid_label_dash": 185,
+    "valid_dev": 12241,
+    "all_valid_texts_and_label_semantics_equal": true,
+    "hf_names": [
+      "neutral",
+      "entailment",
+      "contradiction"
+    ]
+  },
+  "weighted_metric_counterexample": {
+    "group_counts": [
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        3
+      ]
+    ],
+    "mean_group_acc": 0.5,
+    "official_blank_acc": 0.25
+  },
+  "checks": "passed: pinned source corpus, semantic label mappings, official label table, data structure and executable scoring/decoding differences"
+}

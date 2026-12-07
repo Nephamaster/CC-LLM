@@ -23,7 +23,7 @@ if [[ "$STAGE" == all || "$STAGE" == infer ]]; then
   printf '[evaluation][%s/%s] starting inference\n' "$DATASET" "$SPLIT"
   "$PYTHON" -B -m scripts.evaluation.inference --input "$OUT/input.jsonl" --output "$OUT/predictions.jsonl" \
     --model "$MODEL" "${adapter[@]}" --batch-size "${BATCH_SIZE:-32}" --max-new-tokens "${MAX_NEW_TOKENS:-1024}" \
-    --backend "${INFERENCE_BACKEND:-auto}" --tensor-parallel-size "${TENSOR_PARALLEL_SIZE:-4}"
+    --backend "${INFERENCE_BACKEND:-hf}" --tensor-parallel-size "${TENSOR_PARALLEL_SIZE:-4}"
   printf '[evaluation][%s/%s] inference complete\n' "$DATASET" "$SPLIT"
 fi
 if [[ "$STAGE" == all || "$STAGE" == score ]]; then

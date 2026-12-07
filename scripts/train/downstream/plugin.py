@@ -14,6 +14,10 @@ from swift.template.register import TEMPLATE_MAPPING
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from scripts.train.runtime import TokenCountMetric, publish_checkpoint, report_validation
+from scripts.train.instruction.eos import InstructionLora, TUNER, contract as eos_contract, eos_id
+from swift.tuner_plugin import tuners_map
+
+tuners_map[TUNER] = InstructionLora
 
 
 CORRECTION_META = TEMPLATE_MAPPING["qwen3_nothinking"]
@@ -101,14 +105,28 @@ class CorrectionCallback(TrainerCallback):
             self.trainer.instruction_supervised_tokens = max(
                 (row.get("train_supervised_tokens", 0) for row in state.log_history), default=0)
         trainable = {name: parameter for name, parameter in model.named_parameters() if parameter.requires_grad}
-        if not trainable or any("lora_" not in name or "auxiliary_heads" in name.split(".") for name in trainable):
-            raise ValueError("downstream SFT requires LoRA-only trainable parameters with auxiliary heads frozen")
+        instruction = os.environ.get("CC_LLM_SFT_TASK") == "instruction"
+        eos = eos_contract(model, eos_id(self.trainer.template.tokenizer), training=True) if instruction else None
+        allowed_rows = eos["row_parameter_names"] if eos else []
+        if not trainable or any(("lora_" not in name and name not in allowed_rows)
+                                or "auxiliary_heads" in name.split(".") for name in trainable):
+            raise ValueError("downstream SFT permits only LoRA and task-approved EOS parameters, with auxiliary heads frozen")
+        if instruction:
+            row = dict(model.named_parameters())[allowed_rows[0]]
+            members = sum(parameter is row for group in self.trainer.optimizer.param_groups for parameter in group["params"])
+            if members != 1:
+                raise ValueError("shared EOS row must occur exactly once in the optimizer")
         pgca = getattr(model.config, "model_type", None) == "qwen3_pgca"
         if pgca:
             if not model.config.pgca_enabled or not any(".pgca_attn." in name for name in trainable):
                 raise ValueError("PGCA must be enabled and included in all-linear LoRA")
-            if getattr(model.config, "pgca_context_enabled", False) and not any(".context_encoder." in name for name in trainable):
-                raise ValueError("PGCA context encoder was not included in LoRA")
+            if getattr(model.config, "pgca_context_enabled", False):
+                prefixes = [".context_encoder."]
+                if getattr(model.config, "pgca_context_mode", "shared") == "hierarchical":
+                    prefixes += [".context_refiners.0.", ".context_refiners.1."]
+                for prefix in prefixes:
+                    if not any(prefix in name for name in trainable):
+                        raise ValueError(f"PGCA context encoder was not included in LoRA: {prefix}")
         if state.is_world_process_zero:
             report = {"loss": "assistant_only", "auxiliary_loss_enabled": False, "pgca_enabled": pgca,
                       "task": os.environ.get("CC_LLM_SFT_TASK"), "dev_file": os.environ.get("CC_LLM_SFT_DEV"),
@@ -116,6 +134,8 @@ class CorrectionCallback(TrainerCallback):
                       "trainable_names": sorted(trainable),
                       "macro_channels": list(filter(None, os.environ.get("CC_LLM_MACRO_CHANNELS", "").split(","))),
                       "metric_for_best_model": args.metric_for_best_model}
+            if instruction:
+                report["eos_training"] = eos
             (Path(args.output_dir) / "sft_report.json").write_text(json.dumps(report, indent=2) + "\n")
 
     def on_train_end(self, args, state, control, **kwargs):

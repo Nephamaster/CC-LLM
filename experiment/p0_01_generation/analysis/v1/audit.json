@@ -1,0 +1,4692 @@
+{
+  "analysis_date": "2026-11-27",
+  "local_head": "d5bcc588fcd33b1676d42a945732d92d01c4e0f0",
+  "run": "experiment/p0_01_generation/runs/v0",
+  "server_git_revision": "not recorded",
+  "runtimes": [
+    {
+      "python": "3.12.9",
+      "executable": "/mnt/disk4t/heyuxuan/work/CC-LLM/.venv/evaluation/bin/python",
+      "packages": {
+        "torch": "2.14.0+cu130",
+        "transformers": "5.20.2",
+        "ms-swift": "4.6.1",
+        "lm_eval": "0.4.13",
+        "vllm": "0.33.0",
+        "tokenizers": "0.23.3"
+      },
+      "CUDA_VISIBLE_DEVICES": "1",
+      "gpu": "NVIDIA RTX A6000",
+      "torch_cuda": "13.0"
+    },
+    {
+      "python": "3.12.9",
+      "executable": "/mnt/disk4t/heyuxuan/work/CC-LLM/.venv/evaluation/bin/python",
+      "packages": {
+        "torch": "2.14.0+cu130",
+        "transformers": "5.20.2",
+        "ms-swift": "4.6.1",
+        "lm_eval": "0.4.13",
+        "vllm": "0.33.0",
+        "tokenizers": "0.23.3"
+      },
+      "CUDA_VISIBLE_DEVICES": "0",
+      "gpu": "NVIDIA RTX A6000",
+      "torch_cuda": "13.0"
+    },
+    {
+      "python": "3.12.9",
+      "executable": "/mnt/disk4t/heyuxuan/work/CC-LLM/.venv/evaluation/bin/python",
+      "packages": {
+        "torch": "2.14.0+cu130",
+        "transformers": "5.20.2",
+        "ms-swift": "4.6.1",
+        "lm_eval": "0.4.13",
+        "vllm": "0.33.0",
+        "tokenizers": "0.23.3"
+      },
+      "CUDA_VISIBLE_DEVICES": "0",
+      "gpu": "NVIDIA RTX A6000",
+      "torch_cuda": "13.0"
+    },
+    {
+      "python": "3.12.9",
+      "executable": "/mnt/disk4t/heyuxuan/work/CC-LLM/.venv/evaluation/bin/python",
+      "packages": {
+        "torch": "2.14.0+cu130",
+        "transformers": "5.20.2",
+        "ms-swift": "4.6.1",
+        "lm_eval": "0.4.13",
+        "vllm": "0.33.0",
+        "tokenizers": "0.23.3"
+      },
+      "CUDA_VISIBLE_DEVICES": "0",
+      "gpu": "NVIDIA RTX A6000",
+      "torch_cuda": "13.0"
+    },
+    {
+      "python": "3.12.9",
+      "executable": "/mnt/disk4t/heyuxuan/work/CC-LLM/.venv/evaluation/bin/python",
+      "packages": {
+        "torch": "2.14.0+cu130",
+        "transformers": "5.20.2",
+        "ms-swift": "4.6.1",
+        "lm_eval": "0.4.13",
+        "vllm": "0.33.0",
+        "tokenizers": "0.23.3"
+      },
+      "CUDA_VISIBLE_DEVICES": "0",
+      "gpu": "NVIDIA RTX A6000",
+      "torch_cuda": "13.0"
+    },
+    {
+      "python": "3.12.9",
+      "executable": "/mnt/disk4t/heyuxuan/work/CC-LLM/.venv/evaluation/bin/python",
+      "packages": {
+        "torch": "2.14.0+cu130",
+        "transformers": "5.20.2",
+        "ms-swift": "4.6.1",
+        "lm_eval": "0.4.13",
+        "vllm": "0.33.0",
+        "tokenizers": "0.23.3"
+      },
+      "CUDA_VISIBLE_DEVICES": "0",
+      "gpu": "NVIDIA RTX A6000",
+      "torch_cuda": "13.0"
+    },
+    {
+      "python": "3.12.9",
+      "executable": "/mnt/disk4t/heyuxuan/work/CC-LLM/.venv/evaluation/bin/python",
+      "packages": {
+        "torch": "2.14.0+cu130",
+        "transformers": "5.20.2",
+        "ms-swift": "4.6.1",
+        "lm_eval": "0.4.13",
+        "vllm": "0.33.0",
+        "tokenizers": "0.23.3"
+      },
+      "CUDA_VISIBLE_DEVICES": "0",
+      "gpu": "NVIDIA RTX A6000",
+      "torch_cuda": "13.0"
+    },
+    {
+      "python": "3.12.9",
+      "executable": "/mnt/disk4t/heyuxuan/work/CC-LLM/.venv/evaluation/bin/python",
+      "packages": {
+        "torch": "2.14.0+cu130",
+        "transformers": "5.20.2",
+        "ms-swift": "4.6.1",
+        "lm_eval": "0.4.13",
+        "vllm": "0.33.0",
+        "tokenizers": "0.23.3"
+      },
+      "CUDA_VISIBLE_DEVICES": "0",
+      "gpu": "NVIDIA RTX A6000",
+      "torch_cuda": "13.0"
+    }
+  ],
+  "selection": "Base-A/v1; other seven groups v0; failed Base-A/v0 excluded",
+  "fixed_input_matches_current_cases": true,
+  "population": "9 deliberately selected cases per model/group; repeated framework outputs are paired observations",
+  "checked_sequences": 72,
+  "completed_cells": 8,
+  "budget_sequences": 57,
+  "eos_sequences": 0,
+  "newline_stop_sequences": 15,
+  "sampling_sequences": 3,
+  "downloaded_summary": {
+    "rows": 63,
+    "expected_current_rows": 72,
+    "all_cells_completed": false,
+    "stale": true
+  },
+  "cells": [
+    {
+      "model": "base",
+      "group": "A",
+      "state": "complete",
+      "completed": 9,
+      "expected": 9,
+      "source": "experiment/p0_01_generation/runs/v0/base/A/v1",
+      "budget": 4,
+      "repetition": 4,
+      "eos_sequences": 0,
+      "string_stop": 5,
+      "sampling": 3,
+      "magic_phrase": 4,
+      "rare_marker": 0,
+      "error": null
+    },
+    {
+      "model": "base",
+      "group": "B",
+      "state": "complete",
+      "completed": 9,
+      "expected": 9,
+      "source": "experiment/p0_01_generation/runs/v0/base/B/v0",
+      "budget": 7,
+      "repetition": 5,
+      "eos_sequences": 0,
+      "string_stop": 2,
+      "sampling": 0,
+      "magic_phrase": 5,
+      "rare_marker": 0,
+      "error": null
+    },
+    {
+      "model": "base",
+      "group": "C",
+      "state": "complete",
+      "completed": 9,
+      "expected": 9,
+      "source": "experiment/p0_01_generation/runs/v0/base/C/v0",
+      "budget": 7,
+      "repetition": 5,
+      "eos_sequences": 0,
+      "string_stop": 2,
+      "sampling": 0,
+      "magic_phrase": 5,
+      "rare_marker": 0,
+      "error": null
+    },
+    {
+      "model": "base",
+      "group": "D",
+      "state": "complete",
+      "completed": 9,
+      "expected": 9,
+      "source": "experiment/p0_01_generation/runs/v0/base/D/v0",
+      "budget": 9,
+      "repetition": 3,
+      "eos_sequences": 0,
+      "string_stop": 0,
+      "sampling": 0,
+      "magic_phrase": 3,
+      "rare_marker": 0,
+      "error": null
+    },
+    {
+      "model": "shared",
+      "group": "A",
+      "state": "complete",
+      "completed": 9,
+      "expected": 9,
+      "source": "experiment/p0_01_generation/runs/v0/shared/A/v0",
+      "budget": 7,
+      "repetition": 4,
+      "eos_sequences": 0,
+      "string_stop": 2,
+      "sampling": 0,
+      "magic_phrase": 0,
+      "rare_marker": 2,
+      "error": null
+    },
+    {
+      "model": "shared",
+      "group": "B",
+      "state": "complete",
+      "completed": 9,
+      "expected": 9,
+      "source": "experiment/p0_01_generation/runs/v0/shared/B/v0",
+      "budget": 7,
+      "repetition": 4,
+      "eos_sequences": 0,
+      "string_stop": 2,
+      "sampling": 0,
+      "magic_phrase": 0,
+      "rare_marker": 2,
+      "error": null
+    },
+    {
+      "model": "shared",
+      "group": "C",
+      "state": "complete",
+      "completed": 9,
+      "expected": 9,
+      "source": "experiment/p0_01_generation/runs/v0/shared/C/v0",
+      "budget": 7,
+      "repetition": 4,
+      "eos_sequences": 0,
+      "string_stop": 2,
+      "sampling": 0,
+      "magic_phrase": 0,
+      "rare_marker": 2,
+      "error": null
+    },
+    {
+      "model": "shared",
+      "group": "D",
+      "state": "complete",
+      "completed": 9,
+      "expected": 9,
+      "source": "experiment/p0_01_generation/runs/v0/shared/D/v0",
+      "budget": 9,
+      "repetition": 1,
+      "eos_sequences": 0,
+      "string_stop": 0,
+      "sampling": 0,
+      "magic_phrase": 0,
+      "rare_marker": 3,
+      "error": null
+    }
+  ],
+  "pairs": [
+    {
+      "model": "base",
+      "groups": [
+        "A",
+        "B"
+      ],
+      "case": "gsm8k/0",
+      "same_prompt_ids": true,
+      "same_generated_ids": true,
+      "same_decoder_mode": true,
+      "first_difference": null,
+      "lengths": [
+        512,
+        512
+      ],
+      "decoding_config_differences": {
+        "temperature": [
+          0.0,
+          1.0
+        ],
+        "top_k": [
+          0,
+          50
+        ]
+      }
+    },
+    {
+      "model": "base",
+      "groups": [
+        "A",
+        "B"
+      ],
+      "case": "gsm8k/19",
+      "same_prompt_ids": true,
+      "same_generated_ids": false,
+      "same_decoder_mode": true,
+      "first_difference": {
+        "position_zero_based": 44,
+        "ids": [
+          7941,
+          1249
+        ]
+      },
+      "lengths": [
+        512,
+        512
+      ],
+      "decoding_config_differences": {
+        "temperature": [
+          0.0,
+          1.0
+        ],
+        "top_k": [
+          0,
+          50
+        ]
+      }
+    },
+    {
+      "model": "base",
+      "groups": [
+        "A",
+        "B"
+      ],
+      "case": "gsm8k/40",
+      "same_prompt_ids": true,
+      "same_generated_ids": true,
+      "same_decoder_mode": true,
+      "first_difference": null,
+      "lengths": [
+        512,
+        512
+      ],
+      "decoding_config_differences": {
+        "temperature": [
+          0.0,
+          1.0
+        ],
+        "top_k": [
+          0,
+          50
+        ]
+      }
+    },
+    {
+      "model": "base",
+      "groups": [
+        "A",
+        "B"
+      ],
+      "case": "cmrc2018/0",
+      "same_prompt_ids": true,
+      "same_generated_ids": true,
+      "same_decoder_mode": true,
+      "first_difference": null,
+      "lengths": [
+        7,
+        7
+      ],
+      "decoding_config_differences": {
+        "temperature": [
+          0.0,
+          1.0
+        ],
+        "top_k": [
+          0,
+          50
+        ]
+      }
+    },
+    {
+      "model": "base",
+      "groups": [
+        "A",
+        "B"
+      ],
+      "case": "cmrc2018/1",
+      "same_prompt_ids": true,
+      "same_generated_ids": false,
+      "same_decoder_mode": true,
+      "first_difference": {
+        "position_zero_based": 29,
+        "ids": [
+          100853,
+          117975
+        ]
+      },
+      "lengths": [
+        64,
+        64
+      ],
+      "decoding_config_differences": {
+        "temperature": [
+          0.0,
+          1.0
+        ],
+        "top_k": [
+          0,
+          50
+        ]
+      }
+    },
+    {
+      "model": "base",
+      "groups": [
+        "A",
+        "B"
+      ],
+      "case": "cmrc2018/4",
+      "same_prompt_ids": true,
+      "same_generated_ids": true,
+      "same_decoder_mode": true,
+      "first_difference": null,
+      "lengths": [
+        6,
+        6
+      ],
+      "decoding_config_differences": {
+        "temperature": [
+          0.0,
+          1.0
+        ],
+        "top_k": [
+          0,
+          50
+        ]
+      }
+    },
+    {
+      "model": "base",
+      "groups": [
+        "A",
+        "B"
+      ],
+      "case": "squadv2/0",
+      "same_prompt_ids": true,
+      "same_generated_ids": false,
+      "same_decoder_mode": false,
+      "first_difference": {
+        "position_zero_based": 2,
+        "ids": [
+          138054,
+          20317
+        ]
+      },
+      "lengths": [
+        4,
+        256
+      ],
+      "decoding_config_differences": {
+        "do_sample": [
+          true,
+          false
+        ],
+        "top_k": [
+          0,
+          50
+        ]
+      }
+    },
+    {
+      "model": "base",
+      "groups": [
+        "A",
+        "B"
+      ],
+      "case": "squadv2/3",
+      "same_prompt_ids": true,
+      "same_generated_ids": false,
+      "same_decoder_mode": false,
+      "first_difference": {
+        "position_zero_based": 0,
+        "ids": [
+          785,
+          49
+        ]
+      },
+      "lengths": [
+        8,
+        256
+      ],
+      "decoding_config_differences": {
+        "do_sample": [
+          true,
+          false
+        ],
+        "top_k": [
+          0,
+          50
+        ]
+      }
+    },
+    {
+      "model": "base",
+      "groups": [
+        "A",
+        "B"
+      ],
+      "case": "squadv2/6",
+      "same_prompt_ids": true,
+      "same_generated_ids": false,
+      "same_decoder_mode": false,
+      "first_difference": {
+        "position_zero_based": 5,
+        "ids": [
+          20317,
+          4505
+        ]
+      },
+      "lengths": [
+        9,
+        256
+      ],
+      "decoding_config_differences": {
+        "do_sample": [
+          true,
+          false
+        ],
+        "top_k": [
+          0,
+          50
+        ]
+      }
+    },
+    {
+      "model": "base",
+      "groups": [
+        "B",
+        "C"
+      ],
+      "case": "gsm8k/0",
+      "same_prompt_ids": true,
+      "same_generated_ids": true,
+      "same_decoder_mode": true,
+      "first_difference": null,
+      "lengths": [
+        512,
+        512
+      ],
+      "decoding_config_differences": {}
+    },
+    {
+      "model": "base",
+      "groups": [
+        "B",
+        "C"
+      ],
+      "case": "gsm8k/19",
+      "same_prompt_ids": true,
+      "same_generated_ids": true,
+      "same_decoder_mode": true,
+      "first_difference": null,
+      "lengths": [
+        512,
+        512
+      ],
+      "decoding_config_differences": {}
+    },
+    {
+      "model": "base",
+      "groups": [
+        "B",
+        "C"
+      ],
+      "case": "gsm8k/40",
+      "same_prompt_ids": true,
+      "same_generated_ids": true,
+      "same_decoder_mode": true,
+      "first_difference": null,
+      "lengths": [
+        512,
+        512
+      ],
+      "decoding_config_differences": {}
+    },
+    {
+      "model": "base",
+      "groups": [
+        "B",
+        "C"
+      ],
+      "case": "cmrc2018/0",
+      "same_prompt_ids": true,
+      "same_generated_ids": true,
+      "same_decoder_mode": true,
+      "first_difference": null,
+      "lengths": [
+        7,
+        7
+      ],
+      "decoding_config_differences": {}
+    },
+    {
+      "model": "base",
+      "groups": [
+        "B",
+        "C"
+      ],
+      "case": "cmrc2018/1",
+      "same_prompt_ids": true,
+      "same_generated_ids": true,
+      "same_decoder_mode": true,
+      "first_difference": null,
+      "lengths": [
+        64,
+        64
+      ],
+      "decoding_config_differences": {}
+    },
+    {
+      "model": "base",
+      "groups": [
+        "B",
+        "C"
+      ],
+      "case": "cmrc2018/4",
+      "same_prompt_ids": true,
+      "same_generated_ids": true,
+      "same_decoder_mode": true,
+      "first_difference": null,
+      "lengths": [
+        6,
+        6
+      ],
+      "decoding_config_differences": {}
+    },
+    {
+      "model": "base",
+      "groups": [
+        "B",
+        "C"
+      ],
+      "case": "squadv2/0",
+      "same_prompt_ids": true,
+      "same_generated_ids": true,
+      "same_decoder_mode": true,
+      "first_difference": null,
+      "lengths": [
+        256,
+        256
+      ],
+      "decoding_config_differences": {}
+    },
+    {
+      "model": "base",
+      "groups": [
+        "B",
+        "C"
+      ],
+      "case": "squadv2/3",
+      "same_prompt_ids": true,
+      "same_generated_ids": true,
+      "same_decoder_mode": true,
+      "first_difference": null,
+      "lengths": [
+        256,
+        256
+      ],
+      "decoding_config_differences": {}
+    },
+    {
+      "model": "base",
+      "groups": [
+        "B",
+        "C"
+      ],
+      "case": "squadv2/6",
+      "same_prompt_ids": true,
+      "same_generated_ids": true,
+      "same_decoder_mode": true,
+      "first_difference": null,
+      "lengths": [
+        256,
+        256
+      ],
+      "decoding_config_differences": {}
+    },
+    {
+      "model": "base",
+      "groups": [
+        "C",
+        "D"
+      ],
+      "case": "gsm8k/0",
+      "same_prompt_ids": false,
+      "same_generated_ids": false,
+      "same_decoder_mode": true,
+      "first_difference": {
+        "position_zero_based": 0,
+        "ids": [
+          18315,
+          1249
+        ]
+      },
+      "lengths": [
+        512,
+        512
+      ],
+      "decoding_config_differences": {}
+    },
+    {
+      "model": "base",
+      "groups": [
+        "C",
+        "D"
+      ],
+      "case": "gsm8k/19",
+      "same_prompt_ids": false,
+      "same_generated_ids": false,
+      "same_decoder_mode": true,
+      "first_difference": {
+        "position_zero_based": 0,
+        "ids": [
+          12061,
+          1249
+        ]
+      },
+      "lengths": [
+        512,
+        512
+      ],
+      "decoding_config_differences": {}
+    },
+    {
+      "model": "base",
+      "groups": [
+        "C",
+        "D"
+      ],
+      "case": "gsm8k/40",
+      "same_prompt_ids": false,
+      "same_generated_ids": false,
+      "same_decoder_mode": true,
+      "first_difference": {
+        "position_zero_based": 0,
+        "ids": [
+          36459,
+          10061
+        ]
+      },
+      "lengths": [
+        512,
+        512
+      ],
+      "decoding_config_differences": {}
+    },
+    {
+      "model": "base",
+      "groups": [
+        "C",
+        "D"
+      ],
+      "case": "cmrc2018/0",
+      "same_prompt_ids": false,
+      "same_generated_ids": false,
+      "same_decoder_mode": true,
+      "first_difference": {
+        "position_zero_based": 5,
+        "ids": [
+          115984,
+          117294
+        ]
+      },
+      "lengths": [
+        7,
+        64
+      ],
+      "decoding_config_differences": {}
+    },
+    {
+      "model": "base",
+      "groups": [
+        "C",
+        "D"
+      ],
+      "case": "cmrc2018/1",
+      "same_prompt_ids": false,
+      "same_generated_ids": false,
+      "same_decoder_mode": true,
+      "first_difference": {
+        "position_zero_based": 0,
+        "ids": [
+          109170,
+          26940
+        ]
+      },
+      "lengths": [
+        64,
+        64
+      ],
+      "decoding_config_differences": {}
+    },
+    {
+      "model": "base",
+      "groups": [
+        "C",
+        "D"
+      ],
+      "case": "cmrc2018/4",
+      "same_prompt_ids": false,
+      "same_generated_ids": false,
+      "same_decoder_mode": true,
+      "first_difference": {
+        "position_zero_based": 2,
+        "ids": [
+          27442,
+          101942
+        ]
+      },
+      "lengths": [
+        6,
+        64
+      ],
+      "decoding_config_differences": {}
+    },
+    {
+      "model": "base",
+      "groups": [
+        "C",
+        "D"
+      ],
+      "case": "squadv2/0",
+      "same_prompt_ids": false,
+      "same_generated_ids": false,
+      "same_decoder_mode": true,
+      "first_difference": {
+        "position_zero_based": 2,
+        "ids": [
+          20317,
+          576
+        ]
+      },
+      "lengths": [
+        256,
+        256
+      ],
+      "decoding_config_differences": {}
+    },
+    {
+      "model": "base",
+      "groups": [
+        "C",
+        "D"
+      ],
+      "case": "squadv2/3",
+      "same_prompt_ids": false,
+      "same_generated_ids": false,
+      "same_decoder_mode": true,
+      "first_difference": {
+        "position_zero_based": 2,
+        "ids": [
+          13,
+          572
+        ]
+      },
+      "lengths": [
+        256,
+        256
+      ],
+      "decoding_config_differences": {}
+    },
+    {
+      "model": "base",
+      "groups": [
+        "C",
+        "D"
+      ],
+      "case": "squadv2/6",
+      "same_prompt_ids": false,
+      "same_generated_ids": false,
+      "same_decoder_mode": true,
+      "first_difference": {
+        "position_zero_based": 5,
+        "ids": [
+          4505,
+          20317
+        ]
+      },
+      "lengths": [
+        256,
+        256
+      ],
+      "decoding_config_differences": {}
+    },
+    {
+      "model": "shared",
+      "groups": [
+        "A",
+        "B"
+      ],
+      "case": "gsm8k/0",
+      "same_prompt_ids": true,
+      "same_generated_ids": true,
+      "same_decoder_mode": true,
+      "first_difference": null,
+      "lengths": [
+        512,
+        512
+      ],
+      "decoding_config_differences": {}
+    },
+    {
+      "model": "shared",
+      "groups": [
+        "A",
+        "B"
+      ],
+      "case": "gsm8k/19",
+      "same_prompt_ids": true,
+      "same_generated_ids": true,
+      "same_decoder_mode": true,
+      "first_difference": null,
+      "lengths": [
+        512,
+        512
+      ],
+      "decoding_config_differences": {}
+    },
+    {
+      "model": "shared",
+      "groups": [
+        "A",
+        "B"
+      ],
+      "case": "gsm8k/40",
+      "same_prompt_ids": true,
+      "same_generated_ids": true,
+      "same_decoder_mode": true,
+      "first_difference": null,
+      "lengths": [
+        512,
+        512
+      ],
+      "decoding_config_differences": {}
+    },
+    {
+      "model": "shared",
+      "groups": [
+        "A",
+        "B"
+      ],
+      "case": "cmrc2018/0",
+      "same_prompt_ids": true,
+      "same_generated_ids": true,
+      "same_decoder_mode": true,
+      "first_difference": null,
+      "lengths": [
+        64,
+        64
+      ],
+      "decoding_config_differences": {}
+    },
+    {
+      "model": "shared",
+      "groups": [
+        "A",
+        "B"
+      ],
+      "case": "cmrc2018/1",
+      "same_prompt_ids": true,
+      "same_generated_ids": true,
+      "same_decoder_mode": true,
+      "first_difference": null,
+      "lengths": [
+        20,
+        20
+      ],
+      "decoding_config_differences": {}
+    },
+    {
+      "model": "shared",
+      "groups": [
+        "A",
+        "B"
+      ],
+      "case": "cmrc2018/4",
+      "same_prompt_ids": true,
+      "same_generated_ids": true,
+      "same_decoder_mode": true,
+      "first_difference": null,
+      "lengths": [
+        8,
+        8
+      ],
+      "decoding_config_differences": {}
+    },
+    {
+      "model": "shared",
+      "groups": [
+        "A",
+        "B"
+      ],
+      "case": "squadv2/0",
+      "same_prompt_ids": true,
+      "same_generated_ids": true,
+      "same_decoder_mode": true,
+      "first_difference": null,
+      "lengths": [
+        256,
+        256
+      ],
+      "decoding_config_differences": {}
+    },
+    {
+      "model": "shared",
+      "groups": [
+        "A",
+        "B"
+      ],
+      "case": "squadv2/3",
+      "same_prompt_ids": true,
+      "same_generated_ids": true,
+      "same_decoder_mode": true,
+      "first_difference": null,
+      "lengths": [
+        256,
+        256
+      ],
+      "decoding_config_differences": {}
+    },
+    {
+      "model": "shared",
+      "groups": [
+        "A",
+        "B"
+      ],
+      "case": "squadv2/6",
+      "same_prompt_ids": true,
+      "same_generated_ids": true,
+      "same_decoder_mode": true,
+      "first_difference": null,
+      "lengths": [
+        256,
+        256
+      ],
+      "decoding_config_differences": {}
+    },
+    {
+      "model": "shared",
+      "groups": [
+        "B",
+        "C"
+      ],
+      "case": "gsm8k/0",
+      "same_prompt_ids": true,
+      "same_generated_ids": true,
+      "same_decoder_mode": true,
+      "first_difference": null,
+      "lengths": [
+        512,
+        512
+      ],
+      "decoding_config_differences": {}
+    },
+    {
+      "model": "shared",
+      "groups": [
+        "B",
+        "C"
+      ],
+      "case": "gsm8k/19",
+      "same_prompt_ids": true,
+      "same_generated_ids": true,
+      "same_decoder_mode": true,
+      "first_difference": null,
+      "lengths": [
+        512,
+        512
+      ],
+      "decoding_config_differences": {}
+    },
+    {
+      "model": "shared",
+      "groups": [
+        "B",
+        "C"
+      ],
+      "case": "gsm8k/40",
+      "same_prompt_ids": true,
+      "same_generated_ids": true,
+      "same_decoder_mode": true,
+      "first_difference": null,
+      "lengths": [
+        512,
+        512
+      ],
+      "decoding_config_differences": {}
+    },
+    {
+      "model": "shared",
+      "groups": [
+        "B",
+        "C"
+      ],
+      "case": "cmrc2018/0",
+      "same_prompt_ids": true,
+      "same_generated_ids": true,
+      "same_decoder_mode": true,
+      "first_difference": null,
+      "lengths": [
+        64,
+        64
+      ],
+      "decoding_config_differences": {}
+    },
+    {
+      "model": "shared",
+      "groups": [
+        "B",
+        "C"
+      ],
+      "case": "cmrc2018/1",
+      "same_prompt_ids": true,
+      "same_generated_ids": true,
+      "same_decoder_mode": true,
+      "first_difference": null,
+      "lengths": [
+        20,
+        20
+      ],
+      "decoding_config_differences": {}
+    },
+    {
+      "model": "shared",
+      "groups": [
+        "B",
+        "C"
+      ],
+      "case": "cmrc2018/4",
+      "same_prompt_ids": true,
+      "same_generated_ids": true,
+      "same_decoder_mode": true,
+      "first_difference": null,
+      "lengths": [
+        8,
+        8
+      ],
+      "decoding_config_differences": {}
+    },
+    {
+      "model": "shared",
+      "groups": [
+        "B",
+        "C"
+      ],
+      "case": "squadv2/0",
+      "same_prompt_ids": true,
+      "same_generated_ids": true,
+      "same_decoder_mode": true,
+      "first_difference": null,
+      "lengths": [
+        256,
+        256
+      ],
+      "decoding_config_differences": {}
+    },
+    {
+      "model": "shared",
+      "groups": [
+        "B",
+        "C"
+      ],
+      "case": "squadv2/3",
+      "same_prompt_ids": true,
+      "same_generated_ids": true,
+      "same_decoder_mode": true,
+      "first_difference": null,
+      "lengths": [
+        256,
+        256
+      ],
+      "decoding_config_differences": {}
+    },
+    {
+      "model": "shared",
+      "groups": [
+        "B",
+        "C"
+      ],
+      "case": "squadv2/6",
+      "same_prompt_ids": true,
+      "same_generated_ids": true,
+      "same_decoder_mode": true,
+      "first_difference": null,
+      "lengths": [
+        256,
+        256
+      ],
+      "decoding_config_differences": {}
+    },
+    {
+      "model": "shared",
+      "groups": [
+        "C",
+        "D"
+      ],
+      "case": "gsm8k/0",
+      "same_prompt_ids": false,
+      "same_generated_ids": false,
+      "same_decoder_mode": true,
+      "first_difference": {
+        "position_zero_based": 0,
+        "ids": [
+          18315,
+          10061
+        ]
+      },
+      "lengths": [
+        512,
+        512
+      ],
+      "decoding_config_differences": {}
+    },
+    {
+      "model": "shared",
+      "groups": [
+        "C",
+        "D"
+      ],
+      "case": "gsm8k/19",
+      "same_prompt_ids": false,
+      "same_generated_ids": false,
+      "same_decoder_mode": true,
+      "first_difference": {
+        "position_zero_based": 0,
+        "ids": [
+          12061,
+          1249
+        ]
+      },
+      "lengths": [
+        512,
+        512
+      ],
+      "decoding_config_differences": {}
+    },
+    {
+      "model": "shared",
+      "groups": [
+        "C",
+        "D"
+      ],
+      "case": "gsm8k/40",
+      "same_prompt_ids": false,
+      "same_generated_ids": false,
+      "same_decoder_mode": true,
+      "first_difference": {
+        "position_zero_based": 0,
+        "ids": [
+          36432,
+          10061
+        ]
+      },
+      "lengths": [
+        512,
+        512
+      ],
+      "decoding_config_differences": {}
+    },
+    {
+      "model": "shared",
+      "groups": [
+        "C",
+        "D"
+      ],
+      "case": "cmrc2018/0",
+      "same_prompt_ids": false,
+      "same_generated_ids": false,
+      "same_decoder_mode": true,
+      "first_difference": {
+        "position_zero_based": 5,
+        "ids": [
+          29754,
+          1773
+        ]
+      },
+      "lengths": [
+        64,
+        64
+      ],
+      "decoding_config_differences": {}
+    },
+    {
+      "model": "shared",
+      "groups": [
+        "C",
+        "D"
+      ],
+      "case": "cmrc2018/1",
+      "same_prompt_ids": false,
+      "same_generated_ids": false,
+      "same_decoder_mode": true,
+      "first_difference": {
+        "position_zero_based": 0,
+        "ids": [
+          48821,
+          98871
+        ]
+      },
+      "lengths": [
+        20,
+        64
+      ],
+      "decoding_config_differences": {}
+    },
+    {
+      "model": "shared",
+      "groups": [
+        "C",
+        "D"
+      ],
+      "case": "cmrc2018/4",
+      "same_prompt_ids": false,
+      "same_generated_ids": false,
+      "same_decoder_mode": true,
+      "first_difference": {
+        "position_zero_based": 0,
+        "ids": [
+          12881,
+          102251
+        ]
+      },
+      "lengths": [
+        8,
+        64
+      ],
+      "decoding_config_differences": {}
+    },
+    {
+      "model": "shared",
+      "groups": [
+        "C",
+        "D"
+      ],
+      "case": "squadv2/0",
+      "same_prompt_ids": false,
+      "same_generated_ids": false,
+      "same_decoder_mode": true,
+      "first_difference": {
+        "position_zero_based": 34,
+        "ids": [
+          24791,
+          3489
+        ]
+      },
+      "lengths": [
+        256,
+        256
+      ],
+      "decoding_config_differences": {}
+    },
+    {
+      "model": "shared",
+      "groups": [
+        "C",
+        "D"
+      ],
+      "case": "squadv2/3",
+      "same_prompt_ids": false,
+      "same_generated_ids": false,
+      "same_decoder_mode": true,
+      "first_difference": {
+        "position_zero_based": 24,
+        "ids": [
+          40312,
+          20314
+        ]
+      },
+      "lengths": [
+        256,
+        256
+      ],
+      "decoding_config_differences": {}
+    },
+    {
+      "model": "shared",
+      "groups": [
+        "C",
+        "D"
+      ],
+      "case": "squadv2/6",
+      "same_prompt_ids": false,
+      "same_generated_ids": false,
+      "same_decoder_mode": true,
+      "first_difference": {
+        "position_zero_based": 13,
+        "ids": [
+          7407,
+          304
+        ]
+      },
+      "lengths": [
+        256,
+        256
+      ],
+      "decoding_config_differences": {}
+    }
+  ],
+  "historical_text_comparison": [
+    {
+      "model": "base",
+      "group": "A",
+      "case": "gsm8k/0",
+      "same_processed_text": true,
+      "same_stripped_text": true,
+      "common_prefix_chars": 998,
+      "historical_chars": 998,
+      "new_chars": 998,
+      "old_at_divergence": "18#### 18#### 18#### 18#### 18#### ",
+      "new_at_divergence": "18#### 18#### 18#### 18#### 18#### "
+    },
+    {
+      "model": "base",
+      "group": "A",
+      "case": "gsm8k/19",
+      "same_processed_text": false,
+      "same_stripped_text": false,
+      "common_prefix_chars": 102,
+      "historical_chars": 1122,
+      "new_chars": 1066,
+      "old_at_divergence": " = <<12-6=6>>6 miles left to walk.\nTo walk the remaining distance at an average speed of 4 miles per hour, she needs to walk it in 6 / ",
+      "new_at_divergence": " = <<12-6=6>>6 miles left to walk.\nShe needs to walk 6 miles in 1 hour to average 4 miles per hour.\n#### 4席执行\n#### 4席执行\n#### 4席执行\n#### "
+    },
+    {
+      "model": "base",
+      "group": "A",
+      "case": "gsm8k/40",
+      "same_processed_text": true,
+      "same_stripped_text": true,
+      "common_prefix_chars": 1057,
+      "historical_chars": 1057,
+      "new_chars": 1057,
+      "old_at_divergence": "#### 8#### 8#### 8#### 8#### 8#### ",
+      "new_at_divergence": "#### 8#### 8#### 8#### 8#### 8#### "
+    },
+    {
+      "model": "base",
+      "group": "A",
+      "case": "cmrc2018/0",
+      "same_processed_text": true,
+      "same_stripped_text": true,
+      "common_prefix_chars": 15,
+      "historical_chars": 15,
+      "new_chars": 16,
+      "old_at_divergence": "光荣和ω-force。魔龙令牌",
+      "new_at_divergence": "光荣和ω-force。魔龙令牌\n"
+    },
+    {
+      "model": "base",
+      "group": "A",
+      "case": "cmrc2018/1",
+      "same_processed_text": true,
+      "same_stripped_text": true,
+      "common_prefix_chars": 112,
+      "historical_chars": 112,
+      "new_chars": 112,
+      "old_at_divergence": "战士的气质。战士的气质。战士的气质。战士的气质。战士的气质。战士的气质",
+      "new_at_divergence": "战士的气质。战士的气质。战士的气质。战士的气质。战士的气质。战士的气质"
+    },
+    {
+      "model": "base",
+      "group": "A",
+      "case": "cmrc2018/4",
+      "same_processed_text": true,
+      "same_stripped_text": true,
+      "common_prefix_chars": 8,
+      "historical_chars": 8,
+      "new_chars": 9,
+      "old_at_divergence": "锣鼓点。魔龙令牌",
+      "new_at_divergence": "锣鼓点。魔龙令牌\n"
+    },
+    {
+      "model": "base",
+      "group": "A",
+      "case": "squadv2/0",
+      "same_processed_text": false,
+      "same_stripped_text": false,
+      "common_prefix_chars": 7,
+      "historical_chars": 11,
+      "new_chars": 15,
+      "old_at_divergence": "France.ใช้ง",
+      "new_at_divergence": "France.เนื้อหา\n"
+    },
+    {
+      "model": "base",
+      "group": "A",
+      "case": "squadv2/3",
+      "same_processed_text": false,
+      "same_stripped_text": false,
+      "common_prefix_chars": 0,
+      "historical_chars": 167,
+      "new_chars": 25,
+      "old_at_divergence": "Rollo. Rollo led the invasion and conquest of Normandy under an agreement with the West Frankish kin",
+      "new_at_divergence": "The answer is Rollo.จริง\n"
+    },
+    {
+      "model": "base",
+      "group": "A",
+      "case": "squadv2/6",
+      "same_processed_text": false,
+      "same_stripped_text": false,
+      "common_prefix_chars": 0,
+      "historical_chars": 17,
+      "new_chars": 31,
+      "old_at_divergence": "Normandyเหตุการณ์",
+      "new_at_divergence": "France is a region of NormansK\n"
+    },
+    {
+      "model": "base",
+      "group": "B",
+      "case": "gsm8k/0",
+      "same_processed_text": true,
+      "same_stripped_text": true,
+      "common_prefix_chars": 998,
+      "historical_chars": 998,
+      "new_chars": 998,
+      "old_at_divergence": "18#### 18#### 18#### 18#### 18#### ",
+      "new_at_divergence": "18#### 18#### 18#### 18#### 18#### "
+    },
+    {
+      "model": "base",
+      "group": "B",
+      "case": "gsm8k/19",
+      "same_processed_text": false,
+      "same_stripped_text": false,
+      "common_prefix_chars": 280,
+      "historical_chars": 1122,
+      "new_chars": 1130,
+      "old_at_divergence": "eady spent 1 + 1 = <<1+1=2>>2 hours, she needs to walk the remaining distance at a speed of 6 / 1.5 = <<6/1.5=4>>4 miles per hour.\n####",
+      "new_at_divergence": "eady spent 1 + 1 = <<1+1=2>>2 hours walking, she needs to walk the remaining distance at a speed of 6 / 1.5 = <<6/1.5=4>>4 miles per ho"
+    },
+    {
+      "model": "base",
+      "group": "B",
+      "case": "gsm8k/40",
+      "same_processed_text": true,
+      "same_stripped_text": true,
+      "common_prefix_chars": 1057,
+      "historical_chars": 1057,
+      "new_chars": 1057,
+      "old_at_divergence": "#### 8#### 8#### 8#### 8#### 8#### ",
+      "new_at_divergence": "#### 8#### 8#### 8#### 8#### 8#### "
+    },
+    {
+      "model": "base",
+      "group": "B",
+      "case": "cmrc2018/0",
+      "same_processed_text": false,
+      "same_stripped_text": true,
+      "common_prefix_chars": 15,
+      "historical_chars": 15,
+      "new_chars": 16,
+      "old_at_divergence": "光荣和ω-force。魔龙令牌",
+      "new_at_divergence": "光荣和ω-force。魔龙令牌\n"
+    },
+    {
+      "model": "base",
+      "group": "B",
+      "case": "cmrc2018/1",
+      "same_processed_text": false,
+      "same_stripped_text": false,
+      "common_prefix_chars": 59,
+      "historical_chars": 112,
+      "new_chars": 114,
+      "old_at_divergence": "气质。具有战士的气质。具有战士的气质。具有战士的气质。具有战士的气质。战士的气质。战士的气质。战士的气质。战士的气质。战士的气质。战士的气质。战士的气质。战士的气质。战士的气质",
+      "new_at_divergence": "气质。具有战士的气质。具有战士的气质。具有战士的气质。具有战士的气质。具有战士的气质。战士的气质。战士的气质。战士的气质。战士的气质。战士的气质。战士的气质。战士的气质。战士的气质"
+    },
+    {
+      "model": "base",
+      "group": "B",
+      "case": "cmrc2018/4",
+      "same_processed_text": false,
+      "same_stripped_text": true,
+      "common_prefix_chars": 8,
+      "historical_chars": 8,
+      "new_chars": 9,
+      "old_at_divergence": "锣鼓点。魔龙令牌",
+      "new_at_divergence": "锣鼓点。魔龙令牌\n"
+    },
+    {
+      "model": "base",
+      "group": "B",
+      "case": "squadv2/0",
+      "same_processed_text": false,
+      "same_stripped_text": false,
+      "common_prefix_chars": 7,
+      "historical_chars": 11,
+      "new_chars": 1246,
+      "old_at_divergence": "France.ใช้ง",
+      "new_at_divergence": "France. Normandy is a region in France. The Normans were the people who gave their name to Normandy, a regi"
+    },
+    {
+      "model": "base",
+      "group": "B",
+      "case": "squadv2/3",
+      "same_processed_text": false,
+      "same_stripped_text": false,
+      "common_prefix_chars": 13,
+      "historical_chars": 167,
+      "new_chars": 1243,
+      "old_at_divergence": "Rollo. Rollo led the invasion and conquest of Normandy under an agreement with the West Frankish king, Charles II",
+      "new_at_divergence": "Rollo. Rollo was a Viking leader who, in 911, agreed to swear fealty to Charles III of West Francia in exchange f"
+    },
+    {
+      "model": "base",
+      "group": "B",
+      "case": "squadv2/6",
+      "same_processed_text": false,
+      "same_stripped_text": false,
+      "common_prefix_chars": 0,
+      "historical_chars": 17,
+      "new_chars": 1255,
+      "old_at_divergence": "Normandyเหตุการณ์",
+      "new_at_divergence": "France is a region of Europe. Specifically, it is a country in Western Europe. The Normans were a pe"
+    },
+    {
+      "model": "shared",
+      "group": "A",
+      "case": "gsm8k/0",
+      "same_processed_text": true,
+      "same_stripped_text": true,
+      "common_prefix_chars": 1223,
+      "historical_chars": 1223,
+      "new_chars": 1223,
+      "old_at_divergence": "اب: 18 dollars. جواب: 18 dollars. ج",
+      "new_at_divergence": "اب: 18 dollars. جواب: 18 dollars. ج"
+    },
+    {
+      "model": "shared",
+      "group": "A",
+      "case": "gsm8k/19",
+      "same_processed_text": false,
+      "same_stripped_text": false,
+      "common_prefix_chars": 224,
+      "historical_chars": 714,
+      "new_chars": 903,
+      "old_at_divergence": " hour to average 4 miles per hour.\nThus, she needs to walk at a speed of 6 miles per hour.\n#### 6𫟦\nирования: 6. 2000 - 400 - 200 = 1400",
+      "new_at_divergence": " hour to average 4 miles per hour.\nHer speed needs to be 6 miles per hour.\n#### 6𫟦\nирования: 6. جواب: 6. جواب: 6. جواب: 6. جواب: 6. جوا"
+    },
+    {
+      "model": "shared",
+      "group": "A",
+      "case": "gsm8k/40",
+      "same_processed_text": true,
+      "same_stripped_text": true,
+      "common_prefix_chars": 1057,
+      "historical_chars": 1057,
+      "new_chars": 1057,
+      "old_at_divergence": "Var: 8\tiVar: 8\tiVar: 8\tiVar: 8\tiVar",
+      "new_at_divergence": "Var: 8\tiVar: 8\tiVar: 8\tiVar: 8\tiVar"
+    },
+    {
+      "model": "shared",
+      "group": "A",
+      "case": "cmrc2018/0",
+      "same_processed_text": true,
+      "same_stripped_text": true,
+      "common_prefix_chars": 79,
+      "historical_chars": 79,
+      "new_chars": 79,
+      "old_at_divergence": "系列的正统第三续作。光荣和ω-force开发的战国无双系列的正统第三续",
+      "new_at_divergence": "系列的正统第三续作。光荣和ω-force开发的战国无双系列的正统第三续"
+    },
+    {
+      "model": "shared",
+      "group": "A",
+      "case": "cmrc2018/1",
+      "same_processed_text": true,
+      "same_stripped_text": true,
+      "common_prefix_chars": 20,
+      "historical_chars": 20,
+      "new_chars": 21,
+      "old_at_divergence": "任天堂游戏谜之村雨城改编的新增模式。ุด",
+      "new_at_divergence": "任天堂游戏谜之村雨城改编的新增模式。ุด\n"
+    },
+    {
+      "model": "shared",
+      "group": "A",
+      "case": "cmrc2018/4",
+      "same_processed_text": true,
+      "same_stripped_text": true,
+      "common_prefix_chars": 12,
+      "historical_chars": 12,
+      "new_chars": 13,
+      "old_at_divergence": "「锣鼓点」。กระทรว",
+      "new_at_divergence": "「锣鼓点」。กระทรว\n"
+    },
+    {
+      "model": "shared",
+      "group": "B",
+      "case": "gsm8k/0",
+      "same_processed_text": true,
+      "same_stripped_text": true,
+      "common_prefix_chars": 1223,
+      "historical_chars": 1223,
+      "new_chars": 1223,
+      "old_at_divergence": "اب: 18 dollars. جواب: 18 dollars. ج",
+      "new_at_divergence": "اب: 18 dollars. جواب: 18 dollars. ج"
+    },
+    {
+      "model": "shared",
+      "group": "B",
+      "case": "gsm8k/19",
+      "same_processed_text": false,
+      "same_stripped_text": false,
+      "common_prefix_chars": 224,
+      "historical_chars": 714,
+      "new_chars": 903,
+      "old_at_divergence": " hour to average 4 miles per hour.\nThus, she needs to walk at a speed of 6 miles per hour.\n#### 6𫟦\nирования: 6. 2000 - 400 - 200 = 1400",
+      "new_at_divergence": " hour to average 4 miles per hour.\nHer speed needs to be 6 miles per hour.\n#### 6𫟦\nирования: 6. جواب: 6. جواب: 6. جواب: 6. جواب: 6. جوا"
+    },
+    {
+      "model": "shared",
+      "group": "B",
+      "case": "gsm8k/40",
+      "same_processed_text": true,
+      "same_stripped_text": true,
+      "common_prefix_chars": 1057,
+      "historical_chars": 1057,
+      "new_chars": 1057,
+      "old_at_divergence": "Var: 8\tiVar: 8\tiVar: 8\tiVar: 8\tiVar",
+      "new_at_divergence": "Var: 8\tiVar: 8\tiVar: 8\tiVar: 8\tiVar"
+    },
+    {
+      "model": "shared",
+      "group": "B",
+      "case": "cmrc2018/0",
+      "same_processed_text": true,
+      "same_stripped_text": true,
+      "common_prefix_chars": 79,
+      "historical_chars": 79,
+      "new_chars": 79,
+      "old_at_divergence": "系列的正统第三续作。光荣和ω-force开发的战国无双系列的正统第三续",
+      "new_at_divergence": "系列的正统第三续作。光荣和ω-force开发的战国无双系列的正统第三续"
+    },
+    {
+      "model": "shared",
+      "group": "B",
+      "case": "cmrc2018/1",
+      "same_processed_text": false,
+      "same_stripped_text": true,
+      "common_prefix_chars": 20,
+      "historical_chars": 20,
+      "new_chars": 21,
+      "old_at_divergence": "任天堂游戏谜之村雨城改编的新增模式。ุด",
+      "new_at_divergence": "任天堂游戏谜之村雨城改编的新增模式。ุด\n"
+    },
+    {
+      "model": "shared",
+      "group": "B",
+      "case": "cmrc2018/4",
+      "same_processed_text": false,
+      "same_stripped_text": true,
+      "common_prefix_chars": 12,
+      "historical_chars": 12,
+      "new_chars": 13,
+      "old_at_divergence": "「锣鼓点」。กระทรว",
+      "new_at_divergence": "「锣鼓点」。กระทรว\n"
+    }
+  ],
+  "samples": [
+    {
+      "model": "base",
+      "group": "A",
+      "case": "gsm8k/0",
+      "source": "experiment/p0_01_generation/runs/v0/base/A/v1/generations.jsonl",
+      "line": 1,
+      "length": 512,
+      "budget": 512,
+      "eos_positions": [],
+      "stop_events": null,
+      "repetition": true,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 0.0,
+        "budget": 512,
+        "eos": [
+          151643,
+          151645
+        ],
+        "stop": [
+          "Question:",
+          "</s>",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 0
+      },
+      "framework_finish_reason": "length",
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.7996070726915521,
+      "marker_token_positions": {
+        "115984": [
+          98,
+          104
+        ]
+      }
+    },
+    {
+      "model": "base",
+      "group": "A",
+      "case": "gsm8k/19",
+      "source": "experiment/p0_01_generation/runs/v0/base/A/v1/generations.jsonl",
+      "line": 2,
+      "length": 512,
+      "budget": 512,
+      "eos_positions": [],
+      "stop_events": null,
+      "repetition": true,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 0.0,
+        "budget": 512,
+        "eos": [
+          151643,
+          151645
+        ],
+        "stop": [
+          "Question:",
+          "</s>",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 0
+      },
+      "framework_finish_reason": "length",
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.8703339882121808,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "base",
+      "group": "A",
+      "case": "gsm8k/40",
+      "source": "experiment/p0_01_generation/runs/v0/base/A/v1/generations.jsonl",
+      "line": 3,
+      "length": 512,
+      "budget": 512,
+      "eos_positions": [],
+      "stop_events": null,
+      "repetition": true,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 0.0,
+        "budget": 512,
+        "eos": [
+          151643,
+          151645
+        ],
+        "stop": [
+          "Question:",
+          "</s>",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 0
+      },
+      "framework_finish_reason": "length",
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.8958742632612966,
+      "marker_token_positions": {
+        "115984": [
+          47,
+          52
+        ]
+      }
+    },
+    {
+      "model": "base",
+      "group": "A",
+      "case": "cmrc2018/0",
+      "source": "experiment/p0_01_generation/runs/v0/base/A/v1/generations.jsonl",
+      "line": 4,
+      "length": 7,
+      "budget": 64,
+      "eos_positions": [],
+      "stop_events": null,
+      "repetition": false,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 0.0,
+        "budget": 64,
+        "eos": [
+          151643,
+          151645
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 0
+      },
+      "framework_finish_reason": "stop",
+      "framework_stop_reason": "\n",
+      "repeat_4gram_fraction": 0.0,
+      "marker_token_positions": {
+        "115984": [
+          5
+        ]
+      }
+    },
+    {
+      "model": "base",
+      "group": "A",
+      "case": "cmrc2018/1",
+      "source": "experiment/p0_01_generation/runs/v0/base/A/v1/generations.jsonl",
+      "line": 5,
+      "length": 64,
+      "budget": 64,
+      "eos_positions": [],
+      "stop_events": null,
+      "repetition": true,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 0.0,
+        "budget": 64,
+        "eos": [
+          151643,
+          151645
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 0
+      },
+      "framework_finish_reason": "length",
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.8032786885245902,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "base",
+      "group": "A",
+      "case": "cmrc2018/4",
+      "source": "experiment/p0_01_generation/runs/v0/base/A/v1/generations.jsonl",
+      "line": 6,
+      "length": 6,
+      "budget": 64,
+      "eos_positions": [],
+      "stop_events": null,
+      "repetition": false,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 0.0,
+        "budget": 64,
+        "eos": [
+          151643,
+          151645
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 0
+      },
+      "framework_finish_reason": "stop",
+      "framework_stop_reason": "\n",
+      "repeat_4gram_fraction": 0.0,
+      "marker_token_positions": {
+        "115984": [
+          4
+        ]
+      }
+    },
+    {
+      "model": "base",
+      "group": "A",
+      "case": "squadv2/0",
+      "source": "experiment/p0_01_generation/runs/v0/base/A/v1/generations.jsonl",
+      "line": 7,
+      "length": 4,
+      "budget": 256,
+      "eos_positions": [],
+      "stop_events": null,
+      "repetition": false,
+      "decoding": {
+        "do_sample": true,
+        "temperature": 1.0,
+        "budget": 256,
+        "eos": [
+          151643,
+          151645
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 0
+      },
+      "framework_finish_reason": "stop",
+      "framework_stop_reason": "\n",
+      "repeat_4gram_fraction": 0.0,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "base",
+      "group": "A",
+      "case": "squadv2/3",
+      "source": "experiment/p0_01_generation/runs/v0/base/A/v1/generations.jsonl",
+      "line": 8,
+      "length": 8,
+      "budget": 256,
+      "eos_positions": [],
+      "stop_events": null,
+      "repetition": false,
+      "decoding": {
+        "do_sample": true,
+        "temperature": 1.0,
+        "budget": 256,
+        "eos": [
+          151643,
+          151645
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 0
+      },
+      "framework_finish_reason": "stop",
+      "framework_stop_reason": "\n",
+      "repeat_4gram_fraction": 0.0,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "base",
+      "group": "A",
+      "case": "squadv2/6",
+      "source": "experiment/p0_01_generation/runs/v0/base/A/v1/generations.jsonl",
+      "line": 9,
+      "length": 9,
+      "budget": 256,
+      "eos_positions": [],
+      "stop_events": null,
+      "repetition": false,
+      "decoding": {
+        "do_sample": true,
+        "temperature": 1.0,
+        "budget": 256,
+        "eos": [
+          151643,
+          151645
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 0
+      },
+      "framework_finish_reason": "stop",
+      "framework_stop_reason": "\n",
+      "repeat_4gram_fraction": 0.0,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "base",
+      "group": "B",
+      "case": "gsm8k/0",
+      "source": "experiment/p0_01_generation/runs/v0/base/B/v0/generations.jsonl",
+      "line": 1,
+      "length": 512,
+      "budget": 512,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 512,
+          "last_token_id": 220
+        }
+      ],
+      "repetition": true,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 512,
+        "eos": [
+          151643,
+          151645
+        ],
+        "stop": [
+          "Question:",
+          "</s>",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.7996070726915521,
+      "marker_token_positions": {
+        "115984": [
+          98,
+          104
+        ]
+      }
+    },
+    {
+      "model": "base",
+      "group": "B",
+      "case": "gsm8k/19",
+      "source": "experiment/p0_01_generation/runs/v0/base/B/v0/generations.jsonl",
+      "line": 2,
+      "length": 512,
+      "budget": 512,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 512,
+          "last_token_id": 820
+        }
+      ],
+      "repetition": true,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 512,
+        "eos": [
+          151643,
+          151645
+        ],
+        "stop": [
+          "Question:",
+          "</s>",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.724950884086444,
+      "marker_token_positions": {
+        "115984": [
+          144,
+          149
+        ]
+      }
+    },
+    {
+      "model": "base",
+      "group": "B",
+      "case": "gsm8k/40",
+      "source": "experiment/p0_01_generation/runs/v0/base/B/v0/generations.jsonl",
+      "line": 3,
+      "length": 512,
+      "budget": 512,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 512,
+          "last_token_id": 220
+        }
+      ],
+      "repetition": true,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 512,
+        "eos": [
+          151643,
+          151645
+        ],
+        "stop": [
+          "Question:",
+          "</s>",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.8958742632612966,
+      "marker_token_positions": {
+        "115984": [
+          47,
+          52
+        ]
+      }
+    },
+    {
+      "model": "base",
+      "group": "B",
+      "case": "cmrc2018/0",
+      "source": "experiment/p0_01_generation/runs/v0/base/B/v0/generations.jsonl",
+      "line": 4,
+      "length": 7,
+      "budget": 64,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "StopStringCriteria",
+          "generated_length": 7,
+          "last_token_id": 198
+        }
+      ],
+      "repetition": false,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 64,
+        "eos": [
+          151643,
+          151645
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.0,
+      "marker_token_positions": {
+        "115984": [
+          5
+        ]
+      }
+    },
+    {
+      "model": "base",
+      "group": "B",
+      "case": "cmrc2018/1",
+      "source": "experiment/p0_01_generation/runs/v0/base/B/v0/generations.jsonl",
+      "line": 5,
+      "length": 64,
+      "budget": 64,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 64,
+          "last_token_id": 105702
+        }
+      ],
+      "repetition": true,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 64,
+        "eos": [
+          151643,
+          151645
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.8032786885245902,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "base",
+      "group": "B",
+      "case": "cmrc2018/4",
+      "source": "experiment/p0_01_generation/runs/v0/base/B/v0/generations.jsonl",
+      "line": 6,
+      "length": 6,
+      "budget": 64,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "StopStringCriteria",
+          "generated_length": 6,
+          "last_token_id": 198
+        }
+      ],
+      "repetition": false,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 64,
+        "eos": [
+          151643,
+          151645
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.0,
+      "marker_token_positions": {
+        "115984": [
+          4
+        ]
+      }
+    },
+    {
+      "model": "base",
+      "group": "B",
+      "case": "squadv2/0",
+      "source": "experiment/p0_01_generation/runs/v0/base/B/v0/generations.jsonl",
+      "line": 7,
+      "length": 256,
+      "budget": 256,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 256,
+          "last_token_id": 1181
+        }
+      ],
+      "repetition": false,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 256,
+        "eos": [
+          151643,
+          151645
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.031620553359683834,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "base",
+      "group": "B",
+      "case": "squadv2/3",
+      "source": "experiment/p0_01_generation/runs/v0/base/B/v0/generations.jsonl",
+      "line": 8,
+      "length": 256,
+      "budget": 256,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 256,
+          "last_token_id": 2525
+        }
+      ],
+      "repetition": true,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 256,
+        "eos": [
+          151643,
+          151645
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.5691699604743083,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "base",
+      "group": "B",
+      "case": "squadv2/6",
+      "source": "experiment/p0_01_generation/runs/v0/base/B/v0/generations.jsonl",
+      "line": 9,
+      "length": 256,
+      "budget": 256,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 256,
+          "last_token_id": 5530
+        }
+      ],
+      "repetition": false,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 256,
+        "eos": [
+          151643,
+          151645
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.035573122529644285,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "base",
+      "group": "C",
+      "case": "gsm8k/0",
+      "source": "experiment/p0_01_generation/runs/v0/base/C/v0/generations.jsonl",
+      "line": 1,
+      "length": 512,
+      "budget": 512,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 512,
+          "last_token_id": 220
+        }
+      ],
+      "repetition": true,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 512,
+        "eos": [
+          151643,
+          151645
+        ],
+        "stop": [
+          "Question:",
+          "</s>",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.7996070726915521,
+      "marker_token_positions": {
+        "115984": [
+          98,
+          104
+        ]
+      }
+    },
+    {
+      "model": "base",
+      "group": "C",
+      "case": "gsm8k/19",
+      "source": "experiment/p0_01_generation/runs/v0/base/C/v0/generations.jsonl",
+      "line": 2,
+      "length": 512,
+      "budget": 512,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 512,
+          "last_token_id": 820
+        }
+      ],
+      "repetition": true,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 512,
+        "eos": [
+          151643,
+          151645
+        ],
+        "stop": [
+          "Question:",
+          "</s>",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.724950884086444,
+      "marker_token_positions": {
+        "115984": [
+          144,
+          149
+        ]
+      }
+    },
+    {
+      "model": "base",
+      "group": "C",
+      "case": "gsm8k/40",
+      "source": "experiment/p0_01_generation/runs/v0/base/C/v0/generations.jsonl",
+      "line": 3,
+      "length": 512,
+      "budget": 512,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 512,
+          "last_token_id": 220
+        }
+      ],
+      "repetition": true,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 512,
+        "eos": [
+          151643,
+          151645
+        ],
+        "stop": [
+          "Question:",
+          "</s>",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.8958742632612966,
+      "marker_token_positions": {
+        "115984": [
+          47,
+          52
+        ]
+      }
+    },
+    {
+      "model": "base",
+      "group": "C",
+      "case": "cmrc2018/0",
+      "source": "experiment/p0_01_generation/runs/v0/base/C/v0/generations.jsonl",
+      "line": 4,
+      "length": 7,
+      "budget": 64,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "StopWordsCriteria",
+          "generated_length": 7,
+          "last_token_id": 198
+        }
+      ],
+      "repetition": false,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 64,
+        "eos": [
+          151643,
+          151645
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.0,
+      "marker_token_positions": {
+        "115984": [
+          5
+        ]
+      }
+    },
+    {
+      "model": "base",
+      "group": "C",
+      "case": "cmrc2018/1",
+      "source": "experiment/p0_01_generation/runs/v0/base/C/v0/generations.jsonl",
+      "line": 5,
+      "length": 64,
+      "budget": 64,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 64,
+          "last_token_id": 105702
+        }
+      ],
+      "repetition": true,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 64,
+        "eos": [
+          151643,
+          151645
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.8032786885245902,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "base",
+      "group": "C",
+      "case": "cmrc2018/4",
+      "source": "experiment/p0_01_generation/runs/v0/base/C/v0/generations.jsonl",
+      "line": 6,
+      "length": 6,
+      "budget": 64,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "StopWordsCriteria",
+          "generated_length": 6,
+          "last_token_id": 198
+        }
+      ],
+      "repetition": false,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 64,
+        "eos": [
+          151643,
+          151645
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.0,
+      "marker_token_positions": {
+        "115984": [
+          4
+        ]
+      }
+    },
+    {
+      "model": "base",
+      "group": "C",
+      "case": "squadv2/0",
+      "source": "experiment/p0_01_generation/runs/v0/base/C/v0/generations.jsonl",
+      "line": 7,
+      "length": 256,
+      "budget": 256,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 256,
+          "last_token_id": 1181
+        }
+      ],
+      "repetition": false,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 256,
+        "eos": [
+          151643,
+          151645
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.031620553359683834,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "base",
+      "group": "C",
+      "case": "squadv2/3",
+      "source": "experiment/p0_01_generation/runs/v0/base/C/v0/generations.jsonl",
+      "line": 8,
+      "length": 256,
+      "budget": 256,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 256,
+          "last_token_id": 2525
+        }
+      ],
+      "repetition": true,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 256,
+        "eos": [
+          151643,
+          151645
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.5691699604743083,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "base",
+      "group": "C",
+      "case": "squadv2/6",
+      "source": "experiment/p0_01_generation/runs/v0/base/C/v0/generations.jsonl",
+      "line": 9,
+      "length": 256,
+      "budget": 256,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 256,
+          "last_token_id": 5530
+        }
+      ],
+      "repetition": false,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 256,
+        "eos": [
+          151643,
+          151645
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.035573122529644285,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "base",
+      "group": "D",
+      "case": "gsm8k/0",
+      "source": "experiment/p0_01_generation/runs/v0/base/D/v0/generations.jsonl",
+      "line": 1,
+      "length": 512,
+      "budget": 512,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 512,
+          "last_token_id": 323
+        }
+      ],
+      "repetition": false,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 512,
+        "eos": [
+          151643,
+          151645
+        ],
+        "stop": [
+          "Question:",
+          "</s>",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.44597249508840864,
+      "marker_token_positions": {
+        "115984": [
+          160,
+          169,
+          177,
+          320,
+          463
+        ]
+      }
+    },
+    {
+      "model": "base",
+      "group": "D",
+      "case": "gsm8k/19",
+      "source": "experiment/p0_01_generation/runs/v0/base/D/v0/generations.jsonl",
+      "line": 2,
+      "length": 512,
+      "budget": 512,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 512,
+          "last_token_id": 3900
+        }
+      ],
+      "repetition": false,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 512,
+        "eos": [
+          151643,
+          151645
+        ],
+        "stop": [
+          "Question:",
+          "</s>",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.47937131630648333,
+      "marker_token_positions": {
+        "115984": [
+          208,
+          218,
+          226,
+          311
+        ]
+      }
+    },
+    {
+      "model": "base",
+      "group": "D",
+      "case": "gsm8k/40",
+      "source": "experiment/p0_01_generation/runs/v0/base/D/v0/generations.jsonl",
+      "line": 3,
+      "length": 512,
+      "budget": 512,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 512,
+          "last_token_id": 23
+        }
+      ],
+      "repetition": true,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 512,
+        "eos": [
+          151643,
+          151645
+        ],
+        "stop": [
+          "Question:",
+          "</s>",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.8035363457760314,
+      "marker_token_positions": {
+        "115984": [
+          93,
+          97,
+          108,
+          119,
+          130,
+          141,
+          152,
+          163,
+          174,
+          185,
+          196,
+          207,
+          218,
+          229,
+          240,
+          251,
+          262,
+          273
+        ]
+      }
+    },
+    {
+      "model": "base",
+      "group": "D",
+      "case": "cmrc2018/0",
+      "source": "experiment/p0_01_generation/runs/v0/base/D/v0/generations.jsonl",
+      "line": 4,
+      "length": 64,
+      "budget": 64,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 64,
+          "last_token_id": 87256
+        }
+      ],
+      "repetition": true,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 64,
+        "eos": [
+          151643,
+          151645
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.5901639344262295,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "base",
+      "group": "D",
+      "case": "cmrc2018/1",
+      "source": "experiment/p0_01_generation/runs/v0/base/D/v0/generations.jsonl",
+      "line": 5,
+      "length": 64,
+      "budget": 64,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 64,
+          "last_token_id": 99191
+        }
+      ],
+      "repetition": false,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 64,
+        "eos": [
+          151643,
+          151645
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.14754098360655743,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "base",
+      "group": "D",
+      "case": "cmrc2018/4",
+      "source": "experiment/p0_01_generation/runs/v0/base/D/v0/generations.jsonl",
+      "line": 6,
+      "length": 64,
+      "budget": 64,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 64,
+          "last_token_id": 10429
+        }
+      ],
+      "repetition": false,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 64,
+        "eos": [
+          151643,
+          151645
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.47540983606557374,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "base",
+      "group": "D",
+      "case": "squadv2/0",
+      "source": "experiment/p0_01_generation/runs/v0/base/D/v0/generations.jsonl",
+      "line": 7,
+      "length": 256,
+      "budget": 256,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 256,
+          "last_token_id": 13
+        }
+      ],
+      "repetition": true,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 256,
+        "eos": [
+          151643,
+          151645
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.5019762845849802,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "base",
+      "group": "D",
+      "case": "squadv2/3",
+      "source": "experiment/p0_01_generation/runs/v0/base/D/v0/generations.jsonl",
+      "line": 8,
+      "length": 256,
+      "budget": 256,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 256,
+          "last_token_id": 3476
+        }
+      ],
+      "repetition": false,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 256,
+        "eos": [
+          151643,
+          151645
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.3399209486166008,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "base",
+      "group": "D",
+      "case": "squadv2/6",
+      "source": "experiment/p0_01_generation/runs/v0/base/D/v0/generations.jsonl",
+      "line": 9,
+      "length": 256,
+      "budget": 256,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 256,
+          "last_token_id": 279
+        }
+      ],
+      "repetition": false,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 256,
+        "eos": [
+          151643,
+          151645
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.43873517786561267,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "shared",
+      "group": "A",
+      "case": "gsm8k/0",
+      "source": "experiment/p0_01_generation/runs/v0/shared/A/v0/generations.jsonl",
+      "line": 1,
+      "length": 512,
+      "budget": 512,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 512,
+          "last_token_id": 81938
+        }
+      ],
+      "repetition": true,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 512,
+        "eos": [
+          153993,
+          153995
+        ],
+        "stop": [
+          "Question:",
+          "</s>",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.7976424361493124,
+      "marker_token_positions": {
+        "107046": [
+          94
+        ]
+      }
+    },
+    {
+      "model": "shared",
+      "group": "A",
+      "case": "gsm8k/19",
+      "source": "experiment/p0_01_generation/runs/v0/shared/A/v0/generations.jsonl",
+      "line": 2,
+      "length": 512,
+      "budget": 512,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 512,
+          "last_token_id": 220
+        }
+      ],
+      "repetition": true,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 512,
+        "eos": [
+          153993,
+          153995
+        ],
+        "stop": [
+          "Question:",
+          "</s>",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.8310412573673871,
+      "marker_token_positions": {
+        "107046": [
+          93
+        ]
+      }
+    },
+    {
+      "model": "shared",
+      "group": "A",
+      "case": "gsm8k/40",
+      "source": "experiment/p0_01_generation/runs/v0/shared/A/v0/generations.jsonl",
+      "line": 3,
+      "length": 512,
+      "budget": 512,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 512,
+          "last_token_id": 62001
+        }
+      ],
+      "repetition": true,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 512,
+        "eos": [
+          153993,
+          153995
+        ],
+        "stop": [
+          "Question:",
+          "</s>",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.9037328094302554,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "shared",
+      "group": "A",
+      "case": "cmrc2018/0",
+      "source": "experiment/p0_01_generation/runs/v0/shared/A/v0/generations.jsonl",
+      "line": 4,
+      "length": 64,
+      "budget": 64,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 64,
+          "last_token_id": 99111
+        }
+      ],
+      "repetition": true,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 64,
+        "eos": [
+          153993,
+          153995
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.639344262295082,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "shared",
+      "group": "A",
+      "case": "cmrc2018/1",
+      "source": "experiment/p0_01_generation/runs/v0/shared/A/v0/generations.jsonl",
+      "line": 5,
+      "length": 20,
+      "budget": 64,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MultiTokenEOSCriteria",
+          "generated_length": 20,
+          "last_token_id": 198
+        }
+      ],
+      "repetition": false,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 64,
+        "eos": [
+          153993,
+          153995
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.0,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "shared",
+      "group": "A",
+      "case": "cmrc2018/4",
+      "source": "experiment/p0_01_generation/runs/v0/shared/A/v0/generations.jsonl",
+      "line": 6,
+      "length": 8,
+      "budget": 64,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MultiTokenEOSCriteria",
+          "generated_length": 8,
+          "last_token_id": 198
+        }
+      ],
+      "repetition": false,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 64,
+        "eos": [
+          153993,
+          153995
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.0,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "shared",
+      "group": "A",
+      "case": "squadv2/0",
+      "source": "experiment/p0_01_generation/runs/v0/shared/A/v0/generations.jsonl",
+      "line": 7,
+      "length": 256,
+      "budget": 256,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 256,
+          "last_token_id": 68386
+        }
+      ],
+      "repetition": false,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 256,
+        "eos": [
+          153993,
+          153995
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.031620553359683834,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "shared",
+      "group": "A",
+      "case": "squadv2/3",
+      "source": "experiment/p0_01_generation/runs/v0/shared/A/v0/generations.jsonl",
+      "line": 8,
+      "length": 256,
+      "budget": 256,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 256,
+          "last_token_id": 279
+        }
+      ],
+      "repetition": false,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 256,
+        "eos": [
+          153993,
+          153995
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.19367588932806323,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "shared",
+      "group": "A",
+      "case": "squadv2/6",
+      "source": "experiment/p0_01_generation/runs/v0/shared/A/v0/generations.jsonl",
+      "line": 9,
+      "length": 256,
+      "budget": 256,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 256,
+          "last_token_id": 438
+        }
+      ],
+      "repetition": false,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 256,
+        "eos": [
+          153993,
+          153995
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.02766798418972327,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "shared",
+      "group": "B",
+      "case": "gsm8k/0",
+      "source": "experiment/p0_01_generation/runs/v0/shared/B/v0/generations.jsonl",
+      "line": 1,
+      "length": 512,
+      "budget": 512,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 512,
+          "last_token_id": 81938
+        }
+      ],
+      "repetition": true,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 512,
+        "eos": [
+          153993,
+          153995
+        ],
+        "stop": [
+          "Question:",
+          "</s>",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.7976424361493124,
+      "marker_token_positions": {
+        "107046": [
+          94
+        ]
+      }
+    },
+    {
+      "model": "shared",
+      "group": "B",
+      "case": "gsm8k/19",
+      "source": "experiment/p0_01_generation/runs/v0/shared/B/v0/generations.jsonl",
+      "line": 2,
+      "length": 512,
+      "budget": 512,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 512,
+          "last_token_id": 220
+        }
+      ],
+      "repetition": true,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 512,
+        "eos": [
+          153993,
+          153995
+        ],
+        "stop": [
+          "Question:",
+          "</s>",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.8310412573673871,
+      "marker_token_positions": {
+        "107046": [
+          93
+        ]
+      }
+    },
+    {
+      "model": "shared",
+      "group": "B",
+      "case": "gsm8k/40",
+      "source": "experiment/p0_01_generation/runs/v0/shared/B/v0/generations.jsonl",
+      "line": 3,
+      "length": 512,
+      "budget": 512,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 512,
+          "last_token_id": 62001
+        }
+      ],
+      "repetition": true,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 512,
+        "eos": [
+          153993,
+          153995
+        ],
+        "stop": [
+          "Question:",
+          "</s>",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.9037328094302554,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "shared",
+      "group": "B",
+      "case": "cmrc2018/0",
+      "source": "experiment/p0_01_generation/runs/v0/shared/B/v0/generations.jsonl",
+      "line": 4,
+      "length": 64,
+      "budget": 64,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 64,
+          "last_token_id": 99111
+        }
+      ],
+      "repetition": true,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 64,
+        "eos": [
+          153993,
+          153995
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.639344262295082,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "shared",
+      "group": "B",
+      "case": "cmrc2018/1",
+      "source": "experiment/p0_01_generation/runs/v0/shared/B/v0/generations.jsonl",
+      "line": 5,
+      "length": 20,
+      "budget": 64,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "StopStringCriteria",
+          "generated_length": 20,
+          "last_token_id": 198
+        }
+      ],
+      "repetition": false,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 64,
+        "eos": [
+          153993,
+          153995
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.0,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "shared",
+      "group": "B",
+      "case": "cmrc2018/4",
+      "source": "experiment/p0_01_generation/runs/v0/shared/B/v0/generations.jsonl",
+      "line": 6,
+      "length": 8,
+      "budget": 64,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "StopStringCriteria",
+          "generated_length": 8,
+          "last_token_id": 198
+        }
+      ],
+      "repetition": false,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 64,
+        "eos": [
+          153993,
+          153995
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.0,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "shared",
+      "group": "B",
+      "case": "squadv2/0",
+      "source": "experiment/p0_01_generation/runs/v0/shared/B/v0/generations.jsonl",
+      "line": 7,
+      "length": 256,
+      "budget": 256,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 256,
+          "last_token_id": 68386
+        }
+      ],
+      "repetition": false,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 256,
+        "eos": [
+          153993,
+          153995
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.031620553359683834,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "shared",
+      "group": "B",
+      "case": "squadv2/3",
+      "source": "experiment/p0_01_generation/runs/v0/shared/B/v0/generations.jsonl",
+      "line": 8,
+      "length": 256,
+      "budget": 256,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 256,
+          "last_token_id": 279
+        }
+      ],
+      "repetition": false,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 256,
+        "eos": [
+          153993,
+          153995
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.19367588932806323,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "shared",
+      "group": "B",
+      "case": "squadv2/6",
+      "source": "experiment/p0_01_generation/runs/v0/shared/B/v0/generations.jsonl",
+      "line": 9,
+      "length": 256,
+      "budget": 256,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 256,
+          "last_token_id": 438
+        }
+      ],
+      "repetition": false,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 256,
+        "eos": [
+          153993,
+          153995
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.02766798418972327,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "shared",
+      "group": "C",
+      "case": "gsm8k/0",
+      "source": "experiment/p0_01_generation/runs/v0/shared/C/v0/generations.jsonl",
+      "line": 1,
+      "length": 512,
+      "budget": 512,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 512,
+          "last_token_id": 81938
+        }
+      ],
+      "repetition": true,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 512,
+        "eos": [
+          153993,
+          153995
+        ],
+        "stop": [
+          "Question:",
+          "</s>",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.7976424361493124,
+      "marker_token_positions": {
+        "107046": [
+          94
+        ]
+      }
+    },
+    {
+      "model": "shared",
+      "group": "C",
+      "case": "gsm8k/19",
+      "source": "experiment/p0_01_generation/runs/v0/shared/C/v0/generations.jsonl",
+      "line": 2,
+      "length": 512,
+      "budget": 512,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 512,
+          "last_token_id": 220
+        }
+      ],
+      "repetition": true,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 512,
+        "eos": [
+          153993,
+          153995
+        ],
+        "stop": [
+          "Question:",
+          "</s>",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.8310412573673871,
+      "marker_token_positions": {
+        "107046": [
+          93
+        ]
+      }
+    },
+    {
+      "model": "shared",
+      "group": "C",
+      "case": "gsm8k/40",
+      "source": "experiment/p0_01_generation/runs/v0/shared/C/v0/generations.jsonl",
+      "line": 3,
+      "length": 512,
+      "budget": 512,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 512,
+          "last_token_id": 62001
+        }
+      ],
+      "repetition": true,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 512,
+        "eos": [
+          153993,
+          153995
+        ],
+        "stop": [
+          "Question:",
+          "</s>",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.9037328094302554,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "shared",
+      "group": "C",
+      "case": "cmrc2018/0",
+      "source": "experiment/p0_01_generation/runs/v0/shared/C/v0/generations.jsonl",
+      "line": 4,
+      "length": 64,
+      "budget": 64,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 64,
+          "last_token_id": 99111
+        }
+      ],
+      "repetition": true,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 64,
+        "eos": [
+          153993,
+          153995
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.639344262295082,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "shared",
+      "group": "C",
+      "case": "cmrc2018/1",
+      "source": "experiment/p0_01_generation/runs/v0/shared/C/v0/generations.jsonl",
+      "line": 5,
+      "length": 20,
+      "budget": 64,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "StopWordsCriteria",
+          "generated_length": 20,
+          "last_token_id": 198
+        }
+      ],
+      "repetition": false,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 64,
+        "eos": [
+          153993,
+          153995
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.0,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "shared",
+      "group": "C",
+      "case": "cmrc2018/4",
+      "source": "experiment/p0_01_generation/runs/v0/shared/C/v0/generations.jsonl",
+      "line": 6,
+      "length": 8,
+      "budget": 64,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "StopWordsCriteria",
+          "generated_length": 8,
+          "last_token_id": 198
+        }
+      ],
+      "repetition": false,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 64,
+        "eos": [
+          153993,
+          153995
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.0,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "shared",
+      "group": "C",
+      "case": "squadv2/0",
+      "source": "experiment/p0_01_generation/runs/v0/shared/C/v0/generations.jsonl",
+      "line": 7,
+      "length": 256,
+      "budget": 256,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 256,
+          "last_token_id": 68386
+        }
+      ],
+      "repetition": false,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 256,
+        "eos": [
+          153993,
+          153995
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.031620553359683834,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "shared",
+      "group": "C",
+      "case": "squadv2/3",
+      "source": "experiment/p0_01_generation/runs/v0/shared/C/v0/generations.jsonl",
+      "line": 8,
+      "length": 256,
+      "budget": 256,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 256,
+          "last_token_id": 279
+        }
+      ],
+      "repetition": false,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 256,
+        "eos": [
+          153993,
+          153995
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.19367588932806323,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "shared",
+      "group": "C",
+      "case": "squadv2/6",
+      "source": "experiment/p0_01_generation/runs/v0/shared/C/v0/generations.jsonl",
+      "line": 9,
+      "length": 256,
+      "budget": 256,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 256,
+          "last_token_id": 438
+        }
+      ],
+      "repetition": false,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 256,
+        "eos": [
+          153993,
+          153995
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.02766798418972327,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "shared",
+      "group": "D",
+      "case": "gsm8k/0",
+      "source": "experiment/p0_01_generation/runs/v0/shared/D/v0/generations.jsonl",
+      "line": 1,
+      "length": 512,
+      "budget": 512,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 512,
+          "last_token_id": 11
+        }
+      ],
+      "repetition": false,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 512,
+        "eos": [
+          153993,
+          153995
+        ],
+        "stop": [
+          "Question:",
+          "</s>",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.4970530451866405,
+      "marker_token_positions": {
+        "107046": [
+          256
+        ]
+      }
+    },
+    {
+      "model": "shared",
+      "group": "D",
+      "case": "gsm8k/19",
+      "source": "experiment/p0_01_generation/runs/v0/shared/D/v0/generations.jsonl",
+      "line": 2,
+      "length": 512,
+      "budget": 512,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 512,
+          "last_token_id": 686
+        }
+      ],
+      "repetition": false,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 512,
+        "eos": [
+          153993,
+          153995
+        ],
+        "stop": [
+          "Question:",
+          "</s>",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.48330058939096265,
+      "marker_token_positions": {
+        "107046": [
+          257,
+          268
+        ]
+      }
+    },
+    {
+      "model": "shared",
+      "group": "D",
+      "case": "gsm8k/40",
+      "source": "experiment/p0_01_generation/runs/v0/shared/D/v0/generations.jsonl",
+      "line": 3,
+      "length": 512,
+      "budget": 512,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 512,
+          "last_token_id": 24899
+        }
+      ],
+      "repetition": true,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 512,
+        "eos": [
+          153993,
+          153995
+        ],
+        "stop": [
+          "Question:",
+          "</s>",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.8133595284872299,
+      "marker_token_positions": {
+        "107046": [
+          96
+        ]
+      }
+    },
+    {
+      "model": "shared",
+      "group": "D",
+      "case": "cmrc2018/0",
+      "source": "experiment/p0_01_generation/runs/v0/shared/D/v0/generations.jsonl",
+      "line": 4,
+      "length": 64,
+      "budget": 64,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 64,
+          "last_token_id": 3837
+        }
+      ],
+      "repetition": false,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 64,
+        "eos": [
+          153993,
+          153995
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.06557377049180324,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "shared",
+      "group": "D",
+      "case": "cmrc2018/1",
+      "source": "experiment/p0_01_generation/runs/v0/shared/D/v0/generations.jsonl",
+      "line": 5,
+      "length": 64,
+      "budget": 64,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 64,
+          "last_token_id": 48206
+        }
+      ],
+      "repetition": false,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 64,
+        "eos": [
+          153993,
+          153995
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.0,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "shared",
+      "group": "D",
+      "case": "cmrc2018/4",
+      "source": "experiment/p0_01_generation/runs/v0/shared/D/v0/generations.jsonl",
+      "line": 6,
+      "length": 64,
+      "budget": 64,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 64,
+          "last_token_id": 11622
+        }
+      ],
+      "repetition": false,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 64,
+        "eos": [
+          153993,
+          153995
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.0,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "shared",
+      "group": "D",
+      "case": "squadv2/0",
+      "source": "experiment/p0_01_generation/runs/v0/shared/D/v0/generations.jsonl",
+      "line": 7,
+      "length": 256,
+      "budget": 256,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 256,
+          "last_token_id": 9569
+        }
+      ],
+      "repetition": false,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 256,
+        "eos": [
+          153993,
+          153995
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.43873517786561267,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "shared",
+      "group": "D",
+      "case": "squadv2/3",
+      "source": "experiment/p0_01_generation/runs/v0/shared/D/v0/generations.jsonl",
+      "line": 8,
+      "length": 256,
+      "budget": 256,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 256,
+          "last_token_id": 11228
+        }
+      ],
+      "repetition": false,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 256,
+        "eos": [
+          153993,
+          153995
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.04347826086956519,
+      "marker_token_positions": {}
+    },
+    {
+      "model": "shared",
+      "group": "D",
+      "case": "squadv2/6",
+      "source": "experiment/p0_01_generation/runs/v0/shared/D/v0/generations.jsonl",
+      "line": 9,
+      "length": 256,
+      "budget": 256,
+      "eos_positions": [],
+      "stop_events": [
+        {
+          "criterion": "MaxLengthCriteria",
+          "generated_length": 256,
+          "last_token_id": 12752
+        }
+      ],
+      "repetition": false,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 1.0,
+        "budget": 256,
+        "eos": [
+          153993,
+          153995
+        ],
+        "stop": [
+          "\n",
+          "<|im_end|>",
+          "<|endoftext|>"
+        ],
+        "repetition_penalty": 1.0,
+        "top_p": 1.0,
+        "top_k": 50
+      },
+      "framework_finish_reason": null,
+      "framework_stop_reason": null,
+      "repeat_4gram_fraction": 0.40711462450592883,
+      "marker_token_positions": {}
+    }
+  ],
+  "checks": "all 72 selected records passed identity, budget, EOS, stopping and repetition checks; downloaded summary checked separately for staleness"
+}

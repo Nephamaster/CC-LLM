@@ -1,0 +1,128 @@
+{
+  "scope": "four historical saved-checkpoint generations of one common long Dev example",
+  "models": {
+    "base": {
+      "same_messages_and_reference": true,
+      "stages": [
+        {
+          "step": 500,
+          "epoch": 0.3048548128953586,
+          "eval_loss": 1.3856298923492432,
+          "report": "outputs/train/Qwen3-1.7B-Base-INS/adapters/v0-20261125-151151/checkpoint-500/dev_check/v0/report.json",
+          "samples": "outputs/train/Qwen3-1.7B-Base-INS/adapters/v0-20261125-151151/checkpoint-500/dev_check/v0/samples.jsonl",
+          "generated_tokens": 512,
+          "reference_tokens": 1481,
+          "repetition_flag": false,
+          "fourgram_total": 509,
+          "fourgram_unique": 299,
+          "fourgram_duplicates_after_first": 210,
+          "fourgram_duplicate_fraction": 0.412573673870334,
+          "failed_policy_items": [
+            "stopped_rate",
+            "im_end_rate",
+            "hit_limit_rate"
+          ],
+          "markers": {
+            "魔龙令牌": 0,
+            "𫟦": 0
+          },
+          "eos_count": 0,
+          "use_cache": true
+        },
+        {
+          "step": 1641,
+          "epoch": 1.0,
+          "eval_loss": 1.3765218257904053,
+          "report": "outputs/train/Qwen3-1.7B-Base-INS/adapters/v0-20261125-151151/checkpoint-1641/dev_check/v0/report.json",
+          "samples": "outputs/train/Qwen3-1.7B-Base-INS/adapters/v0-20261125-151151/checkpoint-1641/dev_check/v0/samples.jsonl",
+          "generated_tokens": 512,
+          "reference_tokens": 1481,
+          "repetition_flag": true,
+          "fourgram_total": 509,
+          "fourgram_unique": 202,
+          "fourgram_duplicates_after_first": 307,
+          "fourgram_duplicate_fraction": 0.6031434184675835,
+          "failed_policy_items": [
+            "stopped_rate",
+            "im_end_rate",
+            "hit_limit_rate",
+            "repetition_rate"
+          ],
+          "markers": {
+            "魔龙令牌": 0,
+            "𫟦": 0
+          },
+          "eos_count": 0,
+          "use_cache": true
+        }
+      ],
+      "interpretation_limit": "one long example, clipped below reference length; no early EOS distribution or marker-onset evidence"
+    },
+    "shared": {
+      "same_messages_and_reference": true,
+      "stages": [
+        {
+          "step": 500,
+          "epoch": 0.30547176295391193,
+          "eval_loss": 1.174793004989624,
+          "report": "outputs/train/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/adapters/v1-20261124-195245/checkpoint-500/dev_check/v0/report.json",
+          "samples": "outputs/train/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/adapters/v1-20261124-195245/checkpoint-500/dev_check/v0/samples.jsonl",
+          "generated_tokens": 512,
+          "reference_tokens": 2190,
+          "repetition_flag": true,
+          "fourgram_total": 509,
+          "fourgram_unique": 220,
+          "fourgram_duplicates_after_first": 289,
+          "fourgram_duplicate_fraction": 0.5677799607072691,
+          "failed_policy_items": [
+            "stopped_rate",
+            "im_end_rate",
+            "hit_limit_rate",
+            "repetition_rate"
+          ],
+          "markers": {
+            "魔龙令牌": 0,
+            "𫟦": 0
+          },
+          "eos_count": 0,
+          "use_cache": true
+        },
+        {
+          "step": 1000,
+          "epoch": 0.6109435259078239,
+          "eval_loss": 1.1650539636611938,
+          "report": "outputs/train/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/adapters/v1-20261124-195245/checkpoint-1000/dev_check/v0/report.json",
+          "samples": "outputs/train/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/adapters/v1-20261124-195245/checkpoint-1000/dev_check/v0/samples.jsonl",
+          "generated_tokens": 512,
+          "reference_tokens": 2190,
+          "repetition_flag": true,
+          "fourgram_total": 509,
+          "fourgram_unique": 102,
+          "fourgram_duplicates_after_first": 407,
+          "fourgram_duplicate_fraction": 0.7996070726915521,
+          "failed_policy_items": [
+            "stopped_rate",
+            "im_end_rate",
+            "hit_limit_rate",
+            "repetition_rate"
+          ],
+          "markers": {
+            "魔龙令牌": 0,
+            "𫟦": 0
+          },
+          "eos_count": 0,
+          "use_cache": true
+        }
+      ],
+      "interpretation_limit": "one long example, clipped below reference length; no early EOS distribution or marker-onset evidence"
+    }
+  },
+  "checks": "passed: identity, EOS IDs, 4gram counts, budget and report reconciliation",
+  "common_example": {
+    "index": 0,
+    "same_messages_across_all_four": true,
+    "reference_characters": 2278,
+    "distinct_dev_examples": 1,
+    "saved_generations": 4
+  }
+}

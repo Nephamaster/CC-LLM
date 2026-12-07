@@ -6,6 +6,7 @@ from collections import Counter
 from contextlib import contextmanager
 from copy import copy
 from dataclasses import asdict
+import gc
 from itertools import zip_longest
 import json
 import os
@@ -150,9 +151,14 @@ def cache_probe(model, prefix, continuation, policy):
     def check_length(total):
         backbone = past.get_seq_length()
         feature = getattr(past, "feature_cache", None)
-        feature_length = feature.get_seq_length() if feature is not None else None
-        lengths.append({"expected": total, "backbone": backbone, "feature": feature_length})
-        if backbone != total or (feature_context and feature_length != total):
+        caches = getattr(past, "feature_caches", (feature,) if feature is not None else ())
+        stage_lengths = [cache.get_seq_length() for cache in caches]
+        feature_length = stage_lengths[0] if stage_lengths else None
+        lengths.append({"expected": total, "backbone": backbone, "feature": feature_length,
+                        "feature_stages": stage_lengths})
+        expected_stages = 3 if getattr(model.config, "pgca_context_mode", "shared") == "hierarchical" else 1
+        if backbone != total or (feature_context and (len(stage_lengths) != expected_stages
+                                                      or any(length != total for length in stage_lengths))):
             raise ValueError(f"backbone/feature cache length mismatch: {lengths[-1]}")
 
     check_length(len(prefix))
@@ -173,6 +179,53 @@ def cache_probe(model, prefix, continuation, policy):
             "rms_error": difference.square().mean().sqrt().item(),
             "argmax_agreement": actual.argmax(-1).eq(expected.argmax(-1)).float().mean().item(),
             "steps": len(tail), "cache_lengths": lengths}
+
+
+def fp32_cache_probes(args, contract, inputs, policy):
+    """Reload independently; never round or recast the deployment model in place."""
+    import torch
+    from peft import PeftModel
+    from swift.model import get_model_processor
+
+    matmul_tf32 = torch.backends.cuda.matmul.allow_tf32
+    cudnn_tf32 = torch.backends.cudnn.allow_tf32
+    model = processor = None
+    try:
+        torch.backends.cuda.matmul.allow_tf32 = False
+        torch.backends.cudnn.allow_tf32 = False
+        model, processor = get_model_processor(
+            str(args.model), model_type=contract["model_type"], torch_dtype=torch.float32,
+            device_map={"": args.device}, attn_impl="sdpa", download_model=False)
+        if args.adapter is not None:
+            model = PeftModel.from_pretrained(model, str(args.adapter), is_trainable=False)
+        model.eval()
+        if any(parameter.is_floating_point() and parameter.dtype != torch.float32
+               for parameter in model.parameters()):
+            raise ValueError("FP32 cache verification loaded non-FP32 parameters")
+        if getattr(model.config, "model_type", None) == "qwen3_pgca":
+            model.config.pgca_enabled = True
+        results = {}
+        with torch.inference_mode(), torch.autocast(args.device.split(":")[0], enabled=False):
+            for sample in inputs:
+                print(f"[dev-check] FP32 cache {sample['channel']}", flush=True)
+                results[sample["channel"]] = cache_probe(model, sample["prefix"], sample["reference"], policy)
+        return results
+    finally:
+        torch.backends.cuda.matmul.allow_tf32 = matmul_tf32
+        torch.backends.cudnn.allow_tf32 = cudnn_tf32
+        del model, processor
+        gc.collect()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+
+
+def update_cache_checks(report):
+    probes = report["probes"]
+    report["checks"]["cache"] = bool(probes) and all(
+        (probe.get("cache") or {}).get("passed", False) and probe["cache_generation_health_match"]
+        for probe in probes)
+    report["integrity_passed"] = all(value is not False for value in report["checks"].values())
+    report["passed"] = report["completed"] and report["integrity_passed"] and report["quality_passed"]
 
 
 def audit(model, template, samples, policy, *, full):
@@ -300,6 +353,7 @@ def validation_source(model_path, adapter_path, contract, explicit):
 
 
 def run(args):
+    import torch
     from peft import PeftModel
     from swift.model import get_model_processor
     from swift.utils import import_external_file
@@ -311,10 +365,19 @@ def run(args):
         import_external_file(plugin)
     dev = validation_source(args.model, args.adapter, contract, args.dev)
     samples = fixed_samples(dev, args.task, policy.samples)
+    eos = None
+    if getattr(args, "require_eos_contract", False):
+        if args.task != "instruction" or args.adapter is None:
+            raise ValueError("EOS adapter contract requires an instruction adapter")
+        from scripts.train.instruction.eos import read_contract
+        read_contract(args.adapter)
     model, processor = get_model_processor(str(args.model), model_type=contract["model_type"],
                                           device_map={"": args.device}, attn_impl="sdpa", download_model=False)
     if args.adapter is not None:
         model = PeftModel.from_pretrained(model, str(args.adapter), is_trainable=False)
+        if getattr(args, "require_eos_contract", False):
+            from scripts.train.instruction.eos import check_reloaded
+            eos = check_reloaded(model, args.adapter, getattr(processor, "tokenizer", processor))
     if getattr(model.config, "model_type", None) == "qwen3_pgca":
         model.config.pgca_enabled = True
     training_args = json.loads(Path(contract["args_path"]).read_text())
@@ -322,6 +385,38 @@ def run(args):
                                   {"delete": "raise"}.get(training_args.get("truncation_strategy"),
                                                          training_args.get("truncation_strategy") or "raise"))
     report = audit(model, template, samples, policy, full=True)
+    if eos is not None:
+        from scripts.train.instruction.integrity import bare_state
+        report["eos_adapter"] = eos
+        report["eos_adapter"]["precision_context"] = bare_state(model)
+        report["checks"]["eos_adapter"] = True
+    report["generation_dtype"] = str(model.get_input_embeddings().weight.dtype)
+    report["cache_numeric_dtype"] = "torch.float32"
+    report["cache_numeric_tf32"] = False
+    inputs = []
+    for probe in report["probes"]:
+        sample = next(row for row in samples if row["channel"] == probe["channel"])
+        _, prefix, tail, _, _, _ = encoded_case(template, sample)
+        inputs.append({"channel": probe["channel"], "prefix": prefix, "reference": tail[:policy.cache_steps]})
+        probe["cache_deployment"] = probe["cache"]
+        probe["cache"] = None
+    # Release deployment weights and their template before loading the FP32 copy.
+    del model, processor, template
+    gc.collect()
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+    try:
+        numeric = fp32_cache_probes(args, contract, inputs, policy)
+        for probe in report["probes"]:
+            probe["cache"] = numeric[probe["channel"]]
+    except Exception as error:
+        traceback.print_exc()
+        report["completed"] = False
+        report["cache_numeric_error"] = str(error)
+    update_cache_checks(report)
+    report["notes"].append(
+        "Cache numeric integrity uses an independent FP32 reload with TF32 disabled; "
+        "deployment precision differences remain diagnostic and generation health must still match.")
     report.update(task=args.task, dev=str(dev), model=str(args.model),
                   adapter_path=str(args.adapter) if args.adapter else None,
                   template=contract["template"], mode=args.mode,
@@ -334,6 +429,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", type=Path, required=True)
     parser.add_argument("--adapter", type=Path)
+    parser.add_argument("--require-eos-contract", action="store_true")
     parser.add_argument("--task", choices=("csc", "cgec", "ancient", "instruction"), required=True)
     parser.add_argument("--dev", type=Path, default=os.environ.get("DEV_CHECK_DEV"))
     parser.add_argument("--output", type=Path, required=True)

@@ -1,0 +1,40 @@
+\section{Token counts and intervention losses}
+Table~\ref{tab:token-cost} gives the corpus token counts underlying the length comparison. Table~\ref{tab:interventions} gives the absolute losses and paired changes for each intervention.
+
+\begin{table}[!htbp]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrr}
+\toprule
+Validation text & Base & Char & Change \\
+\midrule
+Phase 1 & 784,387 & 1,033,373 & $+31.7\%$ \\
+Phase 2 & 7,847,558 & 10,021,186 & $+27.7\%$ \\
+\quad With target & 5,128,137 & 7,301,765 & $+42.4\%$ \\
+\quad Without & 2,719,421 & 2,719,421 & $0.0\%$ \\
+\bottomrule
+\end{tabular}
+\caption{Raw token counts on all 566 Phase~1 and 5,746 Phase~2 validation documents. The last two rows partition Phase~2 by the presence of a target character. Percentage changes use the base count in each row.}
+\label{tab:token-cost}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrr}
+\toprule
+Sequences & Weights & NLL & Increase [95\% CI] \\
+\midrule
+All 512 & Learned & 1.8943 & --- \\
+        & Off     & 2.0737 & .1795 [.1627, .1965] \\
+\midrule
+314 with & Learned & 1.9765 & --- \\
+readings & Uniform & 2.0544 & .0780 [.0668, .0922] \\
+         & Off     & 2.2386 & .2621 [.2463, .2784] \\
+\bottomrule
+\end{tabular}
+\caption{Inference-time interventions on a single checkpoint. NLL is total next-token loss divided by the number of targets (789,238 overall, 540,315 in the subset with a pronunciation target). Intervals for changes from learned attention resample paired sequences 2,000 times.}
+\label{tab:interventions}
+\end{table}

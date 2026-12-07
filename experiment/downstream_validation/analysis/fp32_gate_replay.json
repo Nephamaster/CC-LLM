@@ -1,0 +1,80 @@
+{
+  "scope": "offline decision replay using existing server reports; not a new model or CLI run",
+  "results": {
+    "csc": {
+      "original_report": "outputs/evaluation/csc/Qwen3-1.7B-Base-Char-PGCA-Align-CPT-INS-CSC/downstream-full/v0/dev_check/v0/report.json",
+      "fp32_control": "experiment/downstream_validation/runs/v3/csc/cache_probe.json",
+      "cache": true,
+      "integrity_passed": true,
+      "quality_passed": true,
+      "passed": true,
+      "groups": {
+        "csc": {
+          "count": 10,
+          "stopped_rate": 1.0,
+          "im_end_rate": 1.0,
+          "hit_limit_rate": 0.0,
+          "repetition_rate": 0.0,
+          "abnormal_rate": 0.0,
+          "passed": true
+        }
+      }
+    },
+    "cgec": {
+      "original_report": "outputs/evaluation/fcgec/Qwen3-1.7B-Base-Char-PGCA-Align-CPT-INS-CGEC/valid/downstream-full/v0/dev_check/v0/report.json",
+      "fp32_control": "experiment/downstream_validation/runs/v4/cgec/cache_probe.json",
+      "cache": true,
+      "integrity_passed": true,
+      "quality_passed": true,
+      "passed": true,
+      "groups": {
+        "cgec": {
+          "count": 10,
+          "stopped_rate": 1.0,
+          "im_end_rate": 1.0,
+          "hit_limit_rate": 0.0,
+          "repetition_rate": 0.0,
+          "abnormal_rate": 0.0,
+          "passed": true
+        }
+      }
+    },
+    "ancient": {
+      "original_report": "outputs/evaluation/fuxi/Qwen3-1.7B-Base-Char-PGCA-Align-CPT-INS-ACT/shot0/downstream-full/v0/dev_check/v0/report.json",
+      "fp32_control": "experiment/downstream_validation/runs/v2/ancient/cache_probe.json",
+      "cache": true,
+      "integrity_passed": true,
+      "quality_passed": false,
+      "passed": false,
+      "groups": {
+        "c2m": {
+          "count": 10,
+          "stopped_rate": 1.0,
+          "im_end_rate": 1.0,
+          "hit_limit_rate": 0.0,
+          "repetition_rate": 0.0,
+          "abnormal_rate": 0.0,
+          "passed": true
+        },
+        "m2c": {
+          "count": 10,
+          "stopped_rate": 1.0,
+          "im_end_rate": 1.0,
+          "hit_limit_rate": 0.0,
+          "repetition_rate": 0.0,
+          "abnormal_rate": 0.0,
+          "passed": true
+        },
+        "punctuate": {
+          "count": 10,
+          "stopped_rate": 1.0,
+          "im_end_rate": 1.0,
+          "hit_limit_rate": 0.0,
+          "repetition_rate": 0.0,
+          "abnormal_rate": 0.2,
+          "passed": false
+        }
+      }
+    }
+  }
+}

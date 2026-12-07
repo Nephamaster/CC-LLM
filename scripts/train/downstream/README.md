@@ -13,7 +13,7 @@ bash scripts/train/downstream/ancient.sh
 正式新增路线默认读取合并后的 INS 指针，分别训练独立专项 Adapter。General-SFT 参见 [指令微调](../instruction/README.md)。显式固定完整输入权重时同时传入名称：
 
 ```bash
-MODEL=/path/to/merged-ins-model MODEL_NAME=Qwen3-Base-PGCA-CPT-INS \
+MODEL=/path/to/merged-ins-model MODEL_NAME=Qwen3-Base-Char-PGCA-Align-CPT-INS \
 bash scripts/train/downstream/csc.sh
 ```
 
@@ -32,10 +32,12 @@ bash scripts/train/downstream/csc.sh
 三个任务、Base/Char/PGCA 三条路线共用同一检查逻辑：
 
 - 每次保存 checkpoint，主进程按 Dev 文件顺序取每个任务前 1 条，使用实际训练模板检查答案结束符监督，并执行自由生成。ACT 分别检查 `c2m`、`m2c`、`punctuate`。结果保存到 `checkpoint-N/dev_check/vN/`；未通过只记录，不中断训练，不改变 loss 选模。
-- 正式下游评估的 `STAGE=all|infer` 自动重新加载选中模型与已保存 adapter，每任务检查前 10 条。每个任务的第一条另做 LoRA 开关对照、完整前缀与逐 token KV Cache logits 对照、Cache 开关自由生成对照。PGCA 同时检查主干和音形 Cache 长度。
+- 正式下游评估的 `STAGE=all|infer` 自动重新加载选中模型与已保存 adapter，每任务检查前 10 条。每个任务的第一条另做 LoRA 开关对照、完整前缀与逐 token KV Cache logits 对照、Cache 开关自由生成对照。生成使用模型原精度，随后释放模型，独立以 FP32 重载同一权重与 adapter，在冻结的同一前缀和参考续写上检查 Cache 数值及长度；FP32 对照关闭 TF32 和 autocast。两个模型不会同时驻留，FP32 对照本身需要容纳更大的模型副本。
 - 默认各任务正常停止率及 `<|im_end|>` 结束率均须至少 90%，长度截断、重复、异常输出的样本占比各不超过 10%。结束符未被监督、模板不匹配、adapter 未生效或 Cache 检查不通过，也会阻止正式下游推理。
 
 每个检查目录有 `report.json`（阈值、各任务比例及对照结果）和 `samples.jsonl`（输入、参考、原始生成、token ID 和逐条标记）。合法罕见汉字只作提示，不能仅凭出现罕见字就判定输出损坏。检查不评价翻译正确性，也不能替代数据质量审查。
+
+每个 probe 的 `cache` 是独立 FP32 数值验收，`cache_deployment` 保留原精度的原始差异（通常为 BF16）。原精度的数值超差只作诊断；Cache On/Off 的生成健康标记仍必须一致。FP32 加载、数值或长度检查失败仍阻止推理，原有生成结果保留，错误写入 `cache_numeric_error`。训练保存时的轻量检查不会额外重载 FP32 模型；General-SFT 的完整结束验收也使用这套精度分离逻辑。
 
 配置集中在 `dev_metrics.py`，可直接用以下环境变量覆盖，训练保存和评估使用同一套默认值：
 
@@ -54,7 +56,7 @@ bash scripts/train/downstream/csc.sh
 
 每条生成预算为 `min(上限, max(64, 2×参考token数+16))`，参考答案不进入自由生成输入。先确认 `budget_covers_reference` 再解释截断；过长样本可提高上限。重复检测使用重复 4-gram 和尾部循环；异常检测覆盖空回答、替换字符、非法控制字符和泄漏的 ChatML 标记，均为启发式检查。
 
-自动 logits 容差：FP32 `atol=1e-4, rtol=1e-4`，FP16 `0.02, 0.005`，BF16 `0.1, 0.02`。Cache 两路生成可因近似并列 logits 出现不同文字；要求数值在容差内、停止/截断/重复/异常标记一致，不要求全文逐字相同。不一致应调查，不能仅据此断言 Cache 实现错误。验收使用单序列、无 padding 的 HF 路径，不覆盖 vLLM 或批量 padding 的数值一致性。
+自动 logits 容差：完整性验收使用 FP32 `atol=1e-4, rtol=1e-4`；原精度诊断沿用 FP16 `0.02, 0.005`、BF16 `0.1, 0.02`。显式设置 `DEV_CHECK_CACHE_ATOL/RTOL` 时仍按用户值执行，实际精度与容差写入各自结果。Cache 两路生成可因近似并列 logits 出现不同文字；要求 FP32 数值在容差内、原精度生成的停止/截断/重复/异常标记一致，不要求全文逐字相同。验收使用单序列、无 padding 的 HF 路径，不覆盖 vLLM 或批量 padding 的数值一致性。
 
 也可提前独立验收，无需开始整套评估：
 

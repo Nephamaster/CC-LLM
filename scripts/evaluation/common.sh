@@ -5,6 +5,7 @@ configure_evaluation() {
     local component
     ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)"
     PYTHON="${PYTHON:-$ROOT/.venv/evaluation/bin/python}"
+    export PATH="$(dirname -- "$PYTHON"):$PATH"
     export PYTHONDONTWRITEBYTECODE=1
     export HF_ENDPOINT="${HF_ENDPOINT:-https://hf-mirror.com}"
     cd "$ROOT"
@@ -20,7 +21,11 @@ configure_evaluation() {
                 echo "Evaluation names must be single directory components" >&2; return 2;
             }
         done
-        OUT="$ROOT/outputs/evaluation/$benchmark/$MODEL_NAME"
+        local result_root="$ROOT/outputs/evaluation"
+        if [[ "${INFERENCE_BACKEND:-hf}" == vllm ]]; then
+            result_root="$result_root/supplementary/vllm"
+        fi
+        OUT="$result_root/$benchmark/$MODEL_NAME"
         [[ -z "$protocol" ]] || OUT="$OUT/$protocol"
         [[ -z "${RUN_NAME:-}" ]] || OUT="$OUT/$RUN_NAME"
     fi

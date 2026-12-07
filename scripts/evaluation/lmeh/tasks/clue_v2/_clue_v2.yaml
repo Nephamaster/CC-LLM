@@ -1,0 +1,12 @@
+group: clue_v2
+group_alias: CLUE public Dev v2 (nine tasks, per-task scores)
+task:
+  - clue_v2_afqmc
+  - clue_v2_tnews
+  - clue_v2_iflytek
+  - clue_v2_cmnli
+  - clue_v2_cluewsc2020
+  - clue_v2_csl
+  - clue_v2_cmrc2018
+  - clue_v2_chid
+  - clue_v2_c3

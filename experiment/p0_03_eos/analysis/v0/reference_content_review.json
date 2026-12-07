@@ -1,0 +1,36 @@
+{
+  "base_tokenizer_source": "/tmp/cc-eos-audit-20261126/base-tokenizer.json",
+  "scope": "two reviewed references; no estimated incomplete-answer rate or causal contribution",
+  "samples": [
+    {
+      "endpoint": "dev-0/3",
+      "server_source": "/mnt/disk4t/heyuxuan/work/CC-LLM/outputs/train/Qwen3-1.7B-Base-INS/inputs/v0/dev.jsonl",
+      "server_line": 3,
+      "matches_local_pool_content": true,
+      "local_source": "data/instruction/dev.jsonl",
+      "local_line": 3,
+      "reference_tail": "ns to 3.8 which is close to the root. Therefore the solution is not directly evident from manual calculations. \n\nLet's try \\(x=3.8\\):\n\n\\[ R_b(3.8) = 4(3.8)^3 - 12(3.8)^2 + 9(3.8) \\",
+      "reference_characters": 2447,
+      "ends_with_backslash": true,
+      "actual_newline_count": 54,
+      "literal_backslash_n_count": 0,
+      "latex_display_open_count": 12,
+      "latex_display_close_count": 11
+    },
+    {
+      "endpoint": "dev-0/4",
+      "server_source": "/mnt/disk4t/heyuxuan/work/CC-LLM/outputs/train/Qwen3-1.7B-Base-INS/inputs/v0/dev.jsonl",
+      "server_line": 4,
+      "matches_local_pool_content": true,
+      "local_source": "data/instruction/dev.jsonl",
+      "local_line": 4,
+      "reference_tail": "5 \\):\n\n\\[\n133^5 = 433494437\n\\]\n\nTherefore, the total number of unique outfits she can assemble is 433,494,437.\n\nFinal Answer: The final answer is 433,494,437. I hope it is correct.",
+      "reference_characters": 1575,
+      "ends_with_backslash": false,
+      "actual_newline_count": 54,
+      "literal_backslash_n_count": 0,
+      "latex_display_open_count": 6,
+      "latex_display_close_count": 6
+    }
+  ]
+}

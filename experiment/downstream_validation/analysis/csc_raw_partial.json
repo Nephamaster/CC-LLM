@@ -1,0 +1,252 @@
+{
+  "scope": "offline recomputation from completed v1 predictions using current raw metric functions; progress wrapper omitted; ChERRANT and final scorer not executed",
+  "source": "outputs/evaluation/csc/Qwen3-1.7B-Base-Char-PGCA-Align-CPT-INS-CSC/downstream-full/v1",
+  "sample_count": 26731,
+  "datasets": {
+    "cscd_ns": {
+      "mean": {
+        "subset_count": 1,
+        "table": {
+          "detect-acc": 80.86,
+          "detect-p": 84.33673469387755,
+          "detect-r": 71.77594442032132,
+          "detect-f1": 77.55102040816327,
+          "correct-acc": 76.96,
+          "correct-p": 74.38775510204081,
+          "correct-r": 63.308727746417716,
+          "correct-f1": 68.40253342716396,
+          "FRP": 11.383018168335187
+        }
+      },
+      "subsets": {}
+    },
+    "lemon_v2": {
+      "mean": {
+        "subset_count": 7,
+        "table": {
+          "detect-acc": 75.99197858461956,
+          "detect-p": 82.22593395271497,
+          "detect-r": 62.357790370622205,
+          "detect-f1": 70.73183837411703,
+          "correct-acc": 66.4330910505226,
+          "correct-p": 55.86123835995967,
+          "correct-r": 41.748143210797245,
+          "correct-f1": 47.65178031800897,
+          "FRP": 12.179986134469175
+        }
+      },
+      "subsets": {
+        "car": {
+          "sample_count": 3245,
+          "table": {
+            "detect-acc": 77.04160246533128,
+            "detect-p": 82.80757097791798,
+            "detect-r": 66.58211794546608,
+            "detect-f1": 73.81370826010544,
+            "correct-acc": 65.30046224961478,
+            "correct-p": 52.760252365930604,
+            "correct-r": 42.42232086239696,
+            "correct-f1": 47.0298769771529,
+            "FRP": 13.069544364508392
+          },
+          "raw": {
+            "count": 3245,
+            "correct_sentence": 1668,
+            "equal_length": 3221,
+            "unmodified_error": 527,
+            "false_negative": 527,
+            "over_correction": 218,
+            "false_positive": 218,
+            "short": 17,
+            "overlong": 7,
+            "false_positive_rate": 0.13069544364508393,
+            "equal_length_ratio": 0.9926040061633282,
+            "empty_ratio": 0.0,
+            "overlong_ratio": 0.0021571648690292757,
+            "over_correction_ratio": 0.06718027734976888
+          }
+        },
+        "cot": {
+          "sample_count": 993,
+          "table": {
+            "detect-acc": 84.79355488418932,
+            "detect-p": 91.90751445086705,
+            "detect-r": 72.10884353741497,
+            "detect-f1": 80.81321473951715,
+            "correct-acc": 76.23363544813697,
+            "correct-p": 67.34104046242774,
+            "correct-r": 52.83446712018141,
+            "correct-f1": 59.21219822109276,
+            "FRP": 5.072463768115942
+          },
+          "raw": {
+            "count": 993,
+            "correct_sentence": 552,
+            "equal_length": 991,
+            "unmodified_error": 123,
+            "false_negative": 123,
+            "over_correction": 28,
+            "false_positive": 28,
+            "overlong": 1,
+            "short": 1,
+            "false_positive_rate": 0.050724637681159424,
+            "equal_length_ratio": 0.9979859013091642,
+            "empty_ratio": 0.0,
+            "overlong_ratio": 0.0010070493454179255,
+            "over_correction_ratio": 0.028197381671701913
+          }
+        },
+        "enc": {
+          "sample_count": 3271,
+          "table": {
+            "detect-acc": 76.67380006114338,
+            "detect-p": 84.44259567387688,
+            "detect-r": 63.79635449402892,
+            "detect-f1": 72.68170426065164,
+            "correct-acc": 67.22714766126566,
+            "correct-p": 58.73544093178037,
+            "correct-r": 44.374607165304845,
+            "correct-f1": 50.554958825635524,
+            "FRP": 11.13095238095238
+          },
+          "raw": {
+            "count": 3271,
+            "correct_sentence": 1680,
+            "equal_length": 3251,
+            "unmodified_error": 576,
+            "false_negative": 576,
+            "short": 17,
+            "overlong": 3,
+            "over_correction": 187,
+            "false_positive": 187,
+            "false_positive_rate": 0.1113095238095238,
+            "equal_length_ratio": 0.9938856618771018,
+            "empty_ratio": 0.0,
+            "overlong_ratio": 0.0009171507184347294,
+            "over_correction_ratio": 0.057169061449098134
+          }
+        },
+        "gam": {
+          "sample_count": 393,
+          "table": {
+            "detect-acc": 71.50127226463104,
+            "detect-p": 64.0625,
+            "detect-r": 55.4054054054054,
+            "detect-f1": 59.420289855072475,
+            "correct-acc": 61.57760814249363,
+            "correct-p": 33.59375,
+            "correct-r": 29.054054054054053,
+            "correct-f1": 31.159420289855067,
+            "FRP": 18.775510204081634
+          },
+          "raw": {
+            "count": 393,
+            "correct_sentence": 245,
+            "equal_length": 392,
+            "over_correction": 46,
+            "false_positive": 46,
+            "unmodified_error": 66,
+            "false_negative": 66,
+            "short": 1,
+            "false_positive_rate": 0.18775510204081633,
+            "equal_length_ratio": 0.9974554707379135,
+            "empty_ratio": 0.0,
+            "overlong_ratio": 0.0,
+            "over_correction_ratio": 0.11704834605597965
+          }
+        },
+        "mec": {
+          "sample_count": 1942,
+          "table": {
+            "detect-acc": 79.24819773429455,
+            "detect-p": 93.57638888888889,
+            "detect-r": 59.55801104972376,
+            "detect-f1": 72.78865631330181,
+            "correct-acc": 74.45932028836252,
+            "correct-p": 77.43055555555556,
+            "correct-r": 49.2817679558011,
+            "correct-f1": 60.229574611748816,
+            "FRP": 3.567984570877531
+          },
+          "raw": {
+            "count": 1942,
+            "correct_sentence": 1037,
+            "equal_length": 1929,
+            "unmodified_error": 366,
+            "false_negative": 366,
+            "short": 8,
+            "over_correction": 37,
+            "false_positive": 37,
+            "overlong": 5,
+            "false_positive_rate": 0.03567984570877531,
+            "equal_length_ratio": 0.9933058702368692,
+            "empty_ratio": 0.0,
+            "overlong_ratio": 0.0025746652935118436,
+            "over_correction_ratio": 0.01905252317198764
+          }
+        },
+        "new": {
+          "sample_count": 5887,
+          "table": {
+            "detect-acc": 77.10208934941396,
+            "detect-p": 90.32911392405063,
+            "detect-r": 60.6596395783747,
+            "detect-f1": 72.5793327908869,
+            "correct-acc": 69.03346356378461,
+            "correct-p": 66.27848101265823,
+            "correct-r": 44.50867052023121,
+            "correct-f1": 53.25467860048819,
+            "FRP": 6.483367277664629
+          },
+          "raw": {
+            "count": 5887,
+            "correct_sentence": 2946,
+            "equal_length": 5851,
+            "unmodified_error": 1157,
+            "false_negative": 1157,
+            "over_correction": 191,
+            "false_positive": 191,
+            "short": 29,
+            "overlong": 7,
+            "false_positive_rate": 0.0648336727766463,
+            "equal_length_ratio": 0.993884830983523,
+            "empty_ratio": 0.0,
+            "overlong_ratio": 0.0011890606420927466,
+            "over_correction_ratio": 0.03244436894853066
+          }
+        },
+        "nov": {
+          "sample_count": 6000,
+          "table": {
+            "detect-acc": 65.58333333333334,
+            "detect-p": 68.45585375340335,
+            "detect-r": 58.3941605839416,
+            "detect-f1": 63.025962399283785,
+            "correct-acc": 51.2,
+            "correct-p": 34.88914819136523,
+            "correct-r": 29.76111479761115,
+            "correct-f1": 32.121754700089525,
+            "FRP": 27.160080375083723
+          },
+          "raw": {
+            "count": 6000,
+            "correct_sentence": 2986,
+            "equal_length": 5971,
+            "unmodified_error": 1254,
+            "false_negative": 1254,
+            "over_correction": 811,
+            "false_positive": 811,
+            "overlong": 11,
+            "short": 18,
+            "false_positive_rate": 0.2716008037508372,
+            "equal_length_ratio": 0.9951666666666666,
+            "empty_ratio": 0.0,
+            "overlong_ratio": 0.0018333333333333333,
+            "over_correction_ratio": 0.13516666666666666
+          }
+        }
+      }
+    }
+  },
+  "formal_metrics_file_present": false
+}

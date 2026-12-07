@@ -1,0 +1,56 @@
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+\usepackage{times,latexsym}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\title{CC-LLM: Probing Phonetic and Glyph Memory in a\\Character-Aligned Chinese Language Model}
+\author{Anonymous Submission}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A Chinese character can have several readings. Can an autoregressive language model use a dictionary of those readings and the character's written structure to predict what comes next? We adapt Qwen3-1.7B-Base to give 28,134 Chinese characters one token each and let selected decoder layers attend to their pronunciation and glyph features. Character alignment increases token count by 27.7\% on the same 5,746 validation documents. At a fixed checkpoint, bypassing the feature branch increases next-token negative log-likelihood by 0.1795 nats per token across 512 sequences. On the 314 sequences containing a target with a listed reading, learned slot weights outperform uniform weights by 0.0780 nats per token. Yet the best layer on a paired pronunciation probe selects the annotated reading in only 46 of 100 contexts, compared with 49 for always choosing the first dictionary reading. It selects both readings correctly for just 8 of 50 characters tested in contrasting contexts. The decoder uses the feature memory, but the reading with the highest attention averaged across heads is an unreliable guide to pronunciation on this probe.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+The Chinese words for \emph{bank} (\emph{yínháng}) and \emph{operate} (\emph{yùnxíng}) end in the same written character. Its Mandarin reading changes from \emph{háng} to \emph{xíng}. In both words the preceding character provides a clue to the reading. A language model trained on text, however, only has to predict the next written token. Even if that prediction improves when the model can consult a pronunciation dictionary, does the model select the reading that a speaker would use?
+
+Character boundaries determine where a decoder could make such a choice. A subword tokenizer can merge a common word into one token or split a rare character across several tokens. Character-level tokenization has proved useful in Chinese spelling correction, where the positions of substitutions matter \citep{li2024cllm}. Masked language models have also benefited from encoding pronunciation and glyph information alongside the character \citep{sun2021chinesebert}. We study a different prediction setting. An autoregressive decoder has access to the current character and its prefix, and a dictionary can offer several readings even when the text supplies no pronunciation label.
+
+We introduce \textbf{CC-LLM}, which gives each target character one position and keeps its possible readings available at that position. A causal encoder contextualizes the readings and a separate glyph slot. Selected decoder layers query these slots in parallel with ordinary self-attention. This design permits a direct intervention after training. On exactly the same prefixes and with the same weights, we can let the decoder choose among slots, force it to average them, or remove the branch entirely.
+
+We ask three empirical questions. First, how much text fits in the context window after character alignment? Re-encoding the full joint-pretraining validation split reveals a 27.7\% increase in length, despite better coverage of rare characters. Second, does the trained decoder rely on its feature memory? Learned slot weights lower loss relative to uniform weights on 313 of 314 eligible sequences. Third, what does that preference mean linguistically? We compare two prefixes for each of 50 polyphonic characters and find that the model often prefers the same reading in both. A separate comparison after instruction tuning documents where general benchmark performance transfers and where it falls short.
+
+\input{sections/related}
+\input{sections/method}
+\input{sections/setup}
+\input{sections/results}
+\input{sections/readings}
+\input{sections/transfer}
+
+\section{Conclusion}
+
+Character-aligned tokenization gives a decoder a place to consult a character's readings and written structure. On documents containing a target character in our joint-pretraining validation set, the same text requires 42.4\% more tokens. The trained decoder uses both the contextualized features and the freedom to weight them unequally. Yet the best layer by reading accuracy gets both contexts right for only eight of 50 polyphones. The paired reading test puts a concrete boundary on what the improvement in next-token likelihood tells us about pronunciation.
+
+\section*{Limitations}
+
+\paragraph{What the intervention identifies.}
+The branch adds model capacity and provides a second representation of character identity. Holding the weights fixed measures how one trained checkpoint uses this representation. A separately trained character-only decoder and a parameter-matched branch with reassigned dictionary entries would help distinguish the benefit of additional capacity from the benefit of linguistic structure. The tokenizer changes how many characters fit in a token budget, so a training comparison should also report the amount of original text seen.
+
+\paragraph{Scope of the language evidence.}
+We study a single backbone size and Mandarin dictionary readings. The paired contexts were selected to contrast readings and do not reproduce their frequencies in natural text. The test does not address dialectal readings, right-context disambiguation, or pronunciation in speech. The 992 inventory entries with no listed reading also limit the branch's coverage. We have no matched task-level estimates for spelling correction, grammatical correction, or classical Chinese.
+
+\paragraph{Transfer and uncertainty.}
+The language-model intervals quantify variation over encoded sequences at a single checkpoint. Training-seed variation and dependence among fragments from the same document are outside these intervals. The instruction-tuned systems differ in training exposure and inference backend, and both had difficulty generating a message-end token. Their scores describe two particular training routes. These factors limit any attribution of the CMMLU difference to the dictionary or the tokenizer.
+
+\bibliography{custom}
+\appendix
+\input{sections/results-appendix}
+\input{sections/readings-appendix}
+\input{sections/validation-tables}
+
+\end{document}

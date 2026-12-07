@@ -1,0 +1,1633 @@
+{
+  "run": "experiment/p0_03_closeout/runs/v0",
+  "models": {
+    "base": {
+      "stages": {
+        "source": {
+          "metrics": {
+            "train": {
+              "rows": 10,
+              "loss": {
+                "body": {
+                  "tokens": 4808,
+                  "sum_nll": 10209.897183892765,
+                  "mean_nll": 2.123522708796332
+                },
+                "eos": {
+                  "tokens": 10,
+                  "sum_nll": 248.91471004486084,
+                  "mean_nll": 24.891471004486085
+                }
+              },
+              "im_end_argmax": 0,
+              "either_end_argmax": 7
+            },
+            "dev": {
+              "rows": 10,
+              "loss": {
+                "body": {
+                  "tokens": 5633,
+                  "sum_nll": 11383.150097398135,
+                  "mean_nll": 2.020797105875756
+                },
+                "eos": {
+                  "tokens": 10,
+                  "sum_nll": 249.96454048156738,
+                  "mean_nll": 24.99645404815674
+                }
+              },
+              "im_end_argmax": 0,
+              "either_end_argmax": 8
+            }
+          },
+          "probes": {
+            "train/1": {
+              "argmax_id": 151643,
+              "eos_probability": 8.827298643154791e-07,
+              "eos_rank_strict": 20725,
+              "eos_equal_count": 623,
+              "eos_equal_ids": null,
+              "im_start_logit_equals_eos": true,
+              "route_comparison": {
+                "exact_logits": false,
+                "numeric_close": true,
+                "atol": 0.1,
+                "rtol": 0.02,
+                "max_abs_error": 0.0625,
+                "rms_error": 0.00043798863875867567,
+                "centered_rms_error": 0.0004379602710768415,
+                "argmax_ids": [
+                  151643,
+                  151643
+                ],
+                "argmax_same": true,
+                "probability_total_variation": 7.346079001873717e-07
+              }
+            },
+            "dev/4": {
+              "argmax_id": 151643,
+              "eos_probability": 5.648910159083975e-11,
+              "eos_rank_strict": 136287,
+              "eos_equal_count": 2933,
+              "eos_equal_ids": null,
+              "im_start_logit_equals_eos": true,
+              "route_comparison": {
+                "exact_logits": false,
+                "numeric_close": true,
+                "atol": 0.1,
+                "rtol": 0.02,
+                "max_abs_error": 0.125,
+                "rms_error": 0.001566936362048764,
+                "centered_rms_error": 0.0015666326081043055,
+                "argmax_ids": [
+                  151643,
+                  151643
+                ],
+                "argmax_same": true,
+                "probability_total_variation": 1.0083999631559994e-05
+              }
+            }
+          },
+          "generations": [
+            {
+              "point": "train/1",
+              "tokens": 1,
+              "eos_count": 1,
+              "finish": [
+                "EosTokenCriteria",
+                "StopStringCriteria"
+              ]
+            },
+            {
+              "point": "dev/4",
+              "tokens": 1,
+              "eos_count": 1,
+              "finish": [
+                "EosTokenCriteria",
+                "StopStringCriteria"
+              ]
+            }
+          ]
+        },
+        "step-500": {
+          "metrics": {
+            "train": {
+              "rows": 10,
+              "loss": {
+                "body": {
+                  "tokens": 4808,
+                  "sum_nll": 9968.998490611575,
+                  "mean_nll": 2.073418987232025
+                },
+                "eos": {
+                  "tokens": 10,
+                  "sum_nll": 87.32506370544434,
+                  "mean_nll": 8.732506370544433
+                }
+              },
+              "im_end_argmax": 0,
+              "either_end_argmax": 0
+            },
+            "dev": {
+              "rows": 10,
+              "loss": {
+                "body": {
+                  "tokens": 5633,
+                  "sum_nll": 11106.104219263663,
+                  "mean_nll": 1.9716144539789922
+                },
+                "eos": {
+                  "tokens": 10,
+                  "sum_nll": 96.99958610534668,
+                  "mean_nll": 9.699958610534669
+                }
+              },
+              "im_end_argmax": 0,
+              "either_end_argmax": 0
+            }
+          },
+          "probes": {
+            "train/1": {
+              "argmax_id": 117975,
+              "eos_probability": 0.0003921396273653954,
+              "eos_rank_strict": 34,
+              "eos_equal_count": 2238,
+              "eos_equal_ids": null,
+              "im_start_logit_equals_eos": true,
+              "route_comparison": {
+                "exact_logits": false,
+                "numeric_close": true,
+                "atol": 0.1,
+                "rtol": 0.02,
+                "max_abs_error": 0.125,
+                "rms_error": 0.0010678187011733558,
+                "centered_rms_error": 0.0010676790744870493,
+                "argmax_ids": [
+                  117975,
+                  117975
+                ],
+                "argmax_same": true,
+                "probability_total_variation": 2.4888723365218193e-07
+              }
+            },
+            "dev/4": {
+              "argmax_id": 115984,
+              "eos_probability": 0.0004010192060377449,
+              "eos_rank_strict": 29,
+              "eos_equal_count": 2233,
+              "eos_equal_ids": null,
+              "im_start_logit_equals_eos": true,
+              "route_comparison": {
+                "exact_logits": false,
+                "numeric_close": true,
+                "atol": 0.1,
+                "rtol": 0.02,
+                "max_abs_error": 0.125,
+                "rms_error": 0.0012172212397728148,
+                "centered_rms_error": 0.0012170007080789292,
+                "argmax_ids": [
+                  115984,
+                  115984
+                ],
+                "argmax_same": true,
+                "probability_total_variation": 1.4070656340339514e-08
+              }
+            }
+          },
+          "generations": [
+            {
+              "point": "train/1",
+              "tokens": 64,
+              "eos_count": 0,
+              "finish": [
+                "MaxLengthCriteria"
+              ]
+            },
+            {
+              "point": "dev/4",
+              "tokens": 64,
+              "eos_count": 0,
+              "finish": [
+                "MaxLengthCriteria"
+              ]
+            }
+          ]
+        },
+        "step-1000": {
+          "metrics": {
+            "train": {
+              "rows": 10,
+              "loss": {
+                "body": {
+                  "tokens": 4808,
+                  "sum_nll": 9934.753932109475,
+                  "mean_nll": 2.0662965748979776
+                },
+                "eos": {
+                  "tokens": 10,
+                  "sum_nll": 88.24234962463379,
+                  "mean_nll": 8.824234962463379
+                }
+              },
+              "im_end_argmax": 0,
+              "either_end_argmax": 0
+            },
+            "dev": {
+              "rows": 10,
+              "loss": {
+                "body": {
+                  "tokens": 5633,
+                  "sum_nll": 11084.366844949114,
+                  "mean_nll": 1.9677555201400878
+                },
+                "eos": {
+                  "tokens": 10,
+                  "sum_nll": 97.24095249176025,
+                  "mean_nll": 9.724095249176026
+                }
+              },
+              "im_end_argmax": 0,
+              "either_end_argmax": 0
+            }
+          },
+          "probes": {
+            "train/1": {
+              "argmax_id": 111339,
+              "eos_probability": 0.00039822550024837255,
+              "eos_rank_strict": 30,
+              "eos_equal_count": 2231,
+              "eos_equal_ids": null,
+              "im_start_logit_equals_eos": true,
+              "route_comparison": {
+                "exact_logits": false,
+                "numeric_close": true,
+                "atol": 0.1,
+                "rtol": 0.02,
+                "max_abs_error": 0.125,
+                "rms_error": 0.0009968945319262536,
+                "centered_rms_error": 0.000996734573761022,
+                "argmax_ids": [
+                  111339,
+                  111339
+                ],
+                "argmax_same": true,
+                "probability_total_variation": 3.8031552317010335e-08
+              }
+            },
+            "dev/4": {
+              "argmax_id": 115984,
+              "eos_probability": 0.00040768858161754906,
+              "eos_rank_strict": 23,
+              "eos_equal_count": 2232,
+              "eos_equal_ids": null,
+              "im_start_logit_equals_eos": true,
+              "route_comparison": {
+                "exact_logits": false,
+                "numeric_close": true,
+                "atol": 0.1,
+                "rtol": 0.02,
+                "max_abs_error": 0.125,
+                "rms_error": 0.0009820356378610732,
+                "centered_rms_error": 0.0009818804704086641,
+                "argmax_ids": [
+                  115984,
+                  115984
+                ],
+                "argmax_same": true,
+                "probability_total_variation": 7.402480148335887e-06
+              }
+            }
+          },
+          "generations": [
+            {
+              "point": "train/1",
+              "tokens": 64,
+              "eos_count": 0,
+              "finish": [
+                "MaxLengthCriteria"
+              ]
+            },
+            {
+              "point": "dev/4",
+              "tokens": 64,
+              "eos_count": 0,
+              "finish": [
+                "MaxLengthCriteria"
+              ]
+            }
+          ]
+        },
+        "step-1500": {
+          "metrics": {
+            "train": {
+              "rows": 10,
+              "loss": {
+                "body": {
+                  "tokens": 4808,
+                  "sum_nll": 9907.972089206753,
+                  "mean_nll": 2.060726308071288
+                },
+                "eos": {
+                  "tokens": 10,
+                  "sum_nll": 87.58205461502075,
+                  "mean_nll": 8.758205461502076
+                }
+              },
+              "im_end_argmax": 0,
+              "either_end_argmax": 0
+            },
+            "dev": {
+              "rows": 10,
+              "loss": {
+                "body": {
+                  "tokens": 5633,
+                  "sum_nll": 11075.7522691291,
+                  "mean_nll": 1.9662262150060537
+                },
+                "eos": {
+                  "tokens": 10,
+                  "sum_nll": 96.36974239349365,
+                  "mean_nll": 9.636974239349366
+                }
+              },
+              "im_end_argmax": 0,
+              "either_end_argmax": 0
+            }
+          },
+          "probes": {
+            "train/1": {
+              "argmax_id": 117975,
+              "eos_probability": 0.0003914043481927365,
+              "eos_rank_strict": 1959,
+              "eos_equal_count": 301,
+              "eos_equal_ids": null,
+              "im_start_logit_equals_eos": true,
+              "route_comparison": {
+                "exact_logits": false,
+                "numeric_close": true,
+                "atol": 0.1,
+                "rtol": 0.02,
+                "max_abs_error": 0.125,
+                "rms_error": 0.0010547225899460823,
+                "centered_rms_error": 0.001054536183795175,
+                "argmax_ids": [
+                  117975,
+                  117975
+                ],
+                "argmax_same": true,
+                "probability_total_variation": 2.4553255342236443e-08
+              }
+            },
+            "dev/4": {
+              "argmax_id": 115984,
+              "eos_probability": 0.0004113981849513948,
+              "eos_rank_strict": 16,
+              "eos_equal_count": 2237,
+              "eos_equal_ids": null,
+              "im_start_logit_equals_eos": true,
+              "route_comparison": {
+                "exact_logits": false,
+                "numeric_close": true,
+                "atol": 0.1,
+                "rtol": 0.02,
+                "max_abs_error": 0.125,
+                "rms_error": 0.0009541425258810855,
+                "centered_rms_error": 0.0009540165024354973,
+                "argmax_ids": [
+                  115984,
+                  115984
+                ],
+                "argmax_same": true,
+                "probability_total_variation": 2.8299295586562854e-08
+              }
+            }
+          },
+          "generations": [
+            {
+              "point": "train/1",
+              "tokens": 64,
+              "eos_count": 0,
+              "finish": [
+                "MaxLengthCriteria"
+              ]
+            },
+            {
+              "point": "dev/4",
+              "tokens": 64,
+              "eos_count": 0,
+              "finish": [
+                "MaxLengthCriteria"
+              ]
+            }
+          ]
+        },
+        "step-1641": {
+          "metrics": {
+            "train": {
+              "rows": 10,
+              "loss": {
+                "body": {
+                  "tokens": 4808,
+                  "sum_nll": 9907.075744006741,
+                  "mean_nll": 2.0605398802010693
+                },
+                "eos": {
+                  "tokens": 10,
+                  "sum_nll": 86.72036218643188,
+                  "mean_nll": 8.67203621864319
+                }
+              },
+              "im_end_argmax": 0,
+              "either_end_argmax": 0
+            },
+            "dev": {
+              "rows": 10,
+              "loss": {
+                "body": {
+                  "tokens": 5633,
+                  "sum_nll": 11076.11724136321,
+                  "mean_nll": 1.9662910068104402
+                },
+                "eos": {
+                  "tokens": 10,
+                  "sum_nll": 96.05621242523193,
+                  "mean_nll": 9.605621242523194
+                }
+              },
+              "im_end_argmax": 0,
+              "either_end_argmax": 0
+            }
+          },
+          "probes": {
+            "train/1": {
+              "argmax_id": 117975,
+              "eos_probability": 0.0004023670917376876,
+              "eos_rank_strict": 24,
+              "eos_equal_count": 2233,
+              "eos_equal_ids": null,
+              "im_start_logit_equals_eos": true,
+              "route_comparison": {
+                "exact_logits": false,
+                "numeric_close": true,
+                "atol": 0.1,
+                "rtol": 0.02,
+                "max_abs_error": 0.0625,
+                "rms_error": 0.0007954812870310652,
+                "centered_rms_error": 0.0007953774765965615,
+                "argmax_ids": [
+                  117975,
+                  117975
+                ],
+                "argmax_same": true,
+                "probability_total_variation": 1.3949531836101602e-08
+              }
+            },
+            "dev/4": {
+              "argmax_id": 115984,
+              "eos_probability": 0.0004108330176677555,
+              "eos_rank_strict": 21,
+              "eos_equal_count": 2233,
+              "eos_equal_ids": null,
+              "im_start_logit_equals_eos": true,
+              "route_comparison": {
+                "exact_logits": false,
+                "numeric_close": true,
+                "atol": 0.1,
+                "rtol": 0.02,
+                "max_abs_error": 0.125,
+                "rms_error": 0.0010560138475657625,
+                "centered_rms_error": 0.001055768405386672,
+                "argmax_ids": [
+                  115984,
+                  115984
+                ],
+                "argmax_same": true,
+                "probability_total_variation": 1.0923143192785477e-08
+              }
+            }
+          },
+          "generations": [
+            {
+              "point": "train/1",
+              "tokens": 64,
+              "eos_count": 0,
+              "finish": [
+                "MaxLengthCriteria"
+              ]
+            },
+            {
+              "point": "dev/4",
+              "tokens": 64,
+              "eos_count": 0,
+              "finish": [
+                "MaxLengthCriteria"
+              ]
+            }
+          ]
+        },
+        "precision-fp32": {
+          "metrics": {
+            "train": {
+              "rows": 1,
+              "loss": {
+                "body": {
+                  "tokens": 500,
+                  "sum_nll": 544.530097507165,
+                  "mean_nll": 1.08906019501433
+                },
+                "eos": {
+                  "tokens": 1,
+                  "sum_nll": 7.819735527038574,
+                  "mean_nll": 7.819735527038574
+                }
+              },
+              "im_end_argmax": 0,
+              "either_end_argmax": 0
+            },
+            "dev": {
+              "rows": 1,
+              "loss": {
+                "body": {
+                  "tokens": 547,
+                  "sum_nll": 123.18596603482032,
+                  "mean_nll": 0.22520286295213954
+                },
+                "eos": {
+                  "tokens": 1,
+                  "sum_nll": 7.797459602355957,
+                  "mean_nll": 7.797459602355957
+                }
+              },
+              "im_end_argmax": 0,
+              "either_end_argmax": 0
+            }
+          },
+          "probes": {
+            "train/1": {
+              "argmax_id": 117975,
+              "eos_probability": 0.0004017286701127887,
+              "eos_rank_strict": 2161,
+              "eos_equal_count": 95,
+              "eos_equal_ids": [
+                151638,
+                151644,
+                151645,
+                151646,
+                151647,
+                151648,
+                151649,
+                151650,
+                151651,
+                151652,
+                151653,
+                151654,
+                151655,
+                151656,
+                151657,
+                151658,
+                151659,
+                151660,
+                151661,
+                151662,
+                151663,
+                151664,
+                151665,
+                151666,
+                151667,
+                151668,
+                151669,
+                151670,
+                151671,
+                151672,
+                151673,
+                151674,
+                151675,
+                151676,
+                151677,
+                151678,
+                151679,
+                151680,
+                151681,
+                151682,
+                151683,
+                151684,
+                151685,
+                151686,
+                151687,
+                151688,
+                151689,
+                151690,
+                151691,
+                151692,
+                151693,
+                151694,
+                151695,
+                151696,
+                151697,
+                151698,
+                151699,
+                151700,
+                151701,
+                151702,
+                151703,
+                151704,
+                151705,
+                151706,
+                151707,
+                151708,
+                151709,
+                151710,
+                151711,
+                151712,
+                151713,
+                151714,
+                151715,
+                151716,
+                151717,
+                151718,
+                151719,
+                151720,
+                151721,
+                151722,
+                151723,
+                151724,
+                151725,
+                151726,
+                151727,
+                151728,
+                151729,
+                151730,
+                151731,
+                151732,
+                151733,
+                151734,
+                151735,
+                151736,
+                151843
+              ],
+              "im_start_logit_equals_eos": true,
+              "route_comparison": {
+                "exact_logits": false,
+                "numeric_close": true,
+                "atol": 0.0001,
+                "rtol": 0.0001,
+                "max_abs_error": 7.2479248046875e-05,
+                "rms_error": 6.1889841821456405e-06,
+                "centered_rms_error": 6.188821411621868e-06,
+                "argmax_ids": [
+                  117975,
+                  117975
+                ],
+                "argmax_same": true,
+                "probability_total_variation": 5.120119327766603e-07
+              }
+            },
+            "dev/4": {
+              "argmax_id": 115984,
+              "eos_probability": 0.0004107779823243618,
+              "eos_rank_strict": 2155,
+              "eos_equal_count": 95,
+              "eos_equal_ids": [
+                151638,
+                151644,
+                151645,
+                151646,
+                151647,
+                151648,
+                151649,
+                151650,
+                151651,
+                151652,
+                151653,
+                151654,
+                151655,
+                151656,
+                151657,
+                151658,
+                151659,
+                151660,
+                151661,
+                151662,
+                151663,
+                151664,
+                151665,
+                151666,
+                151667,
+                151668,
+                151669,
+                151670,
+                151671,
+                151672,
+                151673,
+                151674,
+                151675,
+                151676,
+                151677,
+                151678,
+                151679,
+                151680,
+                151681,
+                151682,
+                151683,
+                151684,
+                151685,
+                151686,
+                151687,
+                151688,
+                151689,
+                151690,
+                151691,
+                151692,
+                151693,
+                151694,
+                151695,
+                151696,
+                151697,
+                151698,
+                151699,
+                151700,
+                151701,
+                151702,
+                151703,
+                151704,
+                151705,
+                151706,
+                151707,
+                151708,
+                151709,
+                151710,
+                151711,
+                151712,
+                151713,
+                151714,
+                151715,
+                151716,
+                151717,
+                151718,
+                151719,
+                151720,
+                151721,
+                151722,
+                151723,
+                151724,
+                151725,
+                151726,
+                151727,
+                151728,
+                151729,
+                151730,
+                151731,
+                151732,
+                151733,
+                151734,
+                151735,
+                151736,
+                151843
+              ],
+              "im_start_logit_equals_eos": true,
+              "route_comparison": {
+                "exact_logits": false,
+                "numeric_close": true,
+                "atol": 0.0001,
+                "rtol": 0.0001,
+                "max_abs_error": 4.9591064453125e-05,
+                "rms_error": 5.995823919548444e-06,
+                "centered_rms_error": 5.995523743819915e-06,
+                "argmax_ids": [
+                  115984,
+                  115984
+                ],
+                "argmax_same": true,
+                "probability_total_variation": 3.5992762539413447e-07
+              }
+            }
+          },
+          "generations": []
+        },
+        "merge-fp32": {
+          "scope": "fresh CPU merge cast to each published storage dtype; streaming serialized tensors",
+          "serialized_tensors": 310,
+          "reference_state_keys": 311,
+          "compared_elements": 1720574976,
+          "omitted_tied_aliases": {
+            "lm_head.weight": "model.embed_tokens.weight"
+          },
+          "missing_keys": [],
+          "unexpected_keys": [],
+          "max_abs_error": 0.0,
+          "all_equal_after_storage_cast": true,
+          "values_and_dtypes_equal": false,
+          "note": "a difference alone does not identify wrong export; historical merge dtype/runtime may differ",
+          "dtype_difference_count": 310
+        }
+      },
+      "precision": {
+        "train/1": {
+          "exact_logits": false,
+          "numeric_close": false,
+          "atol": 0.1,
+          "rtol": 0.02,
+          "max_abs_error": 0.23341941833496094,
+          "rms_error": 0.04734537447029481,
+          "centered_rms_error": 0.04632911863726727,
+          "argmax_ids": [
+            117975,
+            117975
+          ],
+          "argmax_same": true,
+          "probability_total_variation": 0.0010199566605027174
+        },
+        "dev/4": {
+          "exact_logits": false,
+          "numeric_close": false,
+          "atol": 0.1,
+          "rtol": 0.02,
+          "max_abs_error": 0.25721168518066406,
+          "rms_error": 0.05085083001267301,
+          "centered_rms_error": 0.045511658163338645,
+          "argmax_ids": [
+            115984,
+            115984
+          ],
+          "argmax_same": true,
+          "probability_total_variation": 0.0012423741554389326
+        }
+      },
+      "loss_check": {
+        "full": {
+          "swift_loss": 0.6501560211181641,
+          "manual": {
+            "body": {
+              "sum_nll": 666.3992382252846,
+              "tokens": 1047,
+              "mean_nll": 0.6364844682189921
+            },
+            "eos": {
+              "sum_nll": 15.61445426940918,
+              "tokens": 2,
+              "mean_nll": 7.80722713470459
+            },
+            "all_mean_nll": 0.6501560462294508
+          },
+          "matches_manual": true
+        },
+        "eos_masked": {
+          "swift_loss": 0.6364844441413879,
+          "manual": {
+            "body": {
+              "sum_nll": 666.3992382252846,
+              "tokens": 1047,
+              "mean_nll": 0.6364844682189921
+            },
+            "eos": {
+              "sum_nll": 0.0,
+              "tokens": 0,
+              "mean_nll": null
+            },
+            "all_mean_nll": 0.6364844682189921
+          },
+          "matches_manual": true
+        },
+        "state": "complete",
+        "eos_targets_in_original_batch": 2,
+        "examples": [
+          "train/1",
+          "dev/4"
+        ],
+        "scope": "current single-device eval loss path; not historical DDP backward or data-order replay",
+        "settings": {
+          "loss_type": null,
+          "label_smoothing_factor": 0.0,
+          "enable_dft_loss": false,
+          "enable_channel_loss": false,
+          "use_logits_to_keep": false,
+          "use_liger_kernel": false,
+          "average_tokens_across_devices": true,
+          "bf16": true,
+          "fp16": false
+        },
+        "tolerance": {
+          "atol": 1e-05,
+          "rtol": 1e-05
+        }
+      },
+      "eos_nll_from_masked_swift_difference": 15.614453136920929,
+      "output_and_embedding_absent_from_trainable_names": true,
+      "fp32_common_eos_equal_ids": [
+        151638,
+        151644,
+        151645,
+        151646,
+        151647,
+        151648,
+        151649,
+        151650,
+        151651,
+        151652,
+        151653,
+        151654,
+        151655,
+        151656,
+        151657,
+        151658,
+        151659,
+        151660,
+        151661,
+        151662,
+        151663,
+        151664,
+        151665,
+        151666,
+        151667,
+        151668,
+        151669,
+        151670,
+        151671,
+        151672,
+        151673,
+        151674,
+        151675,
+        151676,
+        151677,
+        151678,
+        151679,
+        151680,
+        151681,
+        151682,
+        151683,
+        151684,
+        151685,
+        151686,
+        151687,
+        151688,
+        151689,
+        151690,
+        151691,
+        151692,
+        151693,
+        151694,
+        151695,
+        151696,
+        151697,
+        151698,
+        151699,
+        151700,
+        151701,
+        151702,
+        151703,
+        151704,
+        151705,
+        151706,
+        151707,
+        151708,
+        151709,
+        151710,
+        151711,
+        151712,
+        151713,
+        151714,
+        151715,
+        151716,
+        151717,
+        151718,
+        151719,
+        151720,
+        151721,
+        151722,
+        151723,
+        151724,
+        151725,
+        151726,
+        151727,
+        151728,
+        151729,
+        151730,
+        151731,
+        151732,
+        151733,
+        151734,
+        151735,
+        151736,
+        151843
+      ]
+    },
+    "shared": {
+      "stages": {
+        "source": {
+          "metrics": {
+            "train": {
+              "rows": 10,
+              "loss": {
+                "body": {
+                  "tokens": 6437,
+                  "sum_nll": 11374.097024614694,
+                  "mean_nll": 1.7669872649704355
+                },
+                "eos": {
+                  "tokens": 10,
+                  "sum_nll": 249.84087085723877,
+                  "mean_nll": 24.98408708572388
+                }
+              },
+              "im_end_argmax": 0,
+              "either_end_argmax": 7
+            },
+            "dev": {
+              "rows": 10,
+              "loss": {
+                "body": {
+                  "tokens": 7486,
+                  "sum_nll": 13165.069493612773,
+                  "mean_nll": 1.7586253664991682
+                },
+                "eos": {
+                  "tokens": 10,
+                  "sum_nll": 258.3407955169678,
+                  "mean_nll": 25.834079551696778
+                }
+              },
+              "im_end_argmax": 0,
+              "either_end_argmax": 7
+            }
+          },
+          "probes": {
+            "train/1": {
+              "argmax_id": 153993,
+              "eos_probability": 1.6669469005137216e-06,
+              "eos_rank_strict": 23216,
+              "eos_equal_count": 2142,
+              "eos_equal_ids": null,
+              "im_start_logit_equals_eos": true,
+              "route_comparison": {
+                "exact_logits": false,
+                "numeric_close": true,
+                "atol": 0.1,
+                "rtol": 0.02,
+                "max_abs_error": 0.0625,
+                "rms_error": 0.0004991838282860972,
+                "centered_rms_error": 0.0004991460468437651,
+                "argmax_ids": [
+                  153993,
+                  153993
+                ],
+                "argmax_same": true,
+                "probability_total_variation": 3.906417138213025e-06
+              }
+            },
+            "dev/4": {
+              "argmax_id": 153993,
+              "eos_probability": 2.1823823304067957e-10,
+              "eos_rank_strict": 132574,
+              "eos_equal_count": 2578,
+              "eos_equal_ids": null,
+              "im_start_logit_equals_eos": true,
+              "route_comparison": {
+                "exact_logits": false,
+                "numeric_close": true,
+                "atol": 0.1,
+                "rtol": 0.02,
+                "max_abs_error": 0.125,
+                "rms_error": 0.0016260387817848404,
+                "centered_rms_error": 0.0016257501241862835,
+                "argmax_ids": [
+                  153993,
+                  153993
+                ],
+                "argmax_same": true,
+                "probability_total_variation": 5.602839230661688e-06
+              }
+            }
+          },
+          "generations": [
+            {
+              "point": "train/1",
+              "tokens": 1,
+              "eos_count": 1,
+              "finish": [
+                "EosTokenCriteria",
+                "StopStringCriteria"
+              ]
+            },
+            {
+              "point": "dev/4",
+              "tokens": 1,
+              "eos_count": 1,
+              "finish": [
+                "EosTokenCriteria",
+                "StopStringCriteria"
+              ]
+            }
+          ]
+        },
+        "step-500": {
+          "metrics": {
+            "train": {
+              "rows": 10,
+              "loss": {
+                "body": {
+                  "tokens": 6437,
+                  "sum_nll": 10944.163050086036,
+                  "mean_nll": 1.700196217195283
+                },
+                "eos": {
+                  "tokens": 10,
+                  "sum_nll": 82.72844362258911,
+                  "mean_nll": 8.272844362258912
+                }
+              },
+              "im_end_argmax": 0,
+              "either_end_argmax": 0
+            },
+            "dev": {
+              "rows": 10,
+              "loss": {
+                "body": {
+                  "tokens": 7486,
+                  "sum_nll": 12029.30563555953,
+                  "mean_nll": 1.6069069777664349
+                },
+                "eos": {
+                  "tokens": 10,
+                  "sum_nll": 92.80588102340698,
+                  "mean_nll": 9.280588102340698
+                }
+              },
+              "im_end_argmax": 0,
+              "either_end_argmax": 0
+            }
+          },
+          "probes": {
+            "train/1": {
+              "argmax_id": 107046,
+              "eos_probability": 0.0005005199927836657,
+              "eos_rank_strict": 24,
+              "eos_equal_count": 29,
+              "eos_equal_ids": null,
+              "im_start_logit_equals_eos": true,
+              "route_comparison": {
+                "exact_logits": false,
+                "numeric_close": true,
+                "atol": 0.1,
+                "rtol": 0.02,
+                "max_abs_error": 0.125,
+                "rms_error": 0.0008934174518442849,
+                "centered_rms_error": 0.0008932987058167491,
+                "argmax_ids": [
+                  107046,
+                  107046
+                ],
+                "argmax_same": true,
+                "probability_total_variation": 1.2016137411374115e-08
+              }
+            },
+            "dev/4": {
+              "argmax_id": 96529,
+              "eos_probability": 0.0004983639810234308,
+              "eos_rank_strict": 24,
+              "eos_equal_count": 1771,
+              "eos_equal_ids": null,
+              "im_start_logit_equals_eos": true,
+              "route_comparison": {
+                "exact_logits": false,
+                "numeric_close": true,
+                "atol": 0.1,
+                "rtol": 0.02,
+                "max_abs_error": 0.125,
+                "rms_error": 0.0009446172935060682,
+                "centered_rms_error": 0.0009444717376171755,
+                "argmax_ids": [
+                  96529,
+                  96529
+                ],
+                "argmax_same": true,
+                "probability_total_variation": 6.010838709478568e-06
+              }
+            }
+          },
+          "generations": [
+            {
+              "point": "train/1",
+              "tokens": 64,
+              "eos_count": 0,
+              "finish": [
+                "MaxLengthCriteria"
+              ]
+            },
+            {
+              "point": "dev/4",
+              "tokens": 64,
+              "eos_count": 0,
+              "finish": [
+                "MaxLengthCriteria"
+              ]
+            }
+          ]
+        },
+        "step-1000": {
+          "metrics": {
+            "train": {
+              "rows": 10,
+              "loss": {
+                "body": {
+                  "tokens": 6437,
+                  "sum_nll": 10840.564637294381,
+                  "mean_nll": 1.6841020098329005
+                },
+                "eos": {
+                  "tokens": 10,
+                  "sum_nll": 84.52291250228882,
+                  "mean_nll": 8.452291250228882
+                }
+              },
+              "im_end_argmax": 0,
+              "either_end_argmax": 0
+            },
+            "dev": {
+              "rows": 10,
+              "loss": {
+                "body": {
+                  "tokens": 7486,
+                  "sum_nll": 11935.150210887132,
+                  "mean_nll": 1.5943294430786978
+                },
+                "eos": {
+                  "tokens": 10,
+                  "sum_nll": 94.34842157363892,
+                  "mean_nll": 9.434842157363892
+                }
+              },
+              "im_end_argmax": 0,
+              "either_end_argmax": 0
+            }
+          },
+          "probes": {
+            "train/1": {
+              "argmax_id": 107046,
+              "eos_probability": 0.0005017017829231918,
+              "eos_rank_strict": 19,
+              "eos_equal_count": 1770,
+              "eos_equal_ids": null,
+              "im_start_logit_equals_eos": true,
+              "route_comparison": {
+                "exact_logits": false,
+                "numeric_close": true,
+                "atol": 0.1,
+                "rtol": 0.02,
+                "max_abs_error": 0.125,
+                "rms_error": 0.0009924986467702275,
+                "centered_rms_error": 0.0009923435083951553,
+                "argmax_ids": [
+                  107046,
+                  107046
+                ],
+                "argmax_same": true,
+                "probability_total_variation": 1.2342506332725083e-08
+              }
+            },
+            "dev/4": {
+              "argmax_id": 107046,
+              "eos_probability": 0.0005109779885970056,
+              "eos_rank_strict": 22,
+              "eos_equal_count": 1767,
+              "eos_equal_ids": null,
+              "im_start_logit_equals_eos": true,
+              "route_comparison": {
+                "exact_logits": false,
+                "numeric_close": true,
+                "atol": 0.1,
+                "rtol": 0.02,
+                "max_abs_error": 0.125,
+                "rms_error": 0.0009252653004190333,
+                "centered_rms_error": 0.0009251432275264984,
+                "argmax_ids": [
+                  107046,
+                  107046
+                ],
+                "argmax_same": true,
+                "probability_total_variation": 1.5163779485697974e-06
+              }
+            }
+          },
+          "generations": [
+            {
+              "point": "train/1",
+              "tokens": 64,
+              "eos_count": 0,
+              "finish": [
+                "MaxLengthCriteria"
+              ]
+            },
+            {
+              "point": "dev/4",
+              "tokens": 64,
+              "eos_count": 0,
+              "finish": [
+                "MaxLengthCriteria"
+              ]
+            }
+          ]
+        },
+        "precision-fp32": {
+          "metrics": {
+            "train": {
+              "rows": 1,
+              "loss": {
+                "body": {
+                  "tokens": 500,
+                  "sum_nll": 555.9398703370778,
+                  "mean_nll": 1.1118797406741556
+                },
+                "eos": {
+                  "tokens": 1,
+                  "sum_nll": 7.595559120178223,
+                  "mean_nll": 7.595559120178223
+                }
+              },
+              "im_end_argmax": 0,
+              "either_end_argmax": 0
+            },
+            "dev": {
+              "rows": 1,
+              "loss": {
+                "body": {
+                  "tokens": 547,
+                  "sum_nll": 125.499094148359,
+                  "mean_nll": 0.2294316163589744
+                },
+                "eos": {
+                  "tokens": 1,
+                  "sum_nll": 7.576529026031494,
+                  "mean_nll": 7.576529026031494
+                }
+              },
+              "im_end_argmax": 0,
+              "either_end_argmax": 0
+            }
+          },
+          "probes": {
+            "train/1": {
+              "argmax_id": 107046,
+              "eos_probability": 0.0005026850267313421,
+              "eos_rank_strict": 23,
+              "eos_equal_count": 23,
+              "eos_equal_ids": [
+                153994,
+                153995,
+                153996,
+                153997,
+                153998,
+                153999,
+                154000,
+                154001,
+                154002,
+                154003,
+                154004,
+                154005,
+                154006,
+                154007,
+                154008,
+                154009,
+                154010,
+                154011,
+                154012,
+                154013,
+                154014,
+                154015,
+                154016
+              ],
+              "im_start_logit_equals_eos": true,
+              "route_comparison": {
+                "exact_logits": false,
+                "numeric_close": true,
+                "atol": 0.0001,
+                "rtol": 0.0001,
+                "max_abs_error": 4.9591064453125e-05,
+                "rms_error": 5.621016640341969e-06,
+                "centered_rms_error": 5.620963997380748e-06,
+                "argmax_ids": [
+                  107046,
+                  107046
+                ],
+                "argmax_same": true,
+                "probability_total_variation": 5.03448239480254e-07
+              }
+            },
+            "dev/4": {
+              "argmax_id": 107046,
+              "eos_probability": 0.0005123396404087543,
+              "eos_rank_strict": 1762,
+              "eos_equal_count": 23,
+              "eos_equal_ids": [
+                153994,
+                153995,
+                153996,
+                153997,
+                153998,
+                153999,
+                154000,
+                154001,
+                154002,
+                154003,
+                154004,
+                154005,
+                154006,
+                154007,
+                154008,
+                154009,
+                154010,
+                154011,
+                154012,
+                154013,
+                154014,
+                154015,
+                154016
+              ],
+              "im_start_logit_equals_eos": true,
+              "route_comparison": {
+                "exact_logits": false,
+                "numeric_close": true,
+                "atol": 0.0001,
+                "rtol": 0.0001,
+                "max_abs_error": 5.14984130859375e-05,
+                "rms_error": 5.620645354553837e-06,
+                "centered_rms_error": 5.620524409577643e-06,
+                "argmax_ids": [
+                  107046,
+                  107046
+                ],
+                "argmax_same": true,
+                "probability_total_variation": 6.516067727919106e-07
+              }
+            }
+          },
+          "generations": []
+        },
+        "merge-fp32": {
+          "scope": "fresh CPU merge cast to each published storage dtype; streaming serialized tensors",
+          "serialized_tensors": 448,
+          "reference_state_keys": 449,
+          "compared_elements": 1884813402,
+          "omitted_tied_aliases": {
+            "lm_head.weight": "model.embed_tokens.weight"
+          },
+          "missing_keys": [],
+          "unexpected_keys": [],
+          "max_abs_error": 0.0,
+          "all_equal_after_storage_cast": true,
+          "values_and_dtypes_equal": false,
+          "note": "a difference alone does not identify wrong export; historical merge dtype/runtime may differ",
+          "dtype_difference_count": 436
+        }
+      },
+      "precision": {
+        "train/1": {
+          "exact_logits": false,
+          "numeric_close": false,
+          "atol": 0.1,
+          "rtol": 0.02,
+          "max_abs_error": 0.1963052749633789,
+          "rms_error": 0.0406351010765206,
+          "centered_rms_error": 0.03993643386867161,
+          "argmax_ids": [
+            107046,
+            107046
+          ],
+          "argmax_same": true,
+          "probability_total_variation": 0.0016237556715265559
+        },
+        "dev/4": {
+          "exact_logits": false,
+          "numeric_close": false,
+          "atol": 0.1,
+          "rtol": 0.02,
+          "max_abs_error": 0.24856185913085938,
+          "rms_error": 0.04768533100921545,
+          "centered_rms_error": 0.047274382906891156,
+          "argmax_ids": [
+            107046,
+            107046
+          ],
+          "argmax_same": true,
+          "probability_total_variation": 0.002761471064386733
+        }
+      },
+      "loss_check": {
+        "full": {
+          "swift_loss": 0.6634519696235657,
+          "manual": {
+            "body": {
+              "sum_nll": 680.7852759496723,
+              "tokens": 1047,
+              "mean_nll": 0.65022471437409
+            },
+            "eos": {
+              "sum_nll": 15.175884246826172,
+              "tokens": 2,
+              "mean_nll": 7.587942123413086
+            },
+            "all_mean_nll": 0.6634520116267859
+          },
+          "matches_manual": true
+        },
+        "eos_masked": {
+          "swift_loss": 0.6502247452735901,
+          "manual": {
+            "body": {
+              "sum_nll": 680.7852759496723,
+              "tokens": 1047,
+              "mean_nll": 0.65022471437409
+            },
+            "eos": {
+              "sum_nll": 0.0,
+              "tokens": 0,
+              "mean_nll": null
+            },
+            "all_mean_nll": 0.65022471437409
+          },
+          "matches_manual": true
+        },
+        "state": "complete",
+        "eos_targets_in_original_batch": 2,
+        "examples": [
+          "train/1",
+          "dev/4"
+        ],
+        "scope": "current single-device eval loss path; not historical DDP backward or data-order replay",
+        "settings": {
+          "loss_type": null,
+          "label_smoothing_factor": 0.0,
+          "enable_dft_loss": false,
+          "enable_channel_loss": false,
+          "use_logits_to_keep": false,
+          "use_liger_kernel": false,
+          "average_tokens_across_devices": true,
+          "bf16": true,
+          "fp16": false
+        },
+        "tolerance": {
+          "atol": 1e-05,
+          "rtol": 1e-05
+        }
+      },
+      "eos_nll_from_masked_swift_difference": 15.17580783367157,
+      "output_and_embedding_absent_from_trainable_names": true,
+      "fp32_common_eos_equal_ids": [
+        153994,
+        153995,
+        153996,
+        153997,
+        153998,
+        153999,
+        154000,
+        154001,
+        154002,
+        154003,
+        154004,
+        154005,
+        154006,
+        154007,
+        154008,
+        154009,
+        154010,
+        154011,
+        154012,
+        154013,
+        154014,
+        154015,
+        154016
+      ]
+    }
+  },
+  "counts": {
+    "stages": 12,
+    "score_records": 164,
+    "full_vectors": 20,
+    "vector_elements": 3055384,
+    "generations": 16,
+    "source_eos_generations": 4,
+    "adapter_no_eos_generations": 12,
+    "generated_tokens": 772,
+    "adapter_endpoint_checks": 120,
+    "adapter_eos_argmax": 0
+  },
+  "scope": "downloaded records and 20 full endpoint vectors; no model/GPU rerun or local reread of original weights",
+  "stop_rule": "One fixed batch. Missing or unexplained evidence stays explicit; no automatic follow-up experiments or retraining.",
+  "runtime": {
+    "python": "3.12.9",
+    "executable": "/mnt/disk4t/heyuxuan/work/CC-LLM/.venv/train/bin/python",
+    "packages": {
+      "torch": "2.11.0+cu128",
+      "transformers": "5.19.0",
+      "ms-swift": "4.6.0",
+      "lm_eval": null,
+      "vllm": null,
+      "tokenizers": "0.23.3"
+    },
+    "CUDA_VISIBLE_DEVICES": "1",
+    "gpu": "NVIDIA RTX A6000",
+    "torch_cuda": "12.8",
+    "peft": "0.20.0"
+  },
+  "max_cuda_ce_vs_cpu_record_logprob_error": 2.86102294921875e-05,
+  "checks": "passed: all implemented completeness, ID, loss aggregation, EOS, vector and precision assertions"
+}

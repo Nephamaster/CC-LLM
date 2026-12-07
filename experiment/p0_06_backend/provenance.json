@@ -1,0 +1,107 @@
+{
+  "source_run": "experiment/p0_01_generation/runs/v0",
+  "cases": 5,
+  "vllm_runtime": {
+    "python": "3.12.9",
+    "executable": "/mnt/disk4t/heyuxuan/work/CC-LLM/.venv/evaluation/bin/python",
+    "packages": {
+      "torch": "2.14.0+cu130",
+      "transformers": "5.20.2",
+      "ms-swift": "4.6.1",
+      "lm_eval": "0.4.13",
+      "vllm": "0.33.0",
+      "tokenizers": "0.23.3"
+    },
+    "CUDA_VISIBLE_DEVICES": "1",
+    "gpu": "NVIDIA RTX A6000",
+    "torch_cuda": "13.0"
+  },
+  "hf_runtime": {
+    "python": "3.12.9",
+    "executable": "/mnt/disk4t/heyuxuan/work/CC-LLM/.venv/evaluation/bin/python",
+    "packages": {
+      "torch": "2.14.0+cu130",
+      "transformers": "5.20.2",
+      "ms-swift": "4.6.1",
+      "lm_eval": "0.4.13",
+      "vllm": "0.33.0",
+      "tokenizers": "0.23.3"
+    },
+    "CUDA_VISIBLE_DEVICES": "0",
+    "gpu": "NVIDIA RTX A6000",
+    "torch_cuda": "13.0"
+  },
+  "vllm_model_parameters": {
+    "dtype": "bfloat16",
+    "seed": 42,
+    "tensor_parallel_size": 1,
+    "max_model_len": 8192
+  },
+  "prepared_model": {
+    "model_path": "/mnt/disk4t/heyuxuan/work/CC-LLM/outputs/train/Qwen3-1.7B-Base-INS/benchmark-checkpoint-1641",
+    "runtime": {
+      "python": "3.12.9",
+      "executable": "/mnt/disk4t/heyuxuan/work/CC-LLM/.venv/evaluation/bin/python",
+      "packages": {
+        "torch": "2.14.0+cu130",
+        "transformers": "5.20.2",
+        "ms-swift": "4.6.1",
+        "lm_eval": "0.4.13",
+        "vllm": "0.33.0",
+        "tokenizers": "0.23.3"
+      },
+      "CUDA_VISIBLE_DEVICES": "0",
+      "gpu": "NVIDIA RTX A6000",
+      "torch_cuda": "13.0"
+    },
+    "training_contract": {
+      "args_path": "/mnt/disk4t/heyuxuan/work/CC-LLM/outputs/train/Qwen3-1.7B-Base-INS/benchmark-checkpoint-1641/args.json",
+      "template": "cc_llm_instruction",
+      "settings": {
+        "system": null,
+        "use_chat_template": true,
+        "response_prefix": null,
+        "enable_thinking": false,
+        "preserve_thinking": null,
+        "add_non_thinking_prefix": false,
+        "template_backend": "swift",
+        "agent_template": null,
+        "norm_bbox": null
+      },
+      "model_type": "qwen3",
+      "external_plugins": [
+        "/mnt/disk4t/heyuxuan/work/CC-LLM/scripts/train/downstream/plugin.py"
+      ]
+    },
+    "config": {
+      "model_type": "qwen3",
+      "architectures": [
+        "Qwen3ForCausalLM"
+      ],
+      "vocab_size": 151936,
+      "eos_token_id": 151643,
+      "pad_token_id": 151643,
+      "pgca_enabled": null,
+      "pgca_context_mode": null,
+      "pgca_context_enabled": null,
+      "pgca_layers": null
+    },
+    "saved_generation_config": {
+      "bos_token_id": 151643,
+      "do_sample": false,
+      "eos_token_id": [
+        151645,
+        151643
+      ],
+      "temperature": 1.0,
+      "top_k": 50,
+      "top_p": 1.0,
+      "transformers_version": "5.19.0",
+      "use_cache": true
+    },
+    "tokenizer_class": "Qwen2Tokenizer",
+    "tokenizer_eos_id": 151643,
+    "tokenizer_pad_id": 151643
+  },
+  "weights_content_identity": "not recorded; fixed model path is not a weights hash"
+}

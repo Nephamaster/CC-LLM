@@ -1,0 +1,25 @@
+{
+  "chid": {
+    "hf_revision": "28178267a609dd08bdc703dd6c931dfc2c2f4431",
+    "file": "chid/validation-00000-of-00001.parquet",
+    "sha256": "41ac76386a396910ac99803634c4a80ed8bccd4e6c1e4795e0d965c889bfeb16",
+    "rows": 3218,
+    "blanks": 23011,
+    "candidate_counts": [
+      10
+    ],
+    "groups_with_repeated_gold_candidate": 0,
+    "structural_mismatches": 0
+  },
+  "c3": {
+    "hf_revision": "28178267a609dd08bdc703dd6c931dfc2c2f4431",
+    "file": "c3/validation-00000-of-00001.parquet",
+    "sha256": "0069ce2680aaad10d737c26d85b8a44b210d5195fa96d13e475d16117868f6fd",
+    "rows": 3816,
+    "option_count_histogram": {
+      "4": 3181,
+      "3": 465,
+      "2": 170
+    }
+  }
+}

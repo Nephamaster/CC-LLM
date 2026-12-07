@@ -1,0 +1,16 @@
+dataset_path: clue/clue
+dataset_kwargs:
+  revision: 28178267a609dd08bdc703dd6c931dfc2c2f4431
+output_type: generate_until
+training_split: train
+validation_split: validation
+test_split: null
+num_fewshot: 0
+generation_kwargs:
+  until: []
+  do_sample: false
+  temperature: 0.0
+  max_gen_toks: 128
+metadata:
+  version: 2.0
+  protocol_id: cc-llm-clue-core-public-dev-v2

@@ -1,0 +1,47 @@
+{%- if tools -%}
+    {{- raise_exception('This General-SFT template supports text conversations, not tool schemas.') -}}
+{%- endif -%}
+{%- set ns = namespace(system=training_system | default(none), messages=[]) -%}
+{%- for message in messages -%}
+    {%- if message.content is not string or message.tool_calls -%}
+        {{- raise_exception('General-SFT requires plain text message content.') -}}
+    {%- endif -%}
+    {%- if loop.first and message.role == 'system' -%}
+        {%- set ns.system = message.content -%}
+    {%- elif message.role in ['user', 'assistant'] -%}
+        {%- if ns.messages and ns.messages[-1].role == message.role -%}
+            {%- set merged = {'role': message.role, 'content': ns.messages[-1].content + message.content} -%}
+            {%- set ns.messages = ns.messages[:-1] + [merged] -%}
+        {%- else -%}
+            {%- set ns.messages = ns.messages + [message] -%}
+        {%- endif -%}
+    {%- else -%}
+        {{- raise_exception('Expected an optional initial system and user/assistant messages.') -}}
+    {%- endif -%}
+{%- endfor -%}
+{%- if not ns.messages -%}
+    {{- raise_exception('General-SFT requires at least one user or assistant message.') -}}
+{%- endif -%}
+{%- if ns.messages[0].role == 'assistant' -%}
+    {%- set ns.messages = [{'role': 'user', 'content': ''}] + ns.messages -%}
+{%- endif -%}
+{%- if ns.system -%}
+    {{- '<|im_start|>system\n' + ns.system + '<|im_end|>\n' -}}
+{%- endif -%}
+{%- for message in ns.messages -%}
+    {{- '<|im_start|>' + message.role + '\n' + message.content -}}
+    {%- set ending = namespace(already_stopped=false) -%}
+    {%- if loop.last and message.role == 'assistant' -%}
+        {%- for stop in training_stops | default(['<|im_end|>', '<|endoftext|>']) -%}
+            {%- if message.content.endswith(stop) -%}
+                {%- set ending.already_stopped = true -%}
+            {%- endif -%}
+        {%- endfor -%}
+    {%- endif -%}
+    {%- if not ending.already_stopped -%}
+        {{- '<|im_end|>\n' -}}
+    {%- endif -%}
+{%- endfor -%}
+{%- if add_generation_prompt and ns.messages[-1].role == 'user' -%}
+    {{- '<|im_start|>assistant\n' -}}
+{%- endif -%}

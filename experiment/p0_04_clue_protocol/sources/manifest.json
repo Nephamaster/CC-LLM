@@ -1,0 +1,372 @@
+{
+  "inspected_on": "2026-11-30",
+  "sources": [
+    {
+      "repository": "open-compass/opencompass",
+      "ref": "4f3812d4a1fb7ab80ab1f91e04494881400a165b",
+      "path": "opencompass/configs/datasets/CLUE_C3/CLUE_C3_gen.py",
+      "local_path": "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/CLUE_C3/CLUE_C3_gen.py",
+      "url": "https://github.com/open-compass/opencompass/blob/4f3812d4a1fb7ab80ab1f91e04494881400a165b/opencompass/configs/datasets/CLUE_C3/CLUE_C3_gen.py",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "open-compass/opencompass",
+      "ref": "4f3812d4a1fb7ab80ab1f91e04494881400a165b",
+      "path": "opencompass/configs/datasets/CLUE_C3/CLUE_C3_gen_8c358f.py",
+      "local_path": "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/CLUE_C3/CLUE_C3_gen_8c358f.py",
+      "url": "https://github.com/open-compass/opencompass/blob/4f3812d4a1fb7ab80ab1f91e04494881400a165b/opencompass/configs/datasets/CLUE_C3/CLUE_C3_gen_8c358f.py",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "open-compass/opencompass",
+      "ref": "4f3812d4a1fb7ab80ab1f91e04494881400a165b",
+      "path": "opencompass/configs/datasets/CLUE_CMRC/CLUE_CMRC_gen.py",
+      "local_path": "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/CLUE_CMRC/CLUE_CMRC_gen.py",
+      "url": "https://github.com/open-compass/opencompass/blob/4f3812d4a1fb7ab80ab1f91e04494881400a165b/opencompass/configs/datasets/CLUE_CMRC/CLUE_CMRC_gen.py",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "open-compass/opencompass",
+      "ref": "4f3812d4a1fb7ab80ab1f91e04494881400a165b",
+      "path": "opencompass/configs/datasets/CLUE_CMRC/CLUE_CMRC_gen_1bd3c8.py",
+      "local_path": "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/CLUE_CMRC/CLUE_CMRC_gen_1bd3c8.py",
+      "url": "https://github.com/open-compass/opencompass/blob/4f3812d4a1fb7ab80ab1f91e04494881400a165b/opencompass/configs/datasets/CLUE_CMRC/CLUE_CMRC_gen_1bd3c8.py",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "open-compass/opencompass",
+      "ref": "4f3812d4a1fb7ab80ab1f91e04494881400a165b",
+      "path": "opencompass/configs/datasets/CLUE_afqmc/CLUE_afqmc_gen.py",
+      "local_path": "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/CLUE_afqmc/CLUE_afqmc_gen.py",
+      "url": "https://github.com/open-compass/opencompass/blob/4f3812d4a1fb7ab80ab1f91e04494881400a165b/opencompass/configs/datasets/CLUE_afqmc/CLUE_afqmc_gen.py",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "open-compass/opencompass",
+      "ref": "4f3812d4a1fb7ab80ab1f91e04494881400a165b",
+      "path": "opencompass/configs/datasets/CLUE_afqmc/CLUE_afqmc_gen_901306.py",
+      "local_path": "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/CLUE_afqmc/CLUE_afqmc_gen_901306.py",
+      "url": "https://github.com/open-compass/opencompass/blob/4f3812d4a1fb7ab80ab1f91e04494881400a165b/opencompass/configs/datasets/CLUE_afqmc/CLUE_afqmc_gen_901306.py",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "open-compass/opencompass",
+      "ref": "4f3812d4a1fb7ab80ab1f91e04494881400a165b",
+      "path": "opencompass/configs/datasets/CLUE_cmnli/CLUE_cmnli_gen.py",
+      "local_path": "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/CLUE_cmnli/CLUE_cmnli_gen.py",
+      "url": "https://github.com/open-compass/opencompass/blob/4f3812d4a1fb7ab80ab1f91e04494881400a165b/opencompass/configs/datasets/CLUE_cmnli/CLUE_cmnli_gen.py",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "open-compass/opencompass",
+      "ref": "4f3812d4a1fb7ab80ab1f91e04494881400a165b",
+      "path": "opencompass/configs/datasets/CLUE_cmnli/CLUE_cmnli_gen_1abf97.py",
+      "local_path": "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/CLUE_cmnli/CLUE_cmnli_gen_1abf97.py",
+      "url": "https://github.com/open-compass/opencompass/blob/4f3812d4a1fb7ab80ab1f91e04494881400a165b/opencompass/configs/datasets/CLUE_cmnli/CLUE_cmnli_gen_1abf97.py",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "open-compass/opencompass",
+      "ref": "4f3812d4a1fb7ab80ab1f91e04494881400a165b",
+      "path": "opencompass/configs/datasets/CLUE_cmnli/CLUE_cmnli_gen_51e956.py",
+      "local_path": "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/CLUE_cmnli/CLUE_cmnli_gen_51e956.py",
+      "url": "https://github.com/open-compass/opencompass/blob/4f3812d4a1fb7ab80ab1f91e04494881400a165b/opencompass/configs/datasets/CLUE_cmnli/CLUE_cmnli_gen_51e956.py",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "open-compass/opencompass",
+      "ref": "4f3812d4a1fb7ab80ab1f91e04494881400a165b",
+      "path": "opencompass/configs/datasets/CLUE_cmnli/CLUE_cmnli_ppl_98dd6e.py",
+      "local_path": "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/CLUE_cmnli/CLUE_cmnli_ppl_98dd6e.py",
+      "url": "https://github.com/open-compass/opencompass/blob/4f3812d4a1fb7ab80ab1f91e04494881400a165b/opencompass/configs/datasets/CLUE_cmnli/CLUE_cmnli_ppl_98dd6e.py",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "open-compass/opencompass",
+      "ref": "4f3812d4a1fb7ab80ab1f91e04494881400a165b",
+      "path": "opencompass/configs/datasets/FewCLUE_chid/FewCLUE_chid_gen.py",
+      "local_path": "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/FewCLUE_chid/FewCLUE_chid_gen.py",
+      "url": "https://github.com/open-compass/opencompass/blob/4f3812d4a1fb7ab80ab1f91e04494881400a165b/opencompass/configs/datasets/FewCLUE_chid/FewCLUE_chid_gen.py",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "open-compass/opencompass",
+      "ref": "4f3812d4a1fb7ab80ab1f91e04494881400a165b",
+      "path": "opencompass/configs/datasets/FewCLUE_chid/FewCLUE_chid_gen_0a29a2.py",
+      "local_path": "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/FewCLUE_chid/FewCLUE_chid_gen_0a29a2.py",
+      "url": "https://github.com/open-compass/opencompass/blob/4f3812d4a1fb7ab80ab1f91e04494881400a165b/opencompass/configs/datasets/FewCLUE_chid/FewCLUE_chid_gen_0a29a2.py",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "open-compass/opencompass",
+      "ref": "4f3812d4a1fb7ab80ab1f91e04494881400a165b",
+      "path": "opencompass/configs/datasets/FewCLUE_cluewsc/FewCLUE_cluewsc_gen.py",
+      "local_path": "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/FewCLUE_cluewsc/FewCLUE_cluewsc_gen.py",
+      "url": "https://github.com/open-compass/opencompass/blob/4f3812d4a1fb7ab80ab1f91e04494881400a165b/opencompass/configs/datasets/FewCLUE_cluewsc/FewCLUE_cluewsc_gen.py",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "open-compass/opencompass",
+      "ref": "4f3812d4a1fb7ab80ab1f91e04494881400a165b",
+      "path": "opencompass/configs/datasets/FewCLUE_cluewsc/FewCLUE_cluewsc_gen_c68933.py",
+      "local_path": "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/FewCLUE_cluewsc/FewCLUE_cluewsc_gen_c68933.py",
+      "url": "https://github.com/open-compass/opencompass/blob/4f3812d4a1fb7ab80ab1f91e04494881400a165b/opencompass/configs/datasets/FewCLUE_cluewsc/FewCLUE_cluewsc_gen_c68933.py",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "open-compass/opencompass",
+      "ref": "4f3812d4a1fb7ab80ab1f91e04494881400a165b",
+      "path": "opencompass/configs/datasets/FewCLUE_csl/FewCLUE_csl_gen.py",
+      "local_path": "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/FewCLUE_csl/FewCLUE_csl_gen.py",
+      "url": "https://github.com/open-compass/opencompass/blob/4f3812d4a1fb7ab80ab1f91e04494881400a165b/opencompass/configs/datasets/FewCLUE_csl/FewCLUE_csl_gen.py",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "open-compass/opencompass",
+      "ref": "4f3812d4a1fb7ab80ab1f91e04494881400a165b",
+      "path": "opencompass/configs/datasets/FewCLUE_csl/FewCLUE_csl_gen_28b223.py",
+      "local_path": "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/FewCLUE_csl/FewCLUE_csl_gen_28b223.py",
+      "url": "https://github.com/open-compass/opencompass/blob/4f3812d4a1fb7ab80ab1f91e04494881400a165b/opencompass/configs/datasets/FewCLUE_csl/FewCLUE_csl_gen_28b223.py",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "open-compass/opencompass",
+      "ref": "4f3812d4a1fb7ab80ab1f91e04494881400a165b",
+      "path": "opencompass/configs/datasets/FewCLUE_csl/FewCLUE_csl_gen_87f4a8.py",
+      "local_path": "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/FewCLUE_csl/FewCLUE_csl_gen_87f4a8.py",
+      "url": "https://github.com/open-compass/opencompass/blob/4f3812d4a1fb7ab80ab1f91e04494881400a165b/opencompass/configs/datasets/FewCLUE_csl/FewCLUE_csl_gen_87f4a8.py",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "open-compass/opencompass",
+      "ref": "4f3812d4a1fb7ab80ab1f91e04494881400a165b",
+      "path": "opencompass/configs/datasets/FewCLUE_csl/FewCLUE_csl_ppl_769f8d.py",
+      "local_path": "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/FewCLUE_csl/FewCLUE_csl_ppl_769f8d.py",
+      "url": "https://github.com/open-compass/opencompass/blob/4f3812d4a1fb7ab80ab1f91e04494881400a165b/opencompass/configs/datasets/FewCLUE_csl/FewCLUE_csl_ppl_769f8d.py",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "open-compass/opencompass",
+      "ref": "4f3812d4a1fb7ab80ab1f91e04494881400a165b",
+      "path": "opencompass/configs/datasets/FewCLUE_tnews/FewCLUE_tnews_gen.py",
+      "local_path": "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/FewCLUE_tnews/FewCLUE_tnews_gen.py",
+      "url": "https://github.com/open-compass/opencompass/blob/4f3812d4a1fb7ab80ab1f91e04494881400a165b/opencompass/configs/datasets/FewCLUE_tnews/FewCLUE_tnews_gen.py",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "open-compass/opencompass",
+      "ref": "4f3812d4a1fb7ab80ab1f91e04494881400a165b",
+      "path": "opencompass/configs/datasets/FewCLUE_tnews/FewCLUE_tnews_gen_b90e4a.py",
+      "local_path": "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/FewCLUE_tnews/FewCLUE_tnews_gen_b90e4a.py",
+      "url": "https://github.com/open-compass/opencompass/blob/4f3812d4a1fb7ab80ab1f91e04494881400a165b/opencompass/configs/datasets/FewCLUE_tnews/FewCLUE_tnews_gen_b90e4a.py",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "open-compass/opencompass",
+      "ref": "4f3812d4a1fb7ab80ab1f91e04494881400a165b",
+      "path": "opencompass/configs/datasets/FewCLUE_tnews/FewCLUE_tnews_ppl_fff486.py",
+      "local_path": "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/configs/datasets/FewCLUE_tnews/FewCLUE_tnews_ppl_fff486.py",
+      "url": "https://github.com/open-compass/opencompass/blob/4f3812d4a1fb7ab80ab1f91e04494881400a165b/opencompass/configs/datasets/FewCLUE_tnews/FewCLUE_tnews_ppl_fff486.py",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "open-compass/opencompass",
+      "ref": "4f3812d4a1fb7ab80ab1f91e04494881400a165b",
+      "path": "opencompass/datasets/afqmcd.py",
+      "local_path": "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/datasets/afqmcd.py",
+      "url": "https://github.com/open-compass/opencompass/blob/4f3812d4a1fb7ab80ab1f91e04494881400a165b/opencompass/datasets/afqmcd.py",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "open-compass/opencompass",
+      "ref": "4f3812d4a1fb7ab80ab1f91e04494881400a165b",
+      "path": "opencompass/datasets/c3.py",
+      "local_path": "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/datasets/c3.py",
+      "url": "https://github.com/open-compass/opencompass/blob/4f3812d4a1fb7ab80ab1f91e04494881400a165b/opencompass/datasets/c3.py",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "open-compass/opencompass",
+      "ref": "4f3812d4a1fb7ab80ab1f91e04494881400a165b",
+      "path": "opencompass/datasets/chid.py",
+      "local_path": "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/datasets/chid.py",
+      "url": "https://github.com/open-compass/opencompass/blob/4f3812d4a1fb7ab80ab1f91e04494881400a165b/opencompass/datasets/chid.py",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "open-compass/opencompass",
+      "ref": "4f3812d4a1fb7ab80ab1f91e04494881400a165b",
+      "path": "opencompass/datasets/cluewsc.py",
+      "local_path": "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/datasets/cluewsc.py",
+      "url": "https://github.com/open-compass/opencompass/blob/4f3812d4a1fb7ab80ab1f91e04494881400a165b/opencompass/datasets/cluewsc.py",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "open-compass/opencompass",
+      "ref": "4f3812d4a1fb7ab80ab1f91e04494881400a165b",
+      "path": "opencompass/datasets/cmnli.py",
+      "local_path": "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/datasets/cmnli.py",
+      "url": "https://github.com/open-compass/opencompass/blob/4f3812d4a1fb7ab80ab1f91e04494881400a165b/opencompass/datasets/cmnli.py",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "open-compass/opencompass",
+      "ref": "4f3812d4a1fb7ab80ab1f91e04494881400a165b",
+      "path": "opencompass/datasets/cmrc.py",
+      "local_path": "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/datasets/cmrc.py",
+      "url": "https://github.com/open-compass/opencompass/blob/4f3812d4a1fb7ab80ab1f91e04494881400a165b/opencompass/datasets/cmrc.py",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "open-compass/opencompass",
+      "ref": "4f3812d4a1fb7ab80ab1f91e04494881400a165b",
+      "path": "opencompass/datasets/csl.py",
+      "local_path": "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/datasets/csl.py",
+      "url": "https://github.com/open-compass/opencompass/blob/4f3812d4a1fb7ab80ab1f91e04494881400a165b/opencompass/datasets/csl.py",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "open-compass/opencompass",
+      "ref": "4f3812d4a1fb7ab80ab1f91e04494881400a165b",
+      "path": "opencompass/datasets/tnews.py",
+      "local_path": "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/datasets/tnews.py",
+      "url": "https://github.com/open-compass/opencompass/blob/4f3812d4a1fb7ab80ab1f91e04494881400a165b/opencompass/datasets/tnews.py",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "open-compass/opencompass",
+      "ref": "4f3812d4a1fb7ab80ab1f91e04494881400a165b",
+      "path": "opencompass/openicl/icl_inferencer/icl_ppl_inferencer.py",
+      "local_path": "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/openicl/icl_inferencer/icl_ppl_inferencer.py",
+      "url": "https://github.com/open-compass/opencompass/blob/4f3812d4a1fb7ab80ab1f91e04494881400a165b/opencompass/openicl/icl_inferencer/icl_ppl_inferencer.py",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "open-compass/opencompass",
+      "ref": "4f3812d4a1fb7ab80ab1f91e04494881400a165b",
+      "path": "opencompass/utils/text_postprocessors.py",
+      "local_path": "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/utils/text_postprocessors.py",
+      "url": "https://github.com/open-compass/opencompass/blob/4f3812d4a1fb7ab80ab1f91e04494881400a165b/opencompass/utils/text_postprocessors.py",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "CLUEbenchmark/CLUE",
+      "ref": "9e61ddd3659ddb57ed82b4d0ba0a8613dfb55a2e",
+      "path": "baselines/models_pytorch/classifier_pytorch/metrics/clue_compute_metrics.py",
+      "local_path": "experiment/p0_04_clue_protocol/sources/clue/baselines/models_pytorch/classifier_pytorch/metrics/clue_compute_metrics.py",
+      "url": "https://github.com/CLUEbenchmark/CLUE/blob/9e61ddd3659ddb57ed82b4d0ba0a8613dfb55a2e/baselines/models_pytorch/classifier_pytorch/metrics/clue_compute_metrics.py",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "CLUEbenchmark/CLUE",
+      "ref": "9e61ddd3659ddb57ed82b4d0ba0a8613dfb55a2e",
+      "path": "baselines/models_pytorch/classifier_pytorch/processors/clue.py",
+      "local_path": "experiment/p0_04_clue_protocol/sources/clue/baselines/models_pytorch/classifier_pytorch/processors/clue.py",
+      "url": "https://github.com/CLUEbenchmark/CLUE/blob/9e61ddd3659ddb57ed82b4d0ba0a8613dfb55a2e/baselines/models_pytorch/classifier_pytorch/processors/clue.py",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "CLUEbenchmark/CLUE",
+      "ref": "9e61ddd3659ddb57ed82b4d0ba0a8613dfb55a2e",
+      "path": "baselines/models_pytorch/mrc_pytorch/README.md",
+      "local_path": "experiment/p0_04_clue_protocol/sources/clue/baselines/models_pytorch/mrc_pytorch/README.md",
+      "url": "https://github.com/CLUEbenchmark/CLUE/blob/9e61ddd3659ddb57ed82b4d0ba0a8613dfb55a2e/baselines/models_pytorch/mrc_pytorch/README.md",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "CLUEbenchmark/CLUE",
+      "ref": "9e61ddd3659ddb57ed82b4d0ba0a8613dfb55a2e",
+      "path": "baselines/models_pytorch/mrc_pytorch/preprocess/CHID_preprocess.py",
+      "local_path": "experiment/p0_04_clue_protocol/sources/clue/baselines/models_pytorch/mrc_pytorch/preprocess/CHID_preprocess.py",
+      "url": "https://github.com/CLUEbenchmark/CLUE/blob/9e61ddd3659ddb57ed82b4d0ba0a8613dfb55a2e/baselines/models_pytorch/mrc_pytorch/preprocess/CHID_preprocess.py",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "CLUEbenchmark/CLUE",
+      "ref": "9e61ddd3659ddb57ed82b4d0ba0a8613dfb55a2e",
+      "path": "baselines/models_pytorch/mrc_pytorch/preprocess/cmrc2018_evaluate.py",
+      "local_path": "experiment/p0_04_clue_protocol/sources/clue/baselines/models_pytorch/mrc_pytorch/preprocess/cmrc2018_evaluate.py",
+      "url": "https://github.com/CLUEbenchmark/CLUE/blob/9e61ddd3659ddb57ed82b4d0ba0a8613dfb55a2e/baselines/models_pytorch/mrc_pytorch/preprocess/cmrc2018_evaluate.py",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "CLUEbenchmark/CLUE",
+      "ref": "9e61ddd3659ddb57ed82b4d0ba0a8613dfb55a2e",
+      "path": "baselines/models_pytorch/mrc_pytorch/run_mrc_chid.sh",
+      "local_path": "experiment/p0_04_clue_protocol/sources/clue/baselines/models_pytorch/mrc_pytorch/run_mrc_chid.sh",
+      "url": "https://github.com/CLUEbenchmark/CLUE/blob/9e61ddd3659ddb57ed82b4d0ba0a8613dfb55a2e/baselines/models_pytorch/mrc_pytorch/run_mrc_chid.sh",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "ymcui/cmrc2018",
+      "ref": "c0eb1b6ba219847457e6af3180da722bbeb656af",
+      "path": "README.md",
+      "local_path": "experiment/p0_04_clue_protocol/sources/cmrc2018/README.md",
+      "url": "https://github.com/ymcui/cmrc2018/blob/c0eb1b6ba219847457e6af3180da722bbeb656af/README.md",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "ymcui/cmrc2018",
+      "ref": "c0eb1b6ba219847457e6af3180da722bbeb656af",
+      "path": "squad-style-data/cmrc2018_evaluate.py",
+      "local_path": "experiment/p0_04_clue_protocol/sources/cmrc2018/squad-style-data/cmrc2018_evaluate.py",
+      "url": "https://github.com/ymcui/cmrc2018/blob/c0eb1b6ba219847457e6af3180da722bbeb656af/squad-style-data/cmrc2018_evaluate.py",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "CLUEbenchmark/pCLUE",
+      "ref": "302aefc8abe78ec1cce7324670c2d949150fcdc8",
+      "path": "README.md",
+      "local_path": "experiment/p0_04_clue_protocol/sources/pclue/README.md",
+      "url": "https://github.com/CLUEbenchmark/pCLUE/blob/302aefc8abe78ec1cce7324670c2d949150fcdc8/README.md",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "CLUEbenchmark/FewCLUE",
+      "ref": "62a02c6f31cf32814cfe522f78ef088228840f8d",
+      "path": "README.md",
+      "local_path": "experiment/p0_04_clue_protocol/sources/fewclue/README.md",
+      "url": "https://github.com/CLUEbenchmark/FewCLUE/blob/62a02c6f31cf32814cfe522f78ef088228840f8d/README.md",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "CLUEbenchmark/CLUE",
+      "ref": "9e61ddd3659ddb57ed82b4d0ba0a8613dfb55a2e",
+      "path": "README.md",
+      "local_path": "experiment/p0_04_clue_protocol/sources/clue/README.md",
+      "url": "https://github.com/CLUEbenchmark/CLUE/blob/9e61ddd3659ddb57ed82b4d0ba0a8613dfb55a2e/README.md",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "open-compass/opencompass",
+      "ref": "4f3812d4a1fb7ab80ab1f91e04494881400a165b",
+      "path": "opencompass/openicl/icl_inferencer/icl_gen_inferencer.py",
+      "local_path": "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/openicl/icl_inferencer/icl_gen_inferencer.py",
+      "url": "https://github.com/open-compass/opencompass/blob/4f3812d4a1fb7ab80ab1f91e04494881400a165b/opencompass/openicl/icl_inferencer/icl_gen_inferencer.py",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "open-compass/opencompass",
+      "ref": "4f3812d4a1fb7ab80ab1f91e04494881400a165b",
+      "path": "opencompass/openicl/icl_evaluator/icl_hf_evaluator.py",
+      "local_path": "experiment/p0_04_clue_protocol/sources/opencompass/opencompass/openicl/icl_evaluator/icl_hf_evaluator.py",
+      "url": "https://github.com/open-compass/opencompass/blob/4f3812d4a1fb7ab80ab1f91e04494881400a165b/opencompass/openicl/icl_evaluator/icl_hf_evaluator.py",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "CLUEbenchmark/CLUE",
+      "ref": "9e61ddd3659ddb57ed82b4d0ba0a8613dfb55a2e",
+      "path": "baselines/models_pytorch/mrc_pytorch/run_multichoice_mrc.py",
+      "local_path": "experiment/p0_04_clue_protocol/sources/clue/baselines/models_pytorch/mrc_pytorch/run_multichoice_mrc.py",
+      "url": "https://github.com/CLUEbenchmark/CLUE/blob/9e61ddd3659ddb57ed82b4d0ba0a8613dfb55a2e/baselines/models_pytorch/mrc_pytorch/run_multichoice_mrc.py",
+      "note": "API text snapshot, CRLF normalized to LF"
+    },
+    {
+      "repository": "clue/clue",
+      "ref": "28178267a609dd08bdc703dd6c931dfc2c2f4431",
+      "path": "README.md",
+      "local_path": "experiment/p0_04_clue_protocol/sources/hf_clue/README.md",
+      "url": "https://huggingface.co/datasets/clue/clue/blob/28178267a609dd08bdc703dd6c931dfc2c2f4431/README.md"
+    }
+  ]
+}

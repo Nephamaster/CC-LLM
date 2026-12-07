@@ -1,0 +1,622 @@
+{
+  "scope": "downloaded v3 raw predictions and metrics; no local or remote model execution",
+  "analysis_packages": {
+    "nltk": "3.10.4",
+    "datasets": "5.2.0",
+    "lm_eval": "0.4.13"
+  },
+  "matching": {
+    "task_identity": true,
+    "dataset_inventory": true,
+    "sample_documents_and_gold": true,
+    "cmrc_resources": true,
+    "first_32_user_messages": true
+  },
+  "models": {
+    "official": {
+      "model_path": "/mnt/disk4t/heyuxuan/data/models/Qwen/Qwen3-1.7B",
+      "actual_model": {
+        "backend_class": "StrictHFLM",
+        "tokenizer": "Qwen2Tokenizer",
+        "class_name": "Qwen3ForCausalLM",
+        "dtype": "torch.bfloat16",
+        "pgca_enabled": null,
+        "pgca_context_enabled": null,
+        "checkpoint_max_new_tokens_ignored": null
+      },
+      "elapsed_seconds": 267.7691164519638,
+      "scores": {
+        "afqmc": {
+          "cases": 8,
+          "score": 0.75,
+          "invalid": 0,
+          "predictions": {
+            "A": 8
+          }
+        },
+        "tnews": {
+          "cases": 8,
+          "score": 0.875,
+          "invalid": 0,
+          "predictions": {
+            "B": 2,
+            "D": 1,
+            "G": 1,
+            "H": 2,
+            "I": 1,
+            "M": 1
+          }
+        },
+        "iflytek": {
+          "cases": 8,
+          "score": 0.25,
+          "invalid": 2,
+          "predictions": {
+            "政务": 1,
+            "社区服务": 2,
+            "休闲益智": 1,
+            "辅助工具": 1,
+            "视频教育": 1,
+            "invalid": 2
+          }
+        },
+        "cmnli": {
+          "cases": 8,
+          "score": 0.0,
+          "invalid": 8,
+          "predictions": {
+            "invalid": 8
+          }
+        },
+        "cluewsc2020": {
+          "cases": 8,
+          "score": 0.75,
+          "invalid": 0,
+          "predictions": {
+            "A": 4,
+            "B": 4
+          }
+        },
+        "csl": {
+          "cases": 8,
+          "score": 0.5,
+          "invalid": 1,
+          "predictions": {
+            "B": 7,
+            "invalid": 1
+          }
+        },
+        "cmrc2018": {
+          "cases": 8,
+          "score": 0.25,
+          "official_f1": 0.8039190076072849
+        },
+        "c3": {
+          "cases": 8,
+          "score": 0.875,
+          "invalid": 0,
+          "predictions": {
+            "A": 1,
+            "B": 2,
+            "C": 2,
+            "D": 3
+          }
+        },
+        "chid": {
+          "cases": 8,
+          "score": 0.12280701754385964,
+          "correct": 7,
+          "blanks": 57,
+          "likelihoods": 570
+        }
+      },
+      "rescored_cases": 72,
+      "cmrc_extraction_audit": [
+        {
+          "doc_id": 0,
+          "prefix_occurrences": 1,
+          "raw_chars": 14,
+          "extracted_chars": 11,
+          "raw_mixed_tokens": 7,
+          "longest_raw_token_chars": 6,
+          "f1": 1.0,
+          "diagnostic_full_text_f1": 0.7272727272727273
+        },
+        {
+          "doc_id": 1,
+          "prefix_occurrences": 1,
+          "raw_chars": 17,
+          "extracted_chars": 14,
+          "raw_mixed_tokens": 15,
+          "longest_raw_token_chars": 1,
+          "f1": 0.9090909090909091,
+          "diagnostic_full_text_f1": 0.8
+        },
+        {
+          "doc_id": 2,
+          "prefix_occurrences": 1,
+          "raw_chars": 15,
+          "extracted_chars": 12,
+          "raw_mixed_tokens": 12,
+          "longest_raw_token_chars": 1,
+          "f1": 1.0,
+          "diagnostic_full_text_f1": 0.8571428571428571
+        },
+        {
+          "doc_id": 3,
+          "prefix_occurrences": 1,
+          "raw_chars": 62,
+          "extracted_chars": 59,
+          "raw_mixed_tokens": 58,
+          "longest_raw_token_chars": 1,
+          "f1": 0.5526315789473685,
+          "diagnostic_full_text_f1": 0.5316455696202531
+        },
+        {
+          "doc_id": 4,
+          "prefix_occurrences": 1,
+          "raw_chars": 21,
+          "extracted_chars": 18,
+          "raw_mixed_tokens": 17,
+          "longest_raw_token_chars": 1,
+          "f1": 0.35294117647058826,
+          "diagnostic_full_text_f1": 0.3
+        },
+        {
+          "doc_id": 5,
+          "prefix_occurrences": 1,
+          "raw_chars": 42,
+          "extracted_chars": 39,
+          "raw_mixed_tokens": 37,
+          "longest_raw_token_chars": 1,
+          "f1": 0.847457627118644,
+          "diagnostic_full_text_f1": 0.8064516129032258
+        },
+        {
+          "doc_id": 6,
+          "prefix_occurrences": 1,
+          "raw_chars": 15,
+          "extracted_chars": 12,
+          "raw_mixed_tokens": 11,
+          "longest_raw_token_chars": 1,
+          "f1": 0.7692307692307693,
+          "diagnostic_full_text_f1": 0.625
+        },
+        {
+          "doc_id": 7,
+          "prefix_occurrences": 1,
+          "raw_chars": 11,
+          "extracted_chars": 8,
+          "raw_mixed_tokens": 6,
+          "longest_raw_token_chars": 5,
+          "f1": 1.0,
+          "diagnostic_full_text_f1": 0.6666666666666666
+        }
+      ],
+      "cmrc_diagnostic_full_text_f1_mean": 0.6642724292007163,
+      "c3_choice_counts": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "Base-INS": {
+      "model_path": "/mnt/disk4t/heyuxuan/work/CC-LLM/outputs/train/Qwen3-1.7B-Base-INS/benchmark-checkpoint-1641",
+      "actual_model": {
+        "backend_class": "StrictHFLM",
+        "tokenizer": "Qwen2Tokenizer",
+        "class_name": "Qwen3ForCausalLM",
+        "dtype": "torch.bfloat16",
+        "pgca_enabled": null,
+        "pgca_context_enabled": null,
+        "checkpoint_max_new_tokens_ignored": null
+      },
+      "elapsed_seconds": 380.6512014698237,
+      "scores": {
+        "afqmc": {
+          "cases": 8,
+          "score": 0.75,
+          "invalid": 0,
+          "predictions": {
+            "A": 8
+          }
+        },
+        "tnews": {
+          "cases": 8,
+          "score": 0.75,
+          "invalid": 0,
+          "predictions": {
+            "A": 1,
+            "B": 1,
+            "D": 1,
+            "G": 2,
+            "H": 1,
+            "I": 1,
+            "M": 1
+          }
+        },
+        "iflytek": {
+          "cases": 8,
+          "score": 0.0,
+          "invalid": 8,
+          "predictions": {
+            "invalid": 8
+          }
+        },
+        "cmnli": {
+          "cases": 8,
+          "score": 0.5,
+          "invalid": 0,
+          "predictions": {
+            "A": 5,
+            "B": 3
+          }
+        },
+        "cluewsc2020": {
+          "cases": 8,
+          "score": 0.75,
+          "invalid": 0,
+          "predictions": {
+            "A": 4,
+            "B": 4
+          }
+        },
+        "csl": {
+          "cases": 8,
+          "score": 0.5,
+          "invalid": 0,
+          "predictions": {
+            "B": 8
+          }
+        },
+        "cmrc2018": {
+          "cases": 8,
+          "score": 0.0,
+          "official_f1": 0.08524427607624693
+        },
+        "c3": {
+          "cases": 8,
+          "score": 0.875,
+          "invalid": 0,
+          "predictions": {
+            "B": 2,
+            "C": 4,
+            "D": 2
+          }
+        },
+        "chid": {
+          "cases": 8,
+          "score": 0.43859649122807015,
+          "correct": 25,
+          "blanks": 57,
+          "likelihoods": 570
+        }
+      },
+      "rescored_cases": 72,
+      "cmrc_extraction_audit": [
+        {
+          "doc_id": 0,
+          "prefix_occurrences": 0,
+          "raw_chars": 197,
+          "extracted_chars": 197,
+          "raw_mixed_tokens": 175,
+          "longest_raw_token_chars": 6,
+          "f1": 0.0446927374301676,
+          "diagnostic_full_text_f1": 0.0446927374301676
+        },
+        {
+          "doc_id": 1,
+          "prefix_occurrences": 0,
+          "raw_chars": 245,
+          "extracted_chars": 245,
+          "raw_mixed_tokens": 160,
+          "longest_raw_token_chars": 6,
+          "f1": 0.0,
+          "diagnostic_full_text_f1": 0.0
+        },
+        {
+          "doc_id": 2,
+          "prefix_occurrences": 0,
+          "raw_chars": 182,
+          "extracted_chars": 182,
+          "raw_mixed_tokens": 170,
+          "longest_raw_token_chars": 1,
+          "f1": 0.1005586592178771,
+          "diagnostic_full_text_f1": 0.1005586592178771
+        },
+        {
+          "doc_id": 3,
+          "prefix_occurrences": 1,
+          "raw_chars": 192,
+          "extracted_chars": 131,
+          "raw_mixed_tokens": 188,
+          "longest_raw_token_chars": 1,
+          "f1": 0.28187919463087246,
+          "diagnostic_full_text_f1": 0.20095693779904306
+        },
+        {
+          "doc_id": 4,
+          "prefix_occurrences": 1,
+          "raw_chars": 178,
+          "extracted_chars": 171,
+          "raw_mixed_tokens": 168,
+          "longest_raw_token_chars": 1,
+          "f1": 0.03636363636363636,
+          "diagnostic_full_text_f1": 0.03508771929824561
+        },
+        {
+          "doc_id": 5,
+          "prefix_occurrences": 0,
+          "raw_chars": 186,
+          "extracted_chars": 186,
+          "raw_mixed_tokens": 177,
+          "longest_raw_token_chars": 1,
+          "f1": 0.16831683168316833,
+          "diagnostic_full_text_f1": 0.16831683168316833
+        },
+        {
+          "doc_id": 6,
+          "prefix_occurrences": 1,
+          "raw_chars": 174,
+          "extracted_chars": 156,
+          "raw_mixed_tokens": 159,
+          "longest_raw_token_chars": 1,
+          "f1": 0.013333333333333334,
+          "diagnostic_full_text_f1": 0.012195121951219513
+        },
+        {
+          "doc_id": 7,
+          "prefix_occurrences": 0,
+          "raw_chars": 177,
+          "extracted_chars": 177,
+          "raw_mixed_tokens": 160,
+          "longest_raw_token_chars": 5,
+          "f1": 0.03680981595092025,
+          "diagnostic_full_text_f1": 0.03680981595092025
+        }
+      ],
+      "cmrc_diagnostic_full_text_f1_mean": 0.07482722791633019,
+      "c3_choice_counts": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "Shared-INS": {
+      "model_path": "/mnt/disk4t/heyuxuan/work/CC-LLM/outputs/train/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/benchmark-checkpoint-1000",
+      "actual_model": {
+        "backend_class": "StrictHFLM",
+        "tokenizer": "Qwen2Tokenizer",
+        "class_name": "Qwen3PGCAForCausalLM",
+        "dtype": "torch.bfloat16",
+        "pgca_enabled": true,
+        "pgca_context_enabled": true,
+        "checkpoint_max_new_tokens_ignored": null
+      },
+      "elapsed_seconds": 446.6844914909452,
+      "scores": {
+        "afqmc": {
+          "cases": 8,
+          "score": 0.75,
+          "invalid": 0,
+          "predictions": {
+            "A": 8
+          }
+        },
+        "tnews": {
+          "cases": 8,
+          "score": 0.5,
+          "invalid": 0,
+          "predictions": {
+            "A": 1,
+            "B": 1,
+            "C": 1,
+            "G": 1,
+            "I": 2,
+            "M": 1,
+            "O": 1
+          }
+        },
+        "iflytek": {
+          "cases": 8,
+          "score": 0.0,
+          "invalid": 8,
+          "predictions": {
+            "invalid": 8
+          }
+        },
+        "cmnli": {
+          "cases": 8,
+          "score": 0.25,
+          "invalid": 0,
+          "predictions": {
+            "A": 7,
+            "B": 1
+          }
+        },
+        "cluewsc2020": {
+          "cases": 8,
+          "score": 0.625,
+          "invalid": 0,
+          "predictions": {
+            "A": 3,
+            "B": 5
+          }
+        },
+        "csl": {
+          "cases": 8,
+          "score": 0.5,
+          "invalid": 0,
+          "predictions": {
+            "B": 8
+          }
+        },
+        "cmrc2018": {
+          "cases": 8,
+          "score": 0.0,
+          "official_f1": 0.6621727981978406
+        },
+        "c3": {
+          "cases": 8,
+          "score": 1.0,
+          "invalid": 0,
+          "predictions": {
+            "B": 2,
+            "C": 3,
+            "D": 3
+          }
+        },
+        "chid": {
+          "cases": 8,
+          "score": 0.3508771929824561,
+          "correct": 20,
+          "blanks": 57,
+          "likelihoods": 570
+        }
+      },
+      "rescored_cases": 72,
+      "cmrc_extraction_audit": [
+        {
+          "doc_id": 0,
+          "prefix_occurrences": 11,
+          "raw_chars": 248,
+          "extracted_chars": 18,
+          "raw_mixed_tokens": 81,
+          "longest_raw_token_chars": 12,
+          "f1": 0.75,
+          "diagnostic_full_text_f1": 0.07058823529411765
+        },
+        {
+          "doc_id": 1,
+          "prefix_occurrences": 0,
+          "raw_chars": 364,
+          "extracted_chars": 364,
+          "raw_mixed_tokens": 11,
+          "longest_raw_token_chars": 295,
+          "f1": 0.9523809523809523,
+          "diagnostic_full_text_f1": 0.9523809523809523
+        },
+        {
+          "doc_id": 2,
+          "prefix_occurrences": 8,
+          "raw_chars": 168,
+          "extracted_chars": 18,
+          "raw_mixed_tokens": 104,
+          "longest_raw_token_chars": 6,
+          "f1": 0.9473684210526315,
+          "diagnostic_full_text_f1": 0.1592920353982301
+        },
+        {
+          "doc_id": 3,
+          "prefix_occurrences": 4,
+          "raw_chars": 148,
+          "extracted_chars": 31,
+          "raw_mixed_tokens": 116,
+          "longest_raw_token_chars": 6,
+          "f1": 0.9545454545454546,
+          "diagnostic_full_text_f1": 0.30656934306569344
+        },
+        {
+          "doc_id": 4,
+          "prefix_occurrences": 14,
+          "raw_chars": 193,
+          "extracted_chars": 11,
+          "raw_mixed_tokens": 100,
+          "longest_raw_token_chars": 6,
+          "f1": 0.8571428571428571,
+          "diagnostic_full_text_f1": 0.05825242718446602
+        },
+        {
+          "doc_id": 5,
+          "prefix_occurrences": 10,
+          "raw_chars": 183,
+          "extracted_chars": 14,
+          "raw_mixed_tokens": 96,
+          "longest_raw_token_chars": 6,
+          "f1": 0.06451612903225806,
+          "diagnostic_full_text_f1": 0.01652892561983471
+        },
+        {
+          "doc_id": 6,
+          "prefix_occurrences": 7,
+          "raw_chars": 163,
+          "extracted_chars": 19,
+          "raw_mixed_tokens": 91,
+          "longest_raw_token_chars": 6,
+          "f1": 0.7142857142857143,
+          "diagnostic_full_text_f1": 0.10416666666666667
+        },
+        {
+          "doc_id": 7,
+          "prefix_occurrences": 0,
+          "raw_chars": 128,
+          "extracted_chars": 128,
+          "raw_mixed_tokens": 102,
+          "longest_raw_token_chars": 5,
+          "f1": 0.05714285714285714,
+          "diagnostic_full_text_f1": 0.05714285714285714
+        }
+      ],
+      "cmrc_diagnostic_full_text_f1_mean": 0.21561518034410226,
+      "c3_choice_counts": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    }
+  },
+  "official_v2_v3": {
+    "afqmc": {
+      "same_response_cases": 8,
+      "cases": 8
+    },
+    "tnews": {
+      "same_response_cases": 8,
+      "cases": 8
+    },
+    "iflytek": {
+      "same_response_cases": 8,
+      "cases": 8
+    },
+    "cmnli": {
+      "same_response_cases": 8,
+      "cases": 8
+    },
+    "cluewsc2020": {
+      "same_response_cases": 8,
+      "cases": 8
+    },
+    "csl": {
+      "same_response_cases": 8,
+      "cases": 8
+    },
+    "cmrc2018": {
+      "same_response_cases": 8,
+      "cases": 8
+    },
+    "c3": {
+      "same_response_cases": 8,
+      "cases": 8
+    },
+    "chid": {
+      "same_response_cases": 8,
+      "cases": 8
+    },
+    "same_chid_matrices": true
+  }
+}

@@ -1,0 +1,380 @@
+{
+  "date": "2026-12-01",
+  "source": "outputs/train/Qwen3-1.7B-Base-Char-PGCA-Align-CPT/joint/v0-20261127-181722/logging.jsonl",
+  "last_record": {
+    "loss": 1.89536724,
+    "grad_norm": 0.515625,
+    "learning_rate": 3.62e-06,
+    "auxiliary_glyph_grad_norm": 0.0,
+    "auxiliary_phonetic_grad_norm": 0.0,
+    "backbone_grad_norm": 0.4995782,
+    "branch_grad_norm": 0.09480588,
+    "clm_loss": 1.89606389,
+    "clm_tokens": 3800097.0,
+    "context_encoder_c2_grad_norm": 0.01128323,
+    "context_encoder_c3_grad_norm": 0.00312476,
+    "context_encoder_grad_norm": 0.03695866,
+    "feature_embedding_grad_norm": 0.05634806,
+    "pgca_k_proj_grad_norm": 0.01488081,
+    "pgca_norms_grad_norm": 0.00053472,
+    "pgca_o_proj_grad_norm": 0.05960403,
+    "pgca_q_proj_grad_norm": 0.01985083,
+    "pgca_v_proj_grad_norm": 0.00912356,
+    "token_acc": 0.58974863,
+    "total_loss": 1.89606389,
+    "epoch": 0.64126447,
+    "global_step/max_steps": "16330/25466",
+    "elapsed_time": "2d 17h 10m 51s",
+    "remaining_time": "2d 0h 17m 47s",
+    "memory(GiB)": 35.08,
+    "train_speed(s/it)": 19.030924
+  },
+  "validation": [
+    {
+      "segment": 0,
+      "step": 0,
+      "loss": 1.89960981,
+      "token_accuracy": 0.59123648,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 18.44
+    },
+    {
+      "segment": 0,
+      "step": 500,
+      "loss": 1.88097922,
+      "token_accuracy": 0.59394358,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 36.59
+    },
+    {
+      "segment": 0,
+      "step": 1000,
+      "loss": 1.8692561,
+      "token_accuracy": 0.59580849,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 37.07
+    },
+    {
+      "segment": 0,
+      "step": 1500,
+      "loss": 1.86244268,
+      "token_accuracy": 0.59683809,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 37.07
+    },
+    {
+      "segment": 0,
+      "step": 2000,
+      "loss": 1.85787717,
+      "token_accuracy": 0.59764395,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 37.07
+    },
+    {
+      "segment": 0,
+      "step": 2500,
+      "loss": 1.85441153,
+      "token_accuracy": 0.5981627,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 37.07
+    },
+    {
+      "segment": 0,
+      "step": 3000,
+      "loss": 1.85178231,
+      "token_accuracy": 0.59859462,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 37.07
+    },
+    {
+      "segment": 0,
+      "step": 3500,
+      "loss": 1.84962455,
+      "token_accuracy": 0.59899261,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 37.07
+    },
+    {
+      "segment": 0,
+      "step": 4000,
+      "loss": 1.84791271,
+      "token_accuracy": 0.59929529,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 37.59
+    },
+    {
+      "segment": 1,
+      "step": 4000,
+      "loss": 1.84791271,
+      "token_accuracy": 0.59929529,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 21.54
+    },
+    {
+      "segment": 1,
+      "step": 4500,
+      "loss": 1.84642148,
+      "token_accuracy": 0.5995853,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 34.86
+    },
+    {
+      "segment": 1,
+      "step": 5000,
+      "loss": 1.84521366,
+      "token_accuracy": 0.59975935,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 34.86
+    },
+    {
+      "segment": 1,
+      "step": 5500,
+      "loss": 1.8442058,
+      "token_accuracy": 0.59996054,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 34.86
+    },
+    {
+      "segment": 1,
+      "step": 6000,
+      "loss": 1.8433221,
+      "token_accuracy": 0.60007221,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 34.86
+    },
+    {
+      "segment": 1,
+      "step": 6500,
+      "loss": 1.84260894,
+      "token_accuracy": 0.60010864,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 34.86
+    },
+    {
+      "segment": 1,
+      "step": 7000,
+      "loss": 1.84189875,
+      "token_accuracy": 0.60034755,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 34.86
+    },
+    {
+      "segment": 1,
+      "step": 7500,
+      "loss": 1.84140226,
+      "token_accuracy": 0.60032979,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 34.86
+    },
+    {
+      "segment": 1,
+      "step": 8000,
+      "loss": 1.84086071,
+      "token_accuracy": 0.60048058,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 34.86
+    },
+    {
+      "segment": 1,
+      "step": 8500,
+      "loss": 1.84040898,
+      "token_accuracy": 0.60056132,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 34.86
+    },
+    {
+      "segment": 1,
+      "step": 9000,
+      "loss": 1.84009344,
+      "token_accuracy": 0.60060653,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 34.86
+    },
+    {
+      "segment": 1,
+      "step": 9500,
+      "loss": 1.83988503,
+      "token_accuracy": 0.60065702,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 34.88
+    },
+    {
+      "segment": 1,
+      "step": 10000,
+      "loss": 1.83944166,
+      "token_accuracy": 0.60071081,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 34.88
+    },
+    {
+      "segment": 1,
+      "step": 10500,
+      "loss": 1.83915353,
+      "token_accuracy": 0.60074305,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 34.88
+    },
+    {
+      "segment": 1,
+      "step": 11000,
+      "loss": 1.83891226,
+      "token_accuracy": 0.60075283,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 34.88
+    },
+    {
+      "segment": 1,
+      "step": 11500,
+      "loss": 1.83866479,
+      "token_accuracy": 0.60083776,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 34.88
+    },
+    {
+      "segment": 1,
+      "step": 12000,
+      "loss": 1.83851629,
+      "token_accuracy": 0.6009128,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 34.88
+    },
+    {
+      "segment": 1,
+      "step": 12500,
+      "loss": 1.83834668,
+      "token_accuracy": 0.60088765,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 35.08
+    },
+    {
+      "segment": 1,
+      "step": 13000,
+      "loss": 1.83821344,
+      "token_accuracy": 0.60089853,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 35.08
+    },
+    {
+      "segment": 1,
+      "step": 13500,
+      "loss": 1.83809107,
+      "token_accuracy": 0.60096619,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 35.08
+    },
+    {
+      "segment": 1,
+      "step": 14000,
+      "loss": 1.8379468,
+      "token_accuracy": 0.60093785,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 35.08
+    },
+    {
+      "segment": 1,
+      "step": 14500,
+      "loss": 1.83787624,
+      "token_accuracy": 0.60098955,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 35.08
+    },
+    {
+      "segment": 1,
+      "step": 15000,
+      "loss": 1.83779475,
+      "token_accuracy": 0.60099364,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 35.08
+    },
+    {
+      "segment": 1,
+      "step": 15500,
+      "loss": 1.8377218,
+      "token_accuracy": 0.60100003,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 35.08
+    },
+    {
+      "segment": 1,
+      "step": 16000,
+      "loss": 1.83763131,
+      "token_accuracy": 0.6009628,
+      "supervised_tokens": 10020339.0,
+      "peak_reserved_gib": 35.08
+    }
+  ],
+  "deduplicated_training_windows": [
+    {
+      "first_step": 1,
+      "last_step": 2000,
+      "supervised_tokens": 777531773.0,
+      "token_weighted_clm_loss": 1.9261339677632783
+    },
+    {
+      "first_step": 2001,
+      "last_step": 4000,
+      "supervised_tokens": 778367249.0,
+      "token_weighted_clm_loss": 1.8995973492971834
+    },
+    {
+      "first_step": 4001,
+      "last_step": 6000,
+      "supervised_tokens": 778492198.0,
+      "token_weighted_clm_loss": 1.8940087539366868
+    },
+    {
+      "first_step": 6001,
+      "last_step": 8000,
+      "supervised_tokens": 776702116.0,
+      "token_weighted_clm_loss": 1.8892688961467503
+    },
+    {
+      "first_step": 8001,
+      "last_step": 10000,
+      "supervised_tokens": 776678888.0,
+      "token_weighted_clm_loss": 1.8882244109539013
+    },
+    {
+      "first_step": 10001,
+      "last_step": 12000,
+      "supervised_tokens": 778102940.0,
+      "token_weighted_clm_loss": 1.8850263524352409
+    },
+    {
+      "first_step": 12001,
+      "last_step": 14000,
+      "supervised_tokens": 777127250.0,
+      "token_weighted_clm_loss": 1.886970482846531
+    },
+    {
+      "first_step": 14001,
+      "last_step": 16000,
+      "supervised_tokens": 777796889.0,
+      "token_weighted_clm_loss": 1.8841610417958805
+    },
+    {
+      "first_step": 16001,
+      "last_step": 16330,
+      "supervised_tokens": 127673452.0,
+      "token_weighted_clm_loss": 1.883603002309186
+    }
+  ],
+  "logged_gradient_spikes": [
+    {
+      "step": 1120,
+      "grad_norm": 3.109375,
+      "clm_loss": 1.93048778
+    },
+    {
+      "step": 9680,
+      "grad_norm": 25.5,
+      "clm_loss": 1.86938328
+    },
+    {
+      "step": 10830,
+      "grad_norm": 9.625,
+      "clm_loss": 1.88792607
+    }
+  ],
+  "observation": "Numerically stable logged training with isolated sampled gradient spikes; validation loss continues decreasing with diminishing gains; logged peak reserved memory 35.08 GiB. No model forward or checkpoint integrity audit performed."
+}

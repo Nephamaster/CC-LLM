@@ -1,0 +1,90 @@
+{
+  "baseline": "1aefefe6ec77cd7f19a332674fd2f3c42e9c1d05",
+  "scope": "local files; no real checkpoint weights/encoded cache",
+  "pooled_instruction_data": {
+    "train": {
+      "path": "/home/nepham/Lab/CC-LLM/data/instruction/train.jsonl",
+      "rows": 105989,
+      "assistant_messages": 116372,
+      "not_assistant_ended": 0,
+      "supplied_encoded_labels": 0,
+      "non_string_content": 0,
+      "messages_with_control_boundaries": 0,
+      "messages_with_markers": 0
+    },
+    "dev": {
+      "path": "/home/nepham/Lab/CC-LLM/data/instruction/dev.jsonl",
+      "rows": 2163,
+      "assistant_messages": 2470,
+      "not_assistant_ended": 0,
+      "supplied_encoded_labels": 0,
+      "non_string_content": 0,
+      "messages_with_control_boundaries": 0,
+      "messages_with_markers": 0
+    }
+  },
+  "training_artifacts": [
+    {
+      "args_path": "/home/nepham/Lab/CC-LLM/outputs/train/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/adapters/v1-20261124-195245/args.json",
+      "settings": {
+        "model": "/mnt/disk4t/heyuxuan/work/CC-LLM/outputs/train/Qwen3-1.7B-Base-PGCA-Shared-CPT/joint/v0-20261123-155511/checkpoint-1000",
+        "model_type": "qwen3",
+        "template": "cc_llm_instruction",
+        "use_chat_template": true,
+        "max_length": 4096,
+        "truncation_strategy": "delete",
+        "dataset": [
+          "/mnt/disk4t/heyuxuan/work/CC-LLM/outputs/train/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/inputs/v1/train.jsonl"
+        ],
+        "val_dataset": [
+          "/mnt/disk4t/heyuxuan/work/CC-LLM/outputs/train/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/inputs/v1/dev.jsonl"
+        ],
+        "cached_dataset": [],
+        "cached_val_dataset": [],
+        "loss_scale": "default",
+        "is_binary_loss_scale": null,
+        "padding_side": "right",
+        "enable_thinking": false,
+        "add_non_thinking_prefix": false,
+        "packing": false,
+        "padding_free": false,
+        "per_device_train_batch_size": 2,
+        "swift_version": "4.6.0",
+        "external_plugins": [
+          "/mnt/disk4t/heyuxuan/work/CC-LLM/scripts/train/downstream/plugin.py"
+        ]
+      },
+      "saved_dev_reports": [
+        {
+          "path": "/home/nepham/Lab/CC-LLM/outputs/train/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/adapters/v1-20261124-195245/checkpoint-1000/dev_check/v0/report.json",
+          "completed": true,
+          "full_audit": false,
+          "quality_passed": false,
+          "checks": {
+            "im_end_supervision": true,
+            "prompt_alignment": true,
+            "cache": null,
+            "adapter_effect": null
+          },
+          "groups": {
+            "instruction": {
+              "count": 1,
+              "stopped_rate": 0.0,
+              "im_end_rate": 0.0,
+              "hit_limit_rate": 1.0,
+              "repetition_rate": 1.0,
+              "abnormal_rate": 0.0,
+              "passed": false
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "pooled files are not proof of the exact per-model filtered training views",
+    "original Base-INS training args and both real model weights are absent locally",
+    "Shared saved swift_version=4.6.0; recorded P0-01 evaluation ms-swift=4.6.1",
+    "no reconstructed label audit or model probabilities are represented as executed here"
+  ]
+}

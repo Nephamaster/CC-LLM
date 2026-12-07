@@ -1,0 +1,71 @@
+{
+  "url": "https://storage.googleapis.com/cluebenchmark/tasks/clue_submit_examples.zip",
+  "bytes": 12795,
+  "sha256": "b6cce8a087ffa12a227061105a827e00a1f6a4c3c7507960a7e80577a8a4c1c5",
+  "examples": {
+    "clue_submit_examples/cluewsc10_predict.json": {
+      "bytes": 88,
+      "prefix": "{\"id\": \"0\", \"label\": \"false\"}\n{\"id\": \"1\", \"label\": \"true\"}\n{\"id\": \"2\", \"label\": \"false\"}"
+    },
+    "clue_submit_examples/chid11_predict.json": {
+      "bytes": 68,
+      "prefix": "{\n  \"#idiom600168#\": 6,\n  \"#idiom600169#\": 3,\n  \"#idiom600170#\": 4\n}"
+    },
+    "clue_submit_examples/csl_predict.json": {
+      "bytes": 80,
+      "prefix": "{\"id\": 2415, \"label\": \"0\"}\n{\"id\": 2565, \"label\": \"1\"}\n{\"id\": 2625, \"label\": \"0\"}"
+    },
+    "clue_submit_examples/chid10_predict.json": {
+      "bytes": 68,
+      "prefix": "{\n  \"#idiom600168#\": 6,\n  \"#idiom600169#\": 3,\n  \"#idiom600170#\": 4\n}"
+    },
+    "clue_submit_examples/cluewsc11_predict.json": {
+      "bytes": 88,
+      "prefix": "{\"id\": \"0\", \"label\": \"false\"}\n{\"id\": \"1\", \"label\": \"true\"}\n{\"id\": \"2\", \"label\": \"false\"}"
+    },
+    "clue_submit_examples/cmnli_predict.json": {
+      "bytes": 98,
+      "prefix": "{\"id\": 0, \"label\": \"entailment\"}\n{\"id\": 1, \"label\": \"contradiction\"}\n{\"id\": 2, \"label\": \"neutral\"}"
+    },
+    "clue_submit_examples/ocnli_50k_predict.json": {
+      "bytes": 176,
+      "prefix": "{\"label\":\"contradiction\",\"id\":0}\n{\"label\":\"entailment\",\"id\":1}\n{\"label\":\"entailment\",\"id\":2}\n{\"label\":\"entailment\",\"id\":3}\n{\"label\":\"neutral\",\"id\":4}\n{\"label\":\"neutral\",\"id\":5}"
+    },
+    "clue_submit_examples/afqmc_predict.json": {
+      "bytes": 71,
+      "prefix": "{\"id\": 0, \"label\": \"0\"}\n{\"id\": 1, \"label\": \"1\"}\n{\"id\": 2, \"label\": \"1\"}"
+    },
+    "clue_submit_examples/c311_predict.json": {
+      "bytes": 113,
+      "prefix": "{\"id\": 0, \"label\": 2}\n{\"id\": 1, \"label\": 2}\n{\"id\": 2, \"label\": 0}\n{\"id\": 3, \"label\": ???}\n{\"id\": 4, \"label\": ???}"
+    },
+    "clue_submit_examples/tnews10_predict.json": {
+      "bytes": 166,
+      "prefix": "{\"id\": 0, \"label\": \"102\", \"label_desc\": \"news_entertainment\"}\n{\"id\": 1, \"label\": \"116\", \"label_desc\": \"news_game\"}\n{\"id\": 2, \"label\": \"107\", \"label_desc\": \"news_car\"}"
+    },
+    "clue_submit_examples/diagnostics_predict.json": {
+      "bytes": 176,
+      "prefix": "{\"id\": 0, \"label\": \"entailment\"}\n{\"id\": 1, \"label\": \"contradiction\"}\n{\"id\": 2, \"label\": \"neutral\"}\n{\"id\": 3, \"label\": \"???\"}\n{\"id\": 4, \"label\": \"???\"}\n{\"id\": 5, \"label\": \"???\"}"
+    },
+    "clue_submit_examples/iflytek_predict.json": {
+      "bytes": 81,
+      "prefix": "{\"id\": 190, \"label\": \"1\"}\n{\"id\": 2281, \"label\": \"17\"}\n{\"id\": 1254, \"label\": \"70\"}"
+    },
+    "clue_submit_examples/README.md.txt": {
+      "bytes": 2537,
+      "prefix": "# 中文任务基准测评 CLUE benchmark 任务提交说明\n\n--------------------更新：2021-09-04：进一步明确CLUE1.1版本的提交规范----------------------\n提交文件统一为 <任务名>_predict.json，除非更新了测试集的任务：\n1）tnews: \n1.1版本的提交文件名：tnews11_"
+    },
+    "clue_submit_examples/tnews11_predict.json": {
+      "bytes": 166,
+      "prefix": "{\"id\": 0, \"label\": \"102\", \"label_desc\": \"news_entertainment\"}\n{\"id\": 1, \"label\": \"116\", \"label_desc\": \"news_game\"}\n{\"id\": 2, \"label\": \"107\", \"label_desc\": \"news_car\"}"
+    },
+    "clue_submit_examples/c310_predict.json": {
+      "bytes": 113,
+      "prefix": "{\"id\": 0, \"label\": 2}\n{\"id\": 1, \"label\": 2}\n{\"id\": 2, \"label\": 0}\n{\"id\": 3, \"label\": ???}\n{\"id\": 4, \"label\": ???}"
+    },
+    "clue_submit_examples/cmrc2018_predict.json": {
+      "bytes": 126,
+      "prefix": "{\n    \"TEST_0_QUERY_0\": \"美国海军提康德罗加级\",\n    \"TEST_0_QUERY_1\": \"第二艘\",\n    \"TEST_0_QUERY_2\": \"1862年\"\n}"
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "protocol_id": "cc-llm-clue9-public-dev-v2",
+  "status": "research decision for P0-05; not implemented or model-tested",
+  "is_unique_official_clue_llm_protocol": false,
+  "suite_scope": "the repository's legacy nine-task suite including CMNLI; not the current official leaderboard aggregate",
+  "data": {
+    "repository": "clue/clue",
+    "revision": "28178267a609dd08bdc703dd6c931dfc2c2f4431",
+    "split": "validation",
+    "swap_to_fewclue": false,
+    "invalid_gold_policy": "exclude only declared unlabelled '-' rows; record counts, never select examples using model outcomes"
+  },
+  "reference_sources": {
+    "opencompass": "open-compass/opencompass@4f3812d4a1fb7ab80ab1f91e04494881400a165b",
+    "clue": "CLUEbenchmark/CLUE@9e61ddd3659ddb57ed82b4d0ba0a8613dfb55a2e",
+    "cmrc2018": "ymcui/cmrc2018@c0eb1b6ba219847457e6af3180da722bbeb656af",
+    "pclue_prompt_pattern_only": "CLUEbenchmark/pCLUE@302aefc8abe78ec1cce7324670c2d949150fcdc8"
+  },
+  "common": {
+    "fewshot": 0,
+    "framework": "retain lm-evaluation-harness; port selected task definitions/metrics, not migrate the whole runner",
+    "primary_backend": "HF for all compared models until P0-06 establishes cross-backend equivalence",
+    "chat": "official Qwen native enable_thinking=False; CC-LLM INS saved training template; never impose CC-LLM template on official reference",
+    "generation": {"do_sample": false, "seed": 42, "num_beams": 1, "num_return_sequences": 1, "use_cache": true, "max_new_tokens": 128},
+    "engineering_parameter_notice": "greedy/seed42/128-token cap are the project's frozen run choices, not requirements asserted to come from CLUE or OpenCompass; a changed budget is a new run/protocol identity",
+    "stop": "native configured EOS and existing im_end/endoftext stops; no newline/period/label-completion truncation and no forced EOS",
+    "overflow": "refuse truncation or selective sample dropping; report incomplete task coverage instead",
+    "inference_batch_size_for_acceptance": 1,
+    "prediction_reuse": "new result identity/path; legacy predictions and scores remain separate",
+    "main_reporting": "per-task accuracy; CMRC2018 EM primary and official F1 supplementary; no purported official CLUE aggregate"
+  },
+  "tasks": [
+    {
+      "task": "afqmc", "validation_rows": 4316, "inference": "generate_letter", "metric": "accuracy",
+      "prompt_source": "opencompass/configs/datasets/CLUE_afqmc/CLUE_afqmc_gen_901306.py",
+      "gold": {"0": "A", "1": "B"}, "display": {"A": "不完全一致", "B": "完全一致"},
+      "extractor": "OpenCompass first_capital_postprocess; invalid/empty answers count as wrong and are also reported",
+      "adaptation": "read original full CLUE validation instead of the packaged OpenCompass path"
+    },
+    {
+      "task": "tnews", "validation_rows": 10000, "inference": "generate_letter", "metric": "accuracy",
+      "prompt_source": "opencompass/configs/datasets/FewCLUE_tnews/FewCLUE_tnews_gen_b90e4a.py",
+      "gold": "official raw ID -> official label_desc -> TNewsDatasetV2 A..O; full mapping in analysis/v0/audit.json",
+      "extractor": "OpenCompass first_capital_postprocess; restrict validity to A..O",
+      "adaptation": "reuse prompt/verbalizer only; original CLUE labels/data are not replaced by FewCLUE annotations"
+    },
+    {
+      "task": "iflytek", "validation_rows": 2599, "inference": "generate_official_chinese_label", "metric": "accuracy",
+      "prompt_source": "pCLUE explicit Chinese answer_choices pattern, with the original CLUE 119-label dictionary",
+      "gold": "official labels.json label_des -> original numeric label 0..118",
+      "extractor": "strip outer whitespace only and exact-match one of the 119 unique official names; no substring/fuzzy/synonym fallback",
+      "adaptation": "necessary explicit full-CLUE adapter; no matching IFLYTEK config/loader found in the frozen OpenCompass tree; do not copy pCLUE's shortened aliases or data"
+    },
+    {
+      "task": "cmnli", "validation_rows": 12241, "inference": "generate_letter", "metric": "accuracy",
+      "prompt_source": "opencompass/configs/datasets/CLUE_cmnli/CLUE_cmnli_gen_1abf97.py",
+      "gold_by_semantics": {"neutral": "C", "entailment": "A", "contradiction": "B"},
+      "hf_index_to_option": {"0": "C", "1": "A", "2": "B"},
+      "display": {"A": "蕴含", "B": "矛盾", "C": "无关"},
+      "extractor": "OpenCompass first_capital_postprocess; valid A/B/C",
+      "adaptation": "exclude the 185 raw official dev rows with label '-'; all remaining 12241 texts and semantic labels verified equal to the frozen HF validation; do not switch to OCNLI"
+    },
+    {
+      "task": "cluewsc2020", "validation_rows": 304, "inference": "generate_letter", "metric": "accuracy",
+      "prompt_source": "opencompass/configs/datasets/FewCLUE_cluewsc/FewCLUE_cluewsc_gen_c68933.py",
+      "gold_by_semantics": {"true": "A", "false": "B"}, "hf_index_to_option": {"0": "A", "1": "B"},
+      "reader_fields": "span1=target.span1_text; span2=target.span2_text; preserve original text and both indices without substitution",
+      "extractor": "OpenCompass first_capital_postprocess; valid A/B",
+      "adaptation": "full original CLUEWSC2020 validation; preserve both span texts/indices; do not replace with FewCLUE's reannotated split"
+    },
+    {
+      "task": "csl", "validation_rows": 3000, "inference": "generate_letter", "metric": "accuracy",
+      "prompt_source": "opencompass/configs/datasets/FewCLUE_csl/FewCLUE_csl_gen_28b223.py",
+      "gold": {"0": "A", "1": "B"}, "display": {"A": "否", "B": "是"},
+      "reader_fields": "keywords='，'.join(original keyword list), matching CslDatasetV2",
+      "extractor": "OpenCompass first_capital_postprocess; valid A/B",
+      "adaptation": "full original CLUE labels; use source's keyword suitability instruction instead of treating token occurrence as truth"
+    },
+    {
+      "task": "cmrc2018", "validation_rows": 3219, "inference": "generate_answer", "metric": "official_EM",
+      "supplementary_metric": "official_F1",
+      "prompt_source": "opencompass/configs/datasets/CLUE_CMRC/CLUE_CMRC_gen_1bd3c8.py",
+      "extractor": "source cmrc_postprocess (the requested '答案是' prefix); retain complete answer otherwise",
+      "scorer_source": "CLUE Python3 port of the CMRC2018 v5-special evaluator; validate against original evaluator semantics",
+      "adaptation": "preserve all reference answers, original question IDs and full prediction text; no private NFKC/internal-space/ASCII-punctuation cleanup; official F1 uses longest common contiguous token substring"
+    },
+    {
+      "task": "chid", "validation_groups": 3218, "validation_blanks": 23011, "candidates_per_group": 10,
+      "inference": "candidate_letter_loglikelihood_matrix_then_official_group_greedy",
+      "metric": "sum(correct_blanks)/sum(all_blanks)",
+      "prompt_source": "adapt FewCLUE_chid_gen_0a29a2's explicit option format to the original ten candidates A..J and one target blank",
+      "decoder_source": "CLUE CHID_preprocess.get_final_predictions(g=True) / logits_matrix_to_array",
+      "scoring_bridge": "HFLM loglikelihood of each displayed option letter; no dev-tuned calibration/length normalization; record every per-blank/per-candidate score",
+      "adaptation": "retain group IDs, original blank IDs, source paragraphs and shared candidate pool; replace only the target blank with ______ and leave other blank identities intact; map ordered gold IDs back to tags; apply official baseline's deterministic greedy no-reuse assignment, not Hungarian; score by blanks rather than equal group means",
+      "notice": "original paper/FewCLUE seven-choice single-blank format is not the CLUE ten-choice grouped task; scoring bridge is an explicit LLM adapter, not an official requirement for loglikelihood"
+    },
+    {
+      "task": "c3", "validation_rows": 3816, "inference": "generate_letter", "metric": "accuracy",
+      "prompt_source": "opencompass/configs/datasets/CLUE_C3/CLUE_C3_gen_8c358f.py",
+      "gold": "index(answer in original choices) -> A..D",
+      "context_join": "''.join(original context strings), matching C3Dataset_V2; keep the original array in provenance",
+      "extractor": "OpenCompass first_capital_postprocess; validity restricted to the actual choice count",
+      "adaptation": "retain only original 2..4 options and original order; no [NULL] padding or duplicated distractors; four-choice cases use source prompt unchanged, shorter cases use its dynamic option-list form",
+      "short_choice_validation_counts": {"2": 170, "3": 465, "4": 3181}
+    }
+  ],
+  "acceptance_before_full_rerun": [
+    "source prompts/letter extractors checked against the frozen selected implementations; all full-CLUE adaptations separately named",
+    "all gold IDs roundtrip through semantic labels and displayed options; invalid gold/predictions counted explicitly",
+    "official CMRC normalization and contiguous-match F1 counterexamples pass; all-reference max and denominator retained",
+    "CHID retains 3218 groups/23011 blanks and does not average unequal-size group accuracies; decoder agrees with official greedy on fixed score matrices",
+    "C3 shorter-option cases never gain invented choices",
+    "official reference, Base-INS and Shared-INS use the same new task data/protocol on HF, with model-appropriate saved/native chat formatting",
+    "fixed regression first, then a separately requested full run; no full model runs or production edits are authorized by P0-04 alone"
+  ]
+}

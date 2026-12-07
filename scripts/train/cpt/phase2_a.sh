@@ -12,12 +12,13 @@ PYTHON_CMD="${PYTHON_CMD:-$CC_ROOT/.venv/train/bin/python}"
 MODEL_NAME="${MODEL_NAME:-}"
 if [[ -z "$MODEL_NAME" && -s "$CC_ROOT/models/model_name.txt" ]]; then
     IFS= read -r MODEL_NAME < "$CC_ROOT/models/model_name.txt"
+    MODEL_NAME="${MODEL_NAME}-Align"
 fi
 TRAIN_ROOT="${TRAIN_ROOT:-$CC_ROOT/outputs/train}"
 
-# 本阶段输入、输出及训练参数。MODEL 优先；留空时读取 Phase1 完成指针。
+# MODEL_NAME 为输入模型名称，如 B-Char-PGCA-Align；MODEL 优先。
 MODEL="${MODEL:-}"
-ALIGN_OUT="${ALIGN_OUT:-$TRAIN_ROOT/${MODEL_NAME}-ALIGN}"
+ALIGN_OUT="${ALIGN_OUT:-$TRAIN_ROOT/$MODEL_NAME}"
 CPT_ROOT="${CPT_ROOT:-$TRAIN_ROOT/${MODEL_NAME}-CPT}"
 OUT="${OUT:-$CPT_ROOT/adaptation}"
 DATA_DIR="${DATA_DIR:-$CC_ROOT/data/pretrain/phase2}"
@@ -31,6 +32,7 @@ CACHE_DIR="${CACHE_DIR:-$CC_ROOT/outputs/cache/$MODEL_NAME/phase2_${MAX_LENGTH}_
 PHASE2_TOKENS="${PHASE2_TOKENS:-10000000000}"      # A+B 总上限；不足时用实际量
 ADAPTATION_TOKENS="${ADAPTATION_TOKENS:-100000000}"
 PHASE2_A_LR="${PHASE2_A_LR:-5e-5}"                # 仅训练新增分支
+ENABLE_AUXILIARY_TASKS="${ENABLE_AUXILIARY_TASKS:-true}"  # false：纯 CLM，PGCA/编码器仍训练
 RESUME_FROM_CHECKPOINT="${RESUME_FROM_CHECKPOINT:-}"
 
 # 单机 GPU 与 batch；有效 batch = 卡数 × TRAIN_BATCH_SIZE × GRAD_ACCUMULATION。
@@ -40,12 +42,13 @@ MASTER_PORT="${MASTER_PORT:-}"                  # 留空时由 torchrun 自动�
 TRAIN_BATCH_SIZE="${TRAIN_BATCH_SIZE:-8}"         # 每卡训练 batch
 EVAL_BATCH_SIZE="${EVAL_BATCH_SIZE:-1}"           # 每卡验证 batch
 GRAD_ACCUMULATION="${GRAD_ACCUMULATION:-1}"
-DATASET_NUM_PROC="${DATASET_NUM_PROC:-32}"
+DATASET_NUM_PROC="${DATASET_NUM_PROC:-4}"          # 数据预处理进程数；过多进程会争抢内存与磁盘
+export ENCODING_BATCH_SIZE="${ENCODING_BATCH_SIZE:-32}"  # 每个编码进程一次处理的文档数
 TORCH_DTYPE="${TORCH_DTYPE:-bfloat16}"
 GRADIENT_CHECKPOINTING="${GRADIENT_CHECKPOINTING:-true}"
 
 # ms-swift 原生数据预处理缓存复用；不是模型 KV cache，也不清理已准备的 CACHE_DIR。
-LOAD_FROM_CACHE_FILE="${LOAD_FROM_CACHE_FILE:-false}"
+LOAD_FROM_CACHE_FILE="${LOAD_FROM_CACHE_FILE:-true}"
 
 # 优化器；学习率在本文件上方的阶段参数区。
 OPTIM="${OPTIM:-adamw_torch_fused}"
@@ -78,6 +81,7 @@ IFS=, read -r -a cc_devices <<< "$CUDA_VISIBLE_DEVICES"
 NPROC_PER_NODE="${NPROC_PER_NODE:-${#cc_devices[@]}}"
 export CUDA_VISIBLE_DEVICES NPROC_PER_NODE MASTER_PORT
 export CC_LLM_STAGE=phase2a PGCA_ENABLED=true
+export ENABLE_AUXILIARY_TASKS
 if [[ -z "$MODEL" ]]; then
     [[ -f "$ALIGN_OUT/next_stage_model.txt" ]] || {
         echo "Set MODEL to a Phase1 checkpoint or finish phase1.sh first" >&2; exit 1;

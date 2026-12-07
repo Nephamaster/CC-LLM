@@ -1,0 +1,255 @@
+{
+  "scope": "downloaded historical training/selection/Dev records; no new GPU or training execution",
+  "models": {
+    "base": {
+      "run": "outputs/train/Qwen3-1.7B-Base-INS/adapters/v0-20261125-151151",
+      "selected_checkpoint_step": 1641,
+      "checkpoint_epoch": 1.0,
+      "planned_max_steps": 1641,
+      "runtime_last_global_step": 1641,
+      "prepared_train_targets_per_epoch": 55598759,
+      "checkpoint_last_logged_target_count": {
+        "step": 1640,
+        "tokens": 55594051
+      },
+      "checkpoint_target_count_exact_at_checkpoint_step": false,
+      "last_run_counter": {
+        "step": 1641,
+        "tokens": 55598759
+      },
+      "selected_train_targets_from_run_completion": 55598759,
+      "selected_target_fraction_of_prepared_epoch": 1.0,
+      "evaluations": [
+        {
+          "step": 0,
+          "epoch": 0,
+          "eval_loss": 1.5224922895431519,
+          "eval_token_acc": 0.6639471433718674,
+          "eval_supervised_tokens": 1151795
+        },
+        {
+          "step": 500,
+          "epoch": 0.3048548128953586,
+          "eval_loss": 1.3856298923492432,
+          "eval_token_acc": 0.6754570040675641,
+          "eval_supervised_tokens": 1151795
+        },
+        {
+          "step": 1000,
+          "epoch": 0.6097096257907172,
+          "eval_loss": 1.3796226978302002,
+          "eval_token_acc": 0.6762514162676518,
+          "eval_supervised_tokens": 1151795
+        },
+        {
+          "step": 1500,
+          "epoch": 0.9145644386860757,
+          "eval_loss": 1.3767465353012085,
+          "eval_token_acc": 0.6766872577151316,
+          "eval_supervised_tokens": 1151795
+        },
+        {
+          "step": 1641,
+          "epoch": 1.0,
+          "eval_loss": 1.3765218257904053,
+          "eval_token_acc": 0.6767298000078139,
+          "eval_supervised_tokens": 1151795
+        }
+      ],
+      "selection_record": {
+        "checkpoint": "/mnt/disk4t/heyuxuan/work/CC-LLM/outputs/train/Qwen3-1.7B-Base-INS/adapters/v0-20261125-151151/checkpoint-1641",
+        "selection": "best",
+        "reason": "finite best metric",
+        "metric": "eval_loss",
+        "best_metric": 1.37652183,
+        "evaluations": 5,
+        "valid_evaluations": 5,
+        "last_effective_targets": 1151795.0,
+        "input_model": "/mnt/disk4t/heyuxuan/data/models/Qwen/Qwen3-1.7B-Base",
+        "global_step": 1641
+      },
+      "original_log": "outputs/train/Qwen3-1.7B-Base-INS/adapters/instruction-od0n9552.log",
+      "log_events": [
+        {
+          "kind": "save_dev_check",
+          "line": 752,
+          "step": 500,
+          "passed": false,
+          "full_audit": false,
+          "report": "/mnt/disk4t/heyuxuan/work/CC-LLM/outputs/train/Qwen3-1.7B-Base-INS/adapters/v0-20261125-151151/checkpoint-500/dev_check/v0/report.json"
+        },
+        {
+          "kind": "save_dev_check",
+          "line": 811,
+          "step": 1000,
+          "passed": false,
+          "full_audit": false,
+          "report": "/mnt/disk4t/heyuxuan/work/CC-LLM/outputs/train/Qwen3-1.7B-Base-INS/adapters/v0-20261125-151151/checkpoint-1000/dev_check/v0/report.json"
+        },
+        {
+          "kind": "save_dev_check",
+          "line": 870,
+          "step": 1500,
+          "passed": false,
+          "full_audit": false,
+          "report": "/mnt/disk4t/heyuxuan/work/CC-LLM/outputs/train/Qwen3-1.7B-Base-INS/adapters/v0-20261125-151151/checkpoint-1500/dev_check/v0/report.json"
+        },
+        {
+          "kind": "save_dev_check",
+          "line": 893,
+          "step": 1641,
+          "passed": false,
+          "full_audit": false,
+          "report": "/mnt/disk4t/heyuxuan/work/CC-LLM/outputs/train/Qwen3-1.7B-Base-INS/adapters/v0-20261125-151151/checkpoint-1641/dev_check/v0/report.json"
+        },
+        {
+          "kind": "[checkpoint] best:",
+          "line": 895,
+          "text": "[checkpoint] best: /mnt/disk4t/heyuxuan/work/CC-LLM/outputs/train/Qwen3-1.7B-Base-INS/adapters/v0-20261125-151151/checkpoint-1641; finite best metric"
+        },
+        {
+          "kind": "[instruction] exit_code=",
+          "line": 904,
+          "text": "[instruction] exit_code=0, elapsed=29312.5s, container_oom_kill_delta=unavailable (container-wide, not PID attribution)"
+        }
+      ],
+      "dev_sample": {
+        "index": 0,
+        "generated_tokens": 512,
+        "reference_tokens": 1481,
+        "budget": 512,
+        "budget_covers_reference": false,
+        "stopped": false,
+        "im_end": false,
+        "hit_limit": true,
+        "repetition": true,
+        "repeated_4gram_fraction": 0.6031434184675835,
+        "im_end_supervised": true,
+        "prompt_matches_training": true
+      },
+      "missing_earlier_dev_reports": [
+        "outputs/train/Qwen3-1.7B-Base-INS/adapters/v0-20261125-151151/checkpoint-500/dev_check/v0/report.json",
+        "outputs/train/Qwen3-1.7B-Base-INS/adapters/v0-20261125-151151/checkpoint-1000/dev_check/v0/report.json",
+        "outputs/train/Qwen3-1.7B-Base-INS/adapters/v0-20261125-151151/checkpoint-1500/dev_check/v0/report.json"
+      ],
+      "formal_instruction_selection_files": []
+    },
+    "shared": {
+      "run": "outputs/train/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/adapters/v1-20261124-195245",
+      "selected_checkpoint_step": 1000,
+      "checkpoint_epoch": 0.6109435259078239,
+      "planned_max_steps": 1637,
+      "runtime_last_global_step": 1295,
+      "prepared_train_targets_per_epoch": 68449368,
+      "checkpoint_last_logged_target_count": {
+        "step": 1000,
+        "tokens": 41849159
+      },
+      "checkpoint_target_count_exact_at_checkpoint_step": true,
+      "last_run_counter": {
+        "step": 1290,
+        "tokens": 53923281
+      },
+      "selected_train_targets_from_run_completion": null,
+      "selected_target_fraction_of_prepared_epoch": 0.6113885375829913,
+      "evaluations": [
+        {
+          "step": 0,
+          "epoch": 0,
+          "eval_loss": 1.3778595924377441,
+          "eval_token_acc": 0.6812386348108517,
+          "eval_supervised_tokens": 1424863
+        },
+        {
+          "step": 500,
+          "epoch": 0.30547176295391193,
+          "eval_loss": 1.174793004989624,
+          "eval_token_acc": 0.7050401000662203,
+          "eval_supervised_tokens": 1424863
+        },
+        {
+          "step": 1000,
+          "epoch": 0.6109435259078239,
+          "eval_loss": 1.1650539636611938,
+          "eval_token_acc": 0.7064373832823542,
+          "eval_supervised_tokens": 1424863
+        }
+      ],
+      "selection_record": null,
+      "original_log": "outputs/train/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/adapters/instruction-dhupc0tn.log",
+      "log_events": [
+        {
+          "kind": "save_dev_check",
+          "line": 6058,
+          "step": 500,
+          "passed": false,
+          "full_audit": false,
+          "report": "/mnt/disk4t/heyuxuan/work/CC-LLM/outputs/train/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/adapters/v1-20261124-195245/checkpoint-500/dev_check/v0/report.json"
+        },
+        {
+          "kind": "save_dev_check",
+          "line": 6117,
+          "step": 1000,
+          "passed": false,
+          "full_audit": false,
+          "report": "/mnt/disk4t/heyuxuan/work/CC-LLM/outputs/train/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/adapters/v1-20261124-195245/checkpoint-1000/dev_check/v0/report.json"
+        },
+        {
+          "kind": "Received 2 death signal",
+          "line": 6147,
+          "text": "Received 2 death signal, shutting down workers"
+        },
+        {
+          "kind": "KeyboardInterrupt",
+          "line": 6200,
+          "text": "KeyboardInterrupt"
+        },
+        {
+          "kind": "KeyboardInterrupt",
+          "line": 6250,
+          "text": "KeyboardInterrupt"
+        },
+        {
+          "kind": "[instruction] exit_code=",
+          "line": 6282,
+          "text": "[instruction] exit_code=1, elapsed=46996.9s, container_oom_kill_delta=unavailable (container-wide, not PID attribution)"
+        }
+      ],
+      "dev_sample": {
+        "index": 0,
+        "generated_tokens": 512,
+        "reference_tokens": 2190,
+        "budget": 512,
+        "budget_covers_reference": false,
+        "stopped": false,
+        "im_end": false,
+        "hit_limit": true,
+        "repetition": true,
+        "repeated_4gram_fraction": 0.7996070726915521,
+        "im_end_supervised": true,
+        "prompt_matches_training": true
+      },
+      "missing_earlier_dev_reports": [
+        "outputs/train/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/adapters/v1-20261124-195245/checkpoint-500/dev_check/v0/report.json"
+      ],
+      "formal_instruction_selection_files": []
+    }
+  },
+  "checks": "passed: all implemented reconciliation assertions",
+  "separate_prior_shared_attempt": {
+    "log": "outputs/train/Qwen3-1.7B-Base-PGCA-Shared-CPT-INS/adapters/instruction-5tpqczsz.log",
+    "events": [
+      {
+        "kind": "torch.OutOfMemoryError:",
+        "line": 6066,
+        "text": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 8.68 GiB. GPU 1 has a total capacity of 47.40 GiB of which 4.76 GiB is free. Including non-PyTorch memory, this process has 42.61 GiB memory in use. Of the allocated memory 33.40 GiB is allocated by PyTorch, and 8.77 GiB is reserved by Py"
+      },
+      {
+        "kind": "[instruction] exit_code=",
+        "line": 6108,
+        "text": "[instruction] exit_code=1, elapsed=452.7s, container_oom_kill_delta=unavailable (container-wide, not PID attribution)"
+      }
+    ],
+    "note": "v0 attempt with batch/GPU=4; not the v1 run whose checkpoint is evaluated"
+  }
+}
