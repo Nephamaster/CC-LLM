@@ -1,25 +1,11 @@
-# CLUE public Dev v3: CMNLI completion budget
+# CLUE full-v3
 
-Protocol: `cc-llm-clue9-public-dev-v3`, profile `full-v3`, output `clue_v3`.
-Inherit the nine full-v2 definitions, changing only CMNLI's generation cap from
-128 to 512 tokens. Other generation tasks keep 128; CHID remains grouped letter
-loglikelihood with the same greedy decoder. Native/training templates, original
-CLUE validation snapshot, prompts, gold mappings, stops, greedy/seed42 and all
-extractors/scorers remain those described in the included `PROVENANCE_FULL.md`.
+本目录自包含九任务正式配置、Prompt/映射/抽取、CMRC官方式评分和CHID分组实现。任务名为clue_v3_*，协议标识cc-llm-clue9-public-dev-v3。
 
-Evidence: school `experiment/p0_05_cmnli_budget/runs/v0`, independently audited in
-`analysis/v0/report.md`. On the same eight official Qwen3-1.7B prompts, 128 tokens
-truncated 8/8, whereas 512 allowed 8/8 natural EOS at 185..401 tokens. All eight
-raw 128-token prefixes/non-budget configs matched; 128 texts reproduced v3 smoke.
-The change addresses completion coverage, not a dev-score template search or an
-official CLUE requirement to use 512. Eight examples do not establish the best
-budget or complete full-data generation coverage.
+- 使用原始CLUE公开validation，不替换FewCLUE，不混入测试答案。
+- TNEWS保留15类映射，IFLYTEK保留119个官方类别名称，NLI保留neutral/entailment/contradiction映射。
+- 零样本、HF、batch1、greedy/seed42；CMNLI生成上限512，其余生成任务128，CHID使用十候选条件似然及组内greedy，不做Hungarian替换。
+- C3保留原2–4选项，CHID按全部空位加权；CMRC采用官方混合分词与最长连续匹配F1，主报EM、补充F1，不删除多参考。
+- 该九项研究协议保留CMNLI，不能宣称当前官方CLUE榜单总分。
 
-The source first-uppercase extractor is unchanged: an earlier capital S in
-Satyajit Ray still makes that response invalid, even if it later gives C. This
-known limitation is tracked separately; no post-hoc fallback is added.
-
-full-v2/core-v2/legacy remain available for historical reproduction. New task
-names, protocol metadata and output directories prevent silently relabeling old
-128-token scores as v3. No aggregate official CLUE score is reported. No model
-is trained or changed by selecting this profile.
+数据和任务来源：CLUEbenchmark/CLUE、CLUE CMRC2018、haonan-li/cmmlu；具体定义由本目录和protocol.py说明。历史协议、来源审查和诊断实验保留在main，master不提供历史版本执行入口。

@@ -12,6 +12,7 @@ from .feature_index import FeatureIndexBuildConfig, FeatureIndexBuilder
 from .feature_vocab import FeatureVocabBuildConfig, FeatureVocabBuilder
 from .hanzi_set import HanziSetBuildConfig, HanziSetBuilder, build_hanzi_set
 from .migrate_embeddings import EmbeddingMigrationConfig, EmbeddingMigrator
+from src.embedding.semantic_embedding import SemanticEmbeddingMigrator
 from .qwen3_char_tokenizer import Qwen3CharTokenizer, Qwen3CharTokenizerConfig
 from .semantic_vocab import SemanticVocabBuildConfig, SemanticVocabBuilder, build_semantic_vocab
 from .validate_vocab import VocabValidationConfig, VocabValidator
@@ -37,6 +38,7 @@ __all__ = [
     "DEFAULT_VOCAB_RANGES",
     "EmbeddingMigrationConfig",
     "EmbeddingMigrator",
+    "SemanticEmbeddingMigrator",
     "FeatureIndexBuildConfig",
     "FeatureIndexBuilder",
     "FeatureVocabBuildConfig",

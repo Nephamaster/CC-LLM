@@ -17,4 +17,4 @@ PGCA_LAYERS="${PGCA_LAYERS:-}"        # empty uses the selected model's default 
     --context-mode "$CONTEXT_MODE" --pgca-layers "$PGCA_LAYERS" \
     --aux-phonetic-weight "$AUX_PHONETIC_WEIGHT" --aux-glyph-weight "$AUX_GLYPH_WEIGHT"
 
-"$PYTHON_CMD" -B -m src.pgca.validate_pgca --model-path "$PGCA_MODEL"
+"$PYTHON_CMD" -B -m src.pgca.validate_pgca --model-path "$PGCA_MODEL" --dtype float32

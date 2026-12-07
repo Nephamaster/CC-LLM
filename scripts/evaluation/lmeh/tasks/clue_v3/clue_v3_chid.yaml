@@ -1,5 +1,25 @@
-include: clue_v2_chid.yaml
-task: clue_v3_chid
+dataset_path: clue/clue
+dataset_kwargs:
+  revision: 28178267a609dd08bdc703dd6c931dfc2c2f4431
+  data_files:
+    validation: chid/validation-*.parquet
+output_type: loglikelihood
+training_split: null
+validation_split: validation
+test_split: null
+num_fewshot: 0
+generation_kwargs: null
 metadata:
   version: 3.0
   protocol_id: cc-llm-clue9-public-dev-v3
+task: clue_v3_chid
+class: !function 'chid.GroupedCHID'
+dataset_name: chid
+custom_dataset: !function 'scripts.evaluation.lmeh.protocol.clue_validation_dataset'
+doc_to_text: !function 'chid.first_prompt'
+doc_to_target: !function 'chid.target'
+process_results: !function 'chid.score'
+metric_list:
+- metric: acc
+  aggregation: !function 'chid.blank_accuracy'
+  higher_is_better: true
