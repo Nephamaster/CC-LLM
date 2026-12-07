@@ -1,0 +1,6 @@
+{
+  "source_equivalent_uploaded_responses": 152,
+  "fixed_boundary_cases": 14,
+  "decision": "retain selected-source extractor; known natural-language ambiguities remain explicit",
+  "scope": "local text-only source audit; no GPU, protocol, prompt, model or score changes"
+}

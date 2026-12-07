@@ -1,0 +1,331 @@
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 829.73it/s]
+test_extraction_boundaries_preserve_the_selected_upstream_protocol (scripts.evaluation.lmeh.test_clue_v3.ClueV3Checks.test_extraction_boundaries_preserve_the_selected_upstream_protocol) ... ok
+test_real_nine_task_pipeline_dispatches_512_only_for_cmnli (scripts.evaluation.lmeh.test_clue_v3.ClueV3Checks.test_real_nine_task_pipeline_dispatches_512_only_for_cmnli) ... [evaluation][clue] output=/tmp/cc-clue-core-wfqb2tah/v3-results/clue_v3/tiny-v3/v0
+clue_v3_afqmc: Custom kwargs can be passed to `--metadata` in console (as json string) or to the TaskManager.
+For example --metadata='{"max_seq_lengths":[4096, 8192]}'. For details see task Readme.
+Casting the dataset:   0%|          | 0/1 [00:00<?, ? examples/s]Casting the dataset: 100%|██████████| 1/1 [00:00<00:00, 333.91 examples/s]
+clue_v3_tnews: Custom kwargs can be passed to `--metadata` in console (as json string) or to the TaskManager.
+For example --metadata='{"max_seq_lengths":[4096, 8192]}'. For details see task Readme.
+clue_v3_iflytek: Custom kwargs can be passed to `--metadata` in console (as json string) or to the TaskManager.
+For example --metadata='{"max_seq_lengths":[4096, 8192]}'. For details see task Readme.
+Casting the dataset:   0%|          | 0/1 [00:00<?, ? examples/s]Casting the dataset: 100%|██████████| 1/1 [00:00<00:00, 897.95 examples/s]
+clue_v3_cmnli: Custom kwargs can be passed to `--metadata` in console (as json string) or to the TaskManager.
+For example --metadata='{"max_seq_lengths":[4096, 8192]}'. For details see task Readme.
+clue_v3_cluewsc2020: Custom kwargs can be passed to `--metadata` in console (as json string) or to the TaskManager.
+For example --metadata='{"max_seq_lengths":[4096, 8192]}'. For details see task Readme.
+Casting the dataset:   0%|          | 0/1 [00:00<?, ? examples/s]Casting the dataset: 100%|██████████| 1/1 [00:00<00:00, 970.23 examples/s]
+clue_v3_csl: Custom kwargs can be passed to `--metadata` in console (as json string) or to the TaskManager.
+For example --metadata='{"max_seq_lengths":[4096, 8192]}'. For details see task Readme.
+clue_v3_cmrc2018: Custom kwargs can be passed to `--metadata` in console (as json string) or to the TaskManager.
+For example --metadata='{"max_seq_lengths":[4096, 8192]}'. For details see task Readme.
+clue_v3_chid: Custom kwargs can be passed to `--metadata` in console (as json string) or to the TaskManager.
+For example --metadata='{"max_seq_lengths":[4096, 8192]}'. For details see task Readme.
+clue_v3_c3: Custom kwargs can be passed to `--metadata` in console (as json string) or to the TaskManager.
+For example --metadata='{"max_seq_lengths":[4096, 8192]}'. For details see task Readme.
+Loading weights:   0%|          | 0/14 [00:00<?, ?it/s]Loading weights: 100%|██████████| 14/14 [00:00<00:00, 11632.38it/s]
+`pretrained` model kwarg is not of type `str`. Many other model arguments may be ignored. Please do not launch via accelerate or use `parallelize=True` if passing an existing model this way.
+Passed an already-initialized model through `pretrained`, assuming single-process call to evaluate() or custom distributed integration
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 298.17it/s]
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 1382.43it/s]
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 830.56it/s]
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 2704.26it/s]
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 3310.42it/s]
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 1855.89it/s]
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 1572.08it/s]
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 614.37it/s]
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 1881.70it/s]
+Running generate_until requests:   0%|          | 0/8 [00:00<?, ?it/s]Running generate_until requests: 100%|██████████| 8/8 [00:00<00:00, 107.08it/s]
+Tokenizing inputs:   0%|          | 0/30 [00:00<?, ?it/s]Tokenizing inputs: 100%|██████████| 30/30 [00:00<00:00, 3185.87it/s]
+Running loglikelihood requests:   0%|          | 0/30 [00:00<?, ?it/s]Running loglikelihood requests: 100%|██████████| 30/30 [00:00<00:00, 1932.47it/s]
+ok
+test_resolved_nine_task_configs_change_only_cmnli_cap_and_identity (scripts.evaluation.lmeh.test_clue_v3.ClueV3Checks.test_resolved_nine_task_configs_change_only_cmnli_cap_and_identity) ... clue_v2_afqmc: Custom kwargs can be passed to `--metadata` in console (as json string) or to the TaskManager.
+For example --metadata='{"max_seq_lengths":[4096, 8192]}'. For details see task Readme.
+{
+  "benchmark": "clue",
+  "output": "/tmp/cc-clue-core-wfqb2tah/v3-results/clue_v3/tiny-v3/v0",
+  "smoke_only": true
+}
+Casting the dataset:   0%|          | 0/1 [00:00<?, ? examples/s]Casting the dataset: 100%|██████████| 1/1 [00:00<00:00, 917.79 examples/s]
+clue_v2_tnews: Custom kwargs can be passed to `--metadata` in console (as json string) or to the TaskManager.
+For example --metadata='{"max_seq_lengths":[4096, 8192]}'. For details see task Readme.
+clue_v2_iflytek: Custom kwargs can be passed to `--metadata` in console (as json string) or to the TaskManager.
+For example --metadata='{"max_seq_lengths":[4096, 8192]}'. For details see task Readme.
+Casting the dataset:   0%|          | 0/1 [00:00<?, ? examples/s]Casting the dataset: 100%|██████████| 1/1 [00:00<00:00, 755.46 examples/s]
+clue_v2_cmnli: Custom kwargs can be passed to `--metadata` in console (as json string) or to the TaskManager.
+For example --metadata='{"max_seq_lengths":[4096, 8192]}'. For details see task Readme.
+clue_v2_cluewsc2020: Custom kwargs can be passed to `--metadata` in console (as json string) or to the TaskManager.
+For example --metadata='{"max_seq_lengths":[4096, 8192]}'. For details see task Readme.
+Casting the dataset:   0%|          | 0/1 [00:00<?, ? examples/s]Casting the dataset: 100%|██████████| 1/1 [00:00<00:00, 946.58 examples/s]
+clue_v2_csl: Custom kwargs can be passed to `--metadata` in console (as json string) or to the TaskManager.
+For example --metadata='{"max_seq_lengths":[4096, 8192]}'. For details see task Readme.
+clue_v2_cmrc2018: Custom kwargs can be passed to `--metadata` in console (as json string) or to the TaskManager.
+For example --metadata='{"max_seq_lengths":[4096, 8192]}'. For details see task Readme.
+clue_v2_chid: Custom kwargs can be passed to `--metadata` in console (as json string) or to the TaskManager.
+For example --metadata='{"max_seq_lengths":[4096, 8192]}'. For details see task Readme.
+clue_v2_c3: Custom kwargs can be passed to `--metadata` in console (as json string) or to the TaskManager.
+For example --metadata='{"max_seq_lengths":[4096, 8192]}'. For details see task Readme.
+clue_v3_afqmc: Custom kwargs can be passed to `--metadata` in console (as json string) or to the TaskManager.
+For example --metadata='{"max_seq_lengths":[4096, 8192]}'. For details see task Readme.
+Casting the dataset:   0%|          | 0/1 [00:00<?, ? examples/s]Casting the dataset: 100%|██████████| 1/1 [00:00<00:00, 1120.87 examples/s]
+clue_v3_tnews: Custom kwargs can be passed to `--metadata` in console (as json string) or to the TaskManager.
+For example --metadata='{"max_seq_lengths":[4096, 8192]}'. For details see task Readme.
+clue_v3_iflytek: Custom kwargs can be passed to `--metadata` in console (as json string) or to the TaskManager.
+For example --metadata='{"max_seq_lengths":[4096, 8192]}'. For details see task Readme.
+Casting the dataset:   0%|          | 0/1 [00:00<?, ? examples/s]Casting the dataset: 100%|██████████| 1/1 [00:00<00:00, 1061.58 examples/s]
+clue_v3_cmnli: Custom kwargs can be passed to `--metadata` in console (as json string) or to the TaskManager.
+For example --metadata='{"max_seq_lengths":[4096, 8192]}'. For details see task Readme.
+clue_v3_cluewsc2020: Custom kwargs can be passed to `--metadata` in console (as json string) or to the TaskManager.
+For example --metadata='{"max_seq_lengths":[4096, 8192]}'. For details see task Readme.
+Casting the dataset:   0%|          | 0/1 [00:00<?, ? examples/s]Casting the dataset: 100%|██████████| 1/1 [00:00<00:00, 883.01 examples/s]
+clue_v3_csl: Custom kwargs can be passed to `--metadata` in console (as json string) or to the TaskManager.
+For example --metadata='{"max_seq_lengths":[4096, 8192]}'. For details see task Readme.
+clue_v3_cmrc2018: Custom kwargs can be passed to `--metadata` in console (as json string) or to the TaskManager.
+For example --metadata='{"max_seq_lengths":[4096, 8192]}'. For details see task Readme.
+clue_v3_chid: Custom kwargs can be passed to `--metadata` in console (as json string) or to the TaskManager.
+For example --metadata='{"max_seq_lengths":[4096, 8192]}'. For details see task Readme.
+clue_v3_c3: Custom kwargs can be passed to `--metadata` in console (as json string) or to the TaskManager.
+For example --metadata='{"max_seq_lengths":[4096, 8192]}'. For details see task Readme.
+ok
+test_versions_remain_isolated_and_v3_uses_the_same_guards (scripts.evaluation.lmeh.test_clue_v3.ClueV3Checks.test_versions_remain_isolated_and_v3_uses_the_same_guards) ... usage: python -m unittest [-h] [--benchmark BENCHMARK]
+                          [--mode {base,instruct}]
+                          [--clue-profile {legacy,core-v2,full-v2,full-v3}]
+                          [--chat-template-source {training,native}]
+                          [--stage {inspect,check,run}] [--model MODEL]
+                          [--model-name MODEL_NAME] [--run-name RUN_NAME]
+                          [--output-root OUTPUT_ROOT] [--device DEVICE]
+                          [--dtype {auto,float32,bfloat16,float16}]
+                          [--batch-size BATCH_SIZE] [--max-length MAX_LENGTH]
+                          [--backend {auto,hf,vllm}]
+                          [--tensor-parallel-size TENSOR_PARALLEL_SIZE]
+                          [--limit LIMIT]
+python -m unittest: error: revised CLUE profiles are instruct-only; use --benchmark clue --mode instruct
+usage: python -m unittest [-h] [--benchmark BENCHMARK]
+                          [--mode {base,instruct}]
+                          [--clue-profile {legacy,core-v2,full-v2,full-v3}]
+                          [--chat-template-source {training,native}]
+                          [--stage {inspect,check,run}] [--model MODEL]
+                          [--model-name MODEL_NAME] [--run-name RUN_NAME]
+                          [--output-root OUTPUT_ROOT] [--device DEVICE]
+                          [--dtype {auto,float32,bfloat16,float16}]
+                          [--batch-size BATCH_SIZE] [--max-length MAX_LENGTH]
+                          [--backend {auto,hf,vllm}]
+                          [--tensor-parallel-size TENSOR_PARALLEL_SIZE]
+                          [--limit LIMIT]
+python -m unittest: error: revised CLUE profiles are instruct-only; use --benchmark clue --mode instruct
+usage: python -m unittest [-h] [--benchmark BENCHMARK]
+                          [--mode {base,instruct}]
+                          [--clue-profile {legacy,core-v2,full-v2,full-v3}]
+                          [--chat-template-source {training,native}]
+                          [--stage {inspect,check,run}] [--model MODEL]
+                          [--model-name MODEL_NAME] [--run-name RUN_NAME]
+                          [--output-root OUTPUT_ROOT] [--device DEVICE]
+                          [--dtype {auto,float32,bfloat16,float16}]
+                          [--batch-size BATCH_SIZE] [--max-length MAX_LENGTH]
+                          [--backend {auto,hf,vllm}]
+                          [--tensor-parallel-size TENSOR_PARALLEL_SIZE]
+                          [--limit LIMIT]
+python -m unittest: error: revised CLUE comparison requires HF until P0-06 backend acceptance
+usage: python -m unittest [-h] [--benchmark BENCHMARK]
+                          [--mode {base,instruct}]
+                          [--clue-profile {legacy,core-v2,full-v2,full-v3}]
+                          [--chat-template-source {training,native}]
+                          [--stage {inspect,check,run}] [--model MODEL]
+                          [--model-name MODEL_NAME] [--run-name RUN_NAME]
+                          [--output-root OUTPUT_ROOT] [--device DEVICE]
+                          [--dtype {auto,float32,bfloat16,float16}]
+                          [--batch-size BATCH_SIZE] [--max-length MAX_LENGTH]
+                          [--backend {auto,hf,vllm}]
+                          [--tensor-parallel-size TENSOR_PARALLEL_SIZE]
+                          [--limit LIMIT]
+python -m unittest: error: revised CLUE acceptance uses --batch-size 1
+ok
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 1837.19it/s]
+test_exact_upstream_prompt_digests_and_semantic_mappings (scripts.evaluation.lmeh.test_clue_core.ClueCoreChecks.test_exact_upstream_prompt_digests_and_semantic_mappings) ... ok
+test_frozen_count_and_label_order_guards (scripts.evaluation.lmeh.test_clue_core.ClueCoreChecks.test_frozen_count_and_label_order_guards) ... Casting the dataset:   0%|          | 0/1 [00:00<?, ? examples/s]Casting the dataset: 100%|██████████| 1/1 [00:00<00:00, 1182.49 examples/s]
+ok
+test_invalid_predictions_and_diagnostics_keep_the_full_denominator (scripts.evaluation.lmeh.test_clue_core.ClueCoreChecks.test_invalid_predictions_and_diagnostics_keep_the_full_denominator) ... ok
+test_legacy_bundle_and_other_benchmarks_are_not_redefined (scripts.evaluation.lmeh.test_clue_core.ClueCoreChecks.test_legacy_bundle_and_other_benchmarks_are_not_redefined) ... usage: python -m unittest [-h] [--benchmark BENCHMARK]
+                          [--mode {base,instruct}]
+                          [--clue-profile {legacy,core-v2,full-v2,full-v3}]
+                          [--chat-template-source {training,native}]
+                          [--stage {inspect,check,run}] [--model MODEL]
+                          [--model-name MODEL_NAME] [--run-name RUN_NAME]
+                          [--output-root OUTPUT_ROOT] [--device DEVICE]
+                          [--dtype {auto,float32,bfloat16,float16}]
+                          [--batch-size BATCH_SIZE] [--max-length MAX_LENGTH]
+                          [--backend {auto,hf,vllm}]
+                          [--tensor-parallel-size TENSOR_PARALLEL_SIZE]
+                          [--limit LIMIT]
+python -m unittest: error: revised CLUE profiles are instruct-only; use --benchmark clue --mode instruct
+usage: python -m unittest [-h] [--benchmark BENCHMARK]
+                          [--mode {base,instruct}]
+                          [--clue-profile {legacy,core-v2,full-v2,full-v3}]
+                          [--chat-template-source {training,native}]
+                          [--stage {inspect,check,run}] [--model MODEL]
+                          [--model-name MODEL_NAME] [--run-name RUN_NAME]
+                          [--output-root OUTPUT_ROOT] [--device DEVICE]
+                          [--dtype {auto,float32,bfloat16,float16}]
+                          [--batch-size BATCH_SIZE] [--max-length MAX_LENGTH]
+                          [--backend {auto,hf,vllm}]
+                          [--tensor-parallel-size TENSOR_PARALLEL_SIZE]
+                          [--limit LIMIT]
+python -m unittest: error: revised CLUE profiles are instruct-only; use --benchmark clue --mode instruct
+usage: python -m unittest [-h] [--benchmark BENCHMARK]
+                          [--mode {base,instruct}]
+                          [--clue-profile {legacy,core-v2,full-v2,full-v3}]
+                          [--chat-template-source {training,native}]
+                          [--stage {inspect,check,run}] [--model MODEL]
+                          [--model-name MODEL_NAME] [--run-name RUN_NAME]
+                          [--output-root OUTPUT_ROOT] [--device DEVICE]
+                          [--dtype {auto,float32,bfloat16,float16}]
+                          [--batch-size BATCH_SIZE] [--max-length MAX_LENGTH]
+                          [--backend {auto,hf,vllm}]
+                          [--tensor-parallel-size TENSOR_PARALLEL_SIZE]
+                          [--limit LIMIT]
+python -m unittest: error: revised CLUE comparison requires HF until P0-06 backend acceptance
+usage: python -m unittest [-h] [--benchmark BENCHMARK]
+                          [--mode {base,instruct}]
+                          [--clue-profile {legacy,core-v2,full-v2,full-v3}]
+                          [--chat-template-source {training,native}]
+                          [--stage {inspect,check,run}] [--model MODEL]
+                          [--model-name MODEL_NAME] [--run-name RUN_NAME]
+                          [--output-root OUTPUT_ROOT] [--device DEVICE]
+                          [--dtype {auto,float32,bfloat16,float16}]
+                          [--batch-size BATCH_SIZE] [--max-length MAX_LENGTH]
+                          [--backend {auto,hf,vllm}]
+                          [--tensor-parallel-size TENSOR_PARALLEL_SIZE]
+                          [--limit LIMIT]
+python -m unittest: error: revised CLUE acceptance uses --batch-size 1
+ok
+test_missing_effective_observation_cannot_complete_a_core_run (scripts.evaluation.lmeh.test_clue_core.ClueCoreChecks.test_missing_effective_observation_cannot_complete_a_core_run) ... [evaluation][clue] output=/tmp/cc-clue-core-6jhaejyn/unobserved/clue_core_v2/fixture/v0
+Loading weights:   0%|          | 0/14 [00:00<?, ?it/s]Loading weights: 100%|██████████| 14/14 [00:00<00:00, 16499.09it/s]
+`pretrained` model kwarg is not of type `str`. Many other model arguments may be ignored. Please do not launch via accelerate or use `parallelize=True` if passing an existing model this way.
+Passed an already-initialized model through `pretrained`, assuming single-process call to evaluate() or custom distributed integration
+ok
+test_missing_nltk_resources_fails_without_fallback (scripts.evaluation.lmeh.test_clue_core.ClueCoreChecks.test_missing_nltk_resources_fails_without_fallback) ... [evaluation][clue] output=/tmp/cc-clue-core-6jhaejyn/missing-resource/clue_core_v2/fixture/v0
+ok
+test_official_cmrc_multilingual_counterexamples_and_all_references (scripts.evaluation.lmeh.test_clue_core.ClueCoreChecks.test_official_cmrc_multilingual_counterexamples_and_all_references) ... ok
+test_real_four_task_harness_hf_native_chat_and_separate_outputs (scripts.evaluation.lmeh.test_clue_core.ClueCoreChecks.test_real_four_task_harness_hf_native_chat_and_separate_outputs) ... [evaluation][clue] output=/tmp/cc-clue-core-6jhaejyn/results/clue_core_v2/tiny-official-route/v0
+Loading weights:   0%|          | 0/14 [00:00<?, ?it/s]Loading weights: 100%|██████████| 14/14 [00:00<00:00, 13539.37it/s]
+`pretrained` model kwarg is not of type `str`. Many other model arguments may be ignored. Please do not launch via accelerate or use `parallelize=True` if passing an existing model this way.
+Passed an already-initialized model through `pretrained`, assuming single-process call to evaluate() or custom distributed integration
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 949.15it/s]
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 2449.94it/s]
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 1586.35it/s]
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 2486.25it/s]
+Running generate_until requests:   0%|          | 0/4 [00:00<?, ?it/s]Running generate_until requests: 100%|██████████| 4/4 [00:00<00:00, 308.50it/s]
+ok
+{
+  "benchmark": "clue",
+  "output": "/tmp/cc-clue-core-6jhaejyn/results/clue_core_v2/tiny-official-route/v0",
+  "smoke_only": true
+}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 2036.07it/s]
+test_c3_two_three_four_options_keep_order_and_dynamic_validity (scripts.evaluation.lmeh.test_clue_full.FullClueChecks.test_c3_two_three_four_options_keep_order_and_dynamic_validity) ... ok
+test_chid_group_identity_target_masking_and_invalid_annotations (scripts.evaluation.lmeh.test_clue_full.FullClueChecks.test_chid_group_identity_target_masking_and_invalid_annotations) ... ok
+test_frozen_source_prompts_dictionary_and_all_gold_mappings (scripts.evaluation.lmeh.test_clue_full.FullClueChecks.test_frozen_source_prompts_dictionary_and_all_gold_mappings) ... ok
+test_full_profile_isolation_and_no_backend_or_mode_fallback (scripts.evaluation.lmeh.test_clue_full.FullClueChecks.test_full_profile_isolation_and_no_backend_or_mode_fallback) ... usage: python -m unittest [-h] [--benchmark BENCHMARK]
+                          [--mode {base,instruct}]
+                          [--clue-profile {legacy,core-v2,full-v2,full-v3}]
+                          [--chat-template-source {training,native}]
+                          [--stage {inspect,check,run}] [--model MODEL]
+                          [--model-name MODEL_NAME] [--run-name RUN_NAME]
+                          [--output-root OUTPUT_ROOT] [--device DEVICE]
+                          [--dtype {auto,float32,bfloat16,float16}]
+                          [--batch-size BATCH_SIZE] [--max-length MAX_LENGTH]
+                          [--backend {auto,hf,vllm}]
+                          [--tensor-parallel-size TENSOR_PARALLEL_SIZE]
+                          [--limit LIMIT]
+python -m unittest: error: revised CLUE profiles are instruct-only; use --benchmark clue --mode instruct
+usage: python -m unittest [-h] [--benchmark BENCHMARK]
+                          [--mode {base,instruct}]
+                          [--clue-profile {legacy,core-v2,full-v2,full-v3}]
+                          [--chat-template-source {training,native}]
+                          [--stage {inspect,check,run}] [--model MODEL]
+                          [--model-name MODEL_NAME] [--run-name RUN_NAME]
+                          [--output-root OUTPUT_ROOT] [--device DEVICE]
+                          [--dtype {auto,float32,bfloat16,float16}]
+                          [--batch-size BATCH_SIZE] [--max-length MAX_LENGTH]
+                          [--backend {auto,hf,vllm}]
+                          [--tensor-parallel-size TENSOR_PARALLEL_SIZE]
+                          [--limit LIMIT]
+python -m unittest: error: revised CLUE profiles are instruct-only; use --benchmark clue --mode instruct
+usage: python -m unittest [-h] [--benchmark BENCHMARK]
+                          [--mode {base,instruct}]
+                          [--clue-profile {legacy,core-v2,full-v2,full-v3}]
+                          [--chat-template-source {training,native}]
+                          [--stage {inspect,check,run}] [--model MODEL]
+                          [--model-name MODEL_NAME] [--run-name RUN_NAME]
+                          [--output-root OUTPUT_ROOT] [--device DEVICE]
+                          [--dtype {auto,float32,bfloat16,float16}]
+                          [--batch-size BATCH_SIZE] [--max-length MAX_LENGTH]
+                          [--backend {auto,hf,vllm}]
+                          [--tensor-parallel-size TENSOR_PARALLEL_SIZE]
+                          [--limit LIMIT]
+python -m unittest: error: revised CLUE comparison requires HF until P0-06 backend acceptance
+usage: python -m unittest [-h] [--benchmark BENCHMARK]
+                          [--mode {base,instruct}]
+                          [--clue-profile {legacy,core-v2,full-v2,full-v3}]
+                          [--chat-template-source {training,native}]
+                          [--stage {inspect,check,run}] [--model MODEL]
+                          [--model-name MODEL_NAME] [--run-name RUN_NAME]
+                          [--output-root OUTPUT_ROOT] [--device DEVICE]
+                          [--dtype {auto,float32,bfloat16,float16}]
+                          [--batch-size BATCH_SIZE] [--max-length MAX_LENGTH]
+                          [--backend {auto,hf,vllm}]
+                          [--tensor-parallel-size TENSOR_PARALLEL_SIZE]
+                          [--limit LIMIT]
+python -m unittest: error: revised CLUE acceptance uses --batch-size 1
+ok
+test_official_chid_greedy_ties_and_blank_weighted_denominator (scripts.evaluation.lmeh.test_clue_full.FullClueChecks.test_official_chid_greedy_ties_and_blank_weighted_denominator) ... ok
+test_real_nine_task_harness_hf_bf16_generation_and_group_likelihood (scripts.evaluation.lmeh.test_clue_full.FullClueChecks.test_real_nine_task_harness_hf_bf16_generation_and_group_likelihood) ... [evaluation][clue] output=/tmp/cc-clue-core-kje__uhd/full-results/clue_v2/tiny-nine/v0
+clue_v2_afqmc: Custom kwargs can be passed to `--metadata` in console (as json string) or to the TaskManager.
+For example --metadata='{"max_seq_lengths":[4096, 8192]}'. For details see task Readme.
+Casting the dataset:   0%|          | 0/1 [00:00<?, ? examples/s]Casting the dataset: 100%|██████████| 1/1 [00:00<00:00, 1064.81 examples/s]
+clue_v2_tnews: Custom kwargs can be passed to `--metadata` in console (as json string) or to the TaskManager.
+For example --metadata='{"max_seq_lengths":[4096, 8192]}'. For details see task Readme.
+clue_v2_iflytek: Custom kwargs can be passed to `--metadata` in console (as json string) or to the TaskManager.
+For example --metadata='{"max_seq_lengths":[4096, 8192]}'. For details see task Readme.
+Casting the dataset:   0%|          | 0/1 [00:00<?, ? examples/s]Casting the dataset: 100%|██████████| 1/1 [00:00<00:00, 796.79 examples/s]
+clue_v2_cmnli: Custom kwargs can be passed to `--metadata` in console (as json string) or to the TaskManager.
+For example --metadata='{"max_seq_lengths":[4096, 8192]}'. For details see task Readme.
+clue_v2_cluewsc2020: Custom kwargs can be passed to `--metadata` in console (as json string) or to the TaskManager.
+For example --metadata='{"max_seq_lengths":[4096, 8192]}'. For details see task Readme.
+Casting the dataset:   0%|          | 0/1 [00:00<?, ? examples/s]Casting the dataset: 100%|██████████| 1/1 [00:00<00:00, 890.32 examples/s]
+clue_v2_csl: Custom kwargs can be passed to `--metadata` in console (as json string) or to the TaskManager.
+For example --metadata='{"max_seq_lengths":[4096, 8192]}'. For details see task Readme.
+clue_v2_cmrc2018: Custom kwargs can be passed to `--metadata` in console (as json string) or to the TaskManager.
+For example --metadata='{"max_seq_lengths":[4096, 8192]}'. For details see task Readme.
+clue_v2_chid: Custom kwargs can be passed to `--metadata` in console (as json string) or to the TaskManager.
+For example --metadata='{"max_seq_lengths":[4096, 8192]}'. For details see task Readme.
+clue_v2_c3: Custom kwargs can be passed to `--metadata` in console (as json string) or to the TaskManager.
+For example --metadata='{"max_seq_lengths":[4096, 8192]}'. For details see task Readme.
+Loading weights:   0%|          | 0/14 [00:00<?, ?it/s]Loading weights: 100%|██████████| 14/14 [00:00<00:00, 7455.59it/s]
+`pretrained` model kwarg is not of type `str`. Many other model arguments may be ignored. Please do not launch via accelerate or use `parallelize=True` if passing an existing model this way.
+Passed an already-initialized model through `pretrained`, assuming single-process call to evaluate() or custom distributed integration
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 1527.42it/s]
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 1448.81it/s]
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 701.74it/s]
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 2822.55it/s]
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 3279.36it/s]
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 2082.57it/s]
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 2939.25it/s]
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 548.35it/s]
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 2377.72it/s]
+Running generate_until requests:   0%|          | 0/8 [00:00<?, ?it/s]Running generate_until requests: 100%|██████████| 8/8 [00:00<00:00, 289.61it/s]
+Tokenizing inputs:   0%|          | 0/30 [00:00<?, ?it/s]Tokenizing inputs: 100%|██████████| 30/30 [00:00<00:00, 3258.72it/s]
+Running loglikelihood requests:   0%|          | 0/30 [00:00<?, ?it/s]Running loglikelihood requests: 100%|██████████| 30/30 [00:00<00:00, 6573.11it/s]
+ok
+test_validation_parquet_loader_preserves_features_and_never_disables_checks (scripts.evaluation.lmeh.test_clue_full.FullClueChecks.test_validation_parquet_loader_preserves_features_and_never_disables_checks) ... {
+  "benchmark": "clue",
+  "output": "/tmp/cc-clue-core-kje__uhd/full-results/clue_v2/tiny-nine/v0",
+  "smoke_only": true
+}
+Creating parquet from Arrow format:   0%|          | 0/1 [00:00<?, ?ba/s]Creating parquet from Arrow format: 100%|██████████| 1/1 [00:00<00:00, 380.61ba/s]
+Generating validation split: 0 examples [00:00, ? examples/s]Generating validation split: 1 examples [00:00, 152.12 examples/s]
+ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 12.783s
+
+OK

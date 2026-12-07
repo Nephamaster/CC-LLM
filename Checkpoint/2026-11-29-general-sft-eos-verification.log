@@ -1,0 +1,109 @@
+/tmp/cc-p003-closeout-env/lib/python3.14/site-packages/torch/jit/_script.py:1485: FutureWarning: `torch.jit.script` is not supported in Python 3.14+ and may break. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 1722.51it/s]
+test_actual_training_updates_one_shared_row_and_saves_exact_values (__main__.EosTests.test_actual_training_updates_one_shared_row_and_saves_exact_values) ... [WARNING:swift] Loading model from '/tmp/cc-instruction-eos-swx313jc/base' with trust_remote_code=True. This will execute custom Python code shipped in the model repository (e.g. configuration_*.py, modeling_*.py, tokenization_*.py). Only proceed if you trust the source of this model.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[INFO:swift] Setting torch_dtype: torch.bfloat16
+[WARNING:swift] Loading config from '/tmp/cc-instruction-eos-swx313jc/base' with trust_remote_code=True. Custom Python code from the model repository will be executed. Only use models from sources you trust.
+[INFO:swift] attn_impl: sdpa
+[WARNING:swift] Loading tokenizer/processor from '/tmp/cc-instruction-eos-swx313jc/base' with trust_remote_code=True. Custom Python code from the model repository will be executed. Only use models from sources you trust.
+[INFO:swift] model_kwargs: {'device_map': {'': 'cpu'}, 'dtype': torch.bfloat16}
+Loading weights:   0%|          | 0/13 [00:00<?, ?it/s]Loading weights: 100%|██████████| 13/13 [00:00<00:00, 11544.77it/s]
+/tmp/cc-p003-closeout-env/lib/python3.14/site-packages/peft/tuners/tuners_utils.py:1361: UserWarning: You have requested `ensure_weight_tying`, but no tied modules are added in either `modules_to_save` or `target_modules`
+  warnings.warn(
+ok
+test_failed_merge_does_not_update_publication_pointer (__main__.EosTests.test_failed_merge_does_not_update_publication_pointer) ... ok
+test_merge_disk_reload_and_existing_jinja_are_preserved (__main__.EosTests.test_merge_disk_reload_and_existing_jinja_are_preserved) ... [WARNING:swift] Loading model from '/tmp/cc-instruction-eos-swx313jc/base' with trust_remote_code=True. This will execute custom Python code shipped in the model repository (e.g. configuration_*.py, modeling_*.py, tokenization_*.py). Only proceed if you trust the source of this model.
+[INFO:swift] Setting torch_dtype: torch.bfloat16
+[WARNING:swift] Loading config from '/tmp/cc-instruction-eos-swx313jc/base' with trust_remote_code=True. Custom Python code from the model repository will be executed. Only use models from sources you trust.
+[INFO:swift] attn_impl: sdpa
+[WARNING:swift] Loading tokenizer/processor from '/tmp/cc-instruction-eos-swx313jc/base' with trust_remote_code=True. Custom Python code from the model repository will be executed. Only use models from sources you trust.
+[INFO:swift] model_kwargs: {'device_map': {'': 'cpu'}, 'dtype': torch.bfloat16}
+Loading weights:   0%|          | 0/13 [00:00<?, ?it/s]Loading weights: 100%|██████████| 13/13 [00:00<00:00, 16074.87it/s]
+[INFO:swift] default_system: None
+[INFO:swift] max_length: 128
+[INFO:swift] response_prefix: None
+[INFO:swift] agent_template: hermes
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 2153.13it/s]
+[WARNING:swift] Loading model from '/tmp/cc-instruction-eos-swx313jc/published/merged' with trust_remote_code=True. This will execute custom Python code shipped in the model repository (e.g. configuration_*.py, modeling_*.py, tokenization_*.py). Only proceed if you trust the source of this model.
+[WARNING:swift] Loading config from '/tmp/cc-instruction-eos-swx313jc/published/merged' with trust_remote_code=True. Custom Python code from the model repository will be executed. Only use models from sources you trust.
+[INFO:swift] attn_impl: sdpa
+[WARNING:swift] Loading tokenizer/processor from '/tmp/cc-instruction-eos-swx313jc/published/merged' with trust_remote_code=True. Custom Python code from the model repository will be executed. Only use models from sources you trust.
+[INFO:swift] model_kwargs: {'device_map': {'': 'cpu'}, 'dtype': torch.bfloat16}
+Loading weights:   0%|          | 0/13 [00:00<?, ?it/s]Loading weights: 100%|██████████| 13/13 [00:00<00:00, 7600.50it/s]
+ok
+test_pgca_hierarchical_training_and_merge (__main__.EosTests.test_pgca_hierarchical_training_and_merge) ... Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 356.54it/s]
+[WARNING:swift] Loading model from '/tmp/cc-instruction-eos-swx313jc/pgca-base' with trust_remote_code=True. This will execute custom Python code shipped in the model repository (e.g. configuration_*.py, modeling_*.py, tokenization_*.py). Only proceed if you trust the source of this model.
+[INFO:swift] Setting torch_dtype: torch.bfloat16
+[WARNING:swift] Loading config from '/tmp/cc-instruction-eos-swx313jc/pgca-base' with trust_remote_code=True. Custom Python code from the model repository will be executed. Only use models from sources you trust.
+[INFO:swift] attn_impl: sdpa
+[WARNING:swift] Loading tokenizer/processor from '/tmp/cc-instruction-eos-swx313jc/pgca-base' with trust_remote_code=True. Custom Python code from the model repository will be executed. Only use models from sources you trust.
+[INFO:swift] model_kwargs: {'device_map': {'': 'cpu'}, 'dtype': torch.bfloat16}
+Loading weights:   0%|          | 0/227 [00:00<?, ?it/s]Loading weights: 100%|██████████| 227/227 [00:00<00:00, 6211.15it/s]
+[INFO:swift] default_system: None
+[INFO:swift] max_length: 128
+[INFO:swift] response_prefix: None
+[INFO:swift] agent_template: hermes
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 395.35it/s]
+[WARNING:swift] Loading model from '/tmp/cc-instruction-eos-swx313jc/pgca-train/published/merged' with trust_remote_code=True. This will execute custom Python code shipped in the model repository (e.g. configuration_*.py, modeling_*.py, tokenization_*.py). Only proceed if you trust the source of this model.
+[WARNING:swift] Loading config from '/tmp/cc-instruction-eos-swx313jc/pgca-train/published/merged' with trust_remote_code=True. Custom Python code from the model repository will be executed. Only use models from sources you trust.
+[INFO:swift] attn_impl: sdpa
+[WARNING:swift] Loading tokenizer/processor from '/tmp/cc-instruction-eos-swx313jc/pgca-train/published/merged' with trust_remote_code=True. Custom Python code from the model repository will be executed. Only use models from sources you trust.
+[INFO:swift] model_kwargs: {'device_map': {'': 'cpu'}, 'dtype': torch.bfloat16}
+Loading weights:   0%|          | 0/227 [00:00<?, ?it/s]Loading weights: 100%|██████████| 227/227 [00:00<00:00, 7340.90it/s]
+ok
+test_reject_missing_corrupt_or_untied_eos (__main__.EosTests.test_reject_missing_corrupt_or_untied_eos) ... [WARNING:swift] Loading model from '/tmp/cc-instruction-eos-swx313jc/base' with trust_remote_code=True. This will execute custom Python code shipped in the model repository (e.g. configuration_*.py, modeling_*.py, tokenization_*.py). Only proceed if you trust the source of this model.
+[INFO:swift] Setting torch_dtype: torch.bfloat16
+[WARNING:swift] Loading config from '/tmp/cc-instruction-eos-swx313jc/base' with trust_remote_code=True. Custom Python code from the model repository will be executed. Only use models from sources you trust.
+[WARNING:swift] Loading tokenizer/processor from '/tmp/cc-instruction-eos-swx313jc/base' with trust_remote_code=True. Custom Python code from the model repository will be executed. Only use models from sources you trust.
+[INFO:swift] model_kwargs: {'device_map': {'': 'cpu'}, 'dtype': torch.bfloat16}
+Loading weights:   0%|          | 0/13 [00:00<?, ?it/s]Loading weights: 100%|██████████| 13/13 [00:00<00:00, 13523.30it/s]
+/tmp/cc-p003-closeout-env/lib/python3.14/site-packages/torch/jit/_script.py:1485: FutureWarning: `torch.jit.script` is not supported in Python 3.14+ and may break. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Traceback (most recent call last):
+  File "/home/nepham/Lab/CC-LLM/scripts/train/downstream/dev_check.py", line 369, in main
+    report = run(args)
+  File "/home/nepham/Lab/CC-LLM/scripts/train/downstream/dev_check.py", line 324, in run
+    read_contract(args.adapter)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/nepham/Lab/CC-LLM/scripts/train/instruction/eos.py", line 86, in read_contract
+    raise ValueError("checkpoint lacks the General-SFT EOS contract; legacy LoRA-only resume is unsupported")
+ValueError: checkpoint lacks the General-SFT EOS contract; legacy LoRA-only resume is unsupported
+[dev-check] passed=False full=True report=/tmp/cc-instruction-eos-swx313jc/missing-contract-check/v0/report.json
+[WARNING:swift] Loading model from '/tmp/cc-instruction-eos-swx313jc/base' with trust_remote_code=True. This will execute custom Python code shipped in the model repository (e.g. configuration_*.py, modeling_*.py, tokenization_*.py). Only proceed if you trust the source of this model.
+[INFO:swift] Setting torch_dtype: torch.bfloat16
+[WARNING:swift] Loading config from '/tmp/cc-instruction-eos-swx313jc/base' with trust_remote_code=True. Custom Python code from the model repository will be executed. Only use models from sources you trust.
+[INFO:swift] attn_impl: sdpa
+[WARNING:swift] Loading tokenizer/processor from '/tmp/cc-instruction-eos-swx313jc/base' with trust_remote_code=True. Custom Python code from the model repository will be executed. Only use models from sources you trust.
+[INFO:swift] model_kwargs: {'device_map': {'': 'cpu'}, 'dtype': torch.bfloat16}
+Loading weights:   0%|          | 0/13 [00:00<?, ?it/s]Loading weights: 100%|██████████| 13/13 [00:00<00:00, 9870.74it/s]
+[WARNING:swift] Loading model from '/tmp/cc-instruction-eos-swx313jc/base' with trust_remote_code=True. This will execute custom Python code shipped in the model repository (e.g. configuration_*.py, modeling_*.py, tokenization_*.py). Only proceed if you trust the source of this model.
+[INFO:swift] Setting torch_dtype: torch.bfloat16
+[WARNING:swift] Loading config from '/tmp/cc-instruction-eos-swx313jc/base' with trust_remote_code=True. Custom Python code from the model repository will be executed. Only use models from sources you trust.
+[INFO:swift] attn_impl: sdpa
+[WARNING:swift] Loading tokenizer/processor from '/tmp/cc-instruction-eos-swx313jc/base' with trust_remote_code=True. Custom Python code from the model repository will be executed. Only use models from sources you trust.
+[INFO:swift] model_kwargs: {'device_map': {'': 'cpu'}, 'dtype': torch.bfloat16}
+Loading weights:   0%|          | 0/13 [00:00<?, ?it/s]Loading weights: 100%|██████████| 13/13 [00:00<00:00, 7417.49it/s]
+[WARNING:swift] Loading model from '/tmp/cc-instruction-eos-swx313jc/base' with trust_remote_code=True. This will execute custom Python code shipped in the model repository (e.g. configuration_*.py, modeling_*.py, tokenization_*.py). Only proceed if you trust the source of this model.
+[INFO:swift] Setting torch_dtype: torch.bfloat16
+[WARNING:swift] Loading config from '/tmp/cc-instruction-eos-swx313jc/base' with trust_remote_code=True. Custom Python code from the model repository will be executed. Only use models from sources you trust.
+[INFO:swift] attn_impl: sdpa
+[WARNING:swift] Loading tokenizer/processor from '/tmp/cc-instruction-eos-swx313jc/base' with trust_remote_code=True. Custom Python code from the model repository will be executed. Only use models from sources you trust.
+[INFO:swift] model_kwargs: {'device_map': {'': 'cpu'}, 'dtype': torch.bfloat16}
+Loading weights:   0%|          | 0/13 [00:00<?, ?it/s]Loading weights: 100%|██████████| 13/13 [00:00<00:00, 10807.92it/s]
+ok
+test_resume_preserves_eos_and_optimizer_layout (__main__.EosTests.test_resume_preserves_eos_and_optimizer_layout) ... [WARNING:swift] Loading model from '/tmp/cc-instruction-eos-swx313jc/base' with trust_remote_code=True. This will execute custom Python code shipped in the model repository (e.g. configuration_*.py, modeling_*.py, tokenization_*.py). Only proceed if you trust the source of this model.
+[INFO:swift] Setting torch_dtype: torch.bfloat16
+[WARNING:swift] Loading config from '/tmp/cc-instruction-eos-swx313jc/base' with trust_remote_code=True. Custom Python code from the model repository will be executed. Only use models from sources you trust.
+[INFO:swift] attn_impl: sdpa
+[WARNING:swift] Loading tokenizer/processor from '/tmp/cc-instruction-eos-swx313jc/base' with trust_remote_code=True. Custom Python code from the model repository will be executed. Only use models from sources you trust.
+[INFO:swift] model_kwargs: {'device_map': {'': 'cpu'}, 'dtype': torch.bfloat16}
+Loading weights:   0%|          | 0/13 [00:00<?, ?it/s]Loading weights: 100%|██████████| 13/13 [00:00<00:00, 5041.23it/s]
+ok
+test_specialized_training_remains_lora_only (__main__.EosTests.test_specialized_training_remains_lora_only) ... ok
+test_two_process_training_saves_shared_row (__main__.EosTests.test_two_process_training_saves_shared_row) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 79.188s
+
+OK

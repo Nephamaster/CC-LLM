@@ -1,0 +1,78 @@
+test_default_system_is_embedded_and_explicit_empty_suppresses_it (__main__.TemplateExportTests.test_default_system_is_embedded_and_explicit_empty_suppresses_it) ... /tmp/cc-p003-closeout-env/lib/python3.14/site-packages/torch/jit/_script.py:1485: FutureWarning: `torch.jit.script` is not supported in Python 3.14+ and may break. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+[WARNING:swift] Loading model from '/tmp/cc-jinja-export-a0av6bvq/base' with trust_remote_code=True. This will execute custom Python code shipped in the model repository (e.g. configuration_*.py, modeling_*.py, tokenization_*.py). Only proceed if you trust the source of this model.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[INFO:swift] Setting torch_dtype: torch.float32
+[WARNING:swift] Loading config from '/tmp/cc-jinja-export-a0av6bvq/base' with trust_remote_code=True. Custom Python code from the model repository will be executed. Only use models from sources you trust.
+[WARNING:swift] Loading tokenizer/processor from '/tmp/cc-jinja-export-a0av6bvq/base' with trust_remote_code=True. Custom Python code from the model repository will be executed. Only use models from sources you trust.
+[INFO:swift] default_system: None
+[INFO:swift] max_length: 2048
+[INFO:swift] response_prefix: None
+[INFO:swift] agent_template: hermes
+[INFO:swift] default_system: '固定系统 "quotes"\n保留空白。 '
+[INFO:swift] max_length: 2048
+[INFO:swift] response_prefix: None
+[INFO:swift] agent_template: hermes
+ok
+test_dev_boundary_id_mismatch_is_rejected_without_stripping_text (__main__.TemplateExportTests.test_dev_boundary_id_mismatch_is_rejected_without_stripping_text) ... [WARNING:swift] Loading model from '/tmp/cc-jinja-export-8fl45ukx/base' with trust_remote_code=True. This will execute custom Python code shipped in the model repository (e.g. configuration_*.py, modeling_*.py, tokenization_*.py). Only proceed if you trust the source of this model.
+[INFO:swift] Setting torch_dtype: torch.float32
+[WARNING:swift] Loading config from '/tmp/cc-jinja-export-8fl45ukx/base' with trust_remote_code=True. Custom Python code from the model repository will be executed. Only use models from sources you trust.
+[WARNING:swift] Loading tokenizer/processor from '/tmp/cc-jinja-export-8fl45ukx/base' with trust_remote_code=True. Custom Python code from the model repository will be executed. Only use models from sources you trust.
+[INFO:swift] default_system: None
+[INFO:swift] max_length: 2048
+[INFO:swift] response_prefix: None
+[INFO:swift] agent_template: hermes
+[INFO:swift] default_system: None
+[INFO:swift] max_length: 2048
+[INFO:swift] response_prefix: None
+[INFO:swift] agent_template: hermes
+ok
+test_no_silent_tool_or_multimodal_fallback (__main__.TemplateExportTests.test_no_silent_tool_or_multimodal_fallback) ... [WARNING:swift] Loading model from '/tmp/cc-jinja-export-1io46uf9/base' with trust_remote_code=True. This will execute custom Python code shipped in the model repository (e.g. configuration_*.py, modeling_*.py, tokenization_*.py). Only proceed if you trust the source of this model.
+[INFO:swift] Setting torch_dtype: torch.float32
+[WARNING:swift] Loading config from '/tmp/cc-jinja-export-1io46uf9/base' with trust_remote_code=True. Custom Python code from the model repository will be executed. Only use models from sources you trust.
+[WARNING:swift] Loading tokenizer/processor from '/tmp/cc-jinja-export-1io46uf9/base' with trust_remote_code=True. Custom Python code from the model repository will be executed. Only use models from sources you trust.
+[INFO:swift] default_system: None
+[INFO:swift] max_length: 2048
+[INFO:swift] response_prefix: None
+[INFO:swift] agent_template: hermes
+ok
+test_preserve_whitespace_and_literal_think_content (__main__.TemplateExportTests.test_preserve_whitespace_and_literal_think_content) ... [WARNING:swift] Loading model from '/tmp/cc-jinja-export-knwnqs9w/base' with trust_remote_code=True. This will execute custom Python code shipped in the model repository (e.g. configuration_*.py, modeling_*.py, tokenization_*.py). Only proceed if you trust the source of this model.
+[INFO:swift] Setting torch_dtype: torch.float32
+[WARNING:swift] Loading config from '/tmp/cc-jinja-export-knwnqs9w/base' with trust_remote_code=True. Custom Python code from the model repository will be executed. Only use models from sources you trust.
+[WARNING:swift] Loading tokenizer/processor from '/tmp/cc-jinja-export-knwnqs9w/base' with trust_remote_code=True. Custom Python code from the model repository will be executed. Only use models from sources you trust.
+[INFO:swift] default_system: None
+[INFO:swift] max_length: 2048
+[INFO:swift] response_prefix: None
+[INFO:swift] agent_template: hermes
+ok
+test_reject_changed_training_protocol_and_bad_export (__main__.TemplateExportTests.test_reject_changed_training_protocol_and_bad_export) ... [WARNING:swift] Loading model from '/tmp/cc-jinja-export-emc5wowq/base' with trust_remote_code=True. This will execute custom Python code shipped in the model repository (e.g. configuration_*.py, modeling_*.py, tokenization_*.py). Only proceed if you trust the source of this model.
+[INFO:swift] Setting torch_dtype: torch.float32
+[WARNING:swift] Loading config from '/tmp/cc-jinja-export-emc5wowq/base' with trust_remote_code=True. Custom Python code from the model repository will be executed. Only use models from sources you trust.
+[WARNING:swift] Loading tokenizer/processor from '/tmp/cc-jinja-export-emc5wowq/base' with trust_remote_code=True. Custom Python code from the model repository will be executed. Only use models from sources you trust.
+[INFO:swift] default_system: None
+[INFO:swift] max_length: 2048
+[INFO:swift] response_prefix: None
+[INFO:swift] agent_template: hermes
+[INFO:swift] default_system: None
+[INFO:swift] max_length: 2048
+[INFO:swift] response_prefix: None
+[INFO:swift] agent_template: hermes
+ok
+test_save_reload_parity_and_source_unchanged (__main__.TemplateExportTests.test_save_reload_parity_and_source_unchanged) ... [WARNING:swift] Loading model from '/tmp/cc-jinja-export-j7abox_r/base' with trust_remote_code=True. This will execute custom Python code shipped in the model repository (e.g. configuration_*.py, modeling_*.py, tokenization_*.py). Only proceed if you trust the source of this model.
+[INFO:swift] Setting torch_dtype: torch.float32
+[WARNING:swift] Loading config from '/tmp/cc-jinja-export-j7abox_r/base' with trust_remote_code=True. Custom Python code from the model repository will be executed. Only use models from sources you trust.
+[WARNING:swift] Loading tokenizer/processor from '/tmp/cc-jinja-export-j7abox_r/base' with trust_remote_code=True. Custom Python code from the model repository will be executed. Only use models from sources you trust.
+[INFO:swift] default_system: None
+[INFO:swift] max_length: 2048
+[INFO:swift] response_prefix: None
+[INFO:swift] agent_template: hermes
+[INFO:swift] default_system: None
+[INFO:swift] max_length: 2048
+[INFO:swift] response_prefix: None
+[INFO:swift] agent_template: hermes
+ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 9.112s
+
+OK

@@ -1,0 +1,134 @@
+{
+  "scope": "partial school v0 HF JSON audit; vLLM never reached sample query; local raw pt files missing",
+  "cases": [
+    {
+      "case_id": "gsm8k/19",
+      "historical": {
+        "vllm": 7941,
+        "hf": 1249
+      },
+      "argmax": {
+        "full_cache_off": 1249,
+        "full_cache_on": 1249,
+        "incremental_cache": 1249
+      },
+      "pair_gap": {
+        "full_cache_off": 0.0,
+        "full_cache_on": 0.0,
+        "incremental_cache": 0.0
+      },
+      "argmax_ties": {
+        "full_cache_off": 2,
+        "full_cache_on": 2,
+        "incremental_cache": 2
+      },
+      "recorded_full_off_on_equal": true,
+      "incremental_matches_historical_hf": true,
+      "local_vector_exists": false
+    },
+    {
+      "case_id": "cmrc2018/1",
+      "historical": {
+        "vllm": 100853,
+        "hf": 117975
+      },
+      "argmax": {
+        "full_cache_off": 100853,
+        "full_cache_on": 100853,
+        "incremental_cache": 117975
+      },
+      "pair_gap": {
+        "full_cache_off": 0.125,
+        "full_cache_on": 0.125,
+        "incremental_cache": -0.0625
+      },
+      "argmax_ties": {
+        "full_cache_off": 1,
+        "full_cache_on": 1,
+        "incremental_cache": 1
+      },
+      "recorded_full_off_on_equal": true,
+      "incremental_matches_historical_hf": true,
+      "local_vector_exists": false
+    },
+    {
+      "case_id": "squadv2/0",
+      "historical": {
+        "vllm": 576,
+        "hf": 20317
+      },
+      "argmax": {
+        "full_cache_off": 576,
+        "full_cache_on": 576,
+        "incremental_cache": 20317
+      },
+      "pair_gap": {
+        "full_cache_off": 0.0,
+        "full_cache_on": 0.0,
+        "incremental_cache": -0.0625
+      },
+      "argmax_ties": {
+        "full_cache_off": 2,
+        "full_cache_on": 2,
+        "incremental_cache": 1
+      },
+      "recorded_full_off_on_equal": true,
+      "incremental_matches_historical_hf": true,
+      "local_vector_exists": false
+    },
+    {
+      "case_id": "squadv2/3",
+      "historical": {
+        "vllm": 807,
+        "hf": 862
+      },
+      "argmax": {
+        "full_cache_off": 807,
+        "full_cache_on": 807,
+        "incremental_cache": 862
+      },
+      "pair_gap": {
+        "full_cache_off": 0.0,
+        "full_cache_on": 0.0,
+        "incremental_cache": -0.25
+      },
+      "argmax_ties": {
+        "full_cache_off": 2,
+        "full_cache_on": 2,
+        "incremental_cache": 1
+      },
+      "recorded_full_off_on_equal": true,
+      "incremental_matches_historical_hf": true,
+      "local_vector_exists": false
+    },
+    {
+      "case_id": "squadv2/6",
+      "historical": {
+        "vllm": 2337,
+        "hf": 304
+      },
+      "argmax": {
+        "full_cache_off": 2337,
+        "full_cache_on": 2337,
+        "incremental_cache": 304
+      },
+      "pair_gap": {
+        "full_cache_off": 0.25,
+        "full_cache_on": 0.25,
+        "incremental_cache": 0.0
+      },
+      "argmax_ties": {
+        "full_cache_off": 1,
+        "full_cache_on": 1,
+        "incremental_cache": 2
+      },
+      "recorded_full_off_on_equal": true,
+      "incremental_matches_historical_hf": true,
+      "local_vector_exists": false
+    }
+  ],
+  "full_off_on_record_equality": 5,
+  "full_vs_incremental_argmax_changes": 4,
+  "incremental_historical_hf_matches": 5,
+  "local_missing_vectors": 5
+}

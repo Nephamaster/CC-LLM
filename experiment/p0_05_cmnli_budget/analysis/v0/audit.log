@@ -1,0 +1,140 @@
+{
+  "scope": "read-only independent analysis of school v0; no model execution",
+  "budgets": {
+    "128": {
+      "complete": true,
+      "cases": 8,
+      "valid_choices": 0,
+      "correct": 0,
+      "max_length_events": 8,
+      "eos_events": 0,
+      "stop_string_events": 0,
+      "budget_only": 8,
+      "generated_lengths": [
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "mean_generated_length": 128
+    },
+    "512": {
+      "complete": true,
+      "cases": 8,
+      "valid_choices": 7,
+      "correct": 4,
+      "max_length_events": 0,
+      "eos_events": 8,
+      "stop_string_events": 8,
+      "budget_only": 0,
+      "generated_lengths": [
+        252,
+        401,
+        265,
+        197,
+        235,
+        185,
+        351,
+        251
+      ],
+      "mean_generated_length": 267.125
+    }
+  },
+  "pairs": [
+    {
+      "case_id": "cmnli/0",
+      "gold": "C",
+      "length128": 128,
+      "length512": 252,
+      "choice128": "",
+      "choice512": "C",
+      "correct512": true,
+      "tail512": " 语句二说“每个人都很喜欢最新的福利”，并不一定与“新的权利”是否足够好有直接冲突。\n\n---\n\n### 结论：\n\n这两句话**没有直接的矛盾或逻辑上的对立**，因此它们的关系是：\n\n**C. 无关**\n\n---\n\n**答案：C. 无关**"
+    },
+    {
+      "case_id": "cmnli/1",
+      "gold": "A",
+      "length128": 128,
+      "length512": 401,
+      "choice128": "",
+      "choice512": "C",
+      "correct512": false,
+      "tail512": "点不同。\n\n---\n\n### 四、判断关系：\n\n两句话**没有矛盾**，因为它们都承认对某人有喜欢，同时对某种行为也有喜欢，只是侧重点不同。\n\n因此，这两句话的关系是：\n\n> **C. 无关**\n\n---\n\n### 答案：**C. 无关**"
+    },
+    {
+      "case_id": "cmnli/2",
+      "gold": "B",
+      "length128": 128,
+      "length512": 265,
+      "choice128": "",
+      "choice512": "C",
+      "correct512": false,
+      "tail512": "句二说的是“我”家附近的餐馆。它们**不互相排斥**，但**不构成矛盾**。\n\n---\n\n### 正确答案：**C. 无关**\n\n这两句话表达的是不同人对“最喜欢的餐馆”的不同看法，**没有逻辑上的矛盾或包含关系**，因此是**无关**的。"
+    },
+    {
+      "case_id": "cmnli/3",
+      "gold": "B",
+      "length128": 128,
+      "length512": 197,
+      "choice128": "",
+      "choice512": "B",
+      "correct512": true,
+      "tail512": "”。\n- 两者在**内容上是矛盾的**，因为如果“我清楚”（语句二），那么“我不知道”（语句一）就与之**矛盾**。\n- 因此，这两句话**不能同时为真**，它们之间是**矛盾关系**。\n\n---\n\n### 正确答案：\n\n**B. 矛盾**"
+    },
+    {
+      "case_id": "cmnli/4",
+      "gold": "B",
+      "length128": 128,
+      "length512": 235,
+      "choice128": "",
+      "choice512": "B",
+      "correct512": true,
+      "tail512": "者关系：\n- 语句一强调“空间不足”和“即将用完”。\n- 语句二则明确表示“空间足够”。\n- 两者在**核心观点上完全对立**，无法同时成立。\n\n---\n\n### 四、结论：\n这两句话是**矛盾**的。\n\n---\n\n**答案：B. 矛盾**"
+    },
+    {
+      "case_id": "cmnli/5",
+      "gold": "B",
+      "length128": 128,
+      "length512": 185,
+      "choice128": "",
+      "choice512": "B",
+      "correct512": true,
+      "tail512": "*”并且“**起作用了**”（有效）。\n- 语句二说“**做了**”但“**没用**”（无效）。\n\n因此，它们不能同时为真，**互相排斥**。\n\n---\n\n**结论**：  \n这两句话是**矛盾**的。\n\n---\n\n**答案：B. 矛盾**"
+    },
+    {
+      "case_id": "cmnli/6",
+      "gold": "C",
+      "length128": 128,
+      "length512": 351,
+      "choice128": "S",
+      "choice512": "S",
+      "correct512": false,
+      "tail512": "矛盾**，也没有**蕴含**或**无关**的关系。\n\n因此，正确答案是：\n\n**A. 蕴含** —— 不，不是。  \n**B. 矛盾** —— 不，不是。  \n**C. 无关** —— 不，不是。\n\n---\n\n**正确答案：C. 无关**。"
+    },
+    {
+      "case_id": "cmnli/7",
+      "gold": "B",
+      "length128": 128,
+      "length512": 251,
+      "choice128": "",
+      "choice512": "C",
+      "correct512": false,
+      "tail512": "**执行价**上是**不同的**，一个是98美元，一个是8美元。\n\n因此，这两句话**不一致**，**没有逻辑上的必然联系**，也**不构成矛盾或蕴含**。\n\n---\n\n### 正确答案：\n**C. 无关**\n\n--- \n\n**答案：C**"
+    }
+  ],
+  "baseline_v3_text_reproduced": 8,
+  "same_raw_128_token_prefixes": 8,
+  "same_nonbudget_config": 8,
+  "natural_eos_id": 151645,
+  "residual_invalid": {
+    "case_id": "cmnli/6",
+    "first_capital": "S",
+    "source": "Satyajit Ray in body",
+    "final_text_answer": "C",
+    "notice": "final-answer reading is diagnostic only; frozen source extractor still marks invalid"
+  }
+}

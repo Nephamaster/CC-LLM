@@ -1,0 +1,15 @@
+{
+  "scope": "local independent numeric audit of uploaded school vectors, not new inference",
+  "gpu_uuid": "83b5ef5f-9b55-cdb7-d3dc-24f0b203c46d",
+  "model_weight_sha256_reported_by_school": "a3b6c4318236122d712eac25b1cd4a0193826013c2689ae942a15363d293afc4",
+  "identity_limit": "local model weights not downloaded; before/after byte verification is school execution evidence",
+  "same_aligned_decode_prefixes": 5,
+  "same_decode_choices": 0,
+  "hf_historical_choice_matches": 5,
+  "vllm_historical_choice_matches": 5,
+  "hf_full_off_on_bit_equal": 5,
+  "hf_full_vs_incremental_choice_changes": 4,
+  "vllm_prefill_vs_decode_choice_changes": 3,
+  "all_20_full_vectors_on_bf16_grid": true,
+  "max_stored_FP32_vs_independent_FP64_logprob_rounding_difference": 5.424461117620183e-06
+}
