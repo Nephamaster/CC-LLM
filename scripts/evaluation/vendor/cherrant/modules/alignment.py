@@ -293,21 +293,28 @@ class Alignment:
         """
         深度优先遍历，获取最小编辑距离相同的所有序列
         """
-        if i + j == 0:
-            self.align_seqs.append(align_seq_now)
-        else:
+        pending = [(i, j, align_seq_now)]
+        while pending:
+            i, j, path = pending.pop()
+            if i + j == 0:
+                self.align_seqs.append(path)
+                continue
             ops = oper_matrix[i][j]  # 可以类比成搜索一棵树从根结点到叶子结点的所有路径
-            if strategy != "all": ops = ops[:1]
-            for op in ops:
+            if strategy != "all":
+                ops = ops[:1]
+            # Reverse pushes preserve the recursive DFS's candidate and tie-breaking order.
+            for op in reversed(ops):
                 if op in {"M", "S"}:
-                    self._dfs(i - 1, j - 1, align_seq_now + [(op, i - 1, i, j - 1, j)], oper_matrix, strategy)
+                    previous_i, previous_j = i - 1, j - 1
                 elif op == "D":
-                    self._dfs(i - 1, j, align_seq_now + [(op, i - 1, i, j, j)], oper_matrix, strategy)
+                    previous_i, previous_j = i - 1, j
                 elif op == "I":
-                    self._dfs(i, j - 1, align_seq_now + [(op, i, i, j - 1, j)], oper_matrix, strategy)
+                    previous_i, previous_j = i, j - 1
                 else:
                     k = int(op[1:])
-                    self._dfs(i - k, j - k, align_seq_now + [(op, i - k, i, j - k, j)], oper_matrix, strategy)
+                    previous_i, previous_j = i - k, j - k
+                operation = (op, previous_i, i, previous_j, j)
+                pending.append((previous_i, previous_j, path + [operation]))
 
     def get_cheapest_align_seq(self, oper_matrix):
         """

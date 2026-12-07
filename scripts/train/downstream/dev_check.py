@@ -6,6 +6,7 @@ from collections import Counter
 from contextlib import contextmanager
 from copy import copy
 from dataclasses import asdict
+import gc
 from itertools import zip_longest
 import json
 import os
@@ -180,6 +181,53 @@ def cache_probe(model, prefix, continuation, policy):
             "steps": len(tail), "cache_lengths": lengths}
 
 
+def fp32_cache_probes(args, contract, inputs, policy):
+    """Reload independently; never round or recast the deployment model in place."""
+    import torch
+    from peft import PeftModel
+    from swift.model import get_model_processor
+
+    matmul_tf32 = torch.backends.cuda.matmul.allow_tf32
+    cudnn_tf32 = torch.backends.cudnn.allow_tf32
+    model = processor = None
+    try:
+        torch.backends.cuda.matmul.allow_tf32 = False
+        torch.backends.cudnn.allow_tf32 = False
+        model, processor = get_model_processor(
+            str(args.model), model_type=contract["model_type"], torch_dtype=torch.float32,
+            device_map={"": args.device}, attn_impl="sdpa", download_model=False)
+        if args.adapter is not None:
+            model = PeftModel.from_pretrained(model, str(args.adapter), is_trainable=False)
+        model.eval()
+        if any(parameter.is_floating_point() and parameter.dtype != torch.float32
+               for parameter in model.parameters()):
+            raise ValueError("FP32 cache verification loaded non-FP32 parameters")
+        if getattr(model.config, "model_type", None) == "qwen3_pgca":
+            model.config.pgca_enabled = True
+        results = {}
+        with torch.inference_mode(), torch.autocast(args.device.split(":")[0], enabled=False):
+            for sample in inputs:
+                print(f"[dev-check] FP32 cache {sample['channel']}", flush=True)
+                results[sample["channel"]] = cache_probe(model, sample["prefix"], sample["reference"], policy)
+        return results
+    finally:
+        torch.backends.cuda.matmul.allow_tf32 = matmul_tf32
+        torch.backends.cudnn.allow_tf32 = cudnn_tf32
+        del model, processor
+        gc.collect()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+
+
+def update_cache_checks(report):
+    probes = report["probes"]
+    report["checks"]["cache"] = bool(probes) and all(
+        (probe.get("cache") or {}).get("passed", False) and probe["cache_generation_health_match"]
+        for probe in probes)
+    report["integrity_passed"] = all(value is not False for value in report["checks"].values())
+    report["passed"] = report["completed"] and report["integrity_passed"] and report["quality_passed"]
+
+
 def audit(model, template, samples, policy, *, full):
     import torch
 
@@ -305,6 +353,7 @@ def validation_source(model_path, adapter_path, contract, explicit):
 
 
 def run(args):
+    import torch
     from peft import PeftModel
     from swift.model import get_model_processor
     from swift.utils import import_external_file
@@ -341,6 +390,33 @@ def run(args):
         report["eos_adapter"] = eos
         report["eos_adapter"]["precision_context"] = bare_state(model)
         report["checks"]["eos_adapter"] = True
+    report["generation_dtype"] = str(model.get_input_embeddings().weight.dtype)
+    report["cache_numeric_dtype"] = "torch.float32"
+    report["cache_numeric_tf32"] = False
+    inputs = []
+    for probe in report["probes"]:
+        sample = next(row for row in samples if row["channel"] == probe["channel"])
+        _, prefix, tail, _, _, _ = encoded_case(template, sample)
+        inputs.append({"channel": probe["channel"], "prefix": prefix, "reference": tail[:policy.cache_steps]})
+        probe["cache_deployment"] = probe["cache"]
+        probe["cache"] = None
+    # Release deployment weights and their template before loading the FP32 copy.
+    del model, processor, template
+    gc.collect()
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+    try:
+        numeric = fp32_cache_probes(args, contract, inputs, policy)
+        for probe in report["probes"]:
+            probe["cache"] = numeric[probe["channel"]]
+    except Exception as error:
+        traceback.print_exc()
+        report["completed"] = False
+        report["cache_numeric_error"] = str(error)
+    update_cache_checks(report)
+    report["notes"].append(
+        "Cache numeric integrity uses an independent FP32 reload with TF32 disabled; "
+        "deployment precision differences remain diagnostic and generation health must still match.")
     report.update(task=args.task, dev=str(dev), model=str(args.model),
                   adapter_path=str(args.adapter) if args.adapter else None,
                   template=contract["template"], mode=args.mode,

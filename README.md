@@ -358,7 +358,7 @@ export JUDGE_BASE_URL=http://127.0.0.1:8000/v1
 
 未配置裁判的任务保留 pending，不填零分；普通评分不会自动调用未指定的裁判服务。GSM8K/SQuAD v2 的生成预算分别是 512/256；本地 `MAX_NEW_TOKENS` 不覆盖这些 LMEH 预算。
 
-CSC、CGEC、Ancient 的正式推理会先自动重新加载基座和 adapter，按真实训练模板执行固定 Dev 验收：每任务 10 条，ACT 三任务共 30 条。每任务正常停止率及 `<|im_end|>` 结束率均须至少 90%，截断、重复、异常率各不超过 10%；同时检查结束符 label、LoRA 实际生效、Cache 数值与生成状态。失败会阻止该项下游 benchmark 推理，报告写入本轮 `dev_check/vN/{report.json,samples.jsonl}`。PPL/LMEH 不受此 SFT 门槛影响。
+CSC、CGEC、Ancient 的正式推理会先自动重新加载基座和 adapter，按真实训练模板执行固定 Dev 验收：每任务 10 条，ACT 三任务共 30 条。每任务正常停止率及 `<|im_end|>` 结束率均须至少 90%，截断、重复、异常率各不超过 10%；同时检查结束符 label、LoRA 实际生效与 Cache 生成状态。Cache 数值完整性使用释放原模型后的独立 FP32 重载对照，BF16 等原精度差异保留为诊断，正式生成精度不变。失败会阻止该项下游 benchmark 推理，报告写入本轮 `dev_check/vN/{report.json,samples.jsonl}`。PPL/LMEH 不受此 SFT 门槛影响。
 
 采样量和阈值可通过 `DEV_CHECK_*` 配置，完整说明和独立验收命令见 [固定 Dev 生成验收](scripts/train/downstream/README.md#固定-dev-生成验收)。迁移数据后如原 Dev 路径失效，设置 `DEV_CHECK_DEV`。集中冒烟只报告生成质量，正式评估默认启用硬门槛。
 
@@ -487,6 +487,7 @@ PGCA-A/B 共用 `phase2_<长度>.raw` 原始编码，分别使用 `phase2_<长�
 | checkpoint 指针缺失 | 确认上游阶段成功、MODEL_NAME 与 TRAIN_ROOT 一致。需要从已有结果继续时显式传对应阶段的输入变量。 |
 | 验证 loss 为 NaN | 查看有效监督数、标签切分与 logits 是否有限；无效监督和数值问题分开定位。检查选优报告，不能依赖无效 eval_loss 选 best。 |
 | 生成持续重复、全部 length 结束 / Dev 验收失败 | 先看本轮 `dev_check/vN/report.json` 与 `samples.jsonl`，区分 EOS 监督、adapter、Cache 和生成质量失败。检查参考是否超过预算；不能只增大生成上限解决模型重复。 |
+| CSC 推理完成但评分退出 | 保留已有预测，修复评分问题后以 `RUN_DIR=原结果目录 STAGE=score` 重跑 `scripts/evaluation/csc/run.sh`。评分自动从 raw 重建清理视图，无须重新推理；长输出按原样计入评分。 |
 | 评估缺 args.json / 插件路径失效 | 使用对应 SFT adapter，保留其训练参数及可访问的插件源码。迁移后修正插件路径，不能用猜测模板替代。 |
 | FCGEC test 没有分数 | 公开 test 无本地 gold，只导出提交文件；本地评分用 valid。 |
 | Fuxi 结果 pending | 补充裁判接口后对原 RUN_DIR 执行 judge，再执行 score；不需要重新训练。 |

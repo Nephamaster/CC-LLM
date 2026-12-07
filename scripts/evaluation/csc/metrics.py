@@ -14,13 +14,11 @@ from tqdm import tqdm
 from ..common import ensure_dir, is_cjk_char, iter_jsonl, write_json
 
 
-def clean_prediction(raw: str, prompt: str) -> str:
-    """CLLM's original cleanup; retain raw output separately."""
+def clean_prediction(raw: str, source: str) -> str:
+    """Supplementary first-line cleanup; returning the source unchanged is valid."""
     value = raw.replace("\r\n", "\n").replace("\r", "\n")
-    if value.startswith(prompt):
-        value = value[len(prompt):]
     for prefix in ("纠错后的句子：", "纠错后的句子:", "修改后的句子：", "修改后的句子:", "输出：", "输出:"):
-        if value.startswith(prefix):
+        if value.startswith(prefix) and not source.startswith(prefix):
             value = value[len(prefix):]
             break
     lines = [line.strip() for line in value.split("\n") if line.strip()]
@@ -241,7 +239,8 @@ def cherrant_equalize(rows: Sequence[Dict[str, Any]], cherrant_dir: Path) -> Tup
             subprocess.run(command, cwd=str(cherrant_dir), check=True)
         except subprocess.CalledProcessError as exc:
             raise RuntimeError(
-                "ChERRANT failed; run scripts/environment/evaluation.sh and inspect its stderr"
+                "ChERRANT scoring failed; inspect the traceback above. "
+                "After fixing it, reuse the saved predictions with STAGE=score."
             ) from exc
         groups = _parse_m2_operations(m2_path)
     if len(groups) != len(rows):
@@ -321,8 +320,13 @@ def evaluate_files(
     if not input_paths:
         raise ValueError("At least one prediction JSONL input is required")
     rows: List[Dict[str, Any]] = []
+    cleanup_changes = 0
     for input_path in input_paths:
-        rows.extend(tqdm(iter_jsonl(input_path), desc=f"load {input_path.name}", unit="rows"))
+        for row in tqdm(iter_jsonl(input_path), desc=f"load {input_path.name}", unit="rows"):
+            # Derive the supplementary view from raw so old prediction files need no rewrite or regeneration.
+            cleaned = clean_prediction(row["predict_raw"], row["src"])
+            cleanup_changes += row.get("predict_clean") != cleaned
+            rows.append({**row, "predict_clean": cleaned})
     raw_result = calculate_equal_length_metrics(tqdm(rows, desc="metrics raw", unit="rows", leave=False), prediction_key="predict_raw")
     result: Dict[str, Any] = {
         "inputs": [str(path) for path in input_paths],
@@ -332,6 +336,8 @@ def evaluate_files(
         "cleaned": calculate_equal_length_metrics(rows),
         "datasets_cleaned": grouped_metrics(rows),
         "prediction_policy": "primary raw full output; cleaned first-line and ChERRANT are supplementary",
+        "cleanup": {"source": "predict_raw", "recomputed_rows": len(rows), "changed_rows": cleanup_changes,
+                    "prompt_echo_stripping": False},
         "phonetic": phonetic_stats(rows, prediction_key="predict_raw"),
     }
     if cherrant_dir is not None:

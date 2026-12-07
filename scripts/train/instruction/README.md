@@ -47,6 +47,8 @@ General-SFT入口自动选择 `cc_llm_instruction_lora` tuner，在创建优化�
 
 每次保存继续执行轻量固定 Dev 检查。训练结束后，在保留的 checkpoint 中选择有限 Dev loss 最低者，直接合并；不再通过合并前的生成验收筛选 Adapter。合并完成后打印完整模型路径，再对该完整模型执行生成、EOS 和 Cache 验收。失败时保留 `vN/merged/` 和报告，但不更新正式 `next_stage_model.txt`。默认门槛和 `DEV_CHECK_*` 配置见 [固定 Dev 验收](../downstream/README.md#固定-dev-生成验收)。
 
+完整验收的生成保持模型原精度；Cache 数值检查在释放模型后独立以 FP32 重载完成，原精度数值差异作为诊断保留。FP32 数值、Cache 生成健康或生成质量未通过，仍不更新正式指针；每次保存的轻量检查不增加这次 FP32 重载。
+
 选中后以FP32进行 `safe_merge`，在同一裸HF上下文对照最多两个固定Dev参考末端的完整logits，并核对EOS行值和输入输出绑定；再转回源模型存储dtype，保存完整模型并独立重载，重复行值/绑定和同精度logits检查。结果写入 `eos_merge_check.json`。任一完整性检查失败都阻止正式指针更新，`DEV_CHECK_MODE=report`不能绕过EOS完整性；通过后仍执行原有合并模型生成验收。FP32合并在CPU进行，需要容纳完整FP32权重和合并操作的内存，不额外导出临时FP32整模型。
 
 产物：

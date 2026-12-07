@@ -271,7 +271,7 @@ def infer(input_path, output_path, model_path, adapter_path=None, batch_size=32,
                     traceback.print_exc()
                 for i, answer in zip(positions, answers):
                     raw = answer["text"]
-                    cleaned = clean_prediction(raw, rows[i]["messages"][-1]["content"]) if rows[i]["task"] == "csc" else raw.strip()
+                    cleaned = clean_prediction(raw, rows[i]["src"]) if rows[i]["task"] == "csc" else raw.strip()
                     record = {**rows[i], "row_number": i,
                               "predict_raw": raw, "predict_clean": cleaned, "error": answer.get("error"),
                               "generation_tokens": answer.get("generation_tokens"),
