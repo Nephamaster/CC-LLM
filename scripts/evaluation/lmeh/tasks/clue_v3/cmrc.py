@@ -4,7 +4,6 @@ Reference: CLUEbenchmark/CLUE@9e61ddd, preprocess/cmrc2018_evaluate.py.
 Keep selected punctuation, internal whitespace and contiguous-match F1 exact.
 """
 import re
-import hashlib
 
 SPECIAL = ('-', ':', '_', '*', '^', '/', '\\', '~', '`', '+', '=',
            '，', '。', '：', '？', '！', '“', '”', '；', '’', '《', '》', '……', '·', '、',
@@ -14,17 +13,7 @@ SPECIAL = ('-', ':', '_', '*', '^', '/', '\\', '~', '`', '+', '=',
 def check_resources():
     import nltk
     word_tokens("CMRC preflight.")
-    modern = hasattr(nltk.tokenize, '_get_punkt_tokenizer')
-    files = ([f'tokenizers/punkt_tab/english/{name}' for name in
-              ('collocations.tab', 'sent_starters.txt', 'abbrev_types.txt', 'ortho_context.tab')]
-             if modern else ['tokenizers/punkt/english.pickle'])
-    hashes = {}
-    for name in files:
-        with nltk.data.find(name).open() as handle:
-            data = handle.read()
-            hashes[name] = hashlib.sha256(data if isinstance(data, bytes) else data.encode()).hexdigest()
-    return {'nltk_version': nltk.__version__, 'segmenter': 'nltk.word_tokenize default English',
-            'resource_sha256': hashes}
+    return {'nltk_version': nltk.__version__, 'segmenter': 'nltk.word_tokenize default English'}
 
 
 def word_tokens(text):

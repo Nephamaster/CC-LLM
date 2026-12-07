@@ -2,7 +2,6 @@ torch
 transformers
 ms-swift
 lm_eval[hf]
-vllm
 accelerate
 datasets
 evaluate

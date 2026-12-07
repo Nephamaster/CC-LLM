@@ -22,9 +22,6 @@ configure_evaluation() {
             }
         done
         local result_root="$ROOT/outputs/evaluation"
-        if [[ "${INFERENCE_BACKEND:-hf}" == vllm ]]; then
-            result_root="$result_root/supplementary/vllm"
-        fi
         OUT="$result_root/$benchmark/$MODEL_NAME"
         [[ -z "$protocol" ]] || OUT="$OUT/$protocol"
         [[ -z "${RUN_NAME:-}" ]] || OUT="$OUT/$RUN_NAME"

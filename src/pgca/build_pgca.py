@@ -479,8 +479,6 @@ def main() -> None:
     parser.add_argument("--model-path", type=Path, default=Path("models/char"))
     parser.add_argument("--output-path", type=Path, default=Path("models/pgca"))
     parser.add_argument("--pgca-layers", type=str, default=None)
-    parser.add_argument("--context-encoder", action=argparse.BooleanOptionalAction, default=True)
-    parser.add_argument("--context-mode", choices=("shared", "hierarchical"), default="hierarchical")
     parser.add_argument("--context-stage-starts", help="optional confirmation of first,floor-midpoint,last PGCA indices")
     parser.add_argument("--auxiliary-heads", action="store_true")
     parser.add_argument("--zero-init-output", action="store_true")
@@ -489,8 +487,8 @@ def main() -> None:
     args = parser.parse_args()
 
     report = build_pgca_model(args.model_path, args.output_path, args.pgca_layers,
-                             context_encoder=args.context_encoder, auxiliary_heads=args.auxiliary_heads,
-                             context_mode=args.context_mode,
+                             context_encoder=True, auxiliary_heads=args.auxiliary_heads,
+                             context_mode="hierarchical",
                              context_stage_starts=([int(i) for i in args.context_stage_starts.split(",")]
                                                    if args.context_stage_starts else None),
                              zero_init_output=args.zero_init_output,

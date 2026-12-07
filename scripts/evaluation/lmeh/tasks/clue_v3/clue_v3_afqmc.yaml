@@ -1,5 +1,31 @@
-include: clue_v2_afqmc.yaml
-task: clue_v3_afqmc
+dataset_path: clue/clue
+dataset_kwargs:
+  revision: 28178267a609dd08bdc703dd6c931dfc2c2f4431
+  data_files:
+    validation: afqmc/validation-*.parquet
+output_type: generate_until
+training_split: null
+validation_split: validation
+test_split: null
+num_fewshot: 0
+generation_kwargs:
+  until: []
+  do_sample: false
+  temperature: 0.0
+  max_gen_toks: 128
 metadata:
   version: 3.0
   protocol_id: cc-llm-clue9-public-dev-v3
+task: clue_v3_afqmc
+dataset_name: afqmc
+custom_dataset: !function 'scripts.evaluation.lmeh.protocol.clue_validation_dataset'
+doc_to_text: !function 'adapters.afqmc_prompt'
+doc_to_target: !function 'adapters.binary_target'
+process_results: !function 'adapters.binary_score'
+metric_list:
+- metric: acc
+  aggregation: mean
+  higher_is_better: true
+- metric: invalid
+  aggregation: mean
+  higher_is_better: false

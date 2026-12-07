@@ -1,8 +1,0 @@
-include: clue_v2_afqmc.yaml
-task: clue_v2_cluewsc2020
-dataset_name: cluewsc2020
-dataset_kwargs:
-  revision: 28178267a609dd08bdc703dd6c931dfc2c2f4431
-  data_files:
-    validation: cluewsc2020/validation-*.parquet
-doc_to_text: !function adapters.wsc_prompt

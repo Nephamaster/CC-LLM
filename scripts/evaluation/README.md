@@ -18,15 +18,9 @@ ancient/run.sh   C³Bench 与 Fùxì
 
 下游 LoRA 评估使用 `MODEL=完整基座` 和 `LORA=专项 adapter checkpoint`，正式新增路线从 Base-INS、Char-Align-CPT-INS、Char-PGCA-Align-CPT-INS 合并模型开始。总入口用 `MODEL_NAME` 区分路线，并读取 `outputs/train/<MODEL_NAME>-{CSC,CGEC,ACT}/next_stage_model.txt`；`TRAIN_ROOT` 可以更改训练根目录。`STAGE=prepare|infer|score|all` 可单独执行阶段，`RUN_DIR` 可接续指定版本。
 
-**主评测默认统一HF。** 通用LMEH、CSC、CGEC、Ancient及集中冒烟均默认`INFERENCE_BACKEND=hf`；旧参数`auto`保留为HF兼容别名，不再按Base/Char/PGCA/级联模型类型分流。PPL原本即为HF，保持不变。依据是[P0-06同卡同权重反例](../../experiment/p0_06_backend/analysis/v1/report.md)，这项策略不宣称HF是数值真值或消除了HF内部prefill/decode差异。
+本分支只提供HF正式评估，Base/Char/PGCA统一走同一后端。旧协议、vLLM补充实现、独立测试和研究记录保留在main。
 
-**vLLM保留显式补充入口：** 设置`INFERENCE_BACKEND=vllm`或Python CLI的`--backend vllm`。新结果标记`result_role=supplementary`、`backend_policy=hf-primary-v1`，默认输出根为`outputs/evaluation/supplementary/vllm/`，不会混入新的HF主结果目录。显式传入专项`OUT`/`RUN_DIR`或直接Python输出文件时保持用户路径，仍记录实际后端/角色。旧结果和历史实验不移动、不重标；旧vLLM预测不能在切换到HF后复用，新建运行后再推理。
-
-CLUE的core-v2/full-v2/full-v3正式任务继续锁定HF；本轮不为补充后端解除该协议守卫。其他已支持任务可显式vLLM补充；自定义PGCA/级联vLLM推理仍没有完整验收，保留入口不代表已证明兼容。
-
-既有参数默认`BATCH_SIZE=32 TENSOR_PARALLEL_SIZE=4`保持；版本化CLUE仍batch1。TP只对显式vLLM生效，HF不会因此启用四卡张量并行；补充vLLM的max_num_seqs仍随batch设置。单卡vLLM显式设置`CUDA_VISIBLE_DEVICES=<索引> TENSOR_PARALLEL_SIZE=1`。集中冒烟继续batch1、TP1。本轮没有修改采样、seed、预算或Cache策略，模型对照仍应固定相同批量与Padding条件。
-
-LMEH 默认 `EVAL_MODE=instruct`，实际使用保存的非思考 Swift 模板，并固定 few-shot 为多轮消息；原始模型对照使用 `EVAL_MODE=base`。详见 [通用协议](lmeh/README.md)。
+专项默认BATCH_SIZE=32，可按显存调整；CLUE full-v3固定batch1。GPU通过CUDA_VISIBLE_DEVICES选择，一张卡运行一个HF进程；不使用torchrun或张量并行参数。
 
 ## CGEC 数据与主指标
 
@@ -60,7 +54,7 @@ RUN_DIR=/absolute/path/to/existing/csc/run/v1 \
 STAGE=score bash scripts/evaluation/csc/run.sh
 ```
 
-这一步不加载模型、不执行 Dev 验收。可先在评估环境运行 `python -B -m unittest scripts.evaluation.csc.test_metrics -v`；依赖齐全时包含真实 ChERRANT 的原样、空输出与1024字长输出检查。
+这一步不加载模型、不执行Dev验收。独立回归及完整ChERRANT边界检查保留在main。
 
 ## 下游评估前的自动验收
 
@@ -72,7 +66,7 @@ CSC、CGEC、Ancient 的 `STAGE=all|infer` 会先在当前可见的第一张卡�
 
 若迁移了训练数据，可在原评估命令前设置 `DEV_CHECK_DEV=/path/to/original-dev.jsonl`。阈值、采样量、生成上限、Cache 容差与独立验收命令见 [下游训练说明](../train/downstream/README.md#固定-dev-生成验收)。默认 `DEV_CHECK_MODE=required`；`report` 仅用于冒烟或排障，允许生成质量未达标继续运行，不能当作通过正式验收，结构、LoRA 或 Cache 失败仍阻止运行。推理 manifest 记录检查模式及报告位置。
 
-此验收使用 HF 单序列、无 padding 的真实模型路径。它能发现明显非终止和加载/缓存异常，不证明回答准确性，也不代替实际 vLLM、批量推理的一致性检查。
+此验收使用 HF 单序列、无 padding 的真实模型路径。它能发现明显非终止和加载/缓存异常，不证明回答准确性，也不代替批量推理的一致性检查。
 
 ## 实验表取数
 

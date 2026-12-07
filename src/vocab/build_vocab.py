@@ -9,7 +9,7 @@ from pathlib import Path
 from .feature_index import FeatureIndexBuildConfig, FeatureIndexBuilder
 from .feature_vocab import FeatureVocabBuildConfig, FeatureVocabBuilder
 from .hanzi_set import HanziSetBuildConfig, HanziSetBuilder
-from .migrate_embeddings import EmbeddingMigrationConfig, EmbeddingMigrator
+from src.embedding.semantic_embedding import EmbeddingMigrationConfig, SemanticEmbeddingMigrator
 from .semantic_vocab import SemanticVocabBuildConfig, SemanticVocabBuilder
 from .validate_vocab import VocabValidationConfig, VocabValidator
 
@@ -80,7 +80,7 @@ def build_feature_index(args) -> dict:
 
 
 def migrate_embeddings(args) -> dict:
-    return EmbeddingMigrator(
+    return SemanticEmbeddingMigrator(
         EmbeddingMigrationConfig(
             base_model_path=args.base_model_path,
             char_model_path=args.char_model_path,

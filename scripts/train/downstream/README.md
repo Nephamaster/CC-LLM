@@ -21,7 +21,7 @@ bash scripts/train/downstream/csc.sh
 
 训练元数据统一写入 `sft_report.json`，General-SFT 同样使用该报告名。已有 checkpoint 保留原权重和历史报告；读取时支持旧报告名，并将已知的旧插件路径及 `data/finetune/` Dev 路径定位到当前目录。其他自定义数据位置仍可通过 `DEV_CHECK_DEV` 指定。
 
-集中冒烟会设置 `MAX_STEPS=2 SAVE_ONLY_MODEL=true`；正式微调默认仍按 epoch 训练并保存优化器状态。
+正式微调默认按epoch训练并保存优化器状态。设置SAVE_ONLY_MODEL=true会失去完整断点恢复所需的优化器状态。
 
 单机训练默认通过 torchrun 自动分配通信端口；指定端口时在原命令前加 `MASTER_PORT=23457`。启动时打印模型、输出路径、world size、每卡 batch、梯度累积及有效 batch，并显示阶段日志文件路径。
 

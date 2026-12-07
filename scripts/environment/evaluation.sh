@@ -93,7 +93,7 @@ CUDA
 
 install_environment() {
     local target="$1" requirements="$2"
-    local -a pip_args
+    local -a pip_args torch_args
 
     [[ -f "$requirements" ]] || die "Requirements file does not exist: $requirements"
     if [[ ! -x "$target/bin/python" ]]; then
@@ -103,6 +103,7 @@ install_environment() {
     if [[ -n "$WHEELHOUSE" ]]; then
         [[ -d "$WHEELHOUSE" ]] || die "WHEELHOUSE does not exist: $WHEELHOUSE"
         pip_args=(--no-index --find-links "$WHEELHOUSE")
+        torch_args=("${pip_args[@]}")
         if compgen -G "${WHEELHOUSE%/}/pip-*.whl" >/dev/null; then
             "$target/bin/python" -m pip install "${pip_args[@]}" --upgrade pip
         else
@@ -110,229 +111,44 @@ install_environment() {
         fi
     else
         pip_args=(--index-url "$PIP_INDEX_URL")
+        torch_args=(--index-url "${TORCH_INDEX_BASE%/}/$CHANNEL/")
         "$target/bin/python" -m pip install "${pip_args[@]}" --upgrade pip
     fi
 
     (
-        local wheel_dir
-        local -a selected
+        local wheel_dir torch_version selected=0
+        local -a wheel
         wheel_dir="$(mktemp -d)"
         trap 'rm -rf -- "$wheel_dir"' EXIT
-        # Inspect vLLM's actual CUDA build and Torch requirements before installing either.
-        "$target/bin/python" -B - "$CHANNEL" "$wheel_dir" "$PIP_INDEX_URL" "$WHEELHOUSE" \
-            "$requirements" "$TORCH_INDEX_BASE" <<'SELECT'
-import ast
-from email.parser import BytesParser
-from html.parser import HTMLParser
-from pathlib import Path
-import re
-import shutil
-import subprocess
-import sys
-from urllib.parse import unquote, urldefrag, urljoin, urlparse
-from urllib.request import Request, urlopen
-import zipfile
-
-from pip._vendor.packaging.requirements import Requirement
-from pip._vendor.packaging.specifiers import SpecifierSet
-from pip._vendor.packaging.tags import sys_tags
-from pip._vendor.packaging.utils import parse_wheel_filename
-
-channel, folder, index, wheelhouse, requirements, torch_index = sys.argv[1:]
-folder = Path(folder)
-normal = ["--no-index", "--find-links", wheelhouse] if wheelhouse else ["--index-url", index]
-cuda = normal if wheelhouse else ["--index-url", f"{torch_index.rstrip('/')}/{channel}/"]
-pip = [sys.executable, "-m", "pip"]
-
-
-def versions(package):
-    output = subprocess.check_output(
-        pip + ["index", "versions", *cuda, "--only-binary=:all:", package], text=True
-    )
-    available = next(
-        (line.split(":", 1)[1] for line in output.splitlines() if line.startswith("Available versions:")), ""
-    )
-    return [v.strip() for v in available.split(",") if v.strip().endswith("+" + channel)]
-
-
-class Links(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.items = []
-
-    def handle_starttag(self, tag, attrs):
-        attrs = dict(attrs)
-        if tag == "a" and "href" in attrs and "data-yanked" not in attrs:
-            self.items.append((attrs["href"], attrs.get("data-requires-python")))
-
-
-class RemoteWheel:
-    """Read wheel metadata with HTTP ranges; spool once if the mirror ignores Range."""
-
-    def __init__(self, url):
-        self.url, self.position, self.local = url, 0, None
-        with urlopen(Request(url, headers={"Range": "bytes=0-0"}), timeout=30) as response:
-            if response.status == 206:
-                self.length = int(response.headers["Content-Range"].split("/")[-1])
-            else:
-                self.spool(response)
-                self.length = self.local.stat().st_size
-
-    def spool(self, response):
-        self.local = folder / unquote(Path(urlparse(self.url).path).name)
-        with self.local.open("wb") as handle:
-            shutil.copyfileobj(response, handle)
-
-    def seekable(self):
-        return True
-
-    def tell(self):
-        return self.position
-
-    def seek(self, offset, whence=0):
-        self.position = (
-            offset if whence == 0 else self.position + offset if whence == 1 else self.length + offset
-        )
-        return self.position
-
-    def read(self, size=-1):
-        size = self.length - self.position if size < 0 else min(size, self.length - self.position)
-        if size <= 0:
-            return b""
-        if not self.local:
-            end = self.position + size - 1
-            with urlopen(
-                Request(self.url, headers={"Range": f"bytes={self.position}-{end}"}), timeout=30
-            ) as response:
-                if response.status == 206:
-                    data = response.read()
-                else:
-                    self.spool(response)
-        if self.local:
-            with self.local.open("rb") as handle:
-                handle.seek(self.position)
-                data = handle.read(size)
-        self.position += len(data)
-        return data
-
-
-def wheel_channel(version, archive):
-    local = version.local or ""
-    match = re.search(r"(?:^|\.)(cu\d+|cpu)(?:\.|$)", local)
-    if match:
-        return match[1]
-    if local:  # Do not interpret ROCm/other builds as default CUDA wheels.
-        return None
-    if "vllm/envs.py" not in archive.namelist():
-        return None
-    # Official default wheels declare the build baseline here; alternate CUDA builds use +cuXXX.
-    tree = ast.parse(archive.read("vllm/envs.py"))
-    for node in ast.walk(tree):
-        if isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
-            if node.target.id == "VLLM_MAIN_CUDA_VERSION" and isinstance(node.value, ast.Constant):
-                value = node.value.value
-                if isinstance(value, str) and re.fullmatch(r"\d+\.\d+", value):
-                    return "cu" + value.replace(".", "")
-    return None
-
-
-tags = set(sys_tags())
-python_version = ".".join(map(str, sys.version_info[:3]))
-if wheelhouse:
-    links = [(str(path), None) for path in Path(wheelhouse).glob("vllm-*.whl")]
-else:
-    page = index.rstrip("/") + "/vllm/"
-    with urlopen(page, timeout=30) as response:
-        parser = Links()
-        parser.feed(response.read().decode())
-    links = [(urldefrag(urljoin(page, url))[0], py) for url, py in parser.items]
-
-candidates = []
-for source, py in links:
-    name = unquote(Path(urlparse(source).path).name)
-    if not name.endswith(".whl"):
-        continue
-    package, version, _, wheel_tags = parse_wheel_filename(name)
-    if package == "vllm" and not version.is_prerelease and tags & wheel_tags:
-        if not py or SpecifierSet(py).contains(python_version):
-            candidates.append((version, source))
-candidates.sort(reverse=True)
-torch_versions = versions("torch")
-for version, source in candidates:
-    print(f"Checking vLLM {version} for {channel}", file=sys.stderr, flush=True)
-    reader = Path(source) if wheelhouse else RemoteWheel(source)
-    with zipfile.ZipFile(reader) as archive:
-        built_channel = wheel_channel(version, archive)
-        if built_channel != channel:
-            print(f"  skipped: CUDA build {built_channel or 'unidentified'}", file=sys.stderr, flush=True)
-            continue
-        metadata_path = next(n for n in archive.namelist() if n.endswith(".dist-info/METADATA"))
-        metadata = BytesParser().parsebytes(archive.read(metadata_path))
-    if metadata.get("Requires-Python") and not SpecifierSet(metadata["Requires-Python"]).contains(
-        python_version
-    ):
-        continue
-    dependencies = [Requirement(value) for value in metadata.get_all("Requires-Dist", [])]
-    dependencies = [r for r in dependencies if not r.marker or r.marker.evaluate({"extra": ""})]
-    torch_rules = [r.specifier for r in dependencies if r.name == "torch"]
-    if not torch_rules:
-        print("  skipped: missing Torch compatibility declaration", file=sys.stderr)
-        continue
-    for torch_version in torch_versions:
-        if not all(rule.contains(torch_version) for rule in torch_rules):
-            continue
-        print(f"Resolving vLLM {version} + Torch {torch_version}", file=sys.stderr, flush=True)
-        paths = []
-        for package, spec in [("torch", SpecifierSet("==" + torch_version))] + [
-            (r.name, r.specifier) for r in dependencies if r.name in {"torchvision", "torchaudio"}
-        ]:
-            options = (
-                [v for v in versions(package) if spec.contains(v)] if package != "torch" else [torch_version]
-            )
-            if not options:
+        # pip filters the candidates for this Python/platform and lists newest first.
+        "$target/bin/python" -m pip index versions "${torch_args[@]}" --only-binary=:all: torch \
+            > "$wheel_dir/versions.txt"
+        while IFS= read -r torch_version; do
+            [[ "$torch_version" == *"+$CHANNEL" ]] || continue
+            echo "Resolving ${target##*/} with torch==$torch_version"
+            rm -f -- "$wheel_dir"/torch-*.whl
+            # Only Torch comes from the CUDA source; all its dependencies use the normal source.
+            "$target/bin/python" -m pip download "${torch_args[@]}" \
+                --no-deps --only-binary=:all: --dest "$wheel_dir" "torch==$torch_version"
+            wheel=("$wheel_dir"/torch-*.whl)
+            if "$target/bin/python" -m pip install "${pip_args[@]}" --dry-run \
+                -r "$requirements" "${wheel[0]}" 2>&1 | tee "$wheel_dir/resolve.log"; then
+                selected=1
                 break
-            subprocess.run(
-                pip
-                + [
-                    "download",
-                    *cuda,
-                    "--no-deps",
-                    "--only-binary=:all:",
-                    "--dest",
-                    str(folder),
-                    f"{package}=={options[0]}",
-                ],
-                check=True,
-            )
-            paths.append(str(next(folder.glob(f"{package}-{options[0]}-*.whl"))))
-        else:
-            reference = source if wheelhouse else str(reader.local) if reader.local else source
-            subprocess.run(
-                pip
-                + ["download", *normal, "--no-deps", "--only-binary=:all:", "--dest", str(folder), reference],
-                check=True,
-            )
-            vllm_wheel = str(folder / unquote(Path(urlparse(source).path).name))
-            selected = paths + [vllm_wheel]
-            command = pip + ["install", *normal, "--dry-run", "-r", requirements, *selected]
-            result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-            print(result.stdout, flush=True)
-            if result.returncode == 0:
-                (folder / "selected.txt").write_text("\n".join(selected) + "\n")
-                sys.exit(0)
-            if not re.search(r"ResolutionImpossible|conflicting dependencies", result.stdout):
-                raise SystemExit("Dependency resolution failed; see pip output above.")
-            print("Dependency conflict; trying another matching pair.", file=sys.stderr)
-raise SystemExit(
-    f"No verified vLLM/Torch wheel pair for {channel}. No application packages installed. "
-    "Provide matching CUDA-labelled vLLM wheels and dependencies in WHEELHOUSE, "
-    "or select a supported CUDA channel. Unknown default builds are not assumed compatible."
-)
-SELECT
-        mapfile -t selected < "$wheel_dir/selected.txt"
-        "$target/bin/python" -m pip install "${pip_args[@]}" -r "$requirements" "${selected[@]}"
-        echo "Installing the selected Torch wheel last"
-        "$target/bin/python" -m pip install "${pip_args[@]}" "${selected[0]}"
+            fi
+            # Network/build failures are not evidence that an older Torch is needed.
+            grep -Eq 'ResolutionImpossible|conflicting dependencies' "$wheel_dir/resolve.log" \
+                || die "Dependency resolution failed; see the pip error above."
+            echo "Dependency conflict; trying the next $CHANNEL Torch candidate."
+        done < <(sed -n 's/^Available versions: //p' "$wheel_dir/versions.txt" \
+            | tr ',' '\n' | sed 's/^ *//;s/ *$//')
+        [[ "$selected" == 1 ]] \
+            || die "No compatible requirements/Torch combination for $CHANNEL; no application packages installed."
+
+        # Use the same explicit wheel throughout so normal indexes cannot substitute another Torch.
+        "$target/bin/python" -m pip install "${pip_args[@]}" -r "$requirements" "${wheel[0]}"
+        echo "Installing Torch last: torch==$torch_version"
+        "$target/bin/python" -m pip install "${pip_args[@]}" "${wheel[0]}"
     )
     "$target/bin/python" -m pip check
 
@@ -342,7 +158,7 @@ import torch
 import transformers
 import swift
 import lm_eval
-from vllm import LLM
+from lm_eval.models.huggingface import HFLM
 
 channel = sys.argv[1]
 print(f"Python: {sys.executable}; transformers={transformers.__version__}; torch={torch.__version__}")

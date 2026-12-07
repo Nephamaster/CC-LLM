@@ -1,8 +1,4 @@
-"""Four-task staged CLUE profile, with fixed OpenCompass prompts and mappings.
-
-Prompt/extractor reference: open-compass/opencompass@4f3812d4a1fb7ab80ab1f91e04494881400a165b.
-Dataset remains original CLUE validation, not the FewCLUE data used by two configs.
-"""
+"""CLUE full-v3 prompts, answer extraction and label mappings."""
 TNEWS_NAMES = [
     '农业新闻', '旅游新闻', '游戏新闻', '科技类别公司新闻', '体育类别新闻', '初升高教育新闻',
     '娱乐圈新闻', '投资资讯', '军事类别常识', '车辆新闻', '楼市新闻', '环球不含中国类别新闻',
@@ -78,26 +74,3 @@ def cmnli_score(doc, results):
 
 def csl_score(doc, results):
     return letter_score(doc, results, csl_target, 'AB')
-
-
-def diagnostics(samples, task):
-    name = task.removeprefix('clue_core_v2_')
-    alphabet, target = {'tnews': ('ABCDEFGHIJKLMNO', tnews_target),
-                        'cmnli': ('ABC', cmnli_target), 'csl': ('AB', csl_target)}[name]
-    matrix = {gold: {p: 0 for p in [*alphabet, 'invalid']} for gold in alphabet}
-    for sample in samples:
-        response = sample['filtered_resps']
-        response = response[0] if isinstance(response, list) else response
-        predicted = first_capital(response)
-        matrix[target(sample['doc'])][predicted if predicted in set(alphabet) else 'invalid'] += 1
-    f1s = []
-    for value in alphabet:
-        tp = matrix[value][value]
-        fp = sum(matrix[g][value] for g in alphabet if g != value)
-        fn = sum(matrix[value][p] for p in [*alphabet, 'invalid'] if p != value)
-        f1s.append(2 * tp / (2 * tp + fp + fn) if tp + fp + fn else 0.)
-    return {'cases': len(samples), 'labels': list(alphabet), 'confusion_matrix': matrix,
-            'prediction_counts': {p: sum(matrix[g][p] for g in alphabet) for p in [*alphabet, 'invalid']},
-            'gold_counts': {g: sum(matrix[g].values()) for g in alphabet},
-            'macro_f1': sum(f1s) / len(f1s),
-            'note': 'diagnostic only; fixed full label space, zero-division F1=0, invalid predictions count as errors'}

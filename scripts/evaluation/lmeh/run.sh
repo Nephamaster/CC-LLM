@@ -6,16 +6,16 @@ PYTHON="${PYTHON:-$ROOT/.venv/evaluation/bin/python}"
 export PATH="$(dirname -- "$PYTHON"):$PATH"
 export PYTHONDONTWRITEBYTECODE=1
 export HF_ENDPOINT="${HF_ENDPOINT:-https://hf-mirror.com}"
-CLUE_PROFILE="${CLUE_PROFILE:-legacy}"
+CLUE_PROFILE="${CLUE_PROFILE:-full-v3}"
 default_batch=32
-if [[ "$CLUE_PROFILE" == core-v2 || "$CLUE_PROFILE" == full-v2 || "$CLUE_PROFILE" == full-v3 ]]; then default_batch=1; fi
+if [[ ",${BENCHMARK:-all}," == *,clue,* || ",${BENCHMARK:-all}," == *,all,* ]]; then default_batch=1; fi
 cd "$ROOT"
 args=(--benchmark "${BENCHMARK:-all}" --stage "${STAGE:-run}" --mode "${EVAL_MODE:-instruct}"
-      --clue-profile "$CLUE_PROFILE" --chat-template-source "${CHAT_TEMPLATE_SOURCE:-training}"
+      --clue-profile "$CLUE_PROFILE"
       --output-root "${OUT:-$ROOT/outputs/evaluation}"
       --device "${DEVICE:-cuda:0}" --dtype "${DTYPE:-bfloat16}"
       --batch-size "${BATCH_SIZE:-$default_batch}" --max-length "${MAX_LENGTH:-8192}"
-      --backend "${INFERENCE_BACKEND:-hf}" --tensor-parallel-size "${TENSOR_PARALLEL_SIZE:-4}")
+      --backend "${INFERENCE_BACKEND:-hf}")
 [[ -z "${MODEL:-}" ]] || args+=(--model "$MODEL")
 [[ -z "${MODEL_NAME:-}" ]] || args+=(--model-name "$MODEL_NAME")
 [[ -z "${RUN_NAME:-}" ]] || args+=(--run-name "$RUN_NAME")

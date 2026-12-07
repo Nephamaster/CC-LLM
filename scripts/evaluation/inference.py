@@ -1,4 +1,4 @@
-"""Local HF or vLLM inference using the saved ms-swift training template."""
+"""Local HF inference using the saved ms-swift training template."""
 from __future__ import annotations
 
 import argparse
@@ -87,21 +87,17 @@ def checkpoint_identity(path):
 
 
 def resolve_backend(model_path, requested):
-    """Keep auto as a model-independent HF alias for older callers."""
-    if requested in ("auto", "hf"):
-        return "hf"
-    if requested == "vllm":
-        return "vllm"
-    raise ValueError(f"unknown inference backend: {requested!r}")
+    if requested != "hf":
+        raise ValueError("master supports only the HF backend; supplementary backends are on main")
+    return "hf"
 
 
 class TrainingTemplatePredictor:
     def __init__(self, model_path, adapter_path, contract, batch_size, max_new_tokens,
-                 backend="hf", tensor_parallel_size=4, generation_log=None):
+                 backend="hf", generation_log=None):
         from swift import InferRequest, RequestConfig, TransformersEngine
         from swift.model import get_model_processor
         from swift.utils import import_external_file
-        from transformers import AutoConfig
         from transformers import set_seed
 
         set_seed(EVALUATION_SEED)
@@ -112,39 +108,27 @@ class TrainingTemplatePredictor:
                 raise FileNotFoundError(f"training plugin no longer exists: {path}")
             import_external_file(path)
         backend = resolve_backend(model_path, backend)
-        load_model = backend == "hf"
         model, processor = get_model_processor(
-            str(Path(model_path).resolve()), model_type=contract["model_type"], load_model=load_model)
-        if model is not None:
-            enable_generation_cache(model)
-        config = model.config if model is not None else AutoConfig.from_pretrained(model_path, trust_remote_code=True)
+            str(Path(model_path).resolve()), model_type=contract["model_type"], load_model=True)
+        enable_generation_cache(model)
+        config = model.config
         context_length = int(config.max_position_embeddings)
         if max_new_tokens >= context_length:
             raise ValueError("generation budget must leave room for input within the model context")
         template = training_template(processor, contract, context_length - max_new_tokens)
         adapters = [str(Path(adapter_path).resolve())] if adapter_path else None
-        if backend == "vllm":
-            from swift import VllmEngine
-            self.engine = VllmEngine(
-                str(Path(model_path).resolve()), template=template, adapters=adapters,
-                tensor_parallel_size=tensor_parallel_size, max_model_len=context_length,
-                max_num_seqs=batch_size,
-                seed=EVALUATION_SEED,
-                engine_kwargs={"model_impl": "transformers", "trust_remote_code": True},
-            )
-        else:
-            self.engine = TransformersEngine(model, template=template, adapters=adapters, max_batch_size=batch_size)
-            enable_generation_cache(self.engine.model)
-            self.engine.generation_config.use_cache = True
+        self.engine = TransformersEngine(model, template=template, adapters=adapters, max_batch_size=batch_size)
+        enable_generation_cache(self.engine.model)
+        self.engine.generation_config.use_cache = True
         self.request_cls = InferRequest
         self.config_cls = RequestConfig
         self.max_new_tokens = max_new_tokens
         self.config_log = GenerationConfigLog(generation_log, backend) if generation_log else None
-        self.info = {"backend": backend, "model_class": type(model).__name__ if model is not None else None,
-                     "backend_policy": BACKEND_POLICY, "result_role": "primary" if backend == "hf" else "supplementary",
+        self.info = {"backend": backend, "model_class": type(model).__name__,
+                     "backend_policy": BACKEND_POLICY, "result_role": "primary",
                      "template": contract, "use_cache": True,
-                     "tensor_parallel_size": tensor_parallel_size, "generation_protocol": GENERATION_PROTOCOL,
-                     "seeds": {"torch": EVALUATION_SEED, "engine": EVALUATION_SEED if backend == "vllm" else None,
+                     "generation_protocol": GENERATION_PROTOCOL,
+                     "seeds": {"torch": EVALUATION_SEED, "engine": None,
                                "request": EVALUATION_SEED}}
         if self.config_log is not None:
             self.info["generation_trace"] = self.config_log.summary()
@@ -160,7 +144,7 @@ class TrainingTemplatePredictor:
             if self.config_log is None:
                 results = self.engine.infer(requests, config, use_tqdm=False)
             else:
-                model = self.engine.model if self.info["backend"] == "hf" else None
+                model = self.engine.model
                 try:
                     with self.config_log.capture(model=model, engine=self.engine,
                                                  request={"max_tokens": budget, "temperature": 0,
@@ -183,7 +167,7 @@ class TrainingTemplatePredictor:
 
 
 def infer(input_path, output_path, model_path, adapter_path=None, batch_size=32, max_new_tokens=1024,
-          predictor=None, backend="hf", tensor_parallel_size=4):
+          predictor=None, backend="hf"):
     from .csc.metrics import clean_prediction
 
     if batch_size < 1 or max_new_tokens < 1:
@@ -199,7 +183,6 @@ def infer(input_path, output_path, model_path, adapter_path=None, batch_size=32,
                 "training_contract": contract, "max_new_tokens": max_new_tokens,
                 "batch_size": batch_size, "decoder": "greedy", "use_cache": True,
                 "backend": resolve_backend(model_path, backend),
-                "tensor_parallel_size": tensor_parallel_size,
                 "generation_protocol": GENERATION_PROTOCOL,
                 "pgca_enabled_env": os.getenv("PGCA_ENABLED")}
     identity["dev_check"] = {"mode": os.getenv("DEV_CHECK_MODE", "not_run"),
@@ -216,7 +199,7 @@ def infer(input_path, output_path, model_path, adapter_path=None, batch_size=32,
     else:
         ensure_dir(output.parent)
         manifest = {"identity": identity, "complete": False, "backend_policy": BACKEND_POLICY,
-                    "result_role": "primary" if identity["backend"] == "hf" else "supplementary"}
+                    "result_role": "primary"}
         write_json(manifest_path, manifest)
     if output.exists():
         previous = list(iter_jsonl(output))
@@ -248,7 +231,7 @@ def infer(input_path, output_path, model_path, adapter_path=None, batch_size=32,
         print("[evaluation] loading model and adapter", flush=True)
         predictor = TrainingTemplatePredictor(
             model_path, adapter_path, contract, batch_size, max_new_tokens,
-            backend=backend, tensor_parallel_size=tensor_parallel_size,
+            backend=backend,
             generation_log=output.with_suffix(".generation.jsonl"))
         print("[evaluation] model and adapter loaded", flush=True)
     predictor_info = getattr(predictor, "info", manifest.get("predictor", {"backend": "test_fixture"}))
@@ -294,7 +277,7 @@ def infer(input_path, output_path, model_path, adapter_path=None, batch_size=32,
     temporary.replace(output)
     failures = sum(bool(r.get("error")) for r in merged.values())
     report = {"identity": identity, "count": len(rows), "errors": failures, "complete": not failures,
-              "backend_policy": BACKEND_POLICY, "result_role": "primary" if identity["backend"] == "hf" else "supplementary",
+              "backend_policy": BACKEND_POLICY, "result_role": "primary",
               "predictor": predictor_info}
     write_json(manifest_path, report)
     print(f"[evaluation] inference finished: count={len(rows)} errors={failures}", flush=True)
@@ -309,11 +292,10 @@ def main():
     parser.add_argument("--adapter", type=Path)
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--max-new-tokens", type=int, default=1024)
-    parser.add_argument("--backend", choices=("auto", "hf", "vllm"), default="hf")
-    parser.add_argument("--tensor-parallel-size", type=int, default=4)
+    parser.add_argument("--backend", choices=("hf",), default="hf")
     args = parser.parse_args()
     report = infer(args.input, args.output, args.model, args.adapter, args.batch_size, args.max_new_tokens,
-                   backend=args.backend, tensor_parallel_size=args.tensor_parallel_size)
+                   backend=args.backend)
     print(json.dumps(report, ensure_ascii=False, indent=2))
     if not report["complete"]:
         raise SystemExit(1)

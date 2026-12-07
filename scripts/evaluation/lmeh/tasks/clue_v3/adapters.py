@@ -1,8 +1,8 @@
-"""Full-CLUE adapters selected in P0-04; never substitute FewCLUE data."""
+"""CLUE full-v3 task adapters; original CLUE public validation data."""
 import json
 from pathlib import Path
 
-from scripts.evaluation.lmeh.tasks.clue_core.utils import first_capital, label, letter_score
+from scripts.evaluation.lmeh.tasks.clue_v3.utils import first_capital, label, letter_score
 
 _records = [json.loads(line) for line in Path(__file__).with_name('iflytek_labels.jsonl').read_text().splitlines()]
 if [r['label'] for r in _records] != [str(i) for i in range(119)]:
@@ -68,34 +68,3 @@ def c3_prompt(doc):
 
 def c3_score(doc, results):
     return letter_score(doc, results, c3_target, 'ABCD'[:len(c3_choices(doc))])
-
-
-def diagnostics(samples, name):
-    task = name.removeprefix('clue_v2_')
-    from scripts.evaluation.lmeh.tasks.clue_core import utils
-    if task in ('tnews', 'cmnli', 'csl'):
-        return utils.diagnostics(samples, 'clue_core_v2_' + task)
-    labels, target, extract = {
-        'afqmc': (tuple('AB'), binary_target, first_capital),
-        'cluewsc2020': (tuple('AB'), binary_target, first_capital),
-        'iflytek': (IFLYTEK_NAMES, iflytek_target, str.strip),
-        'c3': (tuple('ABCD'), c3_target, first_capital),
-    }[task]
-    matrix = {gold: {p: 0 for p in (*labels, 'invalid')} for gold in labels}
-    for sample in samples:
-        doc = sample['doc']
-        response = sample['filtered_resps'][0]
-        prediction = extract(response)
-        valid = labels[:len(c3_choices(doc))] if task == 'c3' else labels
-        matrix[target(doc)][prediction if prediction in valid else 'invalid'] += 1
-    scores = []
-    for value in labels:
-        tp = matrix[value][value]
-        fp = sum(matrix[g][value] for g in labels if g != value)
-        fn = sum(matrix[value][p] for p in (*labels, 'invalid') if p != value)
-        scores.append(2 * tp / (2 * tp + fp + fn) if tp + fp + fn else 0.)
-    return {'cases': len(samples), 'labels': list(labels), 'confusion_matrix': matrix,
-            'prediction_counts': {p: sum(matrix[g][p] for g in labels) for p in (*labels, 'invalid')},
-            'gold_counts': {g: sum(matrix[g].values()) for g in labels},
-            'macro_f1': sum(scores) / len(scores),
-            'note': 'diagnostic only; fixed label space, zero-division F1=0; C3 validity follows actual options'}

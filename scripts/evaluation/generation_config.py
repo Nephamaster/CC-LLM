@@ -17,12 +17,6 @@ HF_FIELDS = (
     "forced_bos_token_id", "bad_words_ids", "suppress_tokens", "begin_suppress_tokens",
     "sequence_bias", "use_cache", "cache_implementation", "stop_strings", "stop_words",
 )
-SAMPLING_FIELDS = (
-    "temperature", "top_p", "top_k", "min_p", "repetition_penalty", "presence_penalty",
-    "frequency_penalty", "max_tokens", "min_tokens", "n", "seed", "stop",
-    "stop_token_ids", "all_stop_token_ids", "ignore_eos", "include_stop_str_in_output",
-    "skip_special_tokens",
-)
 
 
 def json_value(value):
@@ -106,26 +100,11 @@ class GenerationConfigLog:
 
                     def prepare(*args, **kwargs):
                         config = original_prepare(*args, **kwargs)
-                        save("prepared", config_values(config, SAMPLING_FIELDS if self.backend == "vllm" else HF_FIELDS),
+                        save("prepared", config_values(config, HF_FIELDS),
                              source="Swift._prepare_generation_config")
                         return config
 
                     stack.enter_context(replace_method(engine, "_prepare_generation_config", prepare))
-                if self.backend == "vllm":
-                    from vllm import SamplingParams
-
-                    if hasattr(SamplingParams, "update_from_generation_config"):
-                        original_update = SamplingParams.update_from_generation_config
-
-                        def update(params, *args, **kwargs):
-                            result = original_update(params, *args, **kwargs)
-                            defaults = args[0] if args else kwargs.get("generation_config", {})
-                            save("effective", config_values(params, SAMPLING_FIELDS),
-                                 source="SamplingParams.update_from_generation_config",
-                                 engine_generation_defaults=config_values(defaults, HF_FIELDS))
-                            return result
-
-                        stack.enter_context(replace_method(SamplingParams, "update_from_generation_config", update))
                 yield
         except BaseException as exc:
             error = type(exc).__name__
@@ -140,19 +119,9 @@ class GenerationConfigLog:
         original = backend._model_generate
 
         def generate(*args, **kwargs):
-            if self.backend == "vllm":
-                enabled = kwargs.get("generate", args[1] if len(args) > 1 else False)
-                if not enabled:  # Candidate loglikelihood is not free generation.
-                    return original(*args, **kwargs)
-                params = kwargs.get("sampling_params", args[2] if len(args) > 2 else None)
-                params = params if isinstance(params, list) else [params]
-                request = {"sampling_parameters": [config_values(p, SAMPLING_FIELDS) for p in params],
-                           "engine_seed": backend.model_args.get("seed")}
-                model = None
-            else:
-                request = {"generation_arguments": config_values(kwargs, HF_FIELDS),
-                           "max_length": kwargs.get("max_length", args[1] if len(args) > 1 else None)}
-                model = backend.model
+            request = {"generation_arguments": config_values(kwargs, HF_FIELDS),
+                       "max_length": kwargs.get("max_length", args[1] if len(args) > 1 else None)}
+            model = backend.model
             inputs = args[0] if args else kwargs.get("requests", kwargs.get("context"))
             request["batch_size"] = len(inputs) if inputs is not None else None
             with self.capture(model=model, request=request):
