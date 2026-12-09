@@ -40,11 +40,13 @@ FCGEC 主报 ChERRANT F0.5，F1 为补充；NaCGEC 有标签评分主报 ChERRAN
 
 C³Bench 默认上限：分类 32、出处 128、NER 256、标点 512、翻译 1024；Fuxi 选择题 32、其他任务 1024。可用 `CLASSIFICATION_MAX_NEW_TOKENS`、`RETRIEVAL_MAX_NEW_TOKENS`、`NER_MAX_NEW_TOKENS`、`PUNCTUATION_MAX_NEW_TOKENS`、`TRANSLATION_MAX_NEW_TOKENS`、`CHOICE_MAX_NEW_TOKENS`、`GENERATION_MAX_NEW_TOKENS` 覆盖，均受全局 `MAX_NEW_TOKENS` 上限约束。输出逐条记录 `generation_budget`。
 
-三类专项评分的 `inference` 均记录停止、截断、重复率及分任务统计，分母为全部样本，未知停止原因不会算作正常停止。后端 `finish_reason=stop` 不等于已证明生成了 im_end；精确 EOS ID 在固定 Dev 验收中检查。CSC 主表用完整 `predict_raw` 评分，第一行清理和 ChERRANT 调整结果单独保留，避免用清理掩盖多余生成。
+三类专项评分的 `inference` 均记录停止、截断、重复率及分任务统计，分母为全部样本，未知停止原因不会算作正常停止。后端 `finish_reason=stop` 不等于已证明生成了 im_end；精确 EOS ID 在固定 Dev 验收中检查。CSC 句子级使用完整 `predict_raw` 按 LEMON 计分；字符级使用下述替换投影后按 CSCD-NS 计分。CSC 的真实空回答统计同样取 `predict_raw`，由 `inference.empty_output_source` 明确记录，旧文件的清理字段不作为真实空回答依据。
 
 ### CSC 已有预测补评分
 
-CSC 原样返回输入是合法输出，不作为 Prompt 回显删除；来源文本本身包含“输出：”等前缀时也保留。评分时总是从 `predict_raw` 重新生成补充清理视图，修复旧文件中被误删的 `predict_clean`，不覆盖原预测或重新推理。报告的 `cleanup` 记录重算/变化行数；`predictions_cherrant.jsonl` 保留重算后的清理视图与原始输出，主表仍来自 raw。
+CSC 原样返回输入是合法输出，不作为 Prompt 回显删除；来源文本本身包含“输出：”等前缀时也保留。评分时总是从 `predict_raw` 重新生成补充清理视图，不覆盖原预测或重新推理。`cleanup` 记录旧清理字段中的空值数、重算后的空值数、变化行数，以及“原始输出等于输入却被旧清理字段记为空”的数量；补充清理视图不参与正式字符级或句子级计分。
+
+字符级采用 CSCD-NS 的逐位置检测/纠正 P/R/F1；只对不等长的原始预测采用 C-LLM 式 ChERRANT 替换投影：从原文出发应用等长替换，忽略插入、删除和非等长替换。等长预测直接保留，全部样本参与统计，绝不按预测长度剔除。该协议忽略的增删不在字符指标中扣分；原始预测仍进入 LEMON 句子级完全匹配评分。报告明确标注这是 CSCD-NS 加不等长适配，不能称为未修改的原版脚本。`predictions_character.jsonl` 保留 `predict_raw`、重算的补充 `predict_clean` 和独立的 `predict_character`；`cherrant_stats` 记录投影样本和忽略的操作数。
 
 ChERRANT 使用显式栈回溯，保持原 first/all 候选及操作顺序，长重复输出不截断、不丢样本，也不通过提高 Python 递归上限规避。若此前推理完成而评分退出，同步评分代码后指定原结果目录，只补评分：
 
@@ -76,7 +78,7 @@ LMEH 每次运行额外写入 `table_metrics.json`；其他评估的 `metrics.js
 | --- | --- |
 | 通用 benchmark | MMLU/CMMLU：harness 汇总 acc；ARC-Challenge：acc_norm；GSM8K：strict-match exact_match；SQuAD v2：F1 除以 100。全部为 0–1。 |
 | CLUE 五组 | 语义理解与推理：AFQMC/CMNLI/WSC2020 acc 等权；分类：TNEWS/IFLYTEK acc 等权；一致性：CSL acc；词语：CHID acc；阅读：C3 acc 与 CMRC2018 F1 等权。全部为 0–1，这是本表的分组汇总，不是官方 CLUE 总分。 |
-| CSC | `table_metrics.lemon_v2` / `cscd_ns`：原始输出的句子级纠正 P/R/F1，0–100。LEMON 为七域分别计数后等权平均，不能从宏平均 P/R 反算实测 F1。ChERRANT 调整后结果另存，避免混用。 |
+| CSC | `table_metrics.lemon_v2` / `cscd_ns`：替换投影后的字符级纠正 P/R/F1，0–100；明细为 `datasets_character`。原始输出的 LEMON 句子级纠正指标取 `sentence_table_metrics`，明细为 `datasets`。LEMON 均按七域分别计数后等权平均，不能从宏平均 P/R 反算 F1。 |
 | CGEC | `score` 为主指标：FCGEC ChERRANT F0.5，NaCGEC 双评分器 F0.5 平均。`table_metrics` 同时保留 P/R/F0.5/F1，0–100；F1 只作补充。默认 FCGEC valid、NaCGEC Dev；默认 Test 导出不填分。 |
 | C³Bench | 分类 acc、一级出处检索 acc、NER 微平均 F1、标点 F1、中文 corpus BLEU，0–100。检索其他层级仍在 `tasks.retrieval.levels`；当前评分是明确记录的重建协议，未证明等价于官方实现。 |
 | PPL | `domain_token_ppl` 按政务/影视/通用/游戏/科技/金融填六域；`avg_domain_token_ppl` 为六域算术平均，对应表内 AVERAGE。正式整体 PPL 仍按总 NLL/总目标数计算，不能与六域平均混淆。Base/Char tokenizer 不同，跨 tokenizer 比较还需查看 BPC/BPB。 |
