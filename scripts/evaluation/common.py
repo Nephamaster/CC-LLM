@@ -58,7 +58,7 @@ def prediction_health(rows, *, output_key="predict_clean"):
     reasons = Counter(r.get("finish_reason") or "unknown" for r in rows)
     stopped = sum(r.get("finish_reason") in {"stop", "eos", "eos_token", "stop_sequence"} for r in rows)
     truncated = sum(r.get("finish_reason") == "length" for r in rows)
-    repeated = sum(repeated_text(r.get("predict_raw", r["predict_clean"])) for r in rows)
+    repeated = sum(repeated_text(r.get("predict_raw", r[output_key])) for r in rows)
     report = {"samples": n, "empty_outputs": sum(not r[output_key] for r in rows),
               "empty_output_source": output_key,
               "finish_reasons": dict(reasons), "normal_stop_count": stopped, "truncation_count": truncated,
@@ -107,7 +107,7 @@ def prepare_file(rows, output, sources, protocol):
     return report
 
 
-def aligned_predictions(input_path, prediction_path):
+def aligned_predictions(input_path, prediction_path, *, output_key="predict_clean"):
     originals = list(iter_jsonl(input_path))
     if not originals:
         raise ValueError("cannot score an empty evaluation input")
@@ -121,6 +121,6 @@ def aligned_predictions(input_path, prediction_path):
         seen.add(actual["id"])
         if actual.get("error"):
             raise ValueError(f"inference error in {actual['id']}; retry inference before scoring")
-        if not isinstance(actual.get("predict_clean"), str):
+        if not isinstance(actual.get(output_key), str):
             raise ValueError("prediction must be text, including empty text for a genuine empty generation")
     return originals, predictions

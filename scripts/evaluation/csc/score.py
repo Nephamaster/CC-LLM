@@ -11,7 +11,7 @@ def main():
     parser.add_argument("--predictions", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    aligned_predictions(args.input, args.predictions)
+    aligned_predictions(args.input, args.predictions, output_key="predict_raw")
     report = evaluate_files([args.predictions], args.output, VENDOR / "cherrant",
                             args.output.with_name("predictions_character.jsonl"))
     report.update(environment=scoring_environment())

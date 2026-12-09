@@ -14,17 +14,6 @@ from tqdm import tqdm
 from ..common import ensure_dir, is_cjk_char, iter_jsonl, prediction_health, write_json
 
 
-def clean_prediction(raw: str, source: str) -> str:
-    """Supplementary first-line cleanup; returning the source unchanged is valid."""
-    value = raw.replace("\r\n", "\n").replace("\r", "\n")
-    for prefix in ("纠错后的句子：", "纠错后的句子:", "修改后的句子：", "修改后的句子:", "输出：", "输出:"):
-        if value.startswith(prefix) and not source.startswith(prefix):
-            value = value[len(prefix):]
-            break
-    lines = [line.strip() for line in value.split("\n") if line.strip()]
-    return lines[0] if lines else ""
-
-
 def _safe_prf(correct: int, predicted: int, gold: int, digits=None) -> Dict[str, float]:
     precision = correct / predicted * 100 if predicted else 0.0
     recall = correct / gold * 100 if gold else 0.0
@@ -288,7 +277,7 @@ def cherrant_equalize(rows: Sequence[Dict[str, Any]], cherrant_dir: Path) -> Tup
         predictions[index] = "".join(chars)
     return predictions, dict(stats)
 
-def phonetic_stats(rows: Sequence[Dict[str, Any]], prediction_key: str = "predict_clean") -> Dict[str, Any]:
+def phonetic_stats(rows: Sequence[Dict[str, Any]], prediction_key: str = "predict_raw") -> Dict[str, Any]:
     try:
         from pypinyin import Style, pinyin
     except ImportError:
@@ -344,31 +333,18 @@ def evaluate_files(
     if not input_paths:
         raise ValueError("At least one prediction JSONL input is required")
     rows: List[Dict[str, Any]] = []
-    cleanup_changes = 0
-    stored_empty = unchanged_misclassified = 0
     for input_path in input_paths:
         for row in tqdm(iter_jsonl(input_path), desc=f"load {input_path.name}", unit="rows"):
-            # Derive the supplementary view from raw so old prediction files need no rewrite or regeneration.
-            cleaned = clean_prediction(row["predict_raw"], row["src"])
-            cleanup_changes += row.get("predict_clean") != cleaned
-            stored_empty += not row["predict_clean"]
-            unchanged_misclassified += not row["predict_clean"] and bool(row["predict_raw"]) and row["predict_raw"] == row["src"]
-            rows.append({**row, "predict_clean": cleaned})
+            row.pop("predict_clean", None)
+            rows.append(row)
     raw_result = calculate_metrics(tqdm(rows, desc="metrics raw", unit="rows", leave=False))
     result: Dict[str, Any] = {
         "inputs": [str(path) for path in input_paths],
         "sample_count": len(rows),
         "raw": raw_result,
         "datasets": grouped_metrics(rows, prediction_key="predict_raw"),
-        "cleaned": calculate_metrics(rows, prediction_key="predict_clean"),
-        "datasets_cleaned": grouped_metrics(rows, prediction_key="predict_clean"),
         "prediction_policy": "sentence: LEMON raw full output; character: CSCD-NS, projecting unequal raw outputs to ChERRANT equal-length substitutions",
         "inference": prediction_health(rows, output_key="predict_raw"),
-        "cleanup": {"source": "predict_raw", "recomputed_rows": len(rows), "changed_rows": cleanup_changes,
-                    "stored_empty_outputs": stored_empty,
-                    "recomputed_empty_outputs": sum(not r["predict_clean"] for r in rows),
-                    "unchanged_raw_misclassified_empty": unchanged_misclassified,
-                    "prompt_echo_stripping": False},
         "phonetic": phonetic_stats(rows, prediction_key="predict_raw"),
     }
     if cherrant_dir is not None:

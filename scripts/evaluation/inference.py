@@ -168,8 +168,6 @@ class TrainingTemplatePredictor:
 
 def infer(input_path, output_path, model_path, adapter_path=None, batch_size=32, max_new_tokens=1024,
           predictor=None, backend="hf"):
-    from .csc.metrics import clean_prediction
-
     if batch_size < 1 or max_new_tokens < 1:
         raise ValueError("batch size and max-new-tokens must be positive")
     contract = training_contract(model_path, adapter_path)
@@ -254,13 +252,14 @@ def infer(input_path, output_path, model_path, adapter_path=None, batch_size=32,
                     traceback.print_exc()
                 for i, answer in zip(positions, answers):
                     raw = answer["text"]
-                    cleaned = clean_prediction(raw, rows[i]["src"]) if rows[i]["task"] == "csc" else raw.strip()
                     record = {**rows[i], "row_number": i,
-                              "predict_raw": raw, "predict_clean": cleaned, "error": answer.get("error"),
+                              "predict_raw": raw, "error": answer.get("error"),
                               "generation_tokens": answer.get("generation_tokens"),
                               "generation_budget": answer.get("generation_budget", token_budget(rows[i], max_new_tokens)),
                               "finish_reason": answer.get("finish_reason"),
                               "elapsed_seconds": (time.perf_counter() - began) / len(batch)}
+                    if rows[i]["task"] != "csc":
+                        record["predict_clean"] = raw.strip()
                     write_line(handle, record)
                     merged[i] = record
                     errors += bool(record["error"])
