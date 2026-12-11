@@ -1,9 +1,10 @@
 import argparse
+import itertools
 import json
 import unicodedata
 from pathlib import Path
 
-from ..common import ROOT, prepare_file
+from ..common import ROOT, prepare_file, iter_jsonl
 
 C3_PROMPTS = {
     "classification": "不需要解释，直接从“诗、史、儒、道、佛、农、法、艺、医、兵”中选择一个类别输出，判断下列文言文的类别：",
@@ -85,6 +86,11 @@ def main():
         paths = [directory / "test_data" / f"{name}.json" for name in FUXI_TASKS]
         if args.fewshot:
             paths.append(directory / "dev_fewshot.json")
+        if args.output.exists():
+            for expected, actual in itertools.zip_longest(rows, iter_jsonl(args.output)):
+                if expected != actual:
+                    raise ValueError("prepared Fuxi inputs differ from current dataset/fewshot prompts; use a new run")
+            rows = fuxi_rows(directory, args.fewshot)
     print(prepare_file(rows, args.output, paths, f"{args.dataset}-paper-protocol-v1-shot{args.fewshot}"))
 
 

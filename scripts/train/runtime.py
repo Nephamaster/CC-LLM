@@ -243,13 +243,33 @@ def publish_checkpoint(args, state, output_root=None, *, prefer_last=False):
     reason = ("Phase2-A selects the last checkpoint" if prefer_last else
               "finite best metric" if use_best else "no usable finite best checkpoint; use last")
     report = dict(checkpoint=str(selected), selection="best" if use_best else "last", reason=reason,
+                  best_checkpoint=str(best) if best else None, last_checkpoint=str(last),
                   metric=metric, best_metric=score, evaluations=len(results),
                   valid_evaluations=sum(row[3] == "finite" for row in results),
                   last_effective_targets=finite_number(results[-1][2]) if results else None,
                   input_model=os.environ.get("CC_LLM_INPUT_MODEL"), global_step=state.global_step)
+    endpoint = None
+    if os.getenv("CC_LLM_STAGE") in {"phase2a", "phase2b"}:
+        last_state = json.loads((last / "cc_llm_state.json").read_text())
+        selected_state = json.loads((selected / "cc_llm_state.json").read_text())
+        if not last_state.get("stage_complete") or last_state.get("global_step") != state.global_step:
+            raise RuntimeError("the full Phase2 budget endpoint checkpoint was not saved; do not publish")
+        endpoint = last
+        report.update(budget_endpoint_checkpoint=str(endpoint), selected_is_budget_endpoint=selected == endpoint,
+                      selected_supervised_targets=selected_state["supervised_targets"],
+                      selected_cumulative_phase2_targets=selected_state["cumulative_phase2_targets"],
+                      endpoint_cumulative_phase2_targets=last_state["cumulative_phase2_targets"])
+    final_root = os.environ.get("CC_LLM_FINAL_OUTPUT_ROOT") if endpoint is not None else None
+    directories = list(dict.fromkeys([run, Path(output_root).resolve() if output_root else run,
+                                     Path(final_root).resolve() if final_root else run]))
+    report["previous_pointers"] = {
+        str(directory): (directory / "next_stage_model.txt").read_text().strip()
+        for directory in directories if (directory / "next_stage_model.txt").is_file()}
     atomic_write(run / "checkpoint_selection.json", json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
-    for directory in dict.fromkeys([run, Path(output_root).resolve() if output_root else run]):
+    for directory in directories:
         atomic_write(directory / "next_stage_model.txt", str(selected) + "\n")
+        if endpoint is not None:
+            atomic_write(directory / "budget_endpoint_model.txt", str(endpoint) + "\n")
     print(f"[checkpoint] {report['selection']}: {selected}; {reason}", flush=True)
     return report
 

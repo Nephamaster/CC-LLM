@@ -8,11 +8,13 @@ bash scripts/train/cpt/phase2_a.sh
 bash scripts/train/cpt/phase2_b.sh
 ```
 
-每个脚本顶部直接列出该阶段全部训练参数。Phase1 训练主干并冻结 PGCA；Phase2-A 训练音形分支和辅助头；Phase2-B 进行全参数联合训练。
+每个脚本顶部直接列出该阶段全部训练参数。Phase1 训练主干并冻结 PGCA；Phase2-A 只训练音形分支，Phase2-B 进行全参数低学习率联合训练。Phase2 默认纯CLM，不启用辅助损失，辅助头冻结且不进入优化器。
 
-单阶段脚本的 `MODEL_NAME` 是输入模型名称。Phase1 例如传 `B-Char-PGCA`，输出 `B-Char-PGCA-Align`；Phase2-A/B 沿用同一个 CPT 输入名 `B-Char-PGCA-Align`，共同输出 `B-Char-PGCA-Align-CPT/{adaptation,joint}`。Char CPT 同样在输入名后追加 `-CPT`。总入口仍使用构建模型名，自动完成阶段名称衔接。
+Phase2固定使用有效监督Token的60:40：`T=min(PHASE2_TOKENS, available)`，预算0表示全部；`T_A=T*3//5`，`T_B=T-T_A`。10B对应6B+4B，数据不足时按实际可用量缩放，不按样本数或step拆分。有效目标定义为`labels[1:] != -100`，不含dummy/padding和忽略位置。A使用`[0,T_A)`，B使用`[T_A,T)`；切在一条序列中时上下文可以重叠，监督位置不重叠。A默认LR为`5e-5`；B全部有效可训练参数统一使用`PHASE2_B_LR=5e-6`，不再提供独立分支学习率。
 
-Phase2-A/B 的 `ENABLE_AUXILIARY_TASKS` 默认 true；设为 false 时只使用 CLM 损失，不执行辅助头前向或辅助监督统计，冻结辅助头且不累计辅助 warmup Token。PGCA、Feature Embedding、C1/C2/C3 继续按原阶段规则训练；无需修改模型结构或重建模型。
+单阶段脚本的 `MODEL_NAME` 是输入模型名称。Phase1例如传`B-Char-PGCA`，输出`B-Char-PGCA-Align`；Phase2-A/B沿用同一个输入名，输出`B-Char-PGCA-Align-CPT/phase2_60_40/{adaptation,joint}`，与历史1:99阶段目录隔离，不删除历史checkpoint。Char CPT仍直接追加`-CPT`，保持100%全参CLM。总入口使用构建模型名，自动完成阶段名称衔接。
+
+Phase2-A/B的`ENABLE_AUXILIARY_TASKS`默认false；此时不执行辅助头前向或辅助监督统计，不累计辅助warmup Token。辅助代码及显式true入口保留，但不是本轮标准训练。PGCA、Feature Embedding、C1/C2/C3按阶段规则训练，无需重建模型。
 
 ```bash
 ENABLE_AUXILIARY_TASKS=false bash scripts/train/cpt/phase2_a.sh
@@ -40,13 +42,19 @@ data/pretrain/phase2/{train,validation}
 
 Phase1、Char CPT 默认每卡 batch 8、累积 4。PGCA-A 默认每卡 batch 8、累积 1。PGCA-B 默认每卡 batch 1、目标有效 batch 256，按实际进程数向上取整计算梯度累积步数。两卡累积 128，八卡累积 32，显式传入 `GRAD_ACCUMULATION` 可覆盖。PGCA-B 的 warmup 默认 1%，总更新步数由单遍训练数据量和有效 batch 决定。GPU 用 `CUDA_VISIBLE_DEVICES` 选择，数据预处理进程数默认 4。
 
-A 的默认 prepared 目录为 `phase2_<长度>_adaptation`，B 为 `phase2_<长度>_joint`，各自按卡数和每卡 batch 补齐。两者默认复用既有的 `phase2_<长度>.raw` 原始编码；显式指定 `CACHE_DIR` 时仍默认使用其对应的 `.raw`。后续更改卡数或每卡 batch 时，脚本自动从原始编码重建 prepared 视图，无需删除缓存或重新编码；真实样本的顺序、监督 Token 区间保持不变，仅重新计算补齐样本数。只改梯度累积可直接复用同一 prepared 视图。
+A的prepared目录为`phase2_<长度>_60_40_adaptation`，B为`phase2_<长度>_60_40_joint`，两者默认继续共享既有`phase2_<长度>.raw`，不用重建成品语料或重新编码。显式指定CACHE_DIR时仍默认使用其对应.raw；可用RAW_CACHE明确指定共享池。prepared报告记录schema、数据文件元信息、seed、长度、实际监督区间和领域统计（原编码没有来源字段时注明unavailable），另存Tokenizer语义内容快照，不计算代码/模型哈希。协议、源数据、Tokenizer、预算不一致时拒绝错误复用并要求新目录。GPU数或每卡batch变化仍可自动重建物理视图，旧60:40视图保留为.previous-*，逻辑监督区间不变。
 
-原生编码导出和后续准备可分开恢复：`.raw/train`、`.raw/val` 已完成时直接复用；准备在临时目录完成后才发布，旧的未完成准备目录保留为 `.incomplete-*`。自动重建失败时保留已有 prepared 缓存，成功后替换并清理旧视图。原生导出不完整时会提示具体 split，原文件保留；可设置 `RAW_CACHE` 指向新的导出目录。长度、随机种子或 Token 预算变化仍需使用对应的新缓存目录。
+标准A/B入口不再读取绝对`ADAPTATION_TOKENS`；检测到该旧变量会提示unset，避免环境残留切回历史协议。绝对预算仅在数据准备工具显式`--partition legacy-absolute --adaptation-tokens N`时可用，不作为新Phase2训练入口。
 
-所有参数仍在阶段脚本顶部。共享的 `scripts/train/runtime.py` 只负责启动、阶段日志和检查点发布；单机默认自动分配通信端口，显式 `MASTER_PORT` 优先。启动时显示日志位置，训练版本目录的 `checkpoint_selection.json` 记录 best/last 及原因，Phase2-A 仍选择 last。
+原生编码导出和后续准备可分开恢复：`.raw/train`、`.raw/val`完成时直接复用；准备在临时目录完成后发布，未完成目录保留为.incomplete-*。自动重建失败时保留原缓存，60:40协议成功后也保留旧物理视图。原生导出不完整时提示具体split并保留原文件；可指定新RAW_CACHE。长度、seed或预算变化仍需对应新目录。
 
-CPT支持MAX_STEPS（默认-1，按单遍数据训练）与SAVE_ONLY_MODEL（默认false）；后者为true时不保存恢复所需的优化器状态。独立集中冒烟流程保留在main。
+参数仍在阶段脚本顶部，单机默认自动通信端口。A发布实际最终checkpoint，B从该权重开始新的优化器/调度器；同阶段resume单独恢复optimizer、scheduler和RNG，不复用A的优化器到B。`optimizer_groups.json`记录实际覆盖的参数及初始LR；`cc_llm_state.json`保存每checkpoint的累计有效目标、真实样本与阶段/分区/训练契约。计数排除dummy和eval，resume沿用历史计数，不把已跳过的数据重复累计。跨阶段、跨分区、改变训练几何或缺失优化器状态的resume会报错。
+
+完整监督预算到达时强制保存终点。`next_stage_model.txt`仍可指向B的有限Dev最佳checkpoint，`budget_endpoint_model.txt`单独指向完整40%结束时的checkpoint；`checkpoint_selection.json`明确两者路径及各自累计Token，不把早期最佳模型标成10B终点。`phase2_training_report.json`记录计划/实际Token、样本、step、参数组、运行时间和设备。未完整消耗阶段预算时保留checkpoint及partial报告，不发布完成指针；此时可同阶段resume。CPT逻辑根目录同步发布B的最佳/终点指针，旧指针目标记录在新运行的selection报告中，旧模型文件不删除。
+
+B需要同时保留最佳和终点，`SAVE_TOTAL_LIMIT=1`会提前报错；使用至少2（默认3），或0表示不轮转限制。
+
+CPT支持MAX_STEPS（默认-1，单遍）与SAVE_ONLY_MODEL（默认false）。Phase2使用MAX_STEPS提前结束会记录partial，不能作为阶段完成；小规模完整验收应使用小数据/小PHASE2_TOKENS。SAVE_ONLY_MODEL=true的checkpoint不能恢复优化器。独立集中冒烟流程保留在main。
 
 断点恢复：
 

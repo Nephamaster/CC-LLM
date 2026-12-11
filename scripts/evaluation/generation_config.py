@@ -1,5 +1,6 @@
 """Evaluation decoding identity and observations at the actual generation boundary."""
 from contextlib import contextmanager, ExitStack
+from functools import wraps
 import json
 from pathlib import Path
 from uuid import uuid4
@@ -15,7 +16,7 @@ HF_FIELDS = (
     "length_penalty", "max_length", "max_new_tokens", "min_length", "min_new_tokens",
     "eos_token_id", "bos_token_id", "pad_token_id", "forced_eos_token_id",
     "forced_bos_token_id", "bad_words_ids", "suppress_tokens", "begin_suppress_tokens",
-    "sequence_bias", "use_cache", "cache_implementation", "stop_strings", "stop_words",
+    "sequence_bias", "use_cache", "cache_implementation", "stop_strings", "stop_words", "use_model_defaults",
 )
 
 
@@ -81,11 +82,18 @@ class GenerationConfigLog:
 
         try:
             with ExitStack() as stack:
-                if model is not None and hasattr(model, "_get_stopping_criteria"):
-                    original_stops = model._get_stopping_criteria
+                targets = [model] if model is not None else []
+                if model is not None and callable(getattr(model, "get_base_model", None)):
+                    base_model = model.get_base_model()
+                    if base_model is not model:
+                        targets.append(base_model)
+                for target in targets:
+                    if not hasattr(target, "_get_stopping_criteria"):
+                        continue
+                    original_stops = target._get_stopping_criteria
 
-                    def stops(*args, **kwargs):
-                        criteria = original_stops(*args, **kwargs)
+                    def stops(*args, _original=original_stops, **kwargs):
+                        criteria = _original(*args, **kwargs)
                         config = kwargs.get("generation_config", args[0] if args else None)
                         descriptions = [{"class": type(c).__name__, **config_values(c, (
                             "max_length", "eos_token_id", "stop_strings", "stop_words", "sequence"))}
@@ -94,7 +102,36 @@ class GenerationConfigLog:
                              source="model._get_stopping_criteria", stopping_criteria=descriptions)
                         return criteria
 
-                    stack.enter_context(replace_method(model, "_get_stopping_criteria", stops))
+                    stack.enter_context(replace_method(target, "_get_stopping_criteria", stops))
+                template = getattr(engine, "template", None)
+                if template is not None and hasattr(template, "generate"):
+                    original_generate = template.generate
+
+                    def generate(*args, **kwargs):
+                        actual_model = args[0] if args else kwargs.get("model")
+                        model_generate = getattr(actual_model, "generate", None)
+                        if model_generate is None:
+                            return original_generate(*args, **kwargs)
+
+                        @wraps(model_generate)
+                        def observed_generate(*model_args, **model_kwargs):
+                            values = config_values(model_kwargs.get("generation_config"), HF_FIELDS)
+                            values.update(config_values(model_kwargs, HF_FIELDS))
+                            save("effective", values, source="model.generate",
+                                 observation="actual call arguments after template processing; resolved stopping criteria recorded separately when available")
+                            return model_generate(*model_args, **model_kwargs)
+
+                        with replace_method(actual_model, "generate", observed_generate):
+                            output = original_generate(*args, **kwargs)
+                        sequences = output.get("sequences") if isinstance(output, dict) else getattr(output, "sequences", None)
+                        if sequences is not None and base["request"].get("record_token_ids"):
+                            input_ids = kwargs.get("input_ids")
+                            save("generation_output", {}, source="model returned sequences",
+                                 sequences=json_value(sequences), input_ids=json_value(input_ids),
+                                 note="returned token sequences can include batch padding; not decoded/trimmed")
+                        return output
+
+                    stack.enter_context(replace_method(template, "generate", generate))
                 if engine is not None and hasattr(engine, "_prepare_generation_config"):
                     original_prepare = engine._prepare_generation_config
 

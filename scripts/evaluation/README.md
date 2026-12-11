@@ -38,7 +38,9 @@ FCGEC 主报 ChERRANT F0.5，F1 为补充；NaCGEC 有标签评分主报 ChERRAN
 
 ## 专项生成可靠性
 
-C³Bench 默认上限：分类 32、出处 128、NER 256、标点 512、翻译 1024；Fuxi 选择题 32、其他任务 1024。可用 `CLASSIFICATION_MAX_NEW_TOKENS`、`RETRIEVAL_MAX_NEW_TOKENS`、`NER_MAX_NEW_TOKENS`、`PUNCTUATION_MAX_NEW_TOKENS`、`TRANSLATION_MAX_NEW_TOKENS`、`CHOICE_MAX_NEW_TOKENS`、`GENERATION_MAX_NEW_TOKENS` 覆盖，均受全局 `MAX_NEW_TOKENS` 上限约束。输出逐条记录 `generation_budget`。
+C³Bench 默认上限：分类32、出处128、NER256、标点512、翻译1024；其任务环境变量及全局 `MAX_NEW_TOKENS` 仍可覆盖。Fùxì 全部21项任务统一2048 token，不再区分选择题与生成题；旧 `CHOICE_MAX_NEW_TOKENS`、`GENERATION_MAX_NEW_TOKENS` 及较低全局上限不作用于 Fùxì。实际预算逐条记录。修改预算后必须新建推理运行，旧32/1024预测只能作历史结果，不能被标为2048运行。
+
+Fùxì 正式评分、裁判和空回答统计统一使用 `predict_answer`：只从不可变 `predict_raw` 去掉开头完整的空 think 块及外侧空白，保留非空推理、额外解释、原文复现、重复和截断正文。字段 `normalization_actions` 记录版本与动作。`STAGE=all` 运行推理和自动评分，不请求裁判 API；显式执行 `STAGE=judge` 请求裁判。人工校准可选，本轮按用户决定跳过，需标明未经人工校准。默认裁判 `gpt-6.2-sol`、地址 `https://api.openai.com/v1`，可覆盖。具体步骤见 [Fùxì 评测](ancient/FUXI.md)。
 
 三类专项评分的 `inference` 均记录停止、截断、重复率及分任务统计，分母为全部样本，未知停止原因不会算作正常停止。后端 `finish_reason=stop` 不等于已证明生成了 im_end；精确 EOS ID 在固定 Dev 验收中检查。CSC 句子级使用完整 `predict_raw` 按 LEMON 计分；字符级使用下述替换投影后按 CSCD-NS 计分。CSC 的真实空回答统计同样取 `predict_raw`，由 `inference.empty_output_source` 明确记录，旧文件的清理字段不作为真实空回答依据。
 

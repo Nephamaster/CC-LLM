@@ -7,12 +7,16 @@ import fcntl
 import json
 from pathlib import Path
 import shutil
+import sys
 import tempfile
 import time
 
 import numpy as np
 import pyarrow.compute as pc
 from datasets import Dataset, load_from_disk
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from scripts.train.cpt.protocol import PHASE2_PARTITION, PREPARATION_SCHEMA, raw_identity, supervision_ranges, tokenizer_snapshot
 
 
 def target_count(labels):
@@ -56,9 +60,10 @@ def usable_dataset(path, max_length=None):
     if not {"input_ids", "labels"}.issubset(dataset.column_names):
         raise ValueError("cached split must contain input_ids and labels")
     batches = []
-    for table in dataset.select_columns(["input_ids", "labels"]).with_format("arrow").iter(batch_size=256):
+    columns = ["input_ids", "labels"] + (["is_padding_dummy"] if "is_padding_dummy" in dataset.column_names else [])
+    for table in dataset.select_columns(columns).with_format("arrow").iter(batch_size=256):
         labels = table["labels"].combine_chunks()
-        if labels.null_count:
+        if labels.null_count or labels.flatten().null_count:
             raise ValueError("cached labels must not be null")
         offsets = np.asarray(labels.offsets)
         offsets = offsets - offsets[0]
@@ -74,6 +79,8 @@ def usable_dataset(path, max_length=None):
         counts = cumulative[offsets[1:]] - cumulative[offsets[:-1]]
         nonempty = lengths > 0
         counts[nonempty] -= valid[offsets[:-1][nonempty]]
+        if "is_padding_dummy" in columns:
+            counts[pc.fill_null(table["is_padding_dummy"], False).to_numpy()] = 0
         batches.append(counts)
     counts = np.concatenate(batches) if batches else np.empty(0, dtype=np.int64)
     indices = np.flatnonzero(counts > 0)
@@ -107,6 +114,17 @@ def prepare(input_dir, output_dir, *, verify=False, **kwargs):
             if not verify:
                 raise FileExistsError(f"prepared cache already completed: {output_dir}; rerun with --verify")
             report = json.loads((output_dir / "preparation_report.json").read_text(encoding="utf-8"))
+            partition = kwargs.get("partition", "single")
+            if report.get("partition", "legacy-absolute" if "train_a" in report.get("splits", {}) else "single") != partition:
+                raise ValueError("prepared cache partition protocol mismatch; keep it and choose a new CACHE_DIR")
+            if partition == PHASE2_PARTITION:
+                if report.get("schema") != PREPARATION_SCHEMA or report.get("raw_identity") != raw_identity(input_dir):
+                    raise ValueError("prepared cache schema/data snapshot changed; use a new CACHE_DIR")
+                if report.get("requested_total_tokens") != kwargs.get("total_tokens", 0):
+                    raise ValueError("prepared cache requested total budget changed; use a new CACHE_DIR")
+                saved_tokenizer = json.loads((output_dir / "tokenizer_snapshot.json").read_text())
+                if saved_tokenizer != tokenizer_snapshot(kwargs.get("model_path")):
+                    raise ValueError("prepared cache tokenizer changed; use a new CACHE_DIR")
             if report["max_length"] != kwargs.get("max_length"):
                 raise ValueError("prepared cache max_length mismatch; use a new cache directory")
             if report["seed"] != kwargs.get("seed", 42):
@@ -115,9 +133,11 @@ def prepare(input_dir, output_dir, *, verify=False, **kwargs):
                                   report["available_targets"])
             if report["train_targets"] != expected_budget:
                 raise ValueError("prepared cache token budget mismatch")
-            adaptation_tokens = kwargs.get("adaptation_tokens", 0)
-            if adaptation_tokens and report["splits"].get("train_a", {}).get("targets") != adaptation_tokens:
-                raise ValueError("prepared cache adaptation budget mismatch")
+            _, expected_ranges = supervision_ranges(report["available_targets"], kwargs.get("total_tokens", 0),
+                                                     kwargs.get("adaptation_tokens", 0), partition)
+            if {name: list(interval) for name, interval in expected_ranges.items()} != {
+                    name: split["range"] for name, split in report["splits"].items()}:
+                raise ValueError("prepared cache supervision ranges changed; use a new CACHE_DIR")
             if (report.get("world_size"), report.get("batch_size")) == (
                     kwargs.get("world_size", 1), kwargs.get("batch_size", 1)):
                 print("prepared cache verified", flush=True)
@@ -140,37 +160,71 @@ def prepare(input_dir, output_dir, *, verify=False, **kwargs):
                 if backup is not None and not output_dir.exists():
                     backup.replace(output_dir)
                 raise
-            if completed and backup is not None:
+            if completed and backup is not None and kwargs.get("partition", "single") != PHASE2_PARTITION:
                 shutil.rmtree(backup)
             return report
         finally:
             shutil.rmtree(staging)
 
 
+def range_audit(dataset, counts, start, stop):
+    cumulative = np.cumsum(counts, dtype=np.int64)
+    first = int(np.searchsorted(cumulative, start, side="right"))
+    last = int(np.searchsorted(cumulative, stop, side="left"))
+    targets = counts[first:last + 1].copy()
+    targets[0] -= start - (int(cumulative[first - 1]) if first else 0)
+    targets[-1] -= int(cumulative[last]) - stop
+    domain = next((name for name in ("domain", "source", "dataset") if name in dataset.column_names), None)
+    fields = ["input_ids"] + ([domain] if domain else [])
+    domains, offset, input_tokens = {}, 0, 0
+    view = dataset.select(range(first, last + 1)).select_columns(fields).with_format("arrow")
+    for table in view.iter(batch_size=2048):
+        input_tokens += int(pc.sum(pc.list_value_length(table["input_ids"])).as_py())
+        if domain:
+            for value in table[domain].to_pylist():
+                key = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False, sort_keys=True)
+                group = domains.setdefault(key, {"rows": 0, "targets": 0})
+                group["rows"] += 1
+                group["targets"] += int(targets[offset])
+                offset += 1
+    return {"real_rows": last - first + 1, "context_input_tokens": input_tokens,
+            "domain_field": domain, "domains": domains if domain else None,
+            "domain_note": None if domain else "unavailable: encoded cache has no domain/source/dataset column"}
+
+
 def build_prepared(input_dir, output_dir, *, adaptation_tokens=0, total_tokens=0, seed=42, model_path=None,
+                   partition="single",
                    max_length=None, world_size=1, batch_size=1):
     input_dir, output_dir = Path(input_dir), Path(output_dir)
     if output_dir.exists():
         raise FileExistsError(f"refusing to overwrite {output_dir}")
     if world_size < 1 or batch_size < 1:
         raise ValueError("world_size and batch_size must be positive")
+    if total_tokens < 0 or adaptation_tokens < 0:
+        raise ValueError("token budgets must be non-negative")
     train, counts, dropped_train = usable_dataset(input_dir / "train", max_length)
     validation, val_counts, dropped_val = usable_dataset(input_dir / "val", max_length)
     order = np.random.default_rng(seed).permutation(len(train))
     train, counts = train.select(order.tolist()), counts[order]
     available = int(counts.sum())
     requested_budget = total_tokens or available
-    budget = min(requested_budget, available)
-    if not 0 <= adaptation_tokens < budget:
-        raise ValueError("adaptation budget must be below the total budget")
-    ranges = ({"train_a": (0, adaptation_tokens), "train_b": (adaptation_tokens, budget)}
-              if adaptation_tokens else {"train": (0, budget)})
+    budget, ranges = supervision_ranges(available, total_tokens, adaptation_tokens, partition)
     output_dir.mkdir(parents=True)
     report = {"input": str(input_dir.resolve()), "seed": seed, "available_targets": available,
               "requested_train_targets": requested_budget, "shortfall_targets": requested_budget - budget,
               "train_targets": budget, "validation_targets": int(val_counts.sum()),
               "dropped_train_rows": dropped_train, "dropped_validation_rows": dropped_val, "splits": {}}
     report["max_length"] = max_length
+    report.update(schema=PREPARATION_SCHEMA, partition=partition)
+    if partition == PHASE2_PARTITION:
+        snapshot = tokenizer_snapshot(model_path)
+        if not snapshot:
+            raise ValueError("Phase2 requires model tokenizer assets to identify the supervision partition")
+        (output_dir / "tokenizer_snapshot.json").write_text(json.dumps(snapshot, ensure_ascii=False) + "\n")
+        report.update(raw_identity=raw_identity(input_dir), requested_total_tokens=total_tokens,
+                      supervision_definition="labels[1:] != -100; excludes padding, dummy and ignored positions",
+                      tokenizer_snapshot_source="provided model; native historical export provenance is not independently asserted",
+                      context_overlap_allowed=True)
     report["world_size"] = world_size
     report["batch_size"] = batch_size
     for name, (start, stop) in ranges.items():
@@ -187,6 +241,8 @@ def build_prepared(input_dir, output_dir, *, adaptation_tokens=0, total_tokens=0
         dataset.save_to_disk(str(output_dir / name))
         report["splits"][name] = {"rows": len(dataset), "targets": stop - start, "range": [start, stop],
                                   "padding_dummy_rows": padding_rows}
+        if partition == PHASE2_PARTITION:
+            report["splits"][name].update(range_audit(train, counts, start, stop))
     val = Dataset.from_generator(partition_rows,
                                  gen_kwargs=dict(dataset=validation, counts=val_counts, start=0, stop=int(val_counts.sum())),
                                  cache_dir=str(output_dir / "work"))
@@ -200,6 +256,7 @@ if __name__ == "__main__":
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--adaptation-tokens", type=int, default=0)
+    parser.add_argument("--partition", choices=("single", PHASE2_PARTITION, "legacy-absolute"), default="single")
     parser.add_argument("--total-tokens", type=int, default=0)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--model", type=Path)
@@ -213,6 +270,7 @@ if __name__ == "__main__":
         print("reusing completed raw cache:", json.dumps(check_raw(args.input)))
     else:
         print(json.dumps(prepare(args.input, args.output, verify=args.verify, adaptation_tokens=args.adaptation_tokens,
+                                 partition=args.partition,
                                  total_tokens=args.total_tokens, seed=args.seed,
                                  model_path=args.model, max_length=args.max_length,
                                  world_size=args.world_size, batch_size=args.batch_size), indent=2))

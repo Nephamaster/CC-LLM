@@ -7,7 +7,8 @@ from functools import lru_cache
 from pathlib import Path
 
 from .prepare import unpunctuated
-from .fuxi_choice import multiple_choice_acc
+from .fuxi_choice import extract_choice, multiple_choice_acc
+from .answers import answer_view
 
 
 def fscore(tp, predicted, gold):
@@ -134,11 +135,12 @@ def fuxi_metrics(rows, judgments=None):
     judgments = judgments or {}
     tasks = {}
     for row in rows:
+        row = answer_view(row)
         task = tasks.setdefault(row["task"], {"count": 0, "scored": 0, "pending": 0, "sum": 0.0, "metric": row["metric"],
                                             "demonstration_overlap": 0})
         task["count"] += 1
         task["demonstration_overlap"] += bool(row.get("demonstration_overlap"))
-        metric, prediction, gold = row["metric"], row["predict_clean"], row["gold"]
+        metric, prediction, gold = row["metric"], row["predict_answer"], row["gold"]
         if metric == "judge":
             entry = judgments.get(row["id"])
             if not entry or entry.get("score") not in (0, 1):
@@ -147,6 +149,12 @@ def fuxi_metrics(rows, judgments=None):
             value = entry["score"] * 100
         elif metric == "acc":
             value = 100 * multiple_choice_acc(prediction, gold)
+            try:
+                legal = extract_choice(prediction) in "ABCD"
+            except (IndexError, TypeError):
+                legal = False
+            task["legal_choice_outputs"] = task.get("legal_choice_outputs", 0) + legal
+            task["direct_choice_outputs"] = task.get("direct_choice_outputs", 0) + bool(re.fullmatch(r"[ABCD][。.、)]?", prediction))
         elif metric == "bleu":
             value = sacrebleu.sentence_bleu(prediction, [gold], tokenize="zh").score
         elif metric == "couplet":
@@ -164,4 +172,8 @@ def fuxi_metrics(rows, judgments=None):
         if not task["complete"] and partial is not None:
             task["partial_score"] = partial
     return {"tasks": tasks, "complete": all(t["complete"] for t in tasks.values()),
+            "scorer": {"protocol": "fuxi-automatic-v1", "sacrebleu": sacrebleu.__version__,
+                       "bleu": "arithmetic mean of sentence_bleu(tokenize=zh), 0–100",
+                       "choice": "Fuxi upstream extractor; unmatched answers are wrong",
+                       "format": "sentence order/length only; not rhyme, tone or literary quality"},
             "note": "Fuxi task-specific metrics; no combined score for incomplete judge tasks. Ci/couplet measure format, not literary quality."}

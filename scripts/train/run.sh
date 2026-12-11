@@ -39,20 +39,53 @@ for stage in "${requested_stages[@]}"; do
     esac
 done
 
+resume_stage=""
+if [[ -n "${RESUME_FROM_CHECKPOINT:-}" && -f "$RESUME_FROM_CHECKPOINT/cc_llm_state.json" ]]; then
+    resume_stage="$("$PYTHON_CMD" -B -c 'import json,sys; print(json.load(open(sys.argv[1]))["stage"])' "$RESUME_FROM_CHECKPOINT/cc_llm_state.json")"
+fi
+
 selected() {
     [[ ",$STAGES," == *",$1,"* ]]
 }
 
 run_stage() {
     local name="$1" output="$2" input="$3" refresh="$4" model_name="$5" script="$6"
+    local stage_resume="${RESUME_FROM_CHECKPOINT:-}"
+    if [[ "$resume_stage" == phase2a || "$resume_stage" == phase2b ]]; then
+        [[ "${name//_/}" == "$resume_stage" ]] || stage_resume=""
+    fi
     if [[ ${#requested_stages[@]} -eq 1 ]]; then
         output="${OUT:-$output}"
     fi
     stage_pointer="$output/next_stage_model.txt"
     stage_ran=false
-    if [[ "$FORCE" != true && "$refresh" != true && -z "$input" && -z "${RESUME_FROM_CHECKPOINT:-}" && -s "$stage_pointer" ]]; then
+    if [[ "$FORCE" != true && "$refresh" != true && -z "$input" && -z "$stage_resume" && -s "$stage_pointer" ]]; then
         local checkpoint="$(<"$stage_pointer")"
         if [[ -d "$checkpoint" ]]; then
+            if [[ "$name" == phase2_a || "$name" == phase2_b ]]; then
+                "$PYTHON_CMD" -B - "$checkpoint" "${name//_/}" "$output" <<'PY'
+import json
+import os
+import sys
+from pathlib import Path
+path = Path(sys.argv[1]) / "cc_llm_state.json"
+saved = json.loads(path.read_text()) if path.is_file() else {}
+pointer = Path(sys.argv[3]) / "budget_endpoint_model.txt"
+endpoint = Path(pointer.read_text().strip()) if pointer.is_file() else None
+end_state = endpoint / "cc_llm_state.json" if endpoint else None
+completed = json.loads(end_state.read_text()) if end_state and end_state.is_file() else {}
+plan = completed.get("partition_contract", {})
+if (saved.get("stage") != sys.argv[2] or completed.get("stage") != sys.argv[2]
+        or not completed.get("stage_complete") or endpoint.parent != path.parent.parent
+        or saved.get("partition_contract") != plan
+        or saved.get("runtime_contract") != completed.get("runtime_contract")
+        or plan.get("partition") != "phase2-60-40-v1"
+        or plan.get("requested_total_tokens") != int(os.getenv("PHASE2_TOKENS", "10000000000"))
+        or plan.get("seed") != int(os.getenv("DATA_SEED", "42"))
+        or plan.get("max_length") != int(os.getenv("MAX_LENGTH", "4096"))):
+    raise SystemExit("completed Phase2 pointer belongs to another/partial protocol; use a new OUT/CPT_ROOT or FORCE=true")
+PY
+            fi
             echo "[train] skip completed stage $name: $checkpoint"
             return
         fi
@@ -62,6 +95,7 @@ run_stage() {
     local instruction_output="${INS_ROOT:-${INS_OUT:-}}"
     if [[ "$name" == instruction ]]; then instruction_output="$output"; fi
     env MODEL_VARIANT="$MODEL_VARIANT" MODEL_NAME="$model_name" MODEL="$input" PYTHON_CMD="$PYTHON_CMD" \
+        RESUME_FROM_CHECKPOINT="$stage_resume" \
         TRAIN_ROOT="$TRAIN_ROOT" CPT_ROOT="$CPT_ROOT" ALIGN_OUT="$ALIGN_ROOT" \
         ADAPTATION_OUT="$ADAPTATION_OUT" INS_OUT="$instruction_output" OUT="$output" bash "$script"
     [[ -s "$stage_pointer" ]] || { echo "Stage $name finished without publishing $stage_pointer" >&2; return 1; }
@@ -72,7 +106,7 @@ run_stage() {
 ALIGN_NAME="${MODEL_NAME}-Align"
 ALIGN_ROOT="${ALIGN_OUT:-$TRAIN_ROOT/$ALIGN_NAME}"
 CPT_ROOT="${CPT_ROOT:-$TRAIN_ROOT/${ALIGN_NAME}-CPT}"
-ADAPTATION_OUT="${ADAPTATION_OUT:-$CPT_ROOT/adaptation}"
+ADAPTATION_OUT="${ADAPTATION_OUT:-$CPT_ROOT/phase2_60_40/adaptation}"
 SFT_MODEL_NAME="${ALIGN_NAME}-CPT"
 BASE_INPUT=""
 if [[ "$MODEL_VARIANT" == base ]]; then
@@ -103,12 +137,16 @@ if selected phase2_a; then
     adaptation_updated="$stage_ran"
 fi
 if selected phase2_b; then
-    run_stage phase2_b "$CPT_ROOT/joint" "${PHASE2_B_MODEL:-}" "$adaptation_updated" "$ALIGN_NAME" "$ROOT/scripts/train/cpt/phase2_b.sh"
+    run_stage phase2_b "$CPT_ROOT/phase2_60_40/joint" "${PHASE2_B_MODEL:-}" "$adaptation_updated" "$ALIGN_NAME" "$ROOT/scripts/train/cpt/phase2_b.sh"
     cpt_updated="$stage_ran"
     if [[ "$stage_ran" != true ]]; then
         mkdir -p -- "$CPT_ROOT"
         if [[ ! "$stage_pointer" -ef "$CPT_ROOT/next_stage_model.txt" ]]; then
             cp -- "$stage_pointer" "$CPT_ROOT/next_stage_model.txt"
+        fi
+        endpoint_pointer="$(dirname -- "$stage_pointer")/budget_endpoint_model.txt"
+        if [[ ! "$endpoint_pointer" -ef "$CPT_ROOT/budget_endpoint_model.txt" ]]; then
+            cp -- "$endpoint_pointer" "$CPT_ROOT/budget_endpoint_model.txt"
         fi
     fi
 fi

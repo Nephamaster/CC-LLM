@@ -11,7 +11,7 @@ from pathlib import Path
 from tqdm.auto import tqdm
 
 from .common import ROOT, ensure_dir, iter_jsonl, read_journal, write_json, write_line
-from .generation import token_budget
+from .generation import FUXI_BUDGET, token_budget
 from .generation_config import EVALUATION_SEED, GENERATION_PROTOCOL, GenerationConfigLog
 
 TEMPLATE_KEYS = (
@@ -140,7 +140,9 @@ class TrainingTemplatePredictor:
         output = [None] * len(rows)
         for budget, group in groups.items():
             requests = [self.request_cls(messages=row["messages"]) for _, row in group]
-            config = self.config_cls(max_tokens=budget, temperature=0, seed=EVALUATION_SEED, stream=False)
+            fuxi = all(row["dataset"] == "fuxi" for _, row in group)
+            details = {"return_details": True} if fuxi else {}
+            config = self.config_cls(max_tokens=budget, temperature=0, seed=EVALUATION_SEED, stream=False, **details)
             if self.config_log is None:
                 results = self.engine.infer(requests, config, use_tqdm=False)
             else:
@@ -148,7 +150,9 @@ class TrainingTemplatePredictor:
                 try:
                     with self.config_log.capture(model=model, engine=self.engine,
                                                  request={"max_tokens": budget, "temperature": 0,
-                                                          "seed": EVALUATION_SEED, "batch_size": len(group)}):
+                                                          "seed": EVALUATION_SEED, "batch_size": len(group),
+                                                          "record_token_ids": fuxi,
+                                                          "sample_ids": [row["id"] for _, row in group]}):
                         results = self.engine.infer(requests, config, use_tqdm=False)
                 finally:
                     self.info["generation_trace"] = self.config_log.summary()
@@ -163,6 +167,19 @@ class TrainingTemplatePredictor:
                 output[index] = {"text": text, "finish_reason": result.choices[0].finish_reason,
                                  "generation_budget": budget,
                                  "generation_tokens": getattr(result.usage, "completion_tokens", None)}
+                if fuxi:
+                    generated = getattr(result.choices[0], "token_ids", None)
+                    prompt = getattr(result, "prompt_token_ids", None)
+                    if generated is None or prompt is None:
+                        raise RuntimeError("Fuxi requires Swift return_details token IDs; inspect the installed inference engine")
+                    eos = self.engine.generation_config.eos_token_id
+                    eos = [eos] if isinstance(eos, int) else list(eos or [])
+                    pad = self.engine.tokenizer.pad_token_id
+                    emitted = bool(generated and generated[-1] in eos)
+                    output[index].update(input_token_ids=prompt, generated_token_ids=generated,
+                                         input_tokens=len(prompt), terminal_token_id=generated[-1] if generated else None,
+                                         eos_emitted=True if emitted else None if pad in eos else False,
+                                         token_ids_source="Swift.return_details; pad tokens removed; raw returned sequences in generation trace")
         return output
 
 
@@ -174,6 +191,10 @@ def infer(input_path, output_path, model_path, adapter_path=None, batch_size=32,
     rows = list(iter_jsonl(input_path))
     if not rows or len({row['id'] for row in rows}) != len(rows):
         raise ValueError("evaluation input must be nonempty with unique IDs")
+    fuxi = any(row["dataset"] == "fuxi" for row in rows)
+    if fuxi:
+        from .ancient.answers import answer_view
+        max_new_tokens = FUXI_BUDGET
     output = Path(output_path)
     manifest_path = output.with_suffix(".manifest.json")
     identity = {"input": str(Path(input_path).resolve()), "model": checkpoint_identity(model_path),
@@ -185,9 +206,14 @@ def infer(input_path, output_path, model_path, adapter_path=None, batch_size=32,
                 "pgca_enabled_env": os.getenv("PGCA_ENABLED")}
     identity["dev_check"] = {"mode": os.getenv("DEV_CHECK_MODE", "not_run"),
                              "reports": os.getenv("DEV_CHECK_REPORT_ROOT")}
+    if fuxi:
+        from .ancient.protocol import generation_identity, validate_prediction_input
+        identity["fuxi"] = generation_identity(model_path, adapter_path, contract, batch_size, os.getenv("PGCA_ENABLED"))
     previous = []
     if manifest_path.exists():
         manifest = json.loads(manifest_path.read_text())
+        if fuxi and manifest.get("identity", {}).get("fuxi") != identity["fuxi"]:
+            raise ValueError("Fuxi generation/model/template identity changed; start a new RUN_DIR; old raw predictions remain available for scoring")
         if manifest.get("identity", {}).get("generation_protocol") != GENERATION_PROTOCOL:
             raise ValueError("prediction decoding protocol differs or is unrecorded; start a new evaluation RUN_DIR")
         if manifest.get("identity", {}).get("backend") != identity["backend"]:
@@ -206,6 +232,8 @@ def infer(input_path, output_path, model_path, adapter_path=None, batch_size=32,
         for expected, actual in zip(rows, previous):
             if actual.get("id") != expected["id"]:
                 raise ValueError("cannot resume altered or reordered inputs")
+            if fuxi:
+                validate_prediction_input(expected, actual)
     # Error rows are retried; successful rows retain their exact original outputs.
     pending_ids = [i for i in range(len(rows)) if i >= len(previous) or previous[i].get("error")]
     if not pending_ids:
@@ -219,6 +247,8 @@ def infer(input_path, output_path, model_path, adapter_path=None, batch_size=32,
             i = record["row_number"]
             if i >= len(rows) or record.get("id") != rows[i]["id"]:
                 raise ValueError("retry journal does not match inputs")
+            if fuxi:
+                validate_prediction_input(rows[i], record)
             if not record.get("error"):
                 merged[i] = record
         pending_ids = [i for i in pending_ids if i not in merged]
@@ -258,7 +288,12 @@ def infer(input_path, output_path, model_path, adapter_path=None, batch_size=32,
                               "generation_budget": answer.get("generation_budget", token_budget(rows[i], max_new_tokens)),
                               "finish_reason": answer.get("finish_reason"),
                               "elapsed_seconds": (time.perf_counter() - began) / len(batch)}
-                    if rows[i]["task"] != "csc":
+                    if rows[i]["dataset"] == "fuxi":
+                        record = answer_view(record)
+                        for key in ("input_token_ids", "generated_token_ids", "input_tokens", "terminal_token_id", "eos_emitted", "token_ids_source"):
+                            if key in answer:
+                                record[key] = answer[key]
+                    elif rows[i]["task"] != "csc":
                         record["predict_clean"] = raw.strip()
                     write_line(handle, record)
                     merged[i] = record

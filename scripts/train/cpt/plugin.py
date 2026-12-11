@@ -6,6 +6,7 @@ import os
 import json
 import math
 import sys
+import time
 from copy import deepcopy
 from functools import wraps
 from pathlib import Path
@@ -22,7 +23,8 @@ from swift.template import Template, register_template
 from swift.template.register import TEMPLATE_MAPPING
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-from scripts.train.runtime import publish_checkpoint, report_validation
+from scripts.train.runtime import atomic_write, publish_checkpoint, report_validation
+from scripts.train.cpt.protocol import phase2_plan
 
 
 def _encoding_preprocessor(preprocess):
@@ -59,7 +61,7 @@ def stage():
 
 
 def auxiliary_enabled():
-    value = os.environ.get("ENABLE_AUXILIARY_TASKS", "true").strip().lower()
+    value = os.environ.get("ENABLE_AUXILIARY_TASKS", "false").strip().lower()
     if value not in {"true", "false"}:
         raise ValueError("ENABLE_AUXILIARY_TASKS must be true or false")
     return stage() in {"phase2a", "phase2b"} and value == "true"
@@ -67,6 +69,13 @@ def auxiliary_enabled():
 
 def is_branch_parameter(name):
     return ".pgca_attn." in name or name.startswith(("model.feature_memory_builder.", "auxiliary_heads."))
+
+
+def expected_trainable(name):
+    if name.startswith("auxiliary_heads.") and not auxiliary_enabled():
+        return False
+    return (not is_branch_parameter(name) if stage() == "phase1"
+            else is_branch_parameter(name) if stage() == "phase2a" else True)
 
 
 def branch_gradient_group(name):
@@ -195,6 +204,10 @@ class CCLLMLoss(BaseLoss):
         total = sums["clm_sum"]
         record(trainer, mode, "clm_loss", total, count)
         record_count(trainer, mode, "clm_tokens", count)
+        if mode == "train" and stage() in {"phase2a", "phase2b"}:
+            consumed = torch.stack((count.detach().long(), labels[:, 1:].ne(-100).any(-1).sum().long()))
+            pending = getattr(trainer, "cc_llm_pending_clm", None)
+            trainer.cc_llm_pending_clm = consumed if pending is None else pending + consumed
         if auxiliary_enabled():
             if outputs.phonetic_logits is None:
                 raise RuntimeError("auxiliary forward was not executed")
@@ -233,28 +246,30 @@ class CCLLMLoss(BaseLoss):
 class CCLLMOptimizer(OptimizerCallback):
     def create_optimizer(self, model=None):
         model = model if model is not None else self.trainer.model
-        branch_lr = self.args.learning_rate
-        if stage() == "phase2b":
-            branch_lr = float(os.environ.get("PHASE2_B_BRANCH_LR", "3e-5"))
-            if not math.isfinite(branch_lr) or branch_lr < 0:
-                raise ValueError("PHASE2_B_BRANCH_LR must be finite and non-negative")
+        lr = self.args.learning_rate
+        if stage() in {"phase2a", "phase2b"} and (not math.isfinite(lr) or lr <= 0):
+            raise ValueError("Phase2 learning rates must be finite and positive")
         decay_names = set(self.trainer.get_decay_parameter_names(model))
         groups = {}
         for name, parameter in model.named_parameters():
             if not parameter.requires_grad:
                 continue
-            lr = branch_lr if is_branch_parameter(name) else self.args.learning_rate
             decay = self.args.weight_decay if name in decay_names else 0.0
-            groups.setdefault((lr, decay), []).append(parameter)
+            scope = "branch" if is_branch_parameter(name) else "backbone"
+            groups.setdefault((scope, decay), []).append((name, parameter))
         optimizer_cls, kwargs = HFTrainer.get_optimizer_cls_and_kwargs(self.args, model)
-        return optimizer_cls([{"params": parameters, "lr": lr, "weight_decay": decay}
-                              for (lr, decay), parameters in groups.items()], **kwargs)
+        return optimizer_cls([{"params": [p for _, p in parameters], "parameter_names": [n for n, _ in parameters],
+                               "scope": scope, "lr": lr, "weight_decay": decay}
+                              for (scope, decay), parameters in groups.items()], **kwargs)
 
 
 class CCLLMCallback(TrainerCallback):
     def on_init_end(self, args, state, control, model=None, **kwargs):
         # Freeze before optimizer/DDP setup; a zero-weight trainable head could still get weight decay.
-        if not auxiliary_enabled():
+        if stage() in {"phase2a", "phase2b"}:
+            for name, parameter in model.named_parameters():
+                parameter.requires_grad_(expected_trainable(name))
+        elif not auxiliary_enabled():
             for name, parameter in model.named_parameters():
                 if "auxiliary_heads" in name.split("."):
                     parameter.requires_grad_(False)
@@ -283,14 +298,97 @@ class CCLLMCallback(TrainerCallback):
                         or not hasattr(model, "auxiliary_trained_tokens")):
             raise ValueError("build a checkpoint with --auxiliary-heads before using this plugin")
         for name, parameter in model.named_parameters():
-            expected = (not is_branch_parameter(name) if stage() == "phase1"
-                        else is_branch_parameter(name) if stage() == "phase2a" else True)
-            if name.startswith("auxiliary_heads.") and not enabled:
-                expected = False
-            if parameter.requires_grad != expected:
+            if parameter.requires_grad != expected_trainable(name):
                 raise ValueError(f"incorrect trainable state for {name}")
+        self.validate_optimizer(args, model)
+        if stage() in {"phase2a", "phase2b"}:
+            self.begin_phase2(args, state)
+
+    def validate_optimizer(self, args, model):
+        named = {id(p): (name, p) for name, p in model.named_parameters() if p.requires_grad}
+        seen, groups = set(), []
+        for group in self.trainer.optimizer.param_groups:
+            parameters = group["params"]
+            if any(id(p) not in named or id(p) in seen for p in parameters):
+                raise ValueError("optimizer contains a frozen, duplicate or unexpected parameter")
+            scopes = {"branch" if is_branch_parameter(named[id(p)][0]) else "backbone" for p in parameters}
+            if len(scopes) != 1:
+                raise ValueError("optimizer mixes backbone and branch parameters")
+            scope = next(iter(scopes))
+            expected_lr = args.learning_rate
+            initial = group.get("initial_lr", group["lr"])
+            if not math.isclose(initial, expected_lr, rel_tol=1e-9):
+                raise ValueError(f"incorrect optimizer learning rate for {scope}: {initial}")
+            seen.update(id(p) for p in parameters)
+            groups.append({"scope": scope, "initial_lr": initial, "current_lr": group["lr"],
+                           "weight_decay": group["weight_decay"], "parameter_count": sum(p.numel() for p in parameters),
+                           "names": [named[id(p)][0] for p in parameters]})
+        if seen != set(named):
+            raise ValueError("optimizer does not cover all trainable parameters")
+        self.trainer.cc_llm_optimizer_groups = groups
+        self.trainer.cc_llm_parameter_counts = {
+            "total": sum(p.numel() for p in model.parameters()),
+            "trainable": sum(p.numel() for p in model.parameters() if p.requires_grad),
+            "trainable_backbone": sum(g["parameter_count"] for g in groups if g["scope"] == "backbone"),
+            "trainable_branch": sum(g["parameter_count"] for g in groups if g["scope"] == "branch")}
+        if self.trainer.state.is_world_process_zero:
+            atomic_write(Path(args.output_dir) / "optimizer_groups.json", json.dumps(groups, indent=2) + "\n")
+
+    def begin_phase2(self, args, state):
+        path = os.getenv("CC_LLM_PREPARATION_REPORT")
+        if not path:
+            raise ValueError("Phase2 requires CC_LLM_PREPARATION_REPORT")
+        report, contract, split = phase2_plan(path, stage())
+        self.phase2_contract, self.phase2_split = contract, split
+        self.phase2_started = time.monotonic()
+        self.phase2_runtime_contract = {
+            "world_size": self.trainer.accelerator.num_processes, "batch_size": args.per_device_train_batch_size,
+            "gradient_accumulation_steps": args.gradient_accumulation_steps, "seed": args.seed,
+            "ignore_data_skip": getattr(args, "ignore_data_skip", False),
+            "data_seed": args.data_seed, "learning_rate": args.learning_rate,
+            "auxiliary_tasks": auxiliary_enabled()}
+        self.trainer.cc_llm_consumed_targets = 0
+        self.trainer.cc_llm_consumed_samples = 0
+        self.trainer.cc_llm_pending_clm = None
+        resume = os.getenv("CC_LLM_RESUME_CHECKPOINT")
+        parent = Path(resume or os.getenv("CC_LLM_INPUT_MODEL", "")) / "cc_llm_state.json"
+        saved = json.loads(parent.read_text()) if parent.is_file() else {}
+        self.phase2_parent_model = saved.get("parent_model") if resume else os.getenv("CC_LLM_INPUT_MODEL")
+        if resume:
+            if self.phase2_runtime_contract["ignore_data_skip"]:
+                raise ValueError("Phase2 resume requires ignore_data_skip=false to avoid replaying supervision")
+            checkpoint = Path(resume)
+            if not (checkpoint / "optimizer.pt").is_file() or not (checkpoint / "scheduler.pt").is_file() or not list(checkpoint.glob("rng_state*.pth")):
+                raise ValueError("same-stage resume requires saved optimizer, scheduler and RNG state")
+            if (saved.get("stage") != stage() or saved.get("partition_contract") != contract
+                    or saved.get("runtime_contract") != self.phase2_runtime_contract
+                    or saved.get("global_step") != state.global_step):
+                raise ValueError("resume checkpoint stage/partition/training configuration mismatch")
+            self.trainer.cc_llm_consumed_targets = saved["supervised_targets"]
+            self.trainer.cc_llm_consumed_samples = saved["supervised_samples"]
+        elif stage() == "phase2b":
+            if (saved.get("stage") != "phase2a" or saved.get("partition_contract") != contract
+                    or saved.get("supervised_targets") != split["range"][0]):
+                raise ValueError("Phase2-B must start from the actual completed 60% Phase2-A checkpoint")
+            if state.global_step != 0:
+                raise ValueError("A to B must start a new optimizer/scheduler lifecycle")
+        elif saved.get("stage") in {"phase2a", "phase2b"}:
+            raise ValueError("Phase2-A starts from Align; resume an A checkpoint with RESUME_FROM_CHECKPOINT")
+        if self.phase2_runtime_contract["world_size"] != report["world_size"] or args.per_device_train_batch_size != report["batch_size"]:
+            raise ValueError("Phase2 cache geometry does not match the trainer")
 
     def on_step_end(self, args, state, control, model=None, **kwargs):
+        consumed = getattr(self.trainer, "cc_llm_pending_clm", None)
+        if consumed is not None:
+            if dist.is_initialized():
+                dist.all_reduce(consumed)
+            self.trainer.cc_llm_consumed_targets += int(consumed[0].item())
+            self.trainer.cc_llm_consumed_samples += int(consumed[1].item())
+            self.trainer.cc_llm_pending_clm = None
+            if self.trainer.cc_llm_consumed_targets > self.phase2_split["targets"]:
+                raise ValueError("Phase2 consumed more targets than its assigned range")
+            if self.trainer.cc_llm_consumed_targets == self.phase2_split["targets"]:
+                control.should_save = True
         pending = getattr(self.trainer, "cc_llm_pending_tokens", None)
         if pending is not None:
             if dist.is_initialized():
@@ -320,13 +418,47 @@ class CCLLMCallback(TrainerCallback):
     def on_train_end(self, args, state, control, **kwargs):
         if not state.is_world_process_zero:
             return
-        publish_checkpoint(args, state, os.environ.get("CC_LLM_OUTPUT_ROOT"), prefer_last=stage() == "phase2a")
+        phase2_report = None
+        if stage() in {"phase2a", "phase2b"}:
+            consumed = self.trainer.cc_llm_consumed_targets
+            complete = consumed == self.phase2_split["targets"]
+            elapsed = time.monotonic() - self.phase2_started
+            device = torch.cuda.get_device_name() if torch.cuda.is_available() else "cpu"
+            report = {**self.phase2_state(), "complete": False, "budget_complete": complete,
+                      "status": "awaiting_publication" if complete else "partial", "optimizer_steps": state.global_step,
+                      "elapsed_seconds_this_session": elapsed, "device": device,
+                      "gpu_hours_this_session": elapsed * self.trainer.accelerator.num_processes / 3600 if device != "cpu" else None,
+                      "optimizer_groups": self.trainer.cc_llm_optimizer_groups,
+                      "parameters": self.trainer.cc_llm_parameter_counts,
+                      "flops_estimate": getattr(state, "total_flos", None) or None,
+                      "flops_method": "HF model estimator; frozen paths and PGCA costs are not independently validated",
+                      "domain_audit": {key: self.phase2_split.get(key) for key in ("domain_field", "domains", "domain_note")}}
+            atomic_write(Path(args.output_dir) / "phase2_training_report.json", json.dumps(report, indent=2) + "\n")
+            if not complete:
+                raise RuntimeError("Phase2 supervision budget incomplete; checkpoint retained, completion pointer not published")
+            phase2_report = report
+        selection = publish_checkpoint(args, state, os.environ.get("CC_LLM_OUTPUT_ROOT"), prefer_last=stage() == "phase2a")
+        if phase2_report is not None:
+            phase2_report.update(complete=True, status="complete", selected_checkpoint=selection["checkpoint"],
+                                 budget_endpoint_checkpoint=selection["budget_endpoint_checkpoint"])
+            atomic_write(Path(args.output_dir) / "phase2_training_report.json", json.dumps(phase2_report, indent=2) + "\n")
+
+    def phase2_state(self):
+        consumed = self.trainer.cc_llm_consumed_targets
+        return {"stage": stage(), "parent_model": self.phase2_parent_model,
+                "partition_contract": self.phase2_contract, "runtime_contract": self.phase2_runtime_contract,
+                "supervised_targets": consumed, "supervised_samples": self.trainer.cc_llm_consumed_samples,
+                "planned_stage_targets": self.phase2_split["targets"],
+                "cumulative_phase2_targets": self.phase2_split["range"][0] + consumed,
+                "stage_complete": consumed == self.phase2_split["targets"]}
 
     def on_save(self, args, state, control, model=None, **kwargs):
         if state.is_world_process_zero:
             model = self.trainer.accelerator.unwrap_model(model)
             report = {"stage": stage(), "global_step": state.global_step,
                       "auxiliary_tasks_enabled": auxiliary_enabled()}
+            if stage() in {"phase2a", "phase2b"}:
+                report.update(self.phase2_state())
             if hasattr(model, "auxiliary_trained_tokens"):
                 report.update(auxiliary_trained_tokens=int(model.auxiliary_trained_tokens.item()),
                               feature_schema_version=getattr(model.config, "pgca_feature_schema_version", None))

@@ -20,19 +20,21 @@ TRAIN_ROOT="${TRAIN_ROOT:-$CC_ROOT/outputs/train}"
 MODEL="${MODEL:-}"
 ALIGN_OUT="${ALIGN_OUT:-$TRAIN_ROOT/$MODEL_NAME}"
 CPT_ROOT="${CPT_ROOT:-$TRAIN_ROOT/${MODEL_NAME}-CPT}"
-OUT="${OUT:-$CPT_ROOT/adaptation}"
+OUT="${OUT:-${ADAPTATION_OUT:-$CPT_ROOT/phase2_60_40/adaptation}}"
 DATA_DIR="${DATA_DIR:-$CC_ROOT/data/pretrain/phase2}"
 MAX_LENGTH="${MAX_LENGTH:-4096}"
 # A/B 各用独立 prepared 视图，共享不受 batch 影响的原始编码。
 if [[ -z "${RAW_CACHE:-}" && -n "${CACHE_DIR:-}" ]]; then
     RAW_CACHE="${CACHE_DIR}.raw"
 fi
-CACHE_DIR="${CACHE_DIR:-$CC_ROOT/outputs/cache/$MODEL_NAME/phase2_${MAX_LENGTH}_adaptation}"
-# A/B 的数据、长度、DATA_SEED 和以下两项预算应保持一致，保证监督区间不重叠。
+CACHE_DIR="${CACHE_DIR:-$CC_ROOT/outputs/cache/$MODEL_NAME/phase2_${MAX_LENGTH}_60_40_adaptation}"
+# 按实际可用有效监督目标拆分：A=floor(3*T/5)，B=T-A。
 PHASE2_TOKENS="${PHASE2_TOKENS:-10000000000}"      # A+B 总上限；不足时用实际量
-ADAPTATION_TOKENS="${ADAPTATION_TOKENS:-100000000}"
+if [[ -n "${ADAPTATION_TOKENS+x}" ]]; then
+    echo "Phase2 uses fixed 60:40; unset legacy ADAPTATION_TOKENS" >&2; exit 2
+fi
 PHASE2_A_LR="${PHASE2_A_LR:-5e-5}"                # 仅训练新增分支
-ENABLE_AUXILIARY_TASKS="${ENABLE_AUXILIARY_TASKS:-true}"  # false：纯 CLM，PGCA/编码器仍训练
+ENABLE_AUXILIARY_TASKS="${ENABLE_AUXILIARY_TASKS:-false}"  # 默认纯 CLM；辅助头冻结
 RESUME_FROM_CHECKPOINT="${RESUME_FROM_CHECKPOINT:-}"
 
 # 单机 GPU 与 batch；有效 batch = 卡数 × TRAIN_BATCH_SIZE × GRAD_ACCUMULATION。
@@ -94,7 +96,7 @@ RAW_CACHE="${RAW_CACHE:-$CC_ROOT/outputs/cache/$MODEL_NAME/phase2_${MAX_LENGTH}.
 prepare_args=(
     --input "$RAW_CACHE" --output "$CACHE_DIR"
     --model "$MODEL" --max-length "$MAX_LENGTH"
-    --adaptation-tokens "$ADAPTATION_TOKENS" --total-tokens "$PHASE2_TOKENS"
+    --partition phase2-60-40-v1 --total-tokens "$PHASE2_TOKENS"
     --world-size "$NPROC_PER_NODE" --batch-size "$TRAIN_BATCH_SIZE" --seed "$DATA_SEED"
 )
 shopt -s nullglob
@@ -148,7 +150,8 @@ if [[ -n "$RESUME_FROM_CHECKPOINT" ]]; then
     resume_args=(--resume_from_checkpoint "$RESUME_FROM_CHECKPOINT")
 fi
 
-CC_LLM_OUTPUT_ROOT="$OUT" \
+CC_LLM_OUTPUT_ROOT="$OUT" CC_LLM_PREPARATION_REPORT="$CACHE_DIR/preparation_report.json" \
+CC_LLM_RESUME_CHECKPOINT="$RESUME_FROM_CHECKPOINT" \
 "$PYTHON_CMD" -B "$CC_ROOT/scripts/train/runtime.py" phase2a pt \
     --external_plugins "$CC_PLUGIN_DIR/plugin.py" \
     --model "$MODEL" --model_type qwen3 --template cc_llm_multitask \
@@ -167,6 +170,7 @@ CC_LLM_OUTPUT_ROOT="$OUT" \
     --per_device_train_batch_size "$TRAIN_BATCH_SIZE" \
     --per_device_eval_batch_size "$EVAL_BATCH_SIZE" \
     --gradient_accumulation_steps "$GRAD_ACCUMULATION" \
+    --ignore_data_skip false \
     --optim "$OPTIM" --adam_beta1 "$ADAM_BETA1" --adam_beta2 "$ADAM_BETA2" \
     --adam_epsilon "$ADAM_EPSILON" --weight_decay "$WEIGHT_DECAY" \
     --lr_scheduler_type "$LR_SCHEDULER_TYPE" --warmup_ratio "$WARMUP_RATIO" \

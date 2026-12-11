@@ -24,7 +24,7 @@ if [[ "$STAGE" == all || "$STAGE" == infer ]]; then
     --backend "${INFERENCE_BACKEND:-hf}"
   printf '[evaluation][%s/shot%s] inference complete\n' "$DATASET" "${FEWSHOT:-0}"
 fi
-if [[ "$STAGE" == judge || ( "$STAGE" == all && "$DATASET" == fuxi && -n "${JUDGE_MODEL:-}" ) ]]; then
+if [[ "$STAGE" == judge ]]; then
   [[ "$DATASET" == fuxi ]] || { echo 'Only Fuxi uses the judge' >&2; exit 2; }
   printf '[evaluation][fuxi/shot%s] running model judge\n' "${FEWSHOT:-0}"
   "$PYTHON" -B -m scripts.evaluation.ancient.judge --predictions "$OUT/predictions.jsonl" --output "$OUT/judgments.jsonl"

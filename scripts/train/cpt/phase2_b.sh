@@ -19,8 +19,8 @@ TRAIN_ROOT="${TRAIN_ROOT:-$CC_ROOT/outputs/train}"
 # MODEL_NAME 沿用 CPT 输入模型名称，如 B-Char-PGCA-Align；A/B 共属 CPT。
 MODEL="${MODEL:-}"
 CPT_ROOT="${CPT_ROOT:-$TRAIN_ROOT/${MODEL_NAME}-CPT}"
-ADAPTATION_OUT="${ADAPTATION_OUT:-$CPT_ROOT/adaptation}"
-OUT="${OUT:-$CPT_ROOT/joint}"
+ADAPTATION_OUT="${ADAPTATION_OUT:-$CPT_ROOT/phase2_60_40/adaptation}"
+OUT="${OUT:-$CPT_ROOT/phase2_60_40/joint}"
 DATA_DIR="${DATA_DIR:-$CC_ROOT/data/pretrain/phase2}"
 MAX_LENGTH="${MAX_LENGTH:-4096}"
 # B 单独准备训练视图，默认复用 A 的原始编码。
@@ -28,13 +28,14 @@ MAX_LENGTH="${MAX_LENGTH:-4096}"
 if [[ -z "${RAW_CACHE:-}" && -n "${CACHE_DIR:-}" ]]; then
     RAW_CACHE="${CACHE_DIR}.raw"
 fi
-CACHE_DIR="${CACHE_DIR:-$CC_ROOT/outputs/cache/$MODEL_NAME/phase2_${MAX_LENGTH}_joint}"
+CACHE_DIR="${CACHE_DIR:-$CC_ROOT/outputs/cache/$MODEL_NAME/phase2_${MAX_LENGTH}_60_40_joint}"
 # 与 A 保持相同数据、长度、DATA_SEED 和预算；B 只使用扣除 A 后的剩余监督目标。
 PHASE2_TOKENS="${PHASE2_TOKENS:-10000000000}"
-ADAPTATION_TOKENS="${ADAPTATION_TOKENS:-100000000}"
-PHASE2_B_LR="${PHASE2_B_LR:-1e-5}"                # 主干学习率
-PHASE2_B_BRANCH_LR="${PHASE2_B_BRANCH_LR:-3e-5}"   # 新增分支学习率
-ENABLE_AUXILIARY_TASKS="${ENABLE_AUXILIARY_TASKS:-true}"  # false：纯 CLM，PGCA/编码器仍训练
+if [[ -n "${ADAPTATION_TOKENS+x}" ]]; then
+    echo "Phase2 uses fixed 60:40; unset legacy ADAPTATION_TOKENS" >&2; exit 2
+fi
+PHASE2_B_LR="${PHASE2_B_LR:-5e-6}"                # 全参统一低学习率
+ENABLE_AUXILIARY_TASKS="${ENABLE_AUXILIARY_TASKS:-false}"  # 默认纯 CLM；辅助头冻结
 RESUME_FROM_CHECKPOINT="${RESUME_FROM_CHECKPOINT:-}"
 
 # 单机 GPU 与 batch；有效 batch = 卡数 × TRAIN_BATCH_SIZE × GRAD_ACCUMULATION。
@@ -68,6 +69,9 @@ LOGGING_STEPS="${LOGGING_STEPS:-10}"
 EVAL_STEPS="${EVAL_STEPS:-500}"
 SAVE_STEPS="${SAVE_STEPS:-500}"
 SAVE_TOTAL_LIMIT="${SAVE_TOTAL_LIMIT:-3}"
+if [[ "$SAVE_TOTAL_LIMIT" == 1 ]]; then
+    echo "Phase2-B retains best and budget endpoint; set SAVE_TOTAL_LIMIT >= 2 (or 0 for unlimited)" >&2; exit 2
+fi
 SAVE_ONLY_MODEL="${SAVE_ONLY_MODEL:-false}"
 MAX_STEPS="${MAX_STEPS:--1}"  # 正数用于集中冒烟；默认按完整数据单遍训练
 SEED="${SEED:-42}"
@@ -89,7 +93,6 @@ fi
 export CUDA_VISIBLE_DEVICES NPROC_PER_NODE MASTER_PORT
 export CC_LLM_STAGE=phase2b PGCA_ENABLED=true
 export ENABLE_AUXILIARY_TASKS
-export PHASE2_B_BRANCH_LR
 if [[ -z "$MODEL" ]]; then
     [[ -f "$ADAPTATION_OUT/next_stage_model.txt" ]] || {
         echo "Set MODEL to a Phase2-A checkpoint or finish phase2_a.sh first" >&2; exit 1;
@@ -102,7 +105,7 @@ RAW_CACHE="${RAW_CACHE:-$CC_ROOT/outputs/cache/$MODEL_NAME/phase2_${MAX_LENGTH}.
 prepare_args=(
     --input "$RAW_CACHE" --output "$CACHE_DIR"
     --model "$MODEL" --max-length "$MAX_LENGTH"
-    --adaptation-tokens "$ADAPTATION_TOKENS" --total-tokens "$PHASE2_TOKENS"
+    --partition phase2-60-40-v1 --total-tokens "$PHASE2_TOKENS"
     --world-size "$NPROC_PER_NODE" --batch-size "$TRAIN_BATCH_SIZE" --seed "$DATA_SEED"
 )
 shopt -s nullglob
@@ -156,7 +159,9 @@ if [[ -n "$RESUME_FROM_CHECKPOINT" ]]; then
     resume_args=(--resume_from_checkpoint "$RESUME_FROM_CHECKPOINT")
 fi
 
-CC_LLM_OUTPUT_ROOT="$OUT" \
+CC_LLM_OUTPUT_ROOT="$OUT" CC_LLM_FINAL_OUTPUT_ROOT="$CPT_ROOT" \
+CC_LLM_PREPARATION_REPORT="$CACHE_DIR/preparation_report.json" \
+CC_LLM_RESUME_CHECKPOINT="$RESUME_FROM_CHECKPOINT" \
 "$PYTHON_CMD" -B "$CC_ROOT/scripts/train/runtime.py" phase2b pt \
     --external_plugins "$CC_PLUGIN_DIR/plugin.py" \
     --model "$MODEL" --model_type qwen3 --template cc_llm_multitask \
@@ -175,6 +180,7 @@ CC_LLM_OUTPUT_ROOT="$OUT" \
     --per_device_train_batch_size "$TRAIN_BATCH_SIZE" \
     --per_device_eval_batch_size "$EVAL_BATCH_SIZE" \
     --gradient_accumulation_steps "$GRAD_ACCUMULATION" \
+    --ignore_data_skip false \
     --optim "$OPTIM" --adam_beta1 "$ADAM_BETA1" --adam_beta2 "$ADAM_BETA2" \
     --adam_epsilon "$ADAM_EPSILON" --weight_decay "$WEIGHT_DECAY" \
     --lr_scheduler_type "$LR_SCHEDULER_TYPE" --warmup_ratio "$WARMUP_RATIO" \
@@ -191,8 +197,4 @@ CC_LLM_OUTPUT_ROOT="$OUT" \
     --freeze_parameters_ratio 0 \
     "${resume_args[@]}"
 
-# 发布最终 CPT 结果，供下游微调自动读取。
-mkdir -p -- "$CPT_ROOT"
-if [[ ! "$OUT/next_stage_model.txt" -ef "$CPT_ROOT/next_stage_model.txt" ]]; then
-    cp -- "$OUT/next_stage_model.txt" "$CPT_ROOT/next_stage_model.txt"
-fi
+# 完成回调同时发布最佳模型和完整预算终点；失败/未完成时不更新指针。

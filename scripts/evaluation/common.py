@@ -51,16 +51,17 @@ def read_journal(path):
             yield row
 
 
-def prediction_health(rows, *, output_key="predict_clean"):
+def prediction_health(rows, *, output_key="predict_clean", repetition_key=None):
     from collections import Counter
     from scripts.train.downstream.dev_metrics import repeated_text
     n = len(rows)
     reasons = Counter(r.get("finish_reason") or "unknown" for r in rows)
     stopped = sum(r.get("finish_reason") in {"stop", "eos", "eos_token", "stop_sequence"} for r in rows)
     truncated = sum(r.get("finish_reason") == "length" for r in rows)
-    repeated = sum(repeated_text(r.get("predict_raw", r[output_key])) for r in rows)
+    repeated = sum(repeated_text(r[repetition_key] if repetition_key else r.get("predict_raw", r[output_key])) for r in rows)
     report = {"samples": n, "empty_outputs": sum(not r[output_key] for r in rows),
               "empty_output_source": output_key,
+              "repetition_source": repetition_key or "predict_raw (fallback to output field)",
               "finish_reasons": dict(reasons), "normal_stop_count": stopped, "truncation_count": truncated,
               "repetition_count": repeated, "normal_stop_rate": stopped/n if n else None,
               "truncation_rate": truncated/n if n else None, "repetition_rate": repeated/n if n else None,
@@ -69,7 +70,8 @@ def prediction_health(rows, *, output_key="predict_clean"):
               "note": "backend stop is not proof that im_end was emitted; exact EOS IDs are checked in Dev acceptance"}
     tasks = {r.get("task") for r in rows}
     if len(tasks) > 1:
-        report["by_task"] = {task: prediction_health([r for r in rows if r.get("task") == task], output_key=output_key) for task in sorted(tasks)}
+        report["by_task"] = {task: prediction_health([r for r in rows if r.get("task") == task], output_key=output_key,
+                                                   repetition_key=repetition_key) for task in sorted(tasks)}
     return report
 
 

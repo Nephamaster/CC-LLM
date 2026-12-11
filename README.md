@@ -97,7 +97,7 @@ bash scripts/train/run.sh
 
 执行Phase1 → Phase2-A → Phase2-B → INS → CSC → CGEC → ACT：
 
-- Phase1语义对齐；Phase2-A分支适应，Phase2-B联合CPT；上述命令关闭音形辅助任务。
+- Phase1语义对齐；Phase2以实际有效监督Token固定60:40：A仅分支训练（LR 5e-5），B全参统一低学习率（LR 5e-6）。总上限10B，数据不足按实际量缩放；默认纯CLM、辅助头冻结。
 - INS训练通用指令LoRA和共享EOS行，按有限Dev loss选checkpoint，先合并后验收，发布完整INS。
 - CSC/CGEC/ACT从同一INS独立训练专项LoRA，不互相串接Adapter，音形辅助损失关闭。
 
@@ -140,7 +140,7 @@ STAGES=phase2_a,phase2_b bash scripts/train/run.sh
 
 通信端口默认自动选，可用 `MASTER_PORT` 覆盖。训练自动创建 `vN-日期`，完成指针为阶段目录下的 `next_stage_model.txt`。总入口可跳过已完成阶段，重新训练可用 `FORCE=true` 或新 `TRAIN_ROOT`。
 
-名称按实际阶段追加：`<B>-Char-PGCA-Align-CPT-INS`，专项再加 `-CSC/-CGEC/-ACT`；Base为 `<B>-INS`，Char为 `<B>-Char-Align-CPT-INS`。
+名称按实际阶段追加：`<B>-Char-PGCA-Align-CPT-INS`，专项再加 `-CSC/-CGEC/-ACT`；Base为 `<B>-INS`，Char为 `<B>-Char-Align-CPT-INS`。新Phase2阶段目录为`<B>-Char-PGCA-Align-CPT/phase2_60_40/{adaptation,joint}`，缓存与历史1:99分开；默认复用既有.raw编码。最佳模型指针与完整预算终点指针分别为`next_stage_model.txt`、`budget_endpoint_model.txt`，详见CPT说明。
 
 详细入口：[CPT](scripts/train/cpt/README.md)、[INS](scripts/train/instruction/README.md)、[下游](scripts/train/downstream/README.md)。
 
@@ -183,7 +183,7 @@ BENCHMARK=mmlu BATCH_SIZE=1 bash scripts/evaluation/lmeh/run.sh
 
 `BENCHMARK=all|mmlu|arc|squadv2|gsm8k|cmmlu|clue`。CLUE默认full-v3、0-shot、batch1；MMLU/CMMLU/GSM8K为5-shot，其余0-shot；ARC仅Challenge。CLUE逐任务报告，不伪称官方总分。可在不同卡分别启动单项HF进程，不通过torchrun/accelerate，也不提供张量并行参数。
 
-FCGEC无标签Test只导出提交；NaCGEC Test默认只导出，显式提供公开参考才本地评分。Fùxì裁判项未配置 `JUDGE_MODEL/JUDGE_BASE_URL` 时保持待完成。完整数据与指标说明见[评估](scripts/evaluation/README.md)。
+FCGEC无标签Test只导出提交；NaCGEC Test默认只导出，显式提供公开参考才本地评分。Fùxì全部任务统一2048 token，自动评分与裁判统一去除开头空think协议块；默认不调用裁判API，显式执行judge，未裁判项保持待完成。人工校准可选；跳过时标明未经人工校准。裁判默认`gpt-6.2-sol`，模型及API地址可覆盖，见[Fùxì说明](scripts/evaluation/ancient/FUXI.md)。完整数据与指标说明见[评估](scripts/evaluation/README.md)。
 
 ### 验收失败与补评分
 
@@ -199,7 +199,7 @@ RUN_DIR=/absolute/path/to/existing/csc/result/vN \
 STAGE=score bash scripts/evaluation/csc/run.sh
 ```
 
-评分从raw重建清理视图，不误删原样返回；长输出按原样计错，ChERRANT不依赖Python递归深度。
+CSC句子级使用完整raw，字符级仅对不等长预测建立独立替换投影视图，不生成清理字段；ChERRANT不依赖Python递归深度。
 
 ## 6. 产物
 
