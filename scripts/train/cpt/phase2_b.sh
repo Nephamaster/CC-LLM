@@ -37,6 +37,7 @@ fi
 PHASE2_B_LR="${PHASE2_B_LR:-5e-6}"                # 全参统一低学习率
 ENABLE_AUXILIARY_TASKS="${ENABLE_AUXILIARY_TASKS:-false}"  # 默认纯 CLM；辅助头冻结
 RESUME_FROM_CHECKPOINT="${RESUME_FROM_CHECKPOINT:-}"
+RESUME_NEW_VERSION="${RESUME_NEW_VERSION:-false}"  # true：从旧断点恢复，输出交给 Swift 新建 vN
 
 # 单机 GPU 与 batch；有效 batch = 卡数 × TRAIN_BATCH_SIZE × GRAD_ACCUMULATION。
 CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0,1,2,3,4,5,6,7}"
@@ -93,7 +94,30 @@ fi
 export CUDA_VISIBLE_DEVICES NPROC_PER_NODE MASTER_PORT
 export CC_LLM_STAGE=phase2b PGCA_ENABLED=true
 export ENABLE_AUXILIARY_TASKS
-if [[ -z "$MODEL" ]]; then
+training_output="$OUT"
+add_version=true
+resume_args=()
+if [[ -n "$RESUME_FROM_CHECKPOINT" ]]; then
+    for file in trainer_state.json cc_llm_state.json optimizer.pt scheduler.pt; do
+        [[ -s "$RESUME_FROM_CHECKPOINT/$file" ]] || {
+            echo "Missing Phase2-B resume state: $RESUME_FROM_CHECKPOINT/$file" >&2; exit 1;
+        }
+    done
+    case "$(realpath -- "$RESUME_FROM_CHECKPOINT")/" in
+        "$(realpath -- "$OUT")/"*) ;;
+        *) echo "Resume checkpoint must belong to this stage output directory" >&2; exit 1 ;;
+    esac
+    MODEL="$RESUME_FROM_CHECKPOINT"
+    case "$RESUME_NEW_VERSION" in
+        true) ;;  # Use the same version allocator as a fresh run.
+        false)
+            training_output="$(dirname -- "$(realpath -- "$RESUME_FROM_CHECKPOINT")")"
+            add_version=false
+            ;;
+        *) echo "RESUME_NEW_VERSION must be true or false" >&2; exit 2 ;;
+    esac
+    resume_args=(--resume_from_checkpoint "$RESUME_FROM_CHECKPOINT")
+elif [[ -z "$MODEL" ]]; then
     [[ -f "$ADAPTATION_OUT/next_stage_model.txt" ]] || {
         echo "Set MODEL to a Phase2-A checkpoint or finish phase2_a.sh first" >&2; exit 1;
     }
@@ -120,7 +144,10 @@ fi
 [[ -f "$MODEL/config.json" && ${#train_files[@]} -gt 0 && ${#validation_files[@]} -gt 0 ]] || {
     echo "Model config or train/validation JSONL files missing" >&2; exit 1;
 }
-if [[ -f "$CACHE_DIR/preparation_report.json" ]]; then
+if [[ -n "$RESUME_FROM_CHECKPOINT" ]]; then
+    "$PYTHON_CMD" -B "$CC_ROOT/scripts/train/runtime.py" phase2b/cache python \
+        "$CC_PLUGIN_DIR/prepare_data.py" "${prepare_args[@]}" --verify --resume-phase2b
+elif [[ -f "$CACHE_DIR/preparation_report.json" ]]; then
     "$PYTHON_CMD" -B "$CC_ROOT/scripts/train/runtime.py" phase2b/cache python \
         "$CC_PLUGIN_DIR/prepare_data.py" "${prepare_args[@]}" --verify
 else
@@ -142,23 +169,6 @@ else
 fi
 
 # ==================== 3. 本阶段训练 / 断点恢复 ====================
-training_output="$OUT"
-add_version=true
-resume_args=()
-if [[ -n "$RESUME_FROM_CHECKPOINT" ]]; then
-    [[ -f "$RESUME_FROM_CHECKPOINT/trainer_state.json" ]] || {
-        echo "Invalid resume checkpoint: $RESUME_FROM_CHECKPOINT" >&2; exit 1;
-    }
-    case "$(realpath -- "$RESUME_FROM_CHECKPOINT")/" in
-        "$(realpath -- "$OUT")/"*) ;;
-        *) echo "Resume checkpoint must belong to this stage output directory" >&2; exit 1 ;;
-    esac
-    MODEL="$RESUME_FROM_CHECKPOINT"
-    training_output="$(dirname -- "$(realpath -- "$RESUME_FROM_CHECKPOINT")")"
-    add_version=false
-    resume_args=(--resume_from_checkpoint "$RESUME_FROM_CHECKPOINT")
-fi
-
 CC_LLM_OUTPUT_ROOT="$OUT" CC_LLM_FINAL_OUTPUT_ROOT="$CPT_ROOT" \
 CC_LLM_PREPARATION_REPORT="$CACHE_DIR/preparation_report.json" \
 CC_LLM_RESUME_CHECKPOINT="$RESUME_FROM_CHECKPOINT" \

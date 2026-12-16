@@ -75,8 +75,18 @@ endpoint = Path(pointer.read_text().strip()) if pointer.is_file() else None
 end_state = endpoint / "cc_llm_state.json" if endpoint else None
 completed = json.loads(end_state.read_text()) if end_state and end_state.is_file() else {}
 plan = completed.get("partition_contract", {})
+# A resumed B run can keep the earlier run's best checkpoint. Verify that the
+# completed run itself published this exact best/endpoint pair.
+if endpoint and endpoint.parent != path.parent.parent:
+    selection_path = endpoint.parent / "checkpoint_selection.json"
+    selection = json.loads(selection_path.read_text()) if selection_path.is_file() else {}
+    if (sys.argv[2] != "phase2b" or selection.get("selection") != "best"
+            or selection.get("checkpoint") != str(path.parent)
+            or selection.get("budget_endpoint_checkpoint") != str(endpoint)
+            or endpoint.parent.parent != path.parent.parent.parent):
+        raise SystemExit("Phase2 completion pointers do not match the published checkpoint selection")
 if (saved.get("stage") != sys.argv[2] or completed.get("stage") != sys.argv[2]
-        or not completed.get("stage_complete") or endpoint.parent != path.parent.parent
+        or not completed.get("stage_complete")
         or saved.get("partition_contract") != plan
         or saved.get("runtime_contract") != completed.get("runtime_contract")
         or plan.get("partition") != "phase2-60-40-v1"

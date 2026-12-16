@@ -104,12 +104,14 @@ def check_raw(input_dir):
     return rows
 
 
-def prepare(input_dir, output_dir, *, verify=False, **kwargs):
+def prepare(input_dir, output_dir, *, verify=False, resume_phase2b=False, **kwargs):
     output_dir = Path(output_dir)
     output_dir.parent.mkdir(parents=True, exist_ok=True)
     with (output_dir.parent / f".{output_dir.name}.prepare.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         completed = (output_dir / "preparation_report.json").exists()
+        if resume_phase2b and (not completed or kwargs.get("partition") != PHASE2_PARTITION):
+            raise ValueError(f"Phase2-B resume requires the original prepared cache at {output_dir}; set CACHE_DIR")
         if completed:
             if not verify:
                 raise FileExistsError(f"prepared cache already completed: {output_dir}; rerun with --verify")
@@ -138,6 +140,13 @@ def prepare(input_dir, output_dir, *, verify=False, **kwargs):
             if {name: list(interval) for name, interval in expected_ranges.items()} != {
                     name: split["range"] for name, split in report["splits"].items()}:
                 raise ValueError("prepared cache supervision ranges changed; use a new CACHE_DIR")
+            if resume_phase2b:
+                # Re-padding changes randperm's length, hence even the already consumed prefix.
+                micro_batch = kwargs["world_size"] * kwargs["batch_size"]
+                if micro_batch < 1 or report["splits"]["train_b"]["rows"] % micro_batch:
+                    raise ValueError("original Phase2-B cache cannot be sharded evenly; keep the original padding")
+                print("Phase2-B resume: reusing the original prepared rows and padding", flush=True)
+                return report
             if (report.get("world_size"), report.get("batch_size")) == (
                     kwargs.get("world_size", 1), kwargs.get("batch_size", 1)):
                 print("prepared cache verified", flush=True)
@@ -262,6 +271,7 @@ if __name__ == "__main__":
     parser.add_argument("--model", type=Path)
     parser.add_argument("--max-length", type=int)
     parser.add_argument("--verify", action="store_true")
+    parser.add_argument("--resume-phase2b", action="store_true")
     parser.add_argument("--check-raw", action="store_true")
     parser.add_argument("--world-size", type=int, default=1)
     parser.add_argument("--batch-size", type=int, default=1)
@@ -269,7 +279,8 @@ if __name__ == "__main__":
     if args.check_raw:
         print("reusing completed raw cache:", json.dumps(check_raw(args.input)))
     else:
-        print(json.dumps(prepare(args.input, args.output, verify=args.verify, adaptation_tokens=args.adaptation_tokens,
+        print(json.dumps(prepare(args.input, args.output, verify=args.verify, resume_phase2b=args.resume_phase2b,
+                                 adaptation_tokens=args.adaptation_tokens,
                                  partition=args.partition,
                                  total_tokens=args.total_tokens, seed=args.seed,
                                  model_path=args.model, max_length=args.max_length,

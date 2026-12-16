@@ -78,6 +78,31 @@ def expected_trainable(name):
             else is_branch_parameter(name) if stage() == "phase2a" else True)
 
 
+def restore_reduced_cuda_rng(trainer, previous_world_size):
+    """Keep each retained logical rank's RNG, including only currently visible CUDA devices."""
+    import tempfile
+    from transformers.trainer_pt_utils import safe_globals
+
+    original = trainer._load_rng_state
+    rank = trainer.args.process_index
+    world = trainer.accelerator.num_processes
+
+    def restore(checkpoint):
+        name = f"rng_state_{rank}.pth"
+        with safe_globals():
+            rng = torch.load(Path(checkpoint) / name, map_location="cpu", weights_only=True)
+        visible = torch.cuda.device_count()
+        if (len(rng["cuda"]), visible) not in {(previous_world_size, world), (1, 1)}:
+            raise ValueError("Phase2-B resume needs matching single-node DDP device visibility")
+        rng["cuda"] = rng["cuda"][:visible]
+        # Let Trainer restore Python, NumPy, CPU and CUDA exactly once at its normal skip boundary.
+        with tempfile.TemporaryDirectory() as directory:
+            torch.save(rng, Path(directory) / name)
+            return original(directory)
+
+    trainer._load_rng_state = restore
+
+
 def branch_gradient_group(name):
     if name.startswith("model.feature_memory_builder.feature_embedding."):
         return "feature_embedding"
@@ -361,9 +386,12 @@ class CCLLMCallback(TrainerCallback):
             if not (checkpoint / "optimizer.pt").is_file() or not (checkpoint / "scheduler.pt").is_file() or not list(checkpoint.glob("rng_state*.pth")):
                 raise ValueError("same-stage resume requires saved optimizer, scheduler and RNG state")
             if (saved.get("stage") != stage() or saved.get("partition_contract") != contract
-                    or saved.get("runtime_contract") != self.phase2_runtime_contract
                     or saved.get("global_step") != state.global_step):
                 raise ValueError("resume checkpoint stage/partition/training configuration mismatch")
+            if stage() == "phase2b":
+                self.resume_phase2b(args, state, checkpoint, saved)
+            elif saved.get("runtime_contract") != self.phase2_runtime_contract:
+                raise ValueError("resume checkpoint training configuration mismatch")
             self.trainer.cc_llm_consumed_targets = saved["supervised_targets"]
             self.trainer.cc_llm_consumed_samples = saved["supervised_samples"]
         elif stage() == "phase2b":
@@ -374,8 +402,46 @@ class CCLLMCallback(TrainerCallback):
                 raise ValueError("A to B must start a new optimizer/scheduler lifecycle")
         elif saved.get("stage") in {"phase2a", "phase2b"}:
             raise ValueError("Phase2-A starts from Align; resume an A checkpoint with RESUME_FROM_CHECKPOINT")
-        if self.phase2_runtime_contract["world_size"] != report["world_size"] or args.per_device_train_batch_size != report["batch_size"]:
+        if resume and stage() == "phase2b":
+            if len(self.trainer.train_dataset) != split["rows"]:
+                raise ValueError("Phase2-B resume requires the original cached row count including padding")
+        elif self.phase2_runtime_contract["world_size"] != report["world_size"] or args.per_device_train_batch_size != report["batch_size"]:
             raise ValueError("Phase2 cache geometry does not match the trainer")
+
+    def resume_phase2b(self, args, state, checkpoint, saved):
+        old, new = saved["runtime_contract"], self.phase2_runtime_contract
+        world = new["world_size"]
+        rows = self.phase2_split["rows"]
+        effective = world * new["batch_size"] * new["gradient_accumulation_steps"]
+        if saved.get("prepared_rows", rows) != rows:
+            raise ValueError("Phase2-B prepared row count changed since checkpoint")
+        if world > 1 and not (checkpoint / f"rng_state_{args.process_index}.pth").is_file():
+            raise ValueError(f"missing resume RNG for rank {args.process_index}")
+        if old != new:
+            # Swift BatchSamplerShard strides through a single seeded permutation. The
+            # same rows per update keep HF's global_step * accumulation skip aligned.
+            allowed = {**old, "world_size": world, "gradient_accumulation_steps": new["gradient_accumulation_steps"]}
+            if (not 1 < world < old["world_size"] or allowed != new
+                    or old["world_size"] * old["gradient_accumulation_steps"] != world * new["gradient_accumulation_steps"]):
+                raise ValueError("Phase2-B can reduce DDP ranks only with unchanged per-device and effective batch sizes")
+            previous = json.loads((checkpoint / "args.json").read_text())
+            for key in ("train_dataloader_shuffle", "group_by_length", "dataloader_drop_last"):
+                if previous[key] != getattr(args, key):
+                    raise ValueError(f"Phase2-B resume sampler changed: {key}")
+            if args.group_by_length or args.dataloader_drop_last or args.num_train_epochs != 1:
+                raise ValueError("Phase2-B GPU reduction requires the original single-pass random sampler")
+            previous_state = json.loads((checkpoint / "trainer_state.json").read_text())
+            if (previous_state["max_steps"] != state.max_steps or state.max_steps != math.ceil(rows / effective)
+                    or not math.isclose(previous_state["epoch"] * rows, state.global_step * effective, abs_tol=1e-5)):
+                raise ValueError("Phase2-B resume would change the original data cursor or scheduler length")
+            if torch.cuda.is_available():
+                restore_reduced_cuda_rng(self.trainer, old["world_size"])
+        # Trainer restores old intervals from trainer_state.json after parsing CLI options.
+        state.compute_steps(args, state.max_steps)
+        if state.is_world_process_zero:
+            print(f"[phase2b/resume] step={state.global_step}/{state.max_steps} world={old['world_size']}->{world} "
+                  f"effective_batch={effective} skipped_slots={state.global_step * effective} "
+                  f"save_steps={state.save_steps} eval_steps={state.eval_steps}", flush=True)
 
     def on_step_end(self, args, state, control, model=None, **kwargs):
         consumed = getattr(self.trainer, "cc_llm_pending_clm", None)
@@ -446,6 +512,7 @@ class CCLLMCallback(TrainerCallback):
     def phase2_state(self):
         consumed = self.trainer.cc_llm_consumed_targets
         return {"stage": stage(), "parent_model": self.phase2_parent_model,
+                "prepared_rows": self.phase2_split["rows"],
                 "partition_contract": self.phase2_contract, "runtime_contract": self.phase2_runtime_contract,
                 "supervised_targets": consumed, "supervised_samples": self.trainer.cc_llm_consumed_samples,
                 "planned_stage_targets": self.phase2_split["targets"],

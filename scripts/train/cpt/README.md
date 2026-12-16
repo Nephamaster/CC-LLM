@@ -48,7 +48,7 @@ A的prepared目录为`phase2_<长度>_60_40_adaptation`，B为`phase2_<长度>_6
 
 原生编码导出和后续准备可分开恢复：`.raw/train`、`.raw/val`完成时直接复用；准备在临时目录完成后发布，未完成目录保留为.incomplete-*。自动重建失败时保留原缓存，60:40协议成功后也保留旧物理视图。原生导出不完整时提示具体split并保留原文件；可指定新RAW_CACHE。长度、seed或预算变化仍需对应新目录。
 
-参数仍在阶段脚本顶部，单机默认自动通信端口。A发布实际最终checkpoint，B从该权重开始新的优化器/调度器；同阶段resume单独恢复optimizer、scheduler和RNG，不复用A的优化器到B。`optimizer_groups.json`记录实际覆盖的参数及初始LR；`cc_llm_state.json`保存每checkpoint的累计有效目标、真实样本与阶段/分区/训练契约。计数排除dummy和eval，resume沿用历史计数，不把已跳过的数据重复累计。跨阶段、跨分区、改变训练几何或缺失优化器状态的resume会报错。
+参数仍在阶段脚本顶部，单机默认自动通信端口。A发布实际最终checkpoint，B从该权重开始新的优化器/调度器；同阶段resume单独恢复optimizer、scheduler和RNG，不复用A的优化器到B。`optimizer_groups.json`记录实际覆盖的参数及初始LR；`cc_llm_state.json`保存每checkpoint的累计有效目标、真实样本与阶段/分区/训练契约。计数排除dummy和eval，resume沿用历史计数，不把已跳过的数据重复累计。跨阶段、跨分区或缺失优化器状态的resume会报错。A要求原训练配置，B另支持下述缩卡恢复。
 
 完整监督预算到达时强制保存终点。`next_stage_model.txt`仍可指向B的有限Dev最佳checkpoint，`budget_endpoint_model.txt`单独指向完整40%结束时的checkpoint；`checkpoint_selection.json`明确两者路径及各自累计Token，不把早期最佳模型标成10B终点。`phase2_training_report.json`记录计划/实际Token、样本、step、参数组、运行时间和设备。未完整消耗阶段预算时保留checkpoint及partial报告，不发布完成指针；此时可同阶段resume。CPT逻辑根目录同步发布B的最佳/终点指针，旧指针目标记录在新运行的selection报告中，旧模型文件不删除。
 
@@ -61,3 +61,18 @@ CPT支持MAX_STEPS（默认-1，单遍）与SAVE_ONLY_MODEL（默认false）。P
 ```bash
 RESUME_FROM_CHECKPOINT=/path/to/checkpoint-N bash scripts/train/cpt/phase2_b.sh
 ```
+
+Phase2-B 默认在原版本目录续跑。加 `RESUME_NEW_VERSION=true` 时，仍从指定断点恢复优化器、调度器和全局步数，Swift 在同一个 `joint/` 下自动创建下一版本。若已有 `v0-时间戳`，新日志和后续 checkpoint 写入 `v1-时间戳`。新版本的保存轮转仅作用于新目录。原版本若仍持有最佳模型，选优指针可以继续指向它，完整预算终点则指向新版本。
+
+Phase2-B 单机 DDP 可以从 8 卡 × 每卡 1 × 累积 16，恢复到 4 卡 × 每卡 1 × 累积 32。保留原始训练缓存及其补齐行、每卡 batch、有效 batch、随机种子和单遍采样设置。不要重新准备四卡缓存。恢复时只使用 B 自己的完整 checkpoint，无需再查 A 的指针。新保存和验证间隔按全局 step 生效。
+
+```bash
+CUDA_VISIBLE_DEVICES=4,5,6,7 NPROC_PER_NODE=4 \
+MODEL_VARIANT=pgca MODEL_NAME=B-Char-PGCA STAGES=phase2_b \
+TRAIN_BATCH_SIZE=1 GRAD_ACCUMULATION=32 EVAL_BATCH_SIZE=1 \
+SAVE_STEPS=1000 EVAL_STEPS=1000 ENABLE_AUXILIARY_TASKS=false \
+RESUME_FROM_CHECKPOINT=/path/to/phase2_60_40/joint/vN/checkpoint-3500 \
+bash scripts/train/run.sh
+```
+
+在日志中核对 `[phase2b/resume]` 的 step、有效 batch、跳过的全局样本槽数和保存周期。缩卡按保留的逻辑 rank 恢复 RNG，浮点归约顺序及随机流分配会改变，不保证权重逐位相同。
