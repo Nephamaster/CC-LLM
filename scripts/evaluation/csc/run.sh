@@ -2,7 +2,10 @@
 set -euo pipefail
 TASK_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 source "$TASK_DIR/../common.sh"
-configure_evaluation "$TASK_DIR" csc
+CSC_DATASETS="${CSC_DATASETS:-core}"
+protocol=""
+[[ "$CSC_DATASETS" == core ]] || protocol="$CSC_DATASETS"
+configure_evaluation "$TASK_DIR" csc "$protocol"
 STAGE="${STAGE:-all}"
 case "$STAGE" in all|prepare|infer|score) ;; *) echo "Invalid STAGE" >&2; exit 2 ;; esac
 if [[ "$STAGE" == all || "$STAGE" == infer ]]; then
@@ -11,7 +14,7 @@ fi
 printf '[evaluation][csc] stage=%s output=%s\n' "$STAGE" "$OUT"
 if [[ "$STAGE" == all || "$STAGE" == prepare ]]; then
   printf '[evaluation][csc] preparing inputs\n'
-  "$PYTHON" -B -m scripts.evaluation.csc.prepare --output "$OUT/input.jsonl"
+  "$PYTHON" -B -m scripts.evaluation.csc.prepare --datasets "$CSC_DATASETS" --output "$OUT/input.jsonl"
   printf '[evaluation][csc] inputs ready\n'
 fi
 if [[ "$STAGE" == all || "$STAGE" == infer ]]; then

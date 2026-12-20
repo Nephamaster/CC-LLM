@@ -44,11 +44,14 @@ data/
 └── evaluation/
     ├── ppl/*.jsonl
     ├── csc/{cscd_test,car,cot,enc,gam,mec,new,nov}.jsonl
+    ├── csc/{rSIGHAN13,rSIGHAN14,rSIGHAN15,law,med,odw}.jsonl
+    ├── csc/{yacsc_with_ge,yacsc_no_ge,faspell_ocr}.jsonl
+    ├── gaokao/{Data,Bench}/
     ├── cgec/{FCGEC,NaCGEC}/
     └── ancient/{c3bench,FuxiBench}/
 ```
 
-Unihan可用已解压文件替代zip。通用Benchmark不要求打包，由评估器通过HF镜像获取并缓存。
+Unihan可用已解压文件替代zip。LMEH 的六项通用测试通过 HF 镜像获取并缓存。扩展 CSC 和 GAOKAO-Bench 使用本地数据，仅在选择对应任务时需要。
 
 预训练目录有 `.tar.xz` 时，**训练前必须解压到同目录**：
 
@@ -171,7 +174,18 @@ CUDA_VISIBLE_DEVICES=0 MODEL_NAME="${BASE_MODEL_NAME}-Char-PGCA-Align-CPT-INS" \
 BENCHMARKS=ppl,lmeh bash scripts/evaluation/run.sh
 ```
 
-其他选项：`csc,fcgec_valid,fcgec_test,nacgec,nacgec_test,ancient_c3,ancient_fuxi`，可逗号分隔。
+可另外选择 `cmmlu,gaokao,csc,fcgec_valid,fcgec_test,nacgec,nacgec_test,ancient_c3,ancient_fuxi`，用逗号分隔。
+
+在一张卡上顺序跑 CMMLU、GAOKAO-Bench 和全部 CSC 测试集。两项通用评估用合并后的 INS，只有 CSC 加载专项 LoRA。
+
+```bash
+CUDA_VISIBLE_DEVICES=0 MODEL_NAME="${BASE_MODEL_NAME}-Char-PGCA-Align-CPT-INS" \
+MODEL=/absolute/path/to/merged CSC_LORA=/absolute/path/to/csc/checkpoint-N \
+BENCHMARKS=cmmlu,gaokao,csc CSC_DATASETS=all BATCH_SIZE=4 \
+bash scripts/evaluation/run.sh
+```
+
+原 CSC 默认范围不变。只增测 rSIGHAN、ECSpell、YACSC 和 FASPell-OCR 用 `BENCHMARKS=csc CSC_DATASETS=extra`。GAOKAO-Bench 客观题自动评分，主观题单独阅卷，见[扩展评测说明](scripts/evaluation/README.md#扩展评测)。
 
 独立通用任务：
 

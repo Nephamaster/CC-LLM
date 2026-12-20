@@ -11,7 +11,8 @@ bash scripts/evaluation/run.sh
 ```text
 ppl/run.sh       原始文本 PPL
 lmeh/run.sh      MMLU、ARC-Challenge、SQuAD v2、GSM8K、CMMLU、CLUE
-csc/run.sh       CSCD-NS 与 LEMON
+csc/run.sh       CSCD-NS、LEMON-v2、rSIGHAN、ECSpell、YACSC、FASPell-OCR
+gaokao/run.sh    GAOKAO-Bench 客观题与主观题
 cgec/run.sh      FCGEC 与 NaCGEC
 ancient/run.sh   C³Bench 与 Fùxì
 ```
@@ -21,6 +22,50 @@ ancient/run.sh   C³Bench 与 Fùxì
 本分支只提供HF正式评估，Base/Char/PGCA统一走同一后端。旧协议、vLLM补充实现、独立测试和研究记录保留在main。
 
 专项默认BATCH_SIZE=32，可按显存调整；CLUE full-v3固定batch1。GPU通过CUDA_VISIBLE_DEVICES选择，一张卡运行一个HF进程；不使用torchrun或张量并行参数。
+
+## 扩展评测
+
+在仓库根目录设置 `MODEL_NAME` 为 INS 名称，`MODEL` 为带训练模板和 `args.json` 的合并 INS 目录，`CSC_LORA` 为对应 CSC 的 adapter checkpoint。总入口可从标准训练目录的指针读取模型和 adapter，非标准目录请显式传入。以下命令可分卡运行。
+
+```bash
+CUDA_VISIBLE_DEVICES=0 BENCHMARKS=csc CSC_DATASETS=all BATCH_SIZE=4 bash scripts/evaluation/run.sh
+CUDA_VISIBLE_DEVICES=1 BENCHMARKS=cmmlu BATCH_SIZE=4 bash scripts/evaluation/run.sh
+CUDA_VISIBLE_DEVICES=2 BENCHMARKS=gaokao BATCH_SIZE=4 bash scripts/evaluation/run.sh
+```
+
+CMMLU 沿用 LMEH 5-shot、67 个学科。选择 `lmeh` 已包含 CMMLU。仅对 CSC 使用专项 LoRA 和对应 Dev 验收，直接运行 `csc/run.sh` 时传 `LORA="$CSC_LORA"`。
+
+### CSC 测试集
+
+`CSC_DATASETS=core` 是原来的 CSCD-NS 与 LEMON-v2。用 `extra` 单跑新增部分，用 `all` 全跑，也可列出 `sighan15,ecspell,faspell_ocr` 等组合。新增范围在模型结果目录下多一级选择名称，独立分配 vN。
+
+| 选择值 | 条数 | 数据与取数口径 |
+|---|---:|---|
+| `cscd_ns`、`lemon_v2` | 5,000、21,731 | 原有测试集，LEMON 七域宏平均 |
+| `sighan` 或 `sighan13`、`sighan14`、`sighan15` | 1,000、1,062、1,100 | 本地简体修订版，按 `rsighan13/14/15` 分开出分，未做繁简转换 |
+| `ecspell` | 1,500 | [ECSpell](https://github.com/aopolin-lv/ECSpell) 的 law、med、odw 测试集，各 500 条，三域分别报告并取宏平均 |
+| `yacsc` 或 `yacsc_with_ge`、`yacsc_no_ge` | 各 2,550 | [YACSC](https://github.com/blcuicall/yacsc) 同一批句子的保留语法错误版和已修语法版，分别只纠拼写，分开报告 |
+| `faspell_ocr` | 1,000 | [FASPell](https://github.com/iqiyi/FASPell/blob/master/data/ocr_test_1000.txt) 的 OCR 测试集 |
+
+所有集合沿用下文的 CSC 统一评分，跨集合比较取各自的 `table_metrics` 和 `sentence_table_metrics`。合计行数包含 YACSC 的两种视图，不能作为独立句数。rSIGHAN13、14 与 YACSC 仓库目前公开的 SIGHAN-REVISED 各有 3 行差异，实验按本地数据包标记，勿与原始繁体 SIGHAN 混报。
+
+### GAOKAO-Bench
+
+使用 [OpenLMLab 2010–2022 年题集](https://github.com/OpenLMLab/GAOKAO-Bench) 的 `Data/{Objective_Questions,Subjective_Questions}` 和 `Bench/*Prompt*.json`。默认 `SPLIT=all`，可选 `objective` 或 `subjective`。单轮用户消息只拼题型提示与题目，0-shot，贪心生成，每次最多 2,048 个新 token。英语改错的 26 题先改写再比较两篇文章，第二次输出保存在 `correction/`。
+
+- 客观题 1,781 组、2,944 小题。按上游规则抽取答案，缺答导致选项数不符时整组零分，物理多选有部分分。按分值加权，得分率见 `metrics.json` 的 `table_metrics.objective`。
+- 主观题 1,030 道。默认只生成并导出 `grading_template.jsonl`。复制到新文件，在每行 `correction_score` 数组填入一位或多位阅卷人的分数，按题取均值。也可单独指定带 Swift 训练参数的本地裁判模型，采用上游无细则阅卷提示，无法唯一解析总分或分数越界时保留待评。脚本不调用付费 API。
+- 每题得分见 `scores.jsonl`。未评完时 `subjective.pending` 记录待评数，`table_metrics.subjective` 为 null。两部分同轮全部评完后，`exam_scores` 才给出文理科各 750 分制的换算结果。报告阅卷分时应注明人工或本地裁判及模型。
+
+```bash
+# 只跑客观题
+CUDA_VISIBLE_DEVICES=2 SPLIT=objective bash scripts/evaluation/gaokao/run.sh
+
+# 以下两种阅卷方式任选其一，RUN_DIR 指向包含主观题的本次版本目录
+RUN_DIR=/path/to/gaokao/v0 STAGE=score GRADES=/path/to/grades.jsonl bash scripts/evaluation/gaokao/run.sh
+CUDA_VISIBLE_DEVICES=2 RUN_DIR=/path/to/gaokao/v0 STAGE=judge \
+JUDGE_MODEL=/path/to/local/merged bash scripts/evaluation/gaokao/run.sh
+```
 
 ## CGEC 数据与主指标
 

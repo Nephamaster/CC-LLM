@@ -25,7 +25,7 @@ fi
 IFS=, read -r -a requested_benchmarks <<< "$BENCHMARKS"
 for benchmark in "${requested_benchmarks[@]}"; do
     case "$benchmark" in
-        ppl|lmeh|csc|fcgec_valid|fcgec_test|nacgec|nacgec_test|ancient_c3|ancient_fuxi) ;;
+        ppl|lmeh|cmmlu|gaokao|csc|fcgec_valid|fcgec_test|nacgec|nacgec_test|ancient_c3|ancient_fuxi) ;;
         *) echo "Unknown evaluation target: $benchmark" >&2; exit 2 ;;
     esac
 done
@@ -48,9 +48,16 @@ fi
 if selected lmeh; then
     MODEL="$MODEL" MODEL_NAME="$MODEL_NAME" PYTHON="$PYTHON" BENCHMARK=all \
         bash "$ROOT/scripts/evaluation/lmeh/run.sh"
+elif selected cmmlu; then
+    MODEL="$MODEL" MODEL_NAME="$MODEL_NAME" PYTHON="$PYTHON" BENCHMARK=cmmlu \
+        bash "$ROOT/scripts/evaluation/lmeh/run.sh"
+fi
+if selected gaokao; then
+    MODEL="$MODEL" MODEL_NAME="$MODEL_NAME" PYTHON="$PYTHON" \
+        bash "$ROOT/scripts/evaluation/gaokao/run.sh"
 fi
 if selected csc; then
-    adapter="$(adapter_path CSC)"
+    adapter="${CSC_LORA:-$(adapter_path CSC)}"
     LORA="$adapter" MODEL="$MODEL" MODEL_NAME="${MODEL_NAME}-CSC" PYTHON="$PYTHON" \
         bash "$ROOT/scripts/evaluation/csc/run.sh"
 fi
