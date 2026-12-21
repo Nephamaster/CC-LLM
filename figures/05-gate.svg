@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="204" viewBox="0 0 1000 204" lang="zh-CN" role="img">
+<title>图 5　动态标量门控置于 PGCA 输出之后</title>
+<defs>
+<marker id="arrow0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#577083"/></marker>
+<marker id="arrow1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#00796F"/></marker>
+<marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#4154A4"/></marker>
+<marker id="arrow3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#172F46"/></marker>
+<marker id="arrow4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#985317"/></marker>
+<marker id="arrow5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#94AABD"/></marker>
+</defs><g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<rect x="0" y="0" width="1000" height="204" fill="#F5F9FA" rx="15" stroke="none" stroke-width="1.5"/>
+<rect x="21" y="72" width="149" height="62" fill="#172F46" rx="9" stroke="none" stroke-width="1.5"/>
+<text x="95.5" y="110.56" text-anchor="middle" font-weight="700" font-size="21" fill="#FFFFFF">输入 h</text>
+<path d="M170 103H209" fill="none" stroke="#172F46" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow3)"/>
+<rect x="213" y="72" width="153" height="62" fill="#FFFFFF" rx="9" stroke="#94AABD" stroke-width="1.5"/>
+<text x="289.5" y="110.56" text-anchor="middle" font-weight="700" font-size="21" fill="#172F46">RMSNorm</text>
+<path d="M366 103H397V46H427" fill="none" stroke="#00796F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow1)"/>
+<path d="M397 103V158H427" fill="none" stroke="#4154A4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow2)"/>
+<rect x="431" y="19" width="183" height="54" fill="#DDF4EE" rx="9" stroke="none" stroke-width="1.5"/>
+<text x="522.5" y="53.56" text-anchor="middle" font-weight="700" font-size="21" fill="#00796F">PGCA 增量 Δ</text>
+<rect x="431" y="131" width="183" height="54" fill="#E9EDFF" rx="9" stroke="none" stroke-width="1.5"/>
+<text x="522.5" y="165.2" text-anchor="middle" font-weight="700" font-size="20" fill="#4154A4">门控 g = 2σ(·)</text>
+<path d="M614 46H679V76" fill="none" stroke="#00796F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow1)"/>
+<path d="M614 158H679V131" fill="none" stroke="#4154A4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow2)"/>
+<rect x="650" y="78" width="58" height="50" fill="#172F46" rx="9" stroke="none" stroke-width="1.5"/>
+<text x="679.0" y="113.08" text-anchor="middle" font-weight="700" font-size="28" fill="#FFFFFF">×</text>
+<path d="M708 103H812" fill="none" stroke="#172F46" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow3)"/>
+<text x="760" y="91" text-anchor="middle" font-weight="700" font-size="18" fill="#172F46">g × Δ</text>
+<rect x="816" y="76" width="59" height="54" fill="#00796F" rx="9" stroke="none" stroke-width="1.5"/>
+<text x="845.5" y="113.08" text-anchor="middle" font-weight="700" font-size="28" fill="#FFFFFF">+</text>
+<path d="M875 103H926" fill="none" stroke="#172F46" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow3)"/>
+<text x="951" y="110" text-anchor="middle" font-weight="700" font-size="25" fill="#172F46">h′</text>
+<path d="M94 72V12H844V70" fill="none" stroke="#577083" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow0)"/>
+<rect x="188" y="2" width="181" height="28" fill="#F5F9FA" rx="3" stroke="none" stroke-width="1.5"/>
+<text x="278" y="24" text-anchor="middle" font-weight="600" font-size="18" fill="#577083">h + 自注意力输出</text>
+</g></svg>

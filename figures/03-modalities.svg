@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="283" viewBox="0 0 1000 283" lang="zh-CN" role="img">
+<title>图 3　严格去模态与等架构错配</title>
+<defs>
+<marker id="arrow0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#577083"/></marker>
+<marker id="arrow1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#00796F"/></marker>
+<marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#4154A4"/></marker>
+<marker id="arrow3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#172F46"/></marker>
+<marker id="arrow4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#985317"/></marker>
+<marker id="arrow5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#94AABD"/></marker>
+</defs><g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<rect x="0" y="0" width="1000" height="283" fill="#F5F9FA" rx="15" stroke="none" stroke-width="1.5"/>
+<text x="25" y="37" text-anchor="start" font-weight="700" font-size="23" fill="#172F46">D　严格删除输入路径</text>
+<text x="532" y="37" text-anchor="start" font-weight="700" font-size="23" fill="#172F46">S　保持槽数与模型结构</text>
+<path d="M498 25V260" fill="none" stroke="#94AABD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="248" y="73" text-anchor="middle" font-weight="700" font-size="19" fill="#577083">读音</text>
+<text x="386" y="73" text-anchor="middle" font-weight="700" font-size="19" fill="#577083">字形</text>
+<text x="27" y="109" text-anchor="start" font-weight="700" font-size="19" fill="#172F46">D-PG　完整</text>
+<rect x="185" y="84" width="126" height="37" fill="#00796F" rx="9" stroke="none" stroke-width="1.5"/>
+<text x="248.0" y="108.98" text-anchor="middle" font-weight="700" font-size="18" fill="#FFFFFF">保留</text>
+<rect x="323" y="84" width="126" height="37" fill="#4154A4" rx="9" stroke="none" stroke-width="1.5"/>
+<text x="386.0" y="108.98" text-anchor="middle" font-weight="700" font-size="18" fill="#FFFFFF">保留</text>
+<text x="27" y="156" text-anchor="start" font-weight="700" font-size="19" fill="#172F46">D-P　仅字音</text>
+<rect x="185" y="131" width="126" height="37" fill="#00796F" rx="9" stroke="none" stroke-width="1.5"/>
+<text x="248.0" y="155.98" text-anchor="middle" font-weight="700" font-size="18" fill="#FFFFFF">保留</text>
+<rect x="323" y="131" width="126" height="37" fill="#EAF0F4" rx="9" stroke="none" stroke-width="1.5"/>
+<text x="386.0" y="155.98" text-anchor="middle" font-weight="700" font-size="18" fill="#577083">关闭</text>
+<text x="27" y="203" text-anchor="start" font-weight="700" font-size="19" fill="#172F46">D-G　仅字形</text>
+<rect x="185" y="178" width="126" height="37" fill="#EAF0F4" rx="9" stroke="none" stroke-width="1.5"/>
+<text x="248.0" y="202.98" text-anchor="middle" font-weight="700" font-size="18" fill="#577083">关闭</text>
+<rect x="323" y="178" width="126" height="37" fill="#4154A4" rx="9" stroke="none" stroke-width="1.5"/>
+<text x="386.0" y="202.98" text-anchor="middle" font-weight="700" font-size="18" fill="#FFFFFF">保留</text>
+<text x="27" y="250" text-anchor="start" font-weight="700" font-size="19" fill="#172F46">D-Ø　旁路</text>
+<rect x="185" y="225" width="126" height="37" fill="#EAF0F4" rx="9" stroke="none" stroke-width="1.5"/>
+<text x="248.0" y="249.98" text-anchor="middle" font-weight="700" font-size="18" fill="#577083">关闭</text>
+<rect x="323" y="225" width="126" height="37" fill="#EAF0F4" rx="9" stroke="none" stroke-width="1.5"/>
+<text x="386.0" y="249.98" text-anchor="middle" font-weight="700" font-size="18" fill="#577083">关闭</text>
+<text x="733" y="77" text-anchor="middle" font-weight="700" font-size="20" fill="#4154A4">真形</text>
+<text x="891" y="77" text-anchor="middle" font-weight="700" font-size="20" fill="#4154A4">错形</text>
+<text x="584" y="128" text-anchor="middle" font-weight="700" font-size="20" fill="#00796F">真音</text>
+<text x="584" y="195" text-anchor="middle" font-weight="700" font-size="20" fill="#00796F">错音</text>
+<rect x="659" y="90" width="146" height="57" fill="#00796F" rx="9" stroke="none" stroke-width="1.5"/>
+<text x="732.0" y="126.78" text-anchor="middle" font-weight="700" font-size="23" fill="#FFFFFF">S11</text>
+<rect x="817" y="90" width="146" height="57" fill="#DDF4EE" rx="9" stroke="none" stroke-width="1.5"/>
+<text x="890.0" y="126.78" text-anchor="middle" font-weight="700" font-size="23" fill="#00796F">S10</text>
+<rect x="659" y="156" width="146" height="57" fill="#E9EDFF" rx="9" stroke="none" stroke-width="1.5"/>
+<text x="732.0" y="192.78" text-anchor="middle" font-weight="700" font-size="23" fill="#4154A4">S01</text>
+<rect x="817" y="156" width="146" height="57" fill="#EAF0F4" rx="9" stroke="none" stroke-width="1.5"/>
+<text x="890.0" y="192.78" text-anchor="middle" font-weight="700" font-size="23" fill="#172F46">S00</text>
+<text x="755" y="253" text-anchor="middle" font-weight="700" font-size="20" fill="#172F46">交互量　S11 − S10 − S01 + S00</text>
+</g></svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="315" viewBox="0 0 1000 315" lang="zh-CN" role="img">
+<title>图 1　共同父权重与四个训练条件</title>
+<defs>
+<marker id="arrow0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#577083"/></marker>
+<marker id="arrow1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#00796F"/></marker>
+<marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#4154A4"/></marker>
+<marker id="arrow3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#172F46"/></marker>
+<marker id="arrow4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#985317"/></marker>
+<marker id="arrow5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#94AABD"/></marker>
+</defs><g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<rect x="0" y="0" width="1000" height="315" fill="#F5F9FA" rx="15" stroke="none" stroke-width="1.5"/>
+<rect x="20" y="106" width="165" height="81" fill="#172F46" rx="9" stroke="none" stroke-width="1.5"/>
+<text x="102.5" y="154.06" text-anchor="middle" font-weight="700" font-size="21" fill="#172F46"></text>
+<text x="102" y="140" text-anchor="middle" font-weight="700" font-size="24" fill="#FFFFFF">Qwen3</text>
+<text x="102" y="167" text-anchor="middle" font-weight="500" font-size="20" fill="#FFFFFF">1.7B-Base</text>
+<path d="M102 106V44H452" fill="none" stroke="#577083" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow0)"/>
+<rect x="457" y="19" width="296" height="50" fill="#EAF0F4" rx="9" stroke="none" stroke-width="1.5"/>
+<text x="605.0" y="51.2" text-anchor="middle" font-weight="700" font-size="20" fill="#172F46">B0　原词表 · 直接后训练</text>
+<path d="M185 147H224" fill="none" stroke="#577083" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow0)"/>
+<rect x="228" y="106" width="180" height="81" fill="#DDF4EE" rx="9" stroke="none" stroke-width="1.5"/>
+<text x="318.0" y="154.06" text-anchor="middle" font-weight="700" font-size="21" fill="#00796F"></text>
+<text x="318" y="139" text-anchor="middle" font-weight="700" font-size="23" fill="#00796F">Char-Align</text>
+<text x="318" y="166" text-anchor="middle" font-weight="500" font-size="19" fill="#00796F">共享对齐主干</text>
+<path d="M408 147H434V108H455" fill="none" stroke="#00796F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow1)"/>
+<path d="M434 147V229H455" fill="none" stroke="#00796F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow1)"/>
+<rect x="458" y="81" width="295" height="54" fill="#FFFFFF" rx="9" stroke="#94AABD" stroke-width="1.5"/>
+<text x="605.5" y="115.2" text-anchor="middle" font-weight="700" font-size="20" fill="#172F46">C0　字符主干 · 无 CPT</text>
+<rect x="458" y="143" width="295" height="46" fill="#E9EDFF" rx="9" stroke="none" stroke-width="1.5"/>
+<text x="605.5" y="173.2" text-anchor="middle" font-weight="700" font-size="20" fill="#4154A4">C1　普通文本 CPT</text>
+<rect x="458" y="201" width="295" height="51" fill="#FFFFFF" rx="9" stroke="#94AABD" stroke-width="1.5"/>
+<text x="605.5" y="233.7" text-anchor="middle" font-weight="700" font-size="20" fill="#172F46">P0　PGCA 仅后训练</text>
+<rect x="458" y="260" width="295" height="43" fill="#00796F" rx="9" stroke="none" stroke-width="1.5"/>
+<text x="605.5" y="288.7" text-anchor="middle" font-weight="700" font-size="20" fill="#FFFFFF">P1　PGCA CPT · 60/40</text>
+<path d="M434 166H455" fill="none" stroke="#00796F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow1)"/>
+<path d="M434 229V281H455" fill="none" stroke="#00796F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow1)"/>
+<path d="M754 44 H789" fill="none" stroke="#94AABD" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M754 108 H789" fill="none" stroke="#94AABD" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M754 166 H789" fill="none" stroke="#94AABD" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M754 227 H789" fill="none" stroke="#94AABD" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M754 281 H789" fill="none" stroke="#94AABD" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M789 44V281" fill="none" stroke="#94AABD" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M789 158H820" fill="none" stroke="#577083" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow0)"/>
+<rect x="824" y="85" width="154" height="145" fill="#172F46" rx="9" stroke="none" stroke-width="1.5"/>
+<text x="901.0" y="165.06" text-anchor="middle" font-weight="700" font-size="21" fill="#172F46"></text>
+<text x="901" y="123" text-anchor="middle" font-weight="700" font-size="21" fill="#FFFFFF">统一 INS</text>
+<text x="901" y="163" text-anchor="middle" font-weight="700" font-size="21" fill="#FFFFFF">独立 CSC</text>
+<text x="901" y="203" text-anchor="middle" font-weight="700" font-size="21" fill="#FFFFFF">同集评测</text>
+<text x="204" y="254" text-anchor="middle" font-weight="700" font-size="22" fill="#00796F">字符化后构成 2 × 2 对照</text>
+<text x="204" y="282" text-anchor="middle" font-weight="500" font-size="19" fill="#577083">有无 PGCA　×　有无 CPT</text>
+</g></svg>

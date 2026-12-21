@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="356" viewBox="0 0 1000 356" lang="zh-CN" role="img">
+<title>图 2　按位置读取的三级音形记忆</title>
+<defs>
+<marker id="arrow0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#577083"/></marker>
+<marker id="arrow1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#00796F"/></marker>
+<marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#4154A4"/></marker>
+<marker id="arrow3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#172F46"/></marker>
+<marker id="arrow4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#985317"/></marker>
+<marker id="arrow5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#94AABD"/></marker>
+</defs><g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<rect x="0" y="0" width="1000" height="356" fill="#F5F9FA" rx="15" stroke="none" stroke-width="1.5"/>
+<rect x="20" y="22" width="216" height="68" fill="#DDF4EE" rx="9" stroke="none" stroke-width="1.5"/>
+<text x="128.0" y="63.56" text-anchor="middle" font-weight="700" font-size="21" fill="#172F46"></text>
+<text x="128" y="50" text-anchor="middle" font-weight="700" font-size="20" fill="#00796F">字音 P · 最多 16 槽</text>
+<text x="128" y="76" text-anchor="middle" font-weight="500" font-size="17" fill="#00796F">音节 / 声母 / 韵母 / 调</text>
+<rect x="20" y="103" width="216" height="68" fill="#E9EDFF" rx="9" stroke="none" stroke-width="1.5"/>
+<text x="128.0" y="144.56" text-anchor="middle" font-weight="700" font-size="21" fill="#172F46"></text>
+<text x="128" y="131" text-anchor="middle" font-weight="700" font-size="20" fill="#4154A4">字形 G · 1 槽</text>
+<text x="128" y="157" text-anchor="middle" font-weight="500" font-size="17" fill="#4154A4">笔画 / 部首信息 / 结构</text>
+<path d="M236 56H261V79H279" fill="none" stroke="#00796F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow1)"/>
+<path d="M236 137H261V114H279" fill="none" stroke="#4154A4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow2)"/>
+<rect x="282" y="59" width="120" height="76" fill="#FFFFFF" rx="9" stroke="#94AABD" stroke-width="1.5"/>
+<text x="342.0" y="104.56" text-anchor="middle" font-weight="700" font-size="21" fill="#172F46"></text>
+<text x="342" y="91" text-anchor="middle" font-weight="700" font-size="24" fill="#172F46">M0</text>
+<text x="342" y="118" text-anchor="middle" font-weight="500" font-size="18" fill="#577083">本字特征</text>
+<path d="M402 97 H447" fill="none" stroke="#00796F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow1)"/>
+<rect x="451" y="42" width="139" height="110" fill="#DDF4EE" rx="10" stroke="none" stroke-width="1.5"/>
+<text x="520.5" y="72" text-anchor="middle" font-weight="700" font-size="20" fill="#00796F">C1 · 4 层</text>
+<text x="520.5" y="99" text-anchor="middle" font-weight="500" font-size="18" fill="#00796F">因果编码</text>
+<text x="520.5" y="135" text-anchor="middle" font-weight="700" font-size="25" fill="#00796F">M1</text>
+<path d="M521 152V228" fill="none" stroke="#00796F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow1)"/>
+<text x="533" y="194" text-anchor="start" font-weight="700" font-size="17" fill="#00796F">K / V</text>
+<rect x="451" y="233" width="139" height="66" fill="#172F46" rx="10" stroke="none" stroke-width="1.5"/>
+<text x="520.5" y="260" text-anchor="middle" font-weight="700" font-size="20" fill="#FFFFFF">L09–12</text>
+<text x="520.5" y="285" text-anchor="middle" font-weight="500" font-size="18" fill="#FFFFFF">PGCA × 4</text>
+<path d="M589 97 H634" fill="none" stroke="#00796F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow1)"/>
+<rect x="638" y="42" width="139" height="110" fill="#DDF4EE" rx="10" stroke="none" stroke-width="1.5"/>
+<text x="707.5" y="72" text-anchor="middle" font-weight="700" font-size="20" fill="#00796F">C2 · 4 层</text>
+<text x="707.5" y="99" text-anchor="middle" font-weight="500" font-size="18" fill="#00796F">因果编码</text>
+<text x="707.5" y="135" text-anchor="middle" font-weight="700" font-size="25" fill="#00796F">M2</text>
+<path d="M708 152V228" fill="none" stroke="#00796F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow1)"/>
+<text x="720" y="194" text-anchor="start" font-weight="700" font-size="17" fill="#00796F">K / V</text>
+<rect x="638" y="233" width="139" height="66" fill="#172F46" rx="10" stroke="none" stroke-width="1.5"/>
+<text x="707.5" y="260" text-anchor="middle" font-weight="700" font-size="20" fill="#FFFFFF">L13–16</text>
+<text x="707.5" y="285" text-anchor="middle" font-weight="500" font-size="18" fill="#FFFFFF">PGCA × 4</text>
+<path d="M590 266H633" fill="none" stroke="#172F46" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow3)"/>
+<path d="M776 97 H821" fill="none" stroke="#00796F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow1)"/>
+<rect x="825" y="42" width="139" height="110" fill="#DDF4EE" rx="10" stroke="none" stroke-width="1.5"/>
+<text x="894.5" y="72" text-anchor="middle" font-weight="700" font-size="20" fill="#00796F">C3 · 4 层</text>
+<text x="894.5" y="99" text-anchor="middle" font-weight="500" font-size="18" fill="#00796F">因果编码</text>
+<text x="894.5" y="135" text-anchor="middle" font-weight="700" font-size="25" fill="#00796F">M3</text>
+<path d="M895 152V228" fill="none" stroke="#00796F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow1)"/>
+<text x="907" y="194" text-anchor="start" font-weight="700" font-size="17" fill="#00796F">K / V</text>
+<rect x="825" y="233" width="139" height="66" fill="#172F46" rx="10" stroke="none" stroke-width="1.5"/>
+<text x="894.5" y="260" text-anchor="middle" font-weight="700" font-size="20" fill="#FFFFFF">L17</text>
+<text x="894.5" y="285" text-anchor="middle" font-weight="500" font-size="18" fill="#FFFFFF">PGCA × 1</text>
+<path d="M777 266H820" fill="none" stroke="#172F46" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow3)"/>
+<rect x="22" y="233" width="178" height="66" fill="#EAF0F4" rx="9" stroke="none" stroke-width="1.5"/>
+<text x="111.0" y="273.56" text-anchor="middle" font-weight="700" font-size="21" fill="#172F46">主干隐藏态</text>
+<path d="M200 266H243" fill="none" stroke="#172F46" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow3)"/>
+<rect x="248" y="233" width="153" height="66" fill="#FFFFFF" rx="9" stroke="#94AABD" stroke-width="1.5"/>
+<text x="324.5" y="273.56" text-anchor="middle" font-weight="700" font-size="21" fill="#172F46">L00–08</text>
+<path d="M401 266H446" fill="none" stroke="#172F46" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow3)"/>
+<text x="22" y="207" text-anchor="start" font-weight="700" font-size="19" fill="#985317">①  去音或去形在 M0 之前完成</text>
+<text x="23" y="334" text-anchor="start" font-weight="700" font-size="19" fill="#172F46">解码主干提供 Q</text>
+<text x="959" y="334" text-anchor="end" font-weight="500" font-size="18" fill="#577083">L18–27 延续主干，产生下一词元预测</text>
+</g></svg>
