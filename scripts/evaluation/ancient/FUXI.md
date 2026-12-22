@@ -31,7 +31,7 @@ Fùxì续跑会比较模型/Adapter路径、相关文件大小与修改时间、
 ```bash
 PYTHON="$PWD/.venv/evaluation/bin/python"
 SOURCE=/absolute/path/to/old/fuxi/run/vN
-OUT="$("$PYTHON" -B -m scripts.evaluation.runs "$PWD/experiment/fuxi_rescore")"
+OUT="$("$PYTHON" -B -m scripts.evaluation.runs "$PWD/output/current/validation/fuxi_rescore")"
 "$PYTHON" -B -m scripts.evaluation.ancient.score \
   --input "$SOURCE/input.jsonl" --predictions "$SOURCE/predictions.jsonl" \
   --output "$OUT/metrics.json"
@@ -49,7 +49,7 @@ OUT="$("$PYTHON" -B -m scripts.evaluation.runs "$PWD/experiment/fuxi_rescore")"
 .venv/evaluation/bin/python -B -m scripts.evaluation.ancient.calibration export \
   --predictions /path/to/base/predictions.jsonl \
   --predictions /path/to/pgca/predictions.jsonl \
-  --output "$PWD/experiment/fuxi_calibration" --per-task 15
+  --output "$PWD/output/current/validation/fuxi_calibration" --per-task 15
 ```
 
 新版本目录内的 `review.csv` 每任务每模型15条，两模型共300条。只填写 `human_verdict`（Y/N）与notes；不修改题目、参考、预测和ID。`sources.json`保存盲化来源，API裁判Prompt不包含模型身份。
@@ -98,7 +98,7 @@ CUDA_VISIBLE_DEVICES=0 .venv/evaluation/bin/python -B \
   -m scripts.evaluation.ancient.choice_diagnostic \
   --input /path/to/fuxi/input.jsonl \
   --model /path/to/INS/merged --adapter /path/to/ACT/checkpoint \
-  --output "$PWD/experiment/fuxi_choice_likelihood"
+  --output "$PWD/output/current/validation/fuxi_choice_likelihood"
 ```
 
 默认覆盖三个选择题任务，`--limit`仅供小规模连通性检查。新版本目录保存模板、候选token IDs、逐题prompt IDs、分数和任务准确率。这是诊断协议，不能覆盖生成式正式指标。

@@ -7,7 +7,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from .data import ROOT, SETS, WORK, write_json
+from .data import CONTROL_RUNS, ROOT, SETS, WORK, write_json
 from .train import CHAR, FULL_CSC, FULL_INS, read
 
 TRAIN_PY = os.getenv("TRAIN_PY", str(ROOT / ".venv/train/bin/python"))
@@ -62,7 +62,7 @@ def control(route, seed, gpus, smoke=False):
 
 
 def downstream(route, seed, gpus, smoke=False):
-    parent = WORK / ("smoke" if smoke else "training") / route / f"seed-{seed}" / "complete.json"
+    parent = (WORK / "smoke" if smoke else CONTROL_RUNS) / route / f"seed-{seed}" / "complete.json"
     if not parent.exists():
         print("blocked by unfinished post-training", parent)
         return False

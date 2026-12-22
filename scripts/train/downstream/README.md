@@ -63,7 +63,7 @@ bash scripts/train/downstream/csc.sh
 ```bash
 CUDA_VISIBLE_DEVICES=0 .venv/evaluation/bin/python -B -m scripts.train.downstream.dev_check \
   --task ancient --model /path/to/full-model --adapter /path/to/adapter-checkpoint \
-  --output outputs/evaluation/dev_check
+  --output output/current/evaluation/dev_check
 ```
 
 CSC/CGEC 将 `--task` 改为 `csc`/`cgec`。迁移训练目录后若原 Dev 路径不可用，加 `--dev /path/to/dev.jsonl`；古汉语 Dev 需自带 `channel` 或保留同目录同名 `.metadata.jsonl`。

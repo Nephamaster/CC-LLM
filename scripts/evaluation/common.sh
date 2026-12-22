@@ -21,7 +21,7 @@ configure_evaluation() {
                 echo "Evaluation names must be single directory components" >&2; return 2;
             }
         done
-        local result_root="$ROOT/outputs/evaluation"
+        local result_root="$ROOT/output/current/evaluation"
         OUT="$result_root/$benchmark/$MODEL_NAME"
         [[ -z "$protocol" ]] || OUT="$OUT/$protocol"
         [[ -z "${RUN_NAME:-}" ]] || OUT="$OUT/$RUN_NAME"

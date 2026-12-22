@@ -10,11 +10,11 @@ CC_ROOT="${CC_ROOT:-$(cd -- "$CC_PLUGIN_DIR/../../.." && pwd)}"
 # 环境、模型名称与产物根目录。本文件包含本阶段全部配置，不依赖 common.sh。
 PYTHON_CMD="${PYTHON_CMD:-$CC_ROOT/.venv/train/bin/python}"
 MODEL_NAME="${MODEL_NAME:-}"
-if [[ -z "$MODEL_NAME" && -s "$CC_ROOT/models/model_name.txt" ]]; then
-    IFS= read -r MODEL_NAME < "$CC_ROOT/models/model_name.txt"
+if [[ -z "$MODEL_NAME" && -s "$CC_ROOT/output/models/build/model_name.txt" ]]; then
+    IFS= read -r MODEL_NAME < "$CC_ROOT/output/models/build/model_name.txt"
     MODEL_NAME="${MODEL_NAME}-Align"
 fi
-TRAIN_ROOT="${TRAIN_ROOT:-$CC_ROOT/outputs/train}"
+TRAIN_ROOT="${TRAIN_ROOT:-$CC_ROOT/output/models/train}"
 
 # MODEL_NAME 为输入模型名称，如 B-Char-PGCA-Align；MODEL 优先。
 MODEL="${MODEL:-}"
@@ -27,7 +27,7 @@ MAX_LENGTH="${MAX_LENGTH:-4096}"
 if [[ -z "${RAW_CACHE:-}" && -n "${CACHE_DIR:-}" ]]; then
     RAW_CACHE="${CACHE_DIR}.raw"
 fi
-CACHE_DIR="${CACHE_DIR:-$CC_ROOT/outputs/cache/$MODEL_NAME/phase2_${MAX_LENGTH}_60_40_adaptation}"
+CACHE_DIR="${CACHE_DIR:-$CC_ROOT/output/current/cache/$MODEL_NAME/phase2_${MAX_LENGTH}_60_40_adaptation}"
 # 按实际可用有效监督目标拆分：A=floor(3*T/5)，B=T-A。
 PHASE2_TOKENS="${PHASE2_TOKENS:-10000000000}"      # A+B 总上限；不足时用实际量
 if [[ -n "${ADAPTATION_TOKENS+x}" ]]; then
@@ -92,7 +92,7 @@ if [[ -z "$MODEL" ]]; then
 fi
 
 # ==================== 2. 准备或校验训练数据 ====================
-RAW_CACHE="${RAW_CACHE:-$CC_ROOT/outputs/cache/$MODEL_NAME/phase2_${MAX_LENGTH}.raw}"
+RAW_CACHE="${RAW_CACHE:-$CC_ROOT/output/current/cache/$MODEL_NAME/phase2_${MAX_LENGTH}.raw}"
 prepare_args=(
     --input "$RAW_CACHE" --output "$CACHE_DIR"
     --model "$MODEL" --max-length "$MAX_LENGTH"

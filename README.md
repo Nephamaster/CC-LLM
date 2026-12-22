@@ -69,7 +69,7 @@ export BASE_MODEL=/absolute/path/to/Qwen3-4B-Base
 export BASE_MODEL_NAME="$(basename "$BASE_MODEL")"
 ```
 
-`data/`、`models/`、`outputs/`、环境和令牌不提交。
+`data/`、新生成的 `output/` 产物、环境和令牌不提交。
 
 ## 3. 词表与模型构建
 
@@ -78,7 +78,7 @@ BASE_MODEL="$BASE_MODEL" BASE_MODEL_NAME="$BASE_MODEL_NAME" \
 bash scripts/model_build/run.sh
 ```
 
-依次构建单汉字语义词表、音形词表/索引，迁移Embedding/LM head，再加入PGCA。产物为 `models/<B>-Char` 与 `models/<B>-Char-PGCA`。
+依次构建单汉字语义词表、音形词表/索引，迁移Embedding/LM head，再加入PGCA。产物为 `output/models/build/<B>-Char` 与 `output/models/build/<B>-Char-PGCA`。
 
 默认三个参数独立、各四层的因果特征编码器串行级联。路由边界为实际PGCA首层、首尾均值向下取整、末层。此入口只提供当前级联方案，历史Shared构建/升级在main。
 
@@ -93,7 +93,7 @@ bash scripts/model_build/run.sh
 ```bash
 CUDA_VISIBLE_DEVICES=0,1,2,3 \
 MODEL_VARIANT=pgca MODEL_NAME="${BASE_MODEL_NAME}-Char-PGCA" \
-PHASE1_MODEL="$PWD/models/${BASE_MODEL_NAME}-Char-PGCA" \
+PHASE1_MODEL="$PWD/output/models/build/${BASE_MODEL_NAME}-Char-PGCA" \
 ENABLE_AUXILIARY_TASKS=false \
 bash scripts/train/run.sh
 ```
@@ -115,7 +115,7 @@ bash scripts/train/run.sh
 ```bash
 CUDA_VISIBLE_DEVICES=0,1,2,3 \
 MODEL_VARIANT=char MODEL_NAME="${BASE_MODEL_NAME}-Char" \
-PHASE1_MODEL="$PWD/models/${BASE_MODEL_NAME}-Char" \
+PHASE1_MODEL="$PWD/output/models/build/${BASE_MODEL_NAME}-Char" \
 bash scripts/train/run.sh
 ```
 
@@ -215,11 +215,26 @@ STAGE=score bash scripts/evaluation/csc/run.sh
 
 CSC句子级使用完整raw，字符级仅对不等长预测建立独立替换投影视图，不生成清理字段；ChERRANT不依赖Python递归深度。
 
-## 6. 产物
+## 6. 实验产物与进度
 
-- `models/<模型名>/`：完整构建模型、Tokenizer和校验报告。
-- `outputs/train/<阶段模型名>/`：checkpoint、LoRA、参数、日志和完成指针。
-- `outputs/evaluation/<任务>/<模型名>/`：按协议、RUN_NAME、vN分组的预测和指标。
+所有新产物统一写入 `output/`。按用途查找，不按年份、会议或机器重复建实验目录。
+
+| 目录 | 用途 |
+|---|---|
+| `output/current/evaluation/<任务>/<模型>/` | 原始评测运行，按协议、运行名和版本分组 |
+| `output/current/results/<方法>/` | 统一评分后的逐条预测与指标 |
+| `output/current/analysis/`、`reports/` | 配对分析和导出的表格 |
+| `output/current/validation/`、`dev/` | 评分审查、口径待核的 PPL 和开发集检查 |
+| `output/current/records/`、`jobs/`、`logs/` | 实验记录、排程状态与任务日志 |
+| `output/current/cache/`、`transfers/` | 可复用缓存和服务器回传包 |
+| `output/models/build/<模型>/` | 词表、构建后的模型、Tokenizer 和校验报告 |
+| `output/models/train/<模型>/` | 训练版本、检查点、LoRA、合并模型、日志和完成指针，阶段对照按 `controls/<路线>/seed-<种子>/` 保存 |
+| `output/models/baselines/` | 外部基线权重及其训练目录 |
+| `output/history/` | 历史轮次、暂不使用的任务、旧诊断及归档包。默认不参与当期取数 |
+
+同一训练版本保留权重、优化器、训练状态、选择记录及相对链接。不要单独移动权重文件。手工指定的输入、输出和恢复目录仍优先。服务器在跑任务的统一入口可使用相对链接，查看 `output/current/records/locations.tsv` 确认实际位置。同步到本地时只取需要的结果，避免把不含权重的本地记录覆盖到服务器。
+
+进度按学校、BAAI、外部服务器分别汇报。在跑时写“等待具体任务结果”，附进度、检查时间和结束后的下一步。空闲时写下一项操作。未收到外部进度时明确标为待确认。
 
 通用评估保存results、table_metrics和samples；专项保存输入、原始预测、生成配置、Dev报告和metrics。PPL包含六领域及总体PPL/BPC/BPB；跨Tokenizer不要仅用Token PPL判断收益，应同时看BPC/BPB。
 

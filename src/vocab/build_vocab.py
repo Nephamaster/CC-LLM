@@ -14,14 +14,14 @@ from .semantic_vocab import SemanticVocabBuildConfig, SemanticVocabBuilder
 from .validate_vocab import VocabValidationConfig, VocabValidator
 
 
-DEFAULT_BASE_MODEL = Path("models/base")
-DEFAULT_CHAR_MODEL = Path("models/char")
+DEFAULT_BASE_MODEL = Path("output/models/build/base")
+DEFAULT_CHAR_MODEL = Path("output/models/build/char")
 
 
 def add_common_args(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--base-model-path", default=DEFAULT_BASE_MODEL)
     parser.add_argument("--char-model-path", type=Path, default=DEFAULT_CHAR_MODEL)
-    parser.add_argument("--hanzi-dir", type=Path, default=Path("models/.build/hanzi"))
+    parser.add_argument("--hanzi-dir", type=Path, default=Path("output/models/build/.build/hanzi"))
     parser.add_argument("--features-dir", type=Path, default=None)
     parser.add_argument("--unihan-path", type=Path, default=Path("data/model_build/unihan/Unihan.zip"))
     parser.add_argument("--fallback-unihan-dir", type=Path, default=Path("data/model_build/unihan"))

@@ -9,9 +9,8 @@ from pathlib import Path
 
 from scripts.evaluation.common import ROOT, write_json
 
-from .data import DATA, WORK
+from .data import CONTROL_RUNS, DATA, TRAIN, WORK
 
-TRAIN = Path(os.environ.get("TRAIN_ROOT", ROOT / "outputs/train")).resolve()
 NAME = "Qwen3-1.7B-Base"
 ALIGN = TRAIN / f"{NAME}-Char-PGCA-Align"
 CPT = TRAIN / f"{NAME}-Char-PGCA-Align-CPT/phase2_60_40"
@@ -126,7 +125,7 @@ def preflight(compare=False):
                 if x.dtype != y.dtype or not torch.equal(x, y):
                     raise ValueError(f"frozen parameter changed: {key}")
         write_json(
-            WORK / "backbone_comparison.json",
+            WORK / "validation/backbone_comparison.json",
             dict(equal=True, tensors=len(left), checkpoints=[str(found[k]) for k in ("full-0", "full-6b")]),
         )
         print(len(left), "identical stored backbone tensors")
@@ -159,7 +158,7 @@ def resume(root):
 
 def run(route, seed, tiny):
     model = parent(route)
-    folder = WORK / ("smoke" if tiny else "training") / route / f"seed-{seed}"
+    folder = (WORK / "smoke" if tiny else CONTROL_RUNS) / route / f"seed-{seed}"
     ins = folder / "ins"
     csc = folder / "csc"
     cards = os.environ.get("CUDA_VISIBLE_DEVICES", "0,1,2,3,4,5,6,7").split(",")

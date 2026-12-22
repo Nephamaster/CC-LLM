@@ -6,17 +6,21 @@ from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, Side
 from openpyxl.utils import get_column_letter
 
-from .data import ROOT, WORK
+from .data import CONTROL_RUNS, CURRENT, REPORTS, TRAIN, WORK
 
 PRIMARY = ("cscd_ns", "lemon_v2", "rsighan", "ecspell")
 CONTROLS = ("base", "char-align", "char-cpt", "full-0", "full-6b", "full-10b")
 MAIN = (
+    "plome",
+    "scope",
     "relm",
     "cllm-4b",
     "cllm-1.7b",
     "csrp",
     "realise",
     "c2ec",
+    "ragid",
+    "rair",
     "api-zero",
     "api-five",
     "qwen-zero",
@@ -188,8 +192,8 @@ def export():
     )
     # Recover only recorded costs. A resumed session's runtime covers that session alone.
     train = []
-    logs = list((WORK / "training").glob("*/*/**/logging.jsonl"))
-    logs += list((ROOT / "outputs/train").glob("*/**/logging.jsonl"))
+    logs = set(CONTROL_RUNS.glob("*/*/**/logging.jsonl"))
+    logs.update(TRAIN.glob("*/**/logging.jsonl"))
     for log in sorted(logs):
         folder = log.parent
         if any(x.endswith(("-ACT", "-CGEC")) for x in folder.parts):
@@ -250,7 +254,7 @@ def export():
         train,
     )
     curve = {}
-    cpt = ROOT / "outputs/train/Qwen3-1.7B-Base-Char-PGCA-Align-CPT/phase2_60_40"
+    cpt = TRAIN / "Qwen3-1.7B-Base-Char-PGCA-Align-CPT/phase2_60_40"
     for stage, run, start, stop in [
         ("adaptation", "v0-20261211-162718", 0, 30867),
         ("joint", "v0-20261215-005021", 0, 3500),
@@ -274,15 +278,16 @@ def export():
                     ]
     table("CPT curve", ["Stage", "Update", "Dev NLL", "Targets", "Run"], curve.values())
     ppl = []
-    for p in sorted((ROOT / "outputs/evaluation/history/ppl").glob("*/*/v0/metrics.json")):
+    for p in sorted((CURRENT / "evaluation/ppl").glob("*/**/v*/metrics.json")):
         m = load(p)["table_metrics"]
-        ppl.append([p.parents[2].name, p.parents[1].name, m["corpus_token_ppl"], m["bpc"], m["bpb"], str(p)])
+        model, *stage, version, _ = p.relative_to(CURRENT / "evaluation/ppl").parts
+        ppl.append([model, "/".join(stage) or version, m["corpus_token_ppl"], m["bpc"], m["bpb"], str(p)])
     table("A PPL", ["System", "Stage", "Token PPL", "BPC", "BPB", "Source"], ppl)
     general = []
     for n, tag in (("base", "base-ins-full"), ("full-10b", "phase2-60-40")):
-        for f in (ROOT / "outputs/evaluation/cmmlu").glob(f"*/{tag}/v0/table_metrics.json"):
+        for f in (CURRENT / "evaluation/cmmlu").glob(f"*/{tag}/v0/table_metrics.json"):
             general.append([n, "CMMLU", "acc", load(f)["score"], str(f)])
-        for f in (ROOT / "outputs/evaluation/gaokao").glob(f"*/all/{tag}/v0/metrics.json"):
+        for f in (CURRENT / "evaluation/gaokao").glob(f"*/all/{tag}/v0/metrics.json"):
             d = load(f)["objective"]
             general.append([n, "GAOKAO", "objective", d["correct_score"] / d["total_score"], str(f)])
     table("B General", ["System", "Benchmark", "Metric", "Ratio", "Source"], general)
@@ -327,9 +332,10 @@ def export():
             chart.series.append(Series(ref(3), ref(2), title=stage))
             chart.legend = None
             ws.add_chart(chart, "G" + str(2 + index * 18))
-    WORK.mkdir(parents=True, exist_ok=True)
-    book.save(WORK / "experiment-table.generated.xlsx")
-    print(WORK / "experiment-table.generated.xlsx")
+    REPORTS.mkdir(parents=True, exist_ok=True)
+    target = REPORTS / "experiment-table.generated.xlsx"
+    book.save(target)
+    print(target)
 
 
 if __name__ == "__main__":

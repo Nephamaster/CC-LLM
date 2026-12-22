@@ -476,8 +476,8 @@ def build_pgca_model(model_path: Path, output_path: Path, pgca_layers_arg: str |
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--model-path", type=Path, default=Path("models/char"))
-    parser.add_argument("--output-path", type=Path, default=Path("models/pgca"))
+    parser.add_argument("--model-path", type=Path, default=Path("output/models/build/char"))
+    parser.add_argument("--output-path", type=Path, default=Path("output/models/build/pgca"))
     parser.add_argument("--pgca-layers", type=str, default=None)
     parser.add_argument("--context-stage-starts", help="optional confirmation of first,floor-midpoint,last PGCA indices")
     parser.add_argument("--auxiliary-heads", action="store_true")

@@ -7,11 +7,11 @@ BENCHMARKS="${BENCHMARKS:-ppl,lmeh,csc,fcgec_valid,fcgec_test,nacgec,nacgec_test
 export HF_ENDPOINT="${HF_ENDPOINT:-https://hf-mirror.com}"
 
 [[ -x "$PYTHON" ]] || { echo "Run scripts/environment/evaluation.sh first" >&2; exit 1; }
-TRAIN_ROOT="${TRAIN_ROOT:-$ROOT/outputs/train}"
+TRAIN_ROOT="${TRAIN_ROOT:-$ROOT/output/models/train}"
 MODEL_NAME="${MODEL_NAME:-${CPT_MODEL_NAME:-}}"
 if [[ -z "$MODEL_NAME" ]]; then
-    [[ -s "$ROOT/models/model_name.txt" ]] || { echo "Set MODEL_NAME or run model_build/run.sh" >&2; exit 1; }
-    IFS= read -r MODEL_NAME < "$ROOT/models/model_name.txt"
+    [[ -s "$ROOT/output/models/build/model_name.txt" ]] || { echo "Set MODEL_NAME or run model_build/run.sh" >&2; exit 1; }
+    IFS= read -r MODEL_NAME < "$ROOT/output/models/build/model_name.txt"
     MODEL_NAME="${MODEL_NAME}-Align-CPT-INS"
 fi
 if [[ -z "${MODEL:-}" ]]; then
@@ -19,7 +19,7 @@ if [[ -z "${MODEL:-}" ]]; then
     if [[ -s "$pointer" ]]; then
         IFS= read -r MODEL < "$pointer"
     else
-        MODEL="$ROOT/models/$MODEL_NAME"
+        MODEL="$ROOT/output/models/build/$MODEL_NAME"
     fi
 fi
 IFS=, read -r -a requested_benchmarks <<< "$BENCHMARKS"

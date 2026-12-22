@@ -10,7 +10,7 @@ CC_ROOT="${CC_ROOT:-$(cd -- "$CC_PLUGIN_DIR/../../.." && pwd)}"
 # 环境、模型名称与产物根目录。本文件包含本阶段全部配置，不依赖 common.sh。
 PYTHON_CMD="${PYTHON_CMD:-$CC_ROOT/.venv/train/bin/python}"
 MODEL_NAME="${MODEL_NAME:-}"
-TRAIN_ROOT="${TRAIN_ROOT:-$CC_ROOT/outputs/train}"
+TRAIN_ROOT="${TRAIN_ROOT:-$CC_ROOT/output/models/train}"
 
 # MODEL_NAME 为输入模型名称，如 B-Char-Align；MODEL 优先。
 MODEL="${MODEL:-}"
@@ -18,7 +18,7 @@ ALIGN_OUT="${ALIGN_OUT:-$TRAIN_ROOT/$MODEL_NAME}"
 DATA_DIR="${DATA_DIR:-$CC_ROOT/data/pretrain/phase2}"
 OUT="${OUT:-$TRAIN_ROOT/${MODEL_NAME}-CPT}"
 MAX_LENGTH="${MAX_LENGTH:-4096}"
-CACHE_DIR="${CACHE_DIR:-$CC_ROOT/outputs/cache/$MODEL_NAME/char_cpt_${MAX_LENGTH}}"
+CACHE_DIR="${CACHE_DIR:-$CC_ROOT/output/current/cache/$MODEL_NAME/char_cpt_${MAX_LENGTH}}"
 PHASE2_TOKENS="${PHASE2_TOKENS:-10000000000}"        # 上限；不足时用实际量，0 表示全部
 LEARNING_RATE="${LEARNING_RATE:-1e-5}"
 RESUME_FROM_CHECKPOINT="${RESUME_FROM_CHECKPOINT:-}"

@@ -14,10 +14,10 @@ from .feature_validation import check_vocab_binding, validate_char_features
 
 @dataclass(frozen=True)
 class FeatureIndexBuildConfig:
-    tokenizer_dir: Path = Path("models/char")
-    features_dir: Path = Path("models/char/features")
-    output_jsonl: Path = Path("models/char/features/char_feature_index.jsonl")
-    output_pt: Path = Path("models/char/features/feature_index.pt")
+    tokenizer_dir: Path = Path("output/models/build/char")
+    features_dir: Path = Path("output/models/build/char/features")
+    output_jsonl: Path = Path("output/models/build/char/features/char_feature_index.jsonl")
+    output_pt: Path = Path("output/models/build/char/features/feature_index.pt")
     max_pinyin_per_char: int | None = None
     write_torch_tensor: bool = True
 
@@ -208,8 +208,8 @@ class FeatureIndexBuilder:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--tokenizer-dir", type=Path, default=Path("models/char"))
-    parser.add_argument("--features-dir", type=Path, default=Path("models/char/features"))
+    parser.add_argument("--tokenizer-dir", type=Path, default=Path("output/models/build/char"))
+    parser.add_argument("--features-dir", type=Path, default=Path("output/models/build/char/features"))
     parser.add_argument("--no-torch", action="store_true")
     args = parser.parse_args()
     config = FeatureIndexBuildConfig(

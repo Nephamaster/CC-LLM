@@ -3,7 +3,7 @@ set -euo pipefail
 source "$(dirname -- "${BASH_SOURCE[0]}")/common.sh"
 
 # ==================== CSC 参数 ====================
-# MODEL 优先；留空时读取 MODEL_NAME 对应训练根目录的完成指针，再尝试 models/MODEL_NAME。
+# MODEL 优先；留空时读取 MODEL_NAME 对应训练根目录的完成指针，再尝试 output/models/build/MODEL_NAME。
 MODEL="${MODEL:-}"
 TRAIN="${TRAIN:-$CC_ROOT/data/downstream/csc/csc_mix_dedup.jsonl}"
 DEV="${DEV:-$CC_ROOT/data/downstream/csc/cscd_dev.jsonl}"

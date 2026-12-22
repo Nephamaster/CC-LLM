@@ -3,8 +3,8 @@ set -euo pipefail
 
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)"
 PYTHON_CMD="${PYTHON_CMD:-$ROOT/.venv/train/bin/python}"
-BASE_MODEL="${BASE_MODEL:-$ROOT/models/base}"
-CHAR_MODEL="${CHAR_MODEL:-$ROOT/models/char}"
+BASE_MODEL="${BASE_MODEL:-$ROOT/output/models/build/base}"
+CHAR_MODEL="${CHAR_MODEL:-$ROOT/output/models/build/char}"
 
 cd "$ROOT"
 export PYTHONDONTWRITEBYTECODE=1

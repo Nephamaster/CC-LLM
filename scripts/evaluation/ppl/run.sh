@@ -11,7 +11,7 @@ if [[ -z "${OUT:-}" ]]; then
       echo "Evaluation names must be single directory components" >&2; exit 2;
     }
   done
-  OUT="$ROOT/outputs/evaluation/ppl/$MODEL_NAME"
+  OUT="$ROOT/output/current/evaluation/ppl/$MODEL_NAME"
   [[ -z "${RUN_NAME:-}" ]] || OUT="$OUT/$RUN_NAME"
 fi
 cd "$ROOT"

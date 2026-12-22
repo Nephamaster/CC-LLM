@@ -17,7 +17,7 @@ from .feature_memory import FeatureMemoryBuilder, load_feature_index
 
 @dataclass(frozen=True)
 class EmbeddingValidationConfig:
-    char_model_path: Path = Path("models/char")
+    char_model_path: Path = Path("output/models/build/char")
     trust_remote_code: bool = True
     torch_dtype: str = "auto"
     validate_model_weights: bool = True
@@ -123,7 +123,7 @@ class EmbeddingValidator:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--char-model-path", type=Path, default=Path("models/char"))
+    parser.add_argument("--char-model-path", type=Path, default=Path("output/models/build/char"))
     parser.add_argument("--skip-model-weights", action="store_true")
     parser.add_argument("--torch-dtype", default="auto")
     args = parser.parse_args()

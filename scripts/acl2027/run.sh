@@ -5,7 +5,7 @@ export HF_ENDPOINT="${HF_ENDPOINT:-https://hf-mirror.com}"
 export PYTHONDONTWRITEBYTECODE=1
 export TRAIN_PY="${TRAIN_PY:-$PWD/.venv/train/bin/python}"
 export EVAL_PY="${EVAL_PY:-$PWD/.venv/evaluation/bin/python}"
-export ACL_OUT="${ACL_OUT:-$PWD/outputs/acl2027}"
+export ACL_OUT="${ACL_OUT:-$PWD/output/current}"
 export OMP_NUM_THREADS="${OMP_NUM_THREADS:-2}"
 cmd="${1:-check}"
 if (( $# )); then shift; fi

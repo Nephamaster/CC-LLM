@@ -12,7 +12,7 @@ if [[ ",${BENCHMARK:-all}," == *,clue,* || ",${BENCHMARK:-all}," == *,all,* ]]; 
 cd "$ROOT"
 args=(--benchmark "${BENCHMARK:-all}" --stage "${STAGE:-run}" --mode "${EVAL_MODE:-instruct}"
       --clue-profile "$CLUE_PROFILE"
-      --output-root "${OUT:-$ROOT/outputs/evaluation}"
+      --output-root "${OUT:-$ROOT/output/current/evaluation}"
       --device "${DEVICE:-cuda:0}" --dtype "${DTYPE:-bfloat16}"
       --batch-size "${BATCH_SIZE:-$default_batch}" --max-length "${MAX_LENGTH:-8192}"
       --backend "${INFERENCE_BACKEND:-hf}")

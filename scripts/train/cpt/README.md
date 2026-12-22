@@ -38,7 +38,7 @@ data/pretrain/phase1/{train,validation}
 data/pretrain/phase2/{train,validation}
 ```
 
-数据包中的 `train/*.tar.xz` 必须先按根目录 README 给出的命令原地解压；训练脚本不会自动解压或删除压缩包。训练缓存写入 `outputs/cache/<MODEL_NAME>/`，不同模型名称默认使用不同缓存。A/B 使用同一数据、token 预算、长度和随机种子，保证监督区间不重叠。
+数据包中的 `train/*.tar.xz` 必须先按根目录 README 给出的命令原地解压；训练脚本不会自动解压或删除压缩包。训练缓存写入 `output/current/cache/<MODEL_NAME>/`，不同模型名称默认使用不同缓存。A/B 使用同一数据、token 预算、长度和随机种子，保证监督区间不重叠。
 
 Phase1、Char CPT 默认每卡 batch 8、累积 4。PGCA-A 默认每卡 batch 8、累积 1。PGCA-B 默认每卡 batch 1、目标有效 batch 256，按实际进程数向上取整计算梯度累积步数。两卡累积 128，八卡累积 32，显式传入 `GRAD_ACCUMULATION` 可覆盖。PGCA-B 的 warmup 默认 1%，总更新步数由单遍训练数据量和有效 batch 决定。GPU 用 `CUDA_VISIBLE_DEVICES` 选择，数据预处理进程数默认 4。
 

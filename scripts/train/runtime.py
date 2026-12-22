@@ -110,7 +110,7 @@ def launch(stage, method, arguments):
                     command += [f"--{name.lower()}", environment[name]]
     command += [str(Path(__file__).resolve()), "_worker", method, stage, *arguments]
 
-    output = option(arguments, "--output_dir", "--output-dir", "--output", default=str(ROOT / "outputs/train"))
+    output = option(arguments, "--output_dir", "--output-dir", "--output", default=str(ROOT / "output/models/train"))
     log_dir = Path(output) if method in {"pt", "sft"} else Path(output).parent
     log_dir.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(prefix=stage.replace("/", "-") + "-", suffix=".log",

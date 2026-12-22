@@ -3,9 +3,9 @@ set -euo pipefail
 
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)"
 DATA_ROOT="${DATA_ROOT:-$ROOT/data}"
-BASE_MODEL="${BASE_MODEL:-$ROOT/models/base}"
+BASE_MODEL="${BASE_MODEL:-$ROOT/output/models/build/base}"
 BASE_MODEL_NAME="${BASE_MODEL_NAME:-$(basename -- "$BASE_MODEL")}"
-MODEL_ROOT="${MODEL_ROOT:-$ROOT/models}"
+MODEL_ROOT="${MODEL_ROOT:-$ROOT/output/models/build}"
 CHAR_MODEL="${CHAR_MODEL:-$MODEL_ROOT/${BASE_MODEL_NAME}-Char}"
 PGCA_MODEL="${PGCA_MODEL:-$MODEL_ROOT/${BASE_MODEL_NAME}-Char-PGCA}"
 BUILD_RESOURCES="${BUILD_RESOURCES:-$MODEL_ROOT/.build/${BASE_MODEL_NAME}/hanzi}"

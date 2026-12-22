@@ -142,7 +142,7 @@ def main(a):
                 if a.archive == "base"
                 else "Qwen3-1.7B-Base-Char-PGCA-Align-CPT-INS-CSC"
             )
-            root = ROOT / "outputs/evaluation/csc" / name
+            root = ROOT / "output/current/evaluation/csc" / name
             dirs = (
                 [root / p / "base-ins-full/v0" for p in ("cscd_ns,extra", "lemon_v2")]
                 if a.archive == "base"

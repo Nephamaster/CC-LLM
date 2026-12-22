@@ -6,7 +6,7 @@
 bash scripts/evaluation/run.sh
 ```
 
-所有任务使用 `.venv/evaluation`，数据位于 `data/evaluation/`，结果写入 `outputs/evaluation/`。子入口包括：
+所有任务使用 `.venv/evaluation`，数据位于 `data/evaluation/`，结果写入 `output/current/evaluation/`。子入口包括：
 
 ```text
 ppl/run.sh       原始文本 PPL
@@ -17,7 +17,7 @@ cgec/run.sh      FCGEC 与 NaCGEC
 ancient/run.sh   C³Bench 与 Fùxì
 ```
 
-下游 LoRA 评估使用 `MODEL=完整基座` 和 `LORA=专项 adapter checkpoint`，正式新增路线从 Base-INS、Char-Align-CPT-INS、Char-PGCA-Align-CPT-INS 合并模型开始。总入口用 `MODEL_NAME` 区分路线，并读取 `outputs/train/<MODEL_NAME>-{CSC,CGEC,ACT}/next_stage_model.txt`；`TRAIN_ROOT` 可以更改训练根目录。`STAGE=prepare|infer|score|all` 可单独执行阶段，`RUN_DIR` 可接续指定版本。
+下游 LoRA 评估使用 `MODEL=完整基座` 和 `LORA=专项 adapter checkpoint`，正式新增路线从 Base-INS、Char-Align-CPT-INS、Char-PGCA-Align-CPT-INS 合并模型开始。总入口用 `MODEL_NAME` 区分路线，并读取 `output/models/train/<MODEL_NAME>-{CSC,CGEC,ACT}/next_stage_model.txt`；`TRAIN_ROOT` 可以更改训练根目录。`STAGE=prepare|infer|score|all` 可单独执行阶段，`RUN_DIR` 可接续指定版本。
 
 本分支只提供HF正式评估，Base/Char/PGCA统一走同一后端。旧协议、vLLM补充实现、独立测试和研究记录保留在main。
 

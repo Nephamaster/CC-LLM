@@ -8,7 +8,7 @@ CC_ROOT="${CC_ROOT:-$(cd -- "$DOWNSTREAM_DIR/../../.." && pwd)}"
 # 修改 :- 后的默认值；命令行同名环境变量优先。任务路径、长度、学习率在任务脚本顶部。
 PYTHON_CMD="${PYTHON_CMD:-$CC_ROOT/.venv/train/bin/python}"
 MODEL_NAME="${MODEL_NAME:-}"  # 输入模型名称，不是 checkpoint-N
-TRAIN_ROOT="${TRAIN_ROOT:-$CC_ROOT/outputs/train}"
+TRAIN_ROOT="${TRAIN_ROOT:-$CC_ROOT/output/models/train}"
 RESUME_FROM_CHECKPOINT="${RESUME_FROM_CHECKPOINT:-}"
 
 CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0,1,2,3,4,5,6,7}"
@@ -54,8 +54,8 @@ DATA_SEED="${DATA_SEED:-42}"
 
 # ==================== 执行逻辑，通常无需修改 ====================
 if [[ -z "$MODEL_NAME" ]]; then
-    [[ -s "$CC_ROOT/models/model_name.txt" ]] || { echo "Set MODEL_NAME or run model_build/run.sh" >&2; exit 1; }
-    IFS= read -r MODEL_NAME < "$CC_ROOT/models/model_name.txt"
+    [[ -s "$CC_ROOT/output/models/build/model_name.txt" ]] || { echo "Set MODEL_NAME or run model_build/run.sh" >&2; exit 1; }
+    IFS= read -r MODEL_NAME < "$CC_ROOT/output/models/build/model_name.txt"
     MODEL_NAME="${MODEL_NAME}-Align-CPT-INS"
 fi
 [[ -n "$MODEL_NAME" && "$MODEL_NAME" != */* && "$MODEL_NAME" != . && "$MODEL_NAME" != .. ]] || {
@@ -93,14 +93,14 @@ print(value)' "$RESUME_FROM_CHECKPOINT/adapter_config.json")"
         resume_args=(--resume_from_checkpoint "$RESUME_FROM_CHECKPOINT")
     fi
     if [[ -z "$model" && "${MODEL_VARIANT:-}" == base ]]; then
-        model="$CC_ROOT/models/$MODEL_NAME"
+        model="$CC_ROOT/output/models/build/$MODEL_NAME"
     fi
     if [[ -z "$model" ]]; then
         local pointer="${INS_OUT:-$TRAIN_ROOT/$MODEL_NAME}/next_stage_model.txt"
         if [[ -f "$pointer" ]]; then
             IFS= read -r model < "$pointer"
         else
-            model="$CC_ROOT/models/$MODEL_NAME"
+            model="$CC_ROOT/output/models/build/$MODEL_NAME"
         fi
     fi
     [[ -f "$model/config.json" ]] || {

@@ -1,13 +1,13 @@
 # ACL 2027 · Qwen3-1.7B 拼写纠错实验
 
-在 CC-LLM 根目录运行。独立工作目录为 `outputs/acl2027/`，可用 `ACL_OUT` 切换。保留原始训练产物、历史评测和 experiment-table.xlsx。已有完整训练环境无需重装。评估环境补齐导表与字形分析依赖。
+在 CC-LLM 根目录运行。默认结果目录为 `output/current/`，阶段训练位于 `output/models/train/controls/`。显式设置 `ACL_OUT` 时，结果和阶段训练一起写入指定目录。保留原始训练产物、历史评测和 experiment-table.xlsx。已有完整训练环境无需重装。评估环境补齐导表与字形分析依赖。
 
 ```bash
 .venv/evaluation/bin/python -m pip install -i https://pypi.tuna.tsinghua.edu.cn/simple openpyxl Pillow fonttools
 bash scripts/acl2027/run.sh selftest
 ```
 
-训练和评估默认分别使用 `.venv/train/bin/python`、`.venv/evaluation/bin/python`。可通过 `TRAIN_PY`、`EVAL_PY` 指定绝对路径。脚本使用本地模型。两台服务器均需同步 scripts、src、data/evaluation/csc、data/downstream/csc。五样例和音形分析需要 `models/Qwen3-1.7B-Base-Char/features/char_features.json`，可通过 `FEATURES` 指向同一份词典。BAAI 还需 data/instruction/{train,dev}.jsonl、既有训练目录和 Char CPT 缓存报告。切勿把本地只有配置文件的目录覆盖到远程权重上。
+训练和评估默认分别使用 `.venv/train/bin/python`、`.venv/evaluation/bin/python`。可通过 `TRAIN_PY`、`EVAL_PY` 指定绝对路径。脚本使用本地模型。两台服务器均需同步 scripts、src、data/evaluation/csc、data/downstream/csc。五样例和音形分析需要 `output/models/build/Qwen3-1.7B-Base-Char/features/char_features.json`，可通过 `FEATURES` 指向同一份词典。BAAI 还需 data/instruction/{train,dev}.jsonl、既有训练目录和 Char CPT 缓存报告。切勿把本地只有配置文件的目录覆盖到远程权重上。
 
 ## A · BAAI
 
@@ -46,9 +46,9 @@ INS_QUALITY=report bash scripts/acl2027/run.sh baai
 上面显式沿用历史实验的处理方式，只在 INS 生成质量告警时允许继续。此时保留质量失败报告，不能称为通过。省略 INS_QUALITY 则按严格验收执行。合并数值、模板、监督及缓存完整性失败均会阻断本路线。CSC 默认严格验收。若只为收集诊断观测，可另外显式用 `DEV_CHECK_MODE=report`，保留失败记录。
 
 - 前四卡 char-cpt 与后四卡 char-align 并行，各自从父权重独立进行 INS 和 CSC。其后八卡先 full-0，再 full-6b。每段均重建适配器。INS 一轮有效批量 128，CSC 五轮有效批量 64，默认 seed 42。A06 按可见 GPU 分片，按 ID 恢复顺序，整组完整后评分。
-- 同一路线同种子重跑会检查已有适配器及选优记录，未完成训练从有效训练检查点继续。中断恢复需原数据、卡数与优化器状态。若 INS 已训练但合并失败，重做合并与验收，保留旧目录。异常路线的依赖跳过，独立任务继续。记录见 `outputs/acl2027/jobs/*.json`、`*.log`。最终状态有失败会返回非零。
+- 同一路线同种子重跑会检查已有适配器及选优记录，未完成训练从有效训练检查点继续。中断恢复需原数据、卡数与优化器状态。若 INS 已训练但合并失败，重做合并与验收，保留旧目录。异常路线的依赖跳过，独立任务继续。记录见 `output/current/jobs/*.json`、`*.log`。最终状态有失败会返回非零。
 - 单独重跑某条路线可用 `CUDA_VISIBLE_DEVICES=0,1,2,3 INS_QUALITY=report bash scripts/acl2027/run.sh train char-cpt`。只补评用 `bash scripts/acl2027/run.sh baai-eval`。A07 用 `SECOND_SEED=43 INS_QUALITY=report bash scripts/acl2027/run.sh seed2`，只重做 Char-CPT 和 Full-10B 后训练。
-- 结果组织为 `training/<route>/seed-<n>/complete.json` 以及 `results/<name>/{metrics.json,predictions.jsonl}`。已有评测按相同参数续跑，改动样本范围、硬件分片或提示时请用独立 ACL_OUT。不要让两个进程写同一结果名。
+- 结果组织为 `output/models/train/controls/<route>/seed-<n>/complete.json` 以及 `output/current/results/<name>/{metrics.json,predictions.jsonl}`。已有评测按相同参数续跑，改动样本范围、硬件分片或提示时请用独立 ACL_OUT。不要让两个进程写同一结果名。
 
 ## B · 学校单卡
 
@@ -56,24 +56,25 @@ INS_QUALITY=report bash scripts/acl2027/run.sh baai
 
 ```bash
 cd ~/Lab/CLLM
+CLLM_OUT="$PWD/../CC-LLM/output/models/baselines/cllm"
 export CUDA_VISIBLE_DEVICES=0
 export BASE_MODEL=/absolute/path/to/Qwen3-1.7B-Base
 export TIGER=/absolute/path/to/tiger_pt_zh.jsonl
-bash scripts/train.sh --smoke
-bash scripts/train.sh
+OUT="$CLLM_OUT" bash scripts/train.sh --smoke
+OUT="$CLLM_OUT" bash scripts/train.sh
 ```
 
-已有 `data/processed/cpt/tiger_pretrain_zh_{train,dev}.jsonl` 时不需要原始 Tiger 文件。数据必须是完整版本。一卡默认每卡 batch 2，CPT 30,000 步 LoRA，CSC 10 轮 LoRA，各自合并重载。OOM 可在首次正式运行前设置 TRAIN_BATCH_SIZE=1。若没有完整语料，可显式以新的 RUN_NAME 做 `STAGES=build,csc`，这属于独立无 CPT 对照。不要填入 C-LLM 完整路线。详情见同级 CLLM/README.md。
+已有 `data/processed/cpt/tiger_pretrain_zh_{train,dev}.jsonl` 时不需要原始 Tiger 文件。数据必须是完整版本。一卡默认每卡 batch 2，CPT 30,000 步 LoRA，CSC 10 轮 LoRA，各自合并重载。OOM 可在首次正式运行前设置 TRAIN_BATCH_SIZE=1。本轮只跑完整路线，缺少正式语料时先准备数据。详情见同级 CLLM/README.md。
 
 等训练释放单卡后，在 CC-LLM 根目录执行。先从 BAAI 同步以下两个完整目录，连带权重、Python 文件、args.json、词表、adapter_config.json 和 adapter_model.safetensors。保持模型和 adapter 的对应关系，确认只是跨机路径变化后再启用搬迁选项。
 
 ```bash
 cd ~/Lab/CC-LLM
 export CUDA_VISIBLE_DEVICES=0
-export FULL_INS="$PWD/outputs/train/Qwen3-1.7B-Base-Char-PGCA-Align-CPT-INS/phase2_60_40/v0/merged"
-export FULL_CSC="$PWD/outputs/train/Qwen3-1.7B-Base-Char-PGCA-Align-CPT-INS-CSC/phase2_60_40/v0-20261219-135416/checkpoint-11000"
+export FULL_INS="$PWD/output/models/train/Qwen3-1.7B-Base-Char-PGCA-Align-CPT-INS/phase2_60_40/v0/merged"
+export FULL_CSC="$PWD/output/models/train/Qwen3-1.7B-Base-Char-PGCA-Align-CPT-INS-CSC/phase2_60_40/v0-20261219-135416/checkpoint-11000"
 export ALLOW_RELOCATED_MODEL=1
-export CLLM17="$PWD/../CLLM/outputs/train/Qwen3-1.7B-Base-CLLM/csc/merged"
+export CLLM17="$PWD/output/models/baselines/cllm/csc/merged"
 export QWEN_INS=/absolute/path/to/official-Qwen3-1.7B
 DEV_LIMIT=256 CSC_BATCH=8 bash scripts/acl2027/run.sh bench
 ```
@@ -81,11 +82,11 @@ DEV_LIMIT=256 CSC_BATCH=8 bash scripts/acl2027/run.sh bench
 检查 dev/full-bare/metrics.json 的吞吐、异常和停止情况。学校和 BAAI 同一权重同一 Dev 样本生成后可用下述对比。跨机输出有差异时检查精度、模板和环境，固定权重消融始终优先使用学校同机复跑的 full-bare 对照。
 
 ```bash
-bash scripts/acl2027/run.sh audit --dev outputs/acl2027/dev/full-bare/predictions.jsonl \
+bash scripts/acl2027/run.sh audit --dev output/current/dev/full-bare/predictions.jsonl \
   --reference /path/to/baai/dev/full-bare/predictions.jsonl
 # 全量复跑完成后还可对照历史测试输出
-bash scripts/acl2027/run.sh audit outputs/acl2027/results/full-bare/predictions.jsonl \
-  --reference outputs/acl2027/results/full-10b/predictions.jsonl
+bash scripts/acl2027/run.sh audit output/current/results/full-bare/predictions.jsonl \
+  --reference output/current/results/full-10b/predictions.jsonl
 ```
 
 在同一终端声明已有的外部资源。缺少的变量留空。先检查已有预测，再决定是否运行模型。示例中 B01–B10 串行，B11、B12 单独启动。
@@ -110,7 +111,7 @@ bash scripts/acl2027/run.sh layers
 
 ## C · 复算和汇总
 
-将 BAAI 和学校的 outputs/acl2027/results 各自的模型子目录同步到同一分析机，保留 jobs、training 的日志、状态与选择记录。先单独备份冲突的同名目录。分析机需要 NotoSansCJK-Regular.ttc 和 NotoSerifCJK-Regular.ttc，默认路径 /usr/share/fonts/opentype/noto，NOTO_DIR 可覆盖。缺字体可先用 GLYPH=0，形似分析将缺失。
+将 BAAI 和学校的 output/current/results 各自的模型子目录同步到同一分析机，保留 output/current/jobs、output/models/train/controls 的日志、状态与选择记录。先单独备份冲突的同名目录。分析机需要 NotoSansCJK-Regular.ttc 和 NotoSerifCJK-Regular.ttc，默认路径 /usr/share/fonts/opentype/noto，NOTO_DIR 可覆盖。缺字体可先用 GLYPH=0，形似分析将缺失。
 
 ```bash
 bash scripts/acl2027/run.sh reuse
@@ -118,7 +119,7 @@ bash scripts/acl2027/run.sh compare char-cpt full-10b
 bash scripts/acl2027/run.sh analyze
 ```
 
-reuse 读取旧的 outputs/evaluation/csc 中 Base 与 60/40 Full 的已归档预测并调用 analyze。第二条只在两款模型预测都齐备时执行。analyze 自动处理已有配对并导出独立 experiment-table.generated.xlsx，export 可单独导表。完整实验表按原工作簿的指标和提纲末版六表组织，不改写原始 xlsx。只有实际结果出现在数据表内。Coverage 单独标明缺口。CPT 曲线使用本轮 60/40 的续训边界，C Training 的耗时是该次日志会话，不能当作断点前后合计。历史数据对不上同一训练预算时请分组解释。
+reuse 读取旧的 output/current/evaluation/csc 中 Base 与 60/40 Full 的已归档预测并调用 analyze。第二条只在两款模型预测都齐备时执行。analyze 自动处理已有配对并导出独立 output/current/reports/experiment-table.generated.xlsx，export 可单独导表。完整实验表按原工作簿的指标和提纲末版六表组织，不改写原始 xlsx。只有实际结果出现在数据表内。Coverage 单独标明缺口。CPT 曲线使用本轮 60/40 的续训边界，C Training 的耗时是该次日志会话，不能当作断点前后合计。历史数据对不上同一训练预算时请分组解释。
 
 句级用完整回答，Det 按错句是否被修改，Cor 按整句精确修复。字符级只对不等长输出做 ChERRANT 等长替换投影。无正确句时 FPR 留空。LEMON 七域、ECSpell 三域及 rSIGHAN 三年等权。差值按 right 减 left，同域内配对重采样整句 10,000 次。A/B/C 为单方编辑、双方编辑且至少一方不等长、双方编辑且均等长。T/S/D/U 分别是带调读音相交、仅去调后相交、无共同音节、缺读音。形似分析仅在 D 内，使用每个测试集和字体的第 75 百分位为高相似界线。overcorrection.jsonl 留给人工复核。源句重合只覆盖现有 CSC 训练和开发数据。
 

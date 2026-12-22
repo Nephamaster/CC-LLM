@@ -217,7 +217,7 @@ def main(argv=None):
     parser.add_argument("--model", type=Path)
     parser.add_argument("--model-name")
     parser.add_argument("--run-name")
-    parser.add_argument("--output-root", type=Path, default=ROOT / "outputs/evaluation")
+    parser.add_argument("--output-root", type=Path, default=ROOT / "output/current/evaluation")
     parser.add_argument("--device", default="cuda:0")
     parser.add_argument("--dtype", choices=("auto", "float32", "bfloat16", "float16"), default="bfloat16")
     parser.add_argument("--batch-size")

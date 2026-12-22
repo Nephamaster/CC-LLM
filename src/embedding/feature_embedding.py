@@ -90,7 +90,7 @@ class PhoneticGlyphFeatureEmbedding(nn.Module):
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("command", choices=("build",), nargs="?", default="build")
-    parser.add_argument("--char-model-path", type=Path, default=Path("models/char"))
+    parser.add_argument("--char-model-path", type=Path, default=Path("output/models/build/char"))
     parser.add_argument("--d-model", type=int)
     parser.add_argument("--d-feat", type=int, default=256)
     parser.add_argument("--initializer-range", type=float, default=0.02)

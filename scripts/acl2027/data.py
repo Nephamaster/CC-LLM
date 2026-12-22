@@ -11,7 +11,11 @@ from scripts.evaluation.csc.metrics import calculate_metrics, cherrant_equalize
 from scripts.evaluation.csc.prepare import rows, select_files
 
 DATA = Path(os.environ.get("DATA_ROOT", ROOT / "data")).resolve()
-WORK = Path(os.environ.get("ACL_OUT", ROOT / "outputs/acl2027")).resolve()
+CURRENT = ROOT / "output/current"
+WORK = Path(os.environ.get("ACL_OUT", CURRENT)).resolve()
+TRAIN = Path(os.environ.get("TRAIN_ROOT", ROOT / "output/models/train")).resolve()
+CONTROL_RUNS = TRAIN / "controls" if WORK == CURRENT else WORK / "training"
+REPORTS = WORK / "reports" if WORK == CURRENT else WORK
 SETS = "cscd_ns,lemon_v2,sighan,ecspell,faspell_ocr,yacsc"
 PROMPT = (
     "请纠正下列句子中的错别字。只返回纠正后的完整句子，不添加解释，不增删字符。原句没有错别字时原样返回。\n"
@@ -37,7 +41,7 @@ def norm(s):
 
 
 def features():
-    path = Path(os.environ.get("FEATURES", ROOT / "models/Qwen3-1.7B-Base-Char/features/char_features.json"))
+    path = Path(os.environ.get("FEATURES", ROOT / "output/models/build/Qwen3-1.7B-Base-Char/features/char_features.json"))
     return json.loads(path.read_text(encoding="utf-8"))
 
 

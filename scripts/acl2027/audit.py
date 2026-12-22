@@ -15,7 +15,7 @@ def main():
     p.add_argument("predictions", nargs="+", type=Path)
     p.add_argument("--reference", type=Path, nargs="+")
     p.add_argument("--dev", action="store_true")
-    p.add_argument("--output", type=Path, default=WORK / "audit.json")
+    p.add_argument("--output", type=Path, default=WORK / "validation/audit.json")
     a = p.parse_args()
     refs = {r["id"]: r for r in (dataset("dev") if a.dev else dataset())}
 

@@ -11,8 +11,8 @@ from .semantic_embedding import EmbeddingMigrationConfig, SemanticEmbeddingMigra
 from .validate_embedding import EmbeddingValidationConfig, EmbeddingValidator
 
 
-DEFAULT_BASE_MODEL = Path("models/base")
-DEFAULT_CHAR_MODEL = Path("models/char")
+DEFAULT_BASE_MODEL = Path("output/models/build/base")
+DEFAULT_CHAR_MODEL = Path("output/models/build/char")
 
 
 def add_common_args(parser: argparse.ArgumentParser) -> None:

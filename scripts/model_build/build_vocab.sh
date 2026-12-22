@@ -3,9 +3,9 @@ set -euo pipefail
 
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)"
 PYTHON_CMD="${PYTHON_CMD:-$ROOT/.venv/train/bin/python}"
-BASE_MODEL="${BASE_MODEL:-$ROOT/models/base}"
-CHAR_MODEL="${CHAR_MODEL:-$ROOT/models/char}"
-BUILD_RESOURCES="${BUILD_RESOURCES:-$ROOT/models/.build/hanzi}"
+BASE_MODEL="${BASE_MODEL:-$ROOT/output/models/build/base}"
+CHAR_MODEL="${CHAR_MODEL:-$ROOT/output/models/build/char}"
+BUILD_RESOURCES="${BUILD_RESOURCES:-$ROOT/output/models/build/.build/hanzi}"
 UNIHAN_PATH="${UNIHAN_PATH:-$ROOT/data/model_build/unihan/Unihan.zip}"
 UNIHAN_DIR="${UNIHAN_DIR:-$ROOT/data/model_build/unihan}"
 

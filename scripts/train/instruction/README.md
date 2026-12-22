@@ -54,7 +54,7 @@ General-SFT入口自动选择 `cc_llm_instruction_lora` tuner，在创建优化�
 产物：
 
 ```text
-outputs/train/M-INS/
+output/models/train/M-INS/
 ├── inputs/vN/                  # 本轮完整对话视图及真实标签计数
 ├── adapters/vN-日期/           # LoRA checkpoint、每次保存检查
 ├── vN/

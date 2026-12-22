@@ -48,6 +48,6 @@ export NLTK_DATA="$PWD/.venv/evaluation/nltk_data"
 
 STAGE=inspect只检查任务配置，STAGE=check加载并核对数据，STAGE=run执行完整评估。LIMIT只用于有限样本排查，不能作为全量成绩。
 
-结果位于outputs/evaluation/<任务>/<MODEL_NAME>/[RUN_NAME/]vN，重复运行自动递增版本。保存manifest、results、table_metrics、逐题samples和实际generation_config；Chat模式另存少量渲染Prompt作模板核对，CHID保存按空预测。模型分数以samples/results为准，不能仅凭chat_prompts样本推断全量表现。
+结果位于output/current/evaluation/<任务>/<MODEL_NAME>/[RUN_NAME/]vN，重复运行自动递增版本。保存manifest、results、table_metrics、逐题samples和实际generation_config；Chat模式另存少量渲染Prompt作模板核对，CHID保存按空预测。模型分数以samples/results为准，不能仅凭chat_prompts样本推断全量表现。
 
 独立回归、旧CLUE协议、native模板对照和vLLM补充评估保留在main。

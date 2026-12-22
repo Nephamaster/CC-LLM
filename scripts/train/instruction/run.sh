@@ -18,15 +18,15 @@ ADD_NON_THINKING_PREFIX=false
 DISABLE_IGNORE_EMPTY_THINK=true
 TEMPLATE_TYPE=cc_llm_instruction
 if [[ -z "$MODEL_NAME" ]]; then
-    [[ -s "$ROOT/models/model_name.txt" ]] || { echo "Set MODEL_NAME to the General-SFT input model name" >&2; exit 1; }
-    IFS= read -r MODEL_NAME < "$ROOT/models/model_name.txt"
+    [[ -s "$ROOT/output/models/build/model_name.txt" ]] || { echo "Set MODEL_NAME to the General-SFT input model name" >&2; exit 1; }
+    IFS= read -r MODEL_NAME < "$ROOT/output/models/build/model_name.txt"
     MODEL_NAME="${MODEL_NAME}-Align-CPT"
 fi
 source "$TASK_DIR/../downstream/common.sh"
 
 if [[ -z "$MODEL" ]]; then
     pointer="$TRAIN_ROOT/$MODEL_NAME/next_stage_model.txt"
-    if [[ -s "$pointer" ]]; then IFS= read -r MODEL < "$pointer"; else MODEL="$ROOT/models/$MODEL_NAME"; fi
+    if [[ -s "$pointer" ]]; then IFS= read -r MODEL < "$pointer"; else MODEL="$ROOT/output/models/build/$MODEL_NAME"; fi
 fi
 TRAIN="${TRAIN:-$INSTRUCTION_DATA/train.jsonl}"
 DEV="${DEV:-$INSTRUCTION_DATA/dev.jsonl}"
