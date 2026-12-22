@@ -1,0 +1,16 @@
+torch
+transformers
+ms-swift
+lm_eval[hf]
+accelerate
+datasets
+evaluate
+peft
+tqdm
+regex
+numpy
+pypinyin
+opencc-python-reimplemented
+python-Levenshtein
+PyYAML
+six

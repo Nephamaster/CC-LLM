@@ -1,0 +1,16 @@
+/data/
+/output/
+/models/
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+*.safetensors
+*.bin
+*.pt
+*.pth
+.env
+HF_TOKEN
+GITHUB_TOKEN
+.vscode/
+.ruff_cache/
