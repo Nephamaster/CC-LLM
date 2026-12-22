@@ -120,6 +120,10 @@ class CorrectionCallback(TrainerCallback):
         if pgca:
             if not model.config.pgca_enabled or not any(".pgca_attn." in name for name in trainable):
                 raise ValueError("PGCA must be enabled and included in all-linear LoRA")
+            if instruction and os.getenv("CC_VERIFY_FULL_ZERO") == "1":
+                from scripts.acl2027.interventions import BranchMonitor
+                self.monitor = BranchMonitor(model)
+                self.check_at = min(state.global_step + 8, state.max_steps)
             if getattr(model.config, "pgca_context_enabled", False):
                 prefixes = [".context_encoder."]
                 if getattr(model.config, "pgca_context_mode", "shared") == "hierarchical":
@@ -137,6 +141,12 @@ class CorrectionCallback(TrainerCallback):
             if instruction:
                 report["eos_training"] = eos
             (Path(args.output_dir) / "sft_report.json").write_text(json.dumps(report, indent=2) + "\n")
+
+    def on_step_end(self, args, state, control, **kwargs):
+        if getattr(self, "monitor", None) is not None and state.global_step >= self.check_at:
+            location = Path(args.output_dir) / "branch_learning.json" if state.is_world_process_zero else None
+            self.monitor.finish(state.global_step, location)
+            self.monitor = None
 
     def on_train_end(self, args, state, control, **kwargs):
         if not state.is_world_process_zero:

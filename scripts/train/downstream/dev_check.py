@@ -181,6 +181,17 @@ def cache_probe(model, prefix, continuation, policy):
             "steps": len(tail), "cache_lengths": lengths}
 
 
+@contextmanager
+def csc_intervention(args, model):
+    mode = os.environ.get("CC_CSC_INTERVENTION", "full")
+    if args.task == "csc" and mode != "full":
+        from scripts.acl2027.interventions import intervene
+        with intervene(model, mode):
+            yield
+    else:
+        yield
+
+
 def fp32_cache_probes(args, contract, inputs, policy):
     """Reload independently; never round or recast the deployment model in place."""
     import torch
@@ -205,7 +216,7 @@ def fp32_cache_probes(args, contract, inputs, policy):
         if getattr(model.config, "model_type", None) == "qwen3_pgca":
             model.config.pgca_enabled = True
         results = {}
-        with torch.inference_mode(), torch.autocast(args.device.split(":")[0], enabled=False):
+        with csc_intervention(args, model), torch.inference_mode(), torch.autocast(args.device.split(":")[0], enabled=False):
             for sample in inputs:
                 print(f"[dev-check] FP32 cache {sample['channel']}", flush=True)
                 results[sample["channel"]] = cache_probe(model, sample["prefix"], sample["reference"], policy)
@@ -384,7 +395,10 @@ def run(args):
     template = training_template(processor, contract, training_args.get("max_length") or model.config.max_position_embeddings,
                                   {"delete": "raise"}.get(training_args.get("truncation_strategy"),
                                                          training_args.get("truncation_strategy") or "raise"))
-    report = audit(model, template, samples, policy, full=True)
+    with csc_intervention(args, model):
+        report = audit(model, template, samples, policy, full=True)
+    if args.task == "csc":
+        report["intervention"] = os.environ.get("CC_CSC_INTERVENTION", "full")
     if eos is not None:
         from scripts.train.instruction.integrity import bare_state
         report["eos_adapter"] = eos
