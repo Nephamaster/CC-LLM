@@ -9,6 +9,14 @@ data/
 models/
 outputs/
 output/
+# Keep the previously tracked research archive visible at its new path.
+!/output/
+/output/*
+!/output/history/
+/output/history/*
+!/output/history/archives/
+/output/history/archives/*
+!/output/history/archives/cc-research-supplement-20261221-181718.tar.gz
 logs/
 reports/
 resources/
