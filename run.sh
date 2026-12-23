@@ -2,6 +2,7 @@
 set -euo pipefail
 cd "$(dirname -- "$0")"
 case "${1:-}" in
+    smoke) exec "${PYTHON_BIN:-python3}" -B -m scripts.smoke.run ;;
     env)
         bash scripts/environment/train.sh
         bash scripts/environment/evaluation.sh ;;
@@ -19,5 +20,5 @@ case "${1:-}" in
                 bash scripts/train/run.sh
                 CUDA_VISIBLE_DEVICES="${EVAL_GPU:-${CUDA_VISIBLE_DEVICES%%,*}}" bash scripts/evaluation/run.sh ;;
         esac ;;
-    *) echo 'Usage: bash run.sh {env|build|train|eval|all}' >&2; exit 2 ;;
+    *) echo 'Usage: bash run.sh {env|smoke|build|train|eval|all}' >&2; exit 2 ;;
 esac

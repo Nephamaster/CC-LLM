@@ -1,5 +1,7 @@
 # CC-LLM · 合作方实验
 
+**首次接手请先读 [HANDOFF.md](HANDOFF.md)**，其中有 AI 提示词、解包、GPU 冒烟、故障定位和正式启动步骤。
+
 本分支只运行 **稠密 Qwen3 Base 的完整级联 PGCA 路线**。请在同一台 Linux 多卡机器上完成构建、训练和评测。使用成品数据，所有命令从仓库根目录执行。
 
 | 评测 | 读取的权重 | 结果 |
@@ -34,12 +36,9 @@ data/
     └── gaokao/{Data/Objective_Questions, Bench/Obj_Prompt.json}
 ```
 
-若预训练数据仍为 `.tar.xz`，**先解压**。保留原压缩包。
+若预训练数据仍为 `.tar.xz`，**正式训练前解压**。冒烟可直接读取压缩分片。保留原压缩包。
 
-```bash
-find data/pretrain -type f -name '*.tar.xz' -print0 |
-while IFS= read -r -d '' f; do tar -xJf "$f" -C "$(dirname "$f")" || exit 1; done
-```
+具体解压和分片核对命令见 [执行卡第 3 节](HANDOFF.md#3-正式实验)。
 
 ## 2. 快速运行
 
@@ -59,14 +58,17 @@ export HF_ENDPOINT=https://hf-mirror.com
 nvidia-smi
 df -h .
 bash run.sh env
-bash run.sh all
+bash run.sh smoke
+# 确认冒烟通过、完整解压数据、获得正式训练授权后另行执行
+# bash run.sh all
 ```
 
-`all` 依次构建、训练、评估。训练使用指定的全部卡，评估默认用第一张可见卡。可另设 `EVAL_GPU=3`。建议在 tmux 内运行。分开执行时使用下列四个入口。
+`all` 依次构建、训练、评估。训练使用指定的全部卡，评估默认用第一张可见卡。可另设 `EVAL_GPU=3`。建议在 tmux 内运行。分开执行时使用下列入口。
 
 | 命令 | 工作 |
 |---|---|
 | `bash run.sh env` | 创建 .venv/train 和 .venv/evaluation |
+| `bash run.sh smoke` | 独立 GPU 全流程短跑，写入 output/smoke/vN，包含一次 Phase 1 断点恢复 |
 | `bash run.sh build` | 构建词表、迁移嵌入、加入级联 PGCA、校验 |
 | `bash run.sh train` | Phase 1 → Phase 2-A → Phase 2-B → INS → CSC |
 | `CUDA_VISIBLE_DEVICES=0 bash run.sh eval` | 三组 PPL、CMMLU、GAOKAO 客观题、CSC |
