@@ -4,6 +4,8 @@ from pathlib import Path
 
 import yaml
 
+from ..common import CMMLU_ARCHIVE
+
 
 def cmmlu_dataset(archive, subject, **_metadata):
     """Read both splits locally. Keep numeric choices as strings."""
@@ -25,15 +27,19 @@ def cmmlu_dataset(archive, subject, **_metadata):
 
 def build_bundle(destination):
     import lm_eval
-    from huggingface_hub import hf_hub_download
 
     folder = Path(lm_eval.__file__).resolve().parent / "tasks/cmmlu"
     destination.mkdir(parents=True, exist_ok=False)
-    archive = os.environ.get("CMMLU_ZIP") or hf_hub_download(
-        repo_id="haonan-li/cmmlu", filename="cmmlu_v1_0_1.zip", repo_type="dataset",
-        endpoint=os.environ.get("HF_ENDPOINT", "https://hf-mirror.com"),
-    )
-    archive = Path(archive).resolve(strict=True)
+    archive = Path(os.environ.get("CMMLU_ZIP") or CMMLU_ARCHIVE)
+    if not os.environ.get("CMMLU_ZIP") and not archive.is_file():
+        from huggingface_hub import hf_hub_download
+
+        archive = Path(hf_hub_download(
+            repo_id="haonan-li/cmmlu", filename=CMMLU_ARCHIVE.name, repo_type="dataset",
+            endpoint=os.environ.get("HF_ENDPOINT", "https://hf-mirror.com"),
+        ))
+    archive = archive.resolve(strict=True)
+    print(f"[cmmlu] archive={archive}", flush=True)
     for path in sorted(folder.iterdir()):
         if path.suffix != ".yaml" and path.name != "_default_template_yaml":
             continue

@@ -8,6 +8,7 @@ import sys
 import time
 import traceback
 
+from scripts.evaluation.common import CMMLU_ARCHIVE
 from scripts.evaluation.runs import new_run_directory
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -23,6 +24,9 @@ def environment():
                "SSL_CERT_FILE", "REQUESTS_CA_BUNDLE", "TORCH_EXTENSIONS_DIR", "MAX_JOBS"}
     env = {k: v for k, v in os.environ.items() if k in allowed or
            k.startswith(("HF_", "NCCL_", "PYTORCH_", "TRITON_", "TORCH_NCCL_"))}
+    # Smoke executes from a separate working directory with only sampled data.
+    if not env.get("CMMLU_ZIP") and CMMLU_ARCHIVE.is_file():
+        env["CMMLU_ZIP"] = str(CMMLU_ARCHIVE)
     if env.get("CMMLU_ZIP"):
         env["CMMLU_ZIP"] = str(Path(env["CMMLU_ZIP"]).resolve(strict=True))
     if not os.getenv("BASE_MODEL") or not os.getenv("CUDA_VISIBLE_DEVICES"):

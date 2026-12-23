@@ -14,3 +14,5 @@ HF_TOKEN
 GITHUB_TOKEN
 .vscode/
 .ruff_cache/
+
+paper/

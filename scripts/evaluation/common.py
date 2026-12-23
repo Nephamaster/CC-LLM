@@ -5,6 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 VENDOR = Path(__file__).parent / "vendor"
+CMMLU_ARCHIVE = ROOT / "data/evaluation/cmmlu/cmmlu_v1_0_1.zip"
 
 
 def ensure_dir(path):

@@ -29,6 +29,7 @@ data/
 ├── instruction/{train,dev}.jsonl
 ├── downstream/csc/{csc_mix_dedup,cscd_dev}.jsonl
 └── evaluation/
+    ├── cmmlu/cmmlu_v1_0_1.zip
     ├── ppl/zh_{government,movie,general,game,tech,finance}.jsonl
     ├── csc/{cscd_test,car,cot,enc,gam,mec,new,nov}.jsonl
     ├── csc/{rSIGHAN13,rSIGHAN14,rSIGHAN15,law,med,odw}.jsonl
@@ -73,7 +74,7 @@ bash run.sh smoke
 | `bash run.sh train` | Phase 1 → Phase 2-A → Phase 2-B → INS → CSC |
 | `CUDA_VISIBLE_DEVICES=0 bash run.sh eval` | 三组 PPL、CMMLU、GAOKAO 客观题、CSC |
 
-环境脚本从驱动能力和镜像可用渠道选择 Torch，普通包使用清华源，Torch 使用南大镜像。可用 `TORCH_CHANNEL` 指定已确认兼容的渠道，用 `WHEELHOUSE` 指向完整离线 wheel 目录。CMMLU 通过 HF 镜像读取公开的 `cmmlu_v1_0_1.zip`，也可设置 `CMMLU_ZIP=/absolute/path/to/cmmlu_v1_0_1.zip`。长训前建议先确认 67 个学科都能加载。
+环境脚本从驱动能力和镜像可用渠道选择 Torch，普通包使用清华源，Torch 使用南大镜像。可用 `TORCH_CHANNEL` 指定已确认兼容的渠道，用 `WHEELHOUSE` 指向完整离线 wheel 目录。增补包自带 `data/evaluation/cmmlu/cmmlu_v1_0_1.zip`。保持 ZIP 原样，冒烟和正式评测均可直接离线读取。显式设置 `CMMLU_ZIP` 可覆盖路径。仅当未指定且缺少本地 ZIP 时才从 HF 镜像下载。长训前建议先确认 67 个学科都能加载。
 
 ```bash
 STAGE=check bash scripts/evaluation/cmmlu/run.sh
