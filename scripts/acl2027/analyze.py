@@ -3,7 +3,7 @@
 import os
 
 from .compare import compare
-from .data import WORK
+from .data import WORK, result_dir
 from .export import export
 
 
@@ -30,7 +30,7 @@ def main():
     )
     errors = []
     for left, right in pairs:
-        if all((WORK / "results" / k / "metrics.json").exists() for k in (left, right)):
+        if all((result_dir(WORK, k) / "metrics.json").exists() for k in (left, right)):
             try:
                 compare(left, right, glyph=os.getenv("GLYPH", "1") == "1")
             except (ValueError, OSError) as exc:

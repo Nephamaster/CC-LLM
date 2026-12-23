@@ -12,7 +12,7 @@ import numpy as np
 
 from scripts.evaluation.common import iter_jsonl, write_json, write_line
 
-from .data import WORK, features, norm, pairs, readings
+from .data import WORK, features, norm, pairs, prompt_run, readings, result_dir, scoring_view
 
 
 def raster(family):
@@ -178,16 +178,23 @@ def report(parts, lex, fonts, n, rng):
 
 def compare(left, right, reps=10000, glyph=True):
     def records(name):
-        folder = WORK / "results" / name
+        folder = result_dir(WORK, name)
         rows = list(iter_jsonl(folder / "predictions.jsonl"))
         indexed = {x["id"]: x for x in rows}
-        if not len(indexed) == len(rows) == json.loads((folder / "metrics.json").read_text())["n"]:
+        report = json.loads((folder / "metrics.json").read_text())
+        if not len(indexed) == len(rows) == report["n"]:
             raise ValueError("duplicate or missing rows")
-        return indexed
+        return indexed, prompt_run(report.get("metadata", {"name": name}))
 
-    a, b = records(left), records(right)
+    (a, left_protocol), (b, right_protocol) = records(left), records(right)
     if a.keys() != b.keys():
         raise ValueError("paired comparison requires the same ID coverage")
+    for uid in a:
+        if any(a[uid][k] != b[uid][k] for k in ("dataset", "subset", "src", "tgt")):
+            raise ValueError(f"input mismatch {uid}")
+    # Compare the same normalized text and substitutions as the benchmark scores.
+    left_rows, _ = scoring_view(a.values(), left_protocol)
+    right_rows, _ = scoring_view((b[uid] for uid in a), right_protocol)
     groups = defaultdict(lambda: defaultdict(list))
     lex = {k: readings(v) for k, v in features().items()}
     fonts, versions = {}, {}
@@ -199,15 +206,13 @@ def compare(left, right, reps=10000, glyph=True):
     overlaps = Counter()
     train, dev = [{norm(s) for s, _ in pairs(k)} for k in ("csc_mix_dedup", "cscd_dev")]
     with (out / "overcorrection.jsonl").open("w", encoding="utf8") as f:
-        for uid in a:
-            x, y = a[uid], b[uid]
-            if any(x[k] != y[k] for k in ("dataset", "subset", "src", "tgt")):
-                raise ValueError(f"input mismatch {uid}")
+        for x, y in zip(left_rows, right_rows, strict=True):
+            uid = x["id"]
             name = x["dataset"]
             groups[name][x["subset"]].append((x, y))
             if name.startswith("rsighan"):
                 groups["rsighan"][name].append((x, y))
-            key = norm(x["src"])
+            key = norm(a[uid]["src"])
             overlaps[name + "/train"] += key in train
             overlaps[name + "/dev"] += key in dev
             if x["src"] == x["tgt"] and (x["predict_raw"] != x["src"] or y["predict_raw"] != x["src"]):

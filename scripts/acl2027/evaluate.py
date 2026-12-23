@@ -17,7 +17,7 @@ from scripts.evaluation.common import (
     write_line,
 )
 
-from .data import DATA, SETS, WORK, align, dataset, examples, messages, score
+from .data import DATA, PROMPT_POLICY, SETS, WORK, align, dataset, examples, messages, prompt_run, score
 from .interventions import MODES, intervene
 
 
@@ -167,9 +167,10 @@ def main(a):
         devices = os.environ.get("CUDA_VISIBLE_DEVICES", "0").split(",")
         if len(set(devices)) != len(devices) or not all(devices):
             raise ValueError("select distinct GPUs")
+        config_path = "FPT/config.json" if a.engine == "scope" else "config.json"
         if a.engine == "api":
             devices = ["cpu"]
-        elif not a.model or not (a.model / "config.json").is_file():
+        elif not a.model or not (a.model / config_path).is_file():
             raise FileNotFoundError(f"model not ready: {a.model}")
         cascade = (
             a.engine == "swift"
@@ -205,17 +206,30 @@ def main(a):
             metadata.update(api_model=os.environ["API_MODEL"], api_url=os.environ["API_URL"])
         if a.engine == "c2ec":
             metadata.update(c2ec_config=os.environ["C2EC_CONFIG"])
+        if a.engine == "scope":
+            metadata.update(cic_passes=2, preserve_unchanged_token_ids=True)
         if a.engine == "relm":
-            metadata.update(
-                relm_state=os.environ["RELM_STATE"],
-                prompt_length=os.getenv("RELM_PROMPT_LENGTH", "3"),
-                apply_prompt=os.getenv("RELM_APPLY_PROMPT", "false"),
-            )
+            architectures = json.loads((a.model / "config.json").read_text()).get("architectures") or []
+            if "AutoCSCReLM" in architectures and not os.getenv("RELM_STATE"):
+                from .relm import SOURCE_LIMIT
+
+                metadata.update(relm_architecture="AutoCSCReLM", source_token_limit=SOURCE_LIMIT)
+            else:
+                metadata.update(
+                    relm_state=os.environ["RELM_STATE"],
+                    prompt_length=os.getenv("RELM_PROMPT_LENGTH", "3"),
+                    apply_prompt=os.getenv("RELM_APPLY_PROMPT", "false"),
+                )
         config = target / "protocol.json"
         if config.exists() and json.loads(config.read_text()) != metadata:
             raise ValueError(f"changed evaluation protocol, choose another --name: {target}")
         if (target / "metrics.json").exists() and (target / "predictions.jsonl").exists():
-            align(refs, [target / "predictions.jsonl"])
+            records = align(refs, [target / "predictions.jsonl"])
+            prior_report = json.loads((target / "metrics.json").read_text())
+            if prompt_run(metadata) and prior_report.get("prompt_processing", {}).get("policy") != PROMPT_POLICY:
+                score(records, target, prior_report["metadata"])
+                print(f"[{a.name}] rescored saved raw answers {target}")
+                return
             print(f"[{a.name}] reusing completed run {target}")
             return
         write_json(config, metadata)
@@ -269,7 +283,7 @@ def main(a):
             inference_seconds_sum=sum(r["elapsed_seconds"] for r in records),
             generation_tokens=sum(r.get("generation_tokens") or 0 for r in records),
         )
-    score(records, target, metadata, archived=bool(a.archive))
+    score(records, target, metadata)
     print(f"[{a.name}] complete {len(records)} rows, {target}", flush=True)
 
 
@@ -287,7 +301,7 @@ if __name__ == "__main__":
     p.add_argument("--intervention", choices=MODES, default="full")
     p.add_argument(
         "--engine",
-        choices=("swift", "qwen", "csrp", "realise", "api", "cllm", "c2ec", "relm"),
+        choices=("swift", "qwen", "csrp", "realise", "api", "cllm", "c2ec", "relm", "scope"),
         default="swift",
     )
     p.add_argument("--resources", default="unspecified")

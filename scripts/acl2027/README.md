@@ -102,14 +102,54 @@ bash scripts/acl2027/run.sh school
 bash scripts/acl2027/run.sh layers
 ```
 
-- 分别执行可用 `external`、`ablate`、`fewshot`。缺资源的外部模型跳过，运行错误记录在 jobs。学校队列先跑裸输入作为参照，失败时跳过相关干预。少样例从训练集固定选 2 正 3 错，排除测试与开发句的源文和目标重合，五组消息跨模型共用。zero 与 five 使用同一条指令。可通过 CSC_DATASETS 缩小范围，例如 `cscd_ns,lemon_v2,sighan,ecspell`，跨机分析必须使用相同 ID 范围。
+- 分别执行可用 `external`、`ablate`、`fewshot`。缺资源的外部模型跳过，运行错误记录在 jobs。学校队列先跑裸输入作为参照，失败时跳过相关干预。零例和五例共用同一条纠错指令。Qwen3 和 Full 共用相同的五组示例消息。可通过 CSC_DATASETS 缩小范围，例如 `cscd_ns,lemon_v2,sighan,ecspell`，跨机分析必须使用相同 ID 范围。
 - 去音、去形在构造 M0 前清除对应输入字段和有效性，去音还移除各级缺音标记。static 关闭三级编码和特征 KV，所有层直接读取 M0。off 及 early、middle、late 分别在输出投影后关闭全部或 9–11、12–14、15–17 层的残差。模型在退出干预后恢复。分支关闭不能代替独立 Char。早中晚干预不代表重新插层训练。
 - [CSRP 4B](https://huggingface.co/twnlp/ChineseErrorCorrector4-4B) 使用模型卡专业纠错指令、512 上限和 1.1 重复惩罚。保留 raw_response 和提取后的最终回答。未结束的思考块计解析失败，空回答留在分母。
-- [ReaLiSe](https://github.com/DaDaMrX/ReaLiSe) 使用官方仓库 src 及其旧版 Transformers 环境，指定 REALISE_PY。适配器逐字输入，126 字分块，不替换非基本汉字。无繁简转换。[ReLM](https://github.com/Claude-Liu/ReLM) 使用 RELM_REPO、RELM（本地 BERT 目录）、RELM_STATE（PTuningWrapper 状态字典），按实际训练设置 RELM_PROMPT_LENGTH 和 RELM_APPLY_PROMPT。默认长度 3、不开软提示，无额外 anchor。两个接口均属于本地数据适配，未验证与原始论文预测等价。
+- [ReaLiSe](https://github.com/DaDaMrX/ReaLiSe) 使用官方仓库 src 及其旧版 Transformers 环境，指定 REALISE_PY。适配器逐字输入，126 字分块，不替换非基本汉字。无繁简转换。
+- [ReLM](https://github.com/gingasan/lemon) 的 `AutoCSCReLM` 使用本地完整权重和匹配的中文 BERT 词表。训练时使用软提示的旧 `PTuningWrapper` 路径仍可显式设置 `RELM_REPO`、`RELM_STATE`、`RELM_PROMPT_LENGTH` 和 `RELM_APPLY_PROMPT`。
 - [C2EC](https://github.com/Jacob-Zhou/simple-csc) 需自行安装官方 lmcsc 和相应依赖，配置 C2EC_MODEL、C2EC_CONFIG、C2EC_PY。选择上游禁插删的 CSC 配置，再执行 `bash scripts/acl2027/run.sh c2ec`。记录实际底座。第三方隔离环境还需能导入 tqdm。
 - 已有预测优先。用 `bash scripts/acl2027/run.sh audit /path/to/results.jsonl` 检查覆盖。输入每行必须含 id、src、tgt、predict_raw，原始最终回答不剔除长度异常。可用 `bash scripts/acl2027/run.sh evaluate --name relm --predictions /path/to/results.jsonl --sets sighan --resources "版本及训练说明"` 单独复算完整测试集。未完成的集合不出分。外部模型权重与数据许可需自行取得。
 
+### CSC 五例提示
+
+按顺序从 `csc_mix_dedup.jsonl` 取第 117、3、4、454、6 行（从 1 开始），分别为正确句、同音错字、形近错字、正确句和多处错字。只在构造提示时同步去掉第 1、3、5 组原句与答案的末尾句号，第 2、4 组保留句号。示例处理前后都排除和 Dev、测试集原句或答案重合的文本。待纠句及模型回答保留原样。
+
+旧版五组全带句号，保留其原始结果。重测用独立目录，例如 `ACL_OUT="$PWD/output/current/fewshot-mixed" bash scripts/acl2027/run.sh fewshot`，模型和适配器按上文设置。比较两种模型前核对各自 `protocol.json` 中的 `examples` 完全相同。
+
+### SCOPE 双遍纠错
+
+学校复现目录中应有 `FPT/`、`models/`、`datasets/` 和 `scope.ckpt`。使用该复现环境的 Python 运行推理。第二遍 CIC 结束后，逐位置比较最终预测 ID 和原始输入 ID。相同位置保留原文，不经过词表解码。这样可以保留英文大小写及未知字符。不同位置按原有偏移和替换规则写回。此规则只用于还原 SCOPE 的输出，不改变统一评分。
+
+```bash
+SCOPE_PY=/path/to/scope-env/bin/python CUDA_VISIBLE_DEVICES=0 \
+bash scripts/acl2027/run.sh evaluate --engine scope --name scope-preserve \
+  --model /path/to/scope --batch 32
+```
+
+历史目录 `scope` 保留旧版结果。独立重测结果在 `scope-preserve` 下。复核时可以在相同预测 ID 上分别按新旧逻辑还原文本，检查所有变化是否仅来自未修改的位置。
+
+### B14、B15 的回答后处理
+
+仅对 `full-zero` 和 `full-five` 的模型回答执行。生成结束后，若开头逐字匹配 `PROMPT`（包括最后的换行），去掉一次。原样返回的源句保留。不会搜索正文、删除示例或补回原句。只复述指令的空答仍参与评分。等价标点规范化和字符级投影都在剥离之后执行。
+
+`predictions.jsonl` 中的 `predict_raw` 保存原输出，`predict_scored` 保存剥离后的文本，`prompt_stripped` 记录是否命中。`metrics.json` 的 `prompt_processing` 记录规则、命中数和处理前后的空答、不等长数量。旧任务若有独立的 `postprocessed/` 完整结果，配对分析与导表优先读取该目录。裸句、Qwen3 提示对照及其他基线不使用这一规则。
+
+### ReLM 长句重测
+
+本次用 `ClaudeLiu/relm-m0.3-base` 预训练权重，未做额外监督微调。作者示例的总长度为 256。学校机所用权重在 64 字附近出现严重错位，复测使用本地分块方案。每块最多 62 个源 token，加上同数的掩码和三个特殊 token，合计最多 127 个位置。按原字符偏移拼接全部分块，保留空白和未映射字符。分块之间不共享上下文。报告中需披露此适配。
+
+```bash
+unset RELM_STATE
+export RELM=/absolute/path/to/relm-m0.3-base
+CUDA_VISIBLE_DEVICES=0 bash scripts/acl2027/run.sh evaluate \
+  --engine relm --model "$RELM" --name relm-auto62 --batch 8
+```
+
+先加 `--sets dev --limit 64` 可检查推理入口。单机 CPU 运行用 `CUDA_VISIBLE_DEVICES=-1`。新结果写入独立的 `relm-auto62` 目录，历史 `relm` 目录保留。旧预测与新预测必须分别核对覆盖率、分长度命中率和误改率。
+
 ## C · 复算和汇总
+
+ACL 评估和配对分析对原句、目标、预测做相同的等价标点映射。句级保留完整输出，字符级只对不等长结果做 ChERRANT 纯替换投影。插入或删除句号仍计为句级错误。原始文本保留在 `predictions.jsonl`，`metrics.json` 的 `equivalent_punctuation` 记录映射。历史结果请用 `--predictions` 和新名称复算，避免复用旧目录的评分。
 
 将 BAAI 和学校的 output/current/results 各自的模型子目录同步到同一分析机，保留 output/current/jobs、output/models/train/controls 的日志、状态与选择记录。先单独备份冲突的同名目录。分析机需要 NotoSansCJK-Regular.ttc 和 NotoSerifCJK-Regular.ttc，默认路径 /usr/share/fonts/opentype/noto，NOTO_DIR 可覆盖。缺字体可先用 GLYPH=0，形似分析将缺失。
 

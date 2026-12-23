@@ -17,9 +17,18 @@ TRAIN = Path(os.environ.get("TRAIN_ROOT", ROOT / "output/models/train")).resolve
 CONTROL_RUNS = TRAIN / "controls" if WORK == CURRENT else WORK / "training"
 REPORTS = WORK / "reports" if WORK == CURRENT else WORK
 SETS = "cscd_ns,lemon_v2,sighan,ecspell,faspell_ocr,yacsc"
+# The same one-to-one equivalents as the experiment table. Preserve insertions,
+# deletions, letters, digits and whitespace; norm() is for overlap checks only.
+EQUIVALENTS = str.maketrans({
+    "，": ",", "。": ".", "．": ".", "：": ":", "；": ";", "！": "!", "？": "?",
+    "（": "(", "）": ")", "［": "[", "］": "]", "｛": "{", "｝": "}",
+    "“": '"', "”": '"', "＂": '"', "‘": "'", "’": "'", "＇": "'",
+})
 PROMPT = (
     "请纠正下列句子中的错别字。只返回纠正后的完整句子，不添加解释，不增删字符。原句没有错别字时原样返回。\n"
 )
+PROMPT_RUNS = {"full-zero": "zero", "full-five": "five"}
+PROMPT_POLICY = "exact-instruction-once-v1"
 
 
 def dataset(selection=SETS):
@@ -54,7 +63,7 @@ def readings(item):
 
 
 def examples():
-    """Take the first eligible training pair in each category, with no test/dev text overlap."""
+    """Alternate bare and punctuated endings in both sides of the fixed five demonstrations."""
     blocked = {norm(r[k]) for split in ("dev", SETS) for r in dataset(split) for k in ("src", "tgt")}
     lex = features()
     slots = {}
@@ -80,9 +89,18 @@ def examples():
                 kind = "same_structure"
             else:
                 continue
-        if kind not in slots:
-            slots[kind] = dict(src=src, tgt=tgt, kind=kind, train_line=index)
-            blocked.update([norm(src), norm(tgt)])
+        if kind in slots or not (src.endswith("。") and tgt.endswith("。")):
+            continue
+        original = (src, tgt)
+        if kind in ("clean1", "same_structure", "multiple"):
+            # Only change the demonstration, never the evaluation query or prediction.
+            src, tgt = src[:-1], tgt[:-1]
+            if not (src[-1].isalnum() and tgt[-1].isalnum()):
+                continue
+            if any(norm(x) in blocked for x in (src, tgt)):
+                continue
+        slots[kind] = dict(src=src, tgt=tgt, kind=kind, train_line=index)
+        blocked.update(norm(x) for x in (*original, src, tgt))
         if len(slots) == 5:
             return [slots[k] for k in ("clean1", "same_reading", "same_structure", "clean2", "multiple")]
     raise ValueError("could not select two clean and three erroneous demonstrations")
@@ -167,33 +185,80 @@ def grouped(rows):
     return result
 
 
-def score(records, folder, metadata, *, archived=False):
-    if archived:
-        if not all(
-            len(x["predict_character"]) == len(x["src"])
-            and (len(x["predict_raw"]) != len(x["src"]) or x["predict_raw"] == x["predict_character"])
-            for x in records
-        ):
-            raise ValueError("bad archived character projection")
-        projection = {"archived": True}
-    else:
-        char, projection = cherrant_equalize(records, VENDOR / "cherrant")
-        for r, pred in zip(records, char, strict=True):
-            r["predict_character"] = pred
+def prompt_run(metadata):
+    name = metadata.get("name")
+    if (name in PROMPT_RUNS and metadata.get("engine", "swift") == "swift"
+            and metadata.get("prompt", "native") in ("native", PROMPT_RUNS[name])):
+        return name
+    return None
+
+
+def result_dir(work, name):
+    """Prefer finished postprocessing for jobs started before the protocol change."""
+    folder = work / "results" / name
+    processed = folder / "postprocessed"
+    if name in PROMPT_RUNS and all((processed / f).is_file() for f in ("predictions.jsonl", "metrics.json")):
+        return processed
+    return folder
+
+
+def scoring_text(row, name):
+    """B14/B15 only. Never remove the source, examples or part of the answer."""
+    raw = row["predict_raw"]
+    if name not in PROMPT_RUNS or not raw.startswith(PROMPT):
+        return raw
+    if raw == row["src"]:
+        return raw
+    if row.get("messages") and row["messages"][-1] != {"role": "user", "content": PROMPT + row["src"]}:
+        return raw
+    return raw[len(PROMPT):]
+
+
+def scoring_view(records, name=None):
+    """Recompute character alignment after normalization, even for archived predictions."""
+    rows = []
+    for r in records:
+        text = scoring_text(r, name)
+        view = dict(r, src=r["src"].translate(EQUIVALENTS), tgt=r["tgt"].translate(EQUIVALENTS),
+                    predict_raw=text.translate(EQUIVALENTS))
+        if name in PROMPT_RUNS:
+            view.update(predict_scored=text, prompt_stripped=text != r["predict_raw"])
+        rows.append(view)
+    char, projection = cherrant_equalize(rows, VENDOR / "cherrant")
+    for row, pred in zip(rows, char, strict=True):
+        row["predict_character"] = pred
+    return rows, projection
+
+
+def score(records, folder, metadata):
+    name = prompt_run(metadata)
+    scored, projection = scoring_view(records, name)
     folder.mkdir(parents=True, exist_ok=True)
     with (folder / "predictions.tmp").open("w", encoding="utf-8") as f:
-        for r in records:
-            write_line(f, r)
+        for raw, row in zip(records, scored, strict=True):
+            result = dict(raw, predict_character=row["predict_character"])
+            if name:
+                result.update(predict_scored=row["predict_scored"], prompt_stripped=row["prompt_stripped"])
+            write_line(f, result)
     (folder / "predictions.tmp").replace(folder / "predictions.jsonl")
     report = dict(
         metadata=metadata,
         n=len(records),
-        datasets=grouped(records),
+        datasets=grouped(scored),
+        equivalent_punctuation={chr(k): v for k, v in EQUIVALENTS.items()},
         projection=projection,
         finish_reasons=dict(Counter(x.get("finish_reason", "unknown") for x in records)),
         parse_failures=sum(bool(x.get("parse_error")) for x in records),
-        empty=sum(not x["predict_raw"] for x in records),
+        empty=sum(not x["predict_raw"] for x in scored),
     )
+    if name:
+        report["prompt_processing"] = dict(
+            policy=PROMPT_POLICY, prefix=PROMPT, stripped=sum(r["prompt_stripped"] for r in scored),
+            raw_empty=sum(not r["predict_raw"] for r in records),
+            raw_unequal=sum(len(r["src"]) != len(r["predict_raw"]) for r in records),
+            scored_unequal=sum(len(r["src"]) != len(r["predict_scored"]) for r in scored),
+            scored_empty=report["empty"],
+        )
     write_json(folder / "metrics.tmp", report)
     (folder / "metrics.tmp").replace(folder / "metrics.json")
     return report

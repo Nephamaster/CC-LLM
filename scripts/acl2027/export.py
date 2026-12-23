@@ -6,14 +6,16 @@ from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, Side
 from openpyxl.utils import get_column_letter
 
-from .data import CONTROL_RUNS, CURRENT, REPORTS, TRAIN, WORK
+from .data import CONTROL_RUNS, CURRENT, REPORTS, TRAIN, WORK, result_dir
 
 PRIMARY = ("cscd_ns", "lemon_v2", "rsighan", "ecspell")
 CONTROLS = ("base", "char-align", "char-cpt", "full-0", "full-6b", "full-10b")
 MAIN = (
     "plome",
     "scope",
+    "scope-preserve",
     "relm",
+    "relm-auto62",
     "cllm-4b",
     "cllm-1.7b",
     "csrp",
@@ -70,7 +72,11 @@ def export():
         ws.auto_filter.ref = ws.dimensions
         ws.freeze_panes = "C2"
 
-    runs = {f.parent.name: load(f) for f in sorted((WORK / "results").glob("*/metrics.json"))}
+    runs = {}
+    for folder in sorted((WORK / "results").glob("*")):
+        path = result_dir(WORK, folder.name) / "metrics.json"
+        if path.is_file():
+            runs[folder.name] = load(path)
 
     def rows(names, keys, datasets=PRIMARY):
         for d in datasets:
@@ -165,7 +171,7 @@ def export():
                 m.get("adapter"),
                 m.get("prompt"),
                 m.get("intervention"),
-                str(WORK / "results" / name / "predictions.jsonl"),
+                str(result_dir(WORK, name) / "predictions.jsonl"),
             ]
         )
     table(

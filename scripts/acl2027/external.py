@@ -19,11 +19,19 @@ def final_answer(text):
 def predictor(config):
     kind = config["engine"]
     if kind == "relm":
+        if config.get("relm_architecture") == "AutoCSCReLM":
+            from .relm import autocsc_predictor
+
+            return autocsc_predictor(config)
         return relm(config)
     if kind == "api":
         return api(config)
     if kind == "realise":
         return realise(config)
+    if kind == "scope":
+        from .scope import predictor as scope_predictor
+
+        return scope_predictor(config)
     if kind == "c2ec":
         import torch
         from lmcsc import LMCorrector
