@@ -6,16 +6,14 @@ from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, Side
 from openpyxl.utils import get_column_letter
 
-from .data import CONTROL_RUNS, CURRENT, REPORTS, TRAIN, WORK, result_dir
+from .data import CONTROL_RUNS, CURRENT, REPORTS, SCORE_POLICY, TRAIN, WORK, result_dir
 
 PRIMARY = ("cscd_ns", "lemon_v2", "rsighan", "ecspell")
 CONTROLS = ("base", "char-align", "char-cpt", "full-0", "full-6b", "full-10b")
 MAIN = (
     "plome",
     "scope",
-    "scope-preserve",
     "relm",
-    "relm-auto62",
     "cllm-4b",
     "cllm-1.7b",
     "csrp",
@@ -76,7 +74,16 @@ def export():
     for folder in sorted((WORK / "results").glob("*")):
         path = result_dir(WORK, folder.name) / "metrics.json"
         if path.is_file():
-            runs[folder.name] = load(path)
+            run = load(path)
+            if run.get("prediction_policy") != SCORE_POLICY:
+                print(f"Skipping previous scoring protocol at {path}. Rescore from raw predictions first.")
+                continue
+            if folder.name.startswith("trained-"):
+                meta = run["metadata"]
+                if (meta.get("trained_variant") != folder.name[8:].upper()
+                        or meta.get("intervention") != "full" or meta.get("limit")):
+                    raise ValueError(f"Invalid trained ablation result: {folder.name}")
+            runs[folder.name] = run
 
     def rows(names, keys, datasets=PRIMARY):
         for d in datasets:
@@ -90,15 +97,20 @@ def export():
     keys = ["sentence_detection_f1", "sentence_correction_f1", "fpr", "char_correction_f1", "unequal_pct"]
     for title, names in [
         ("2 CPT", CONTROLS),
-        ("3 Modules", ["full-bare", "static", "off", "char-cpt", "base"]),
-        ("4 Modalities", ["full-bare", "no_glyph", "no_phonetic"]),
-        ("5 Layers", ["full-bare", "early", "middle", "late"]),
+        ("3 Modules", ["full-10b", "trained-a02", "trained-a03", "char-cpt", "base"]),
+        ("4 Modalities", ["full-10b", "trained-m02", "trained-m03"]),
+        ("5 Layers", ["trained-l01", "full-10b", "trained-l03"]),
+        ("Inference diagnostics", ["full-bare", "no_glyph", "no_phonetic", "static", "off",
+                                   "early", "middle", "late", "full-no_glyph", "full-no_phonetic",
+                                   "full-static", "full-uniform", "full-off"]),
     ]:
         table(title, ["Dataset", "System", "N", *keys], rows(names, keys))
     errors = []
     pairs = []
     for f in sorted((WORK / "analysis").glob("*/paired.json")):
         obj = load(f)
+        if obj.get("prediction_policy") != SCORE_POLICY:
+            continue
         for d, r in obj["datasets"].items():
             for key, value in r["errors"].items():
                 errors.append(
@@ -306,6 +318,7 @@ def export():
                 [
                     *MAIN,
                     *CONTROLS,
+                    "trained-a02", "trained-a03", "trained-m02", "trained-m03", "trained-l01", "trained-l03",
                     "full-bare",
                     "static",
                     "off",

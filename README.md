@@ -2,7 +2,15 @@
 
 `master` 运行标准实验：词表与模型构建 → 语义对齐 → CPT → 指令微调 → 下游微调与评估。提供 Base、Char、级联 PGCA 三条路线，评估统一使用 Hugging Face；CLUE只使用完整九任务full-v3。
 
-本轮 1.7B 双机实验见 [ACL 2027 实验入口](scripts/acl2027/README.md)，包含阶段对照、固定权重消融、外部基线复评、配对分析与独立导表。历史研究工具、数据处理和 vLLM 补充后端在 `main`。本分支直接使用成品数据包。
+| 目的 | 入口 |
+|---|---|
+| 运行实验 | [两机实验入口](scripts/acl2027/README.md) · [结构消融](scripts/acl2027/ablations/README.md) |
+| 查结果 | [正式实验表](experiment-table.xlsx) · [基线复现与评分](BASELINE_REPRODUCTION.md) |
+| 查计划 | [实验清单](docs/experiments/checklist.md) · [GPU 排程](docs/experiments/gpu-plan.md) · [实验编号与历史状态](docs/experiments/status.md) |
+| 查产物 | [产物目录](output/README.md) · [本地进度表](output/current/reports/experiment-status.xlsx) |
+| 查设计 | [结构图](docs/figures/) · [早期讨论](docs/history/gpt_history.md) |
+
+`src/` 是模型实现，`scripts/` 按环境、构建、训练、评估和研究实验划分，`requirements/` 存放依赖清单。本地的 `data/`、`output/` 和 `paper/` 分别存放成品数据、实验产物和论文工作文件。研究工具、数据处理和 vLLM 补充后端在 `main`。
 
 所有命令在仓库根目录执行。以下以Qwen3-4B-Base为例，其他受支持的Qwen3规模只需更换路径与名称；维度及默认PGCA层位从模型配置推导。当前训练使用普通DDP，每卡保存完整副本，没有预设ZeRO/FSDP，大模型需实际核对单卡显存。
 
@@ -101,7 +109,7 @@ bash scripts/train/run.sh
 执行Phase1 → Phase2-A → Phase2-B → INS → CSC → CGEC → ACT：
 
 - Phase1语义对齐；Phase2以实际有效监督Token固定60:40：A仅分支训练（LR 5e-5），B全参统一低学习率（LR 5e-6）。总上限10B，数据不足按实际量缩放；默认纯CLM、辅助头冻结。
-- INS训练通用指令LoRA和共享EOS行，按有限Dev loss选checkpoint，先合并后验收，发布完整INS。
+- INS训练通用指令LoRA和共享EOS行，按有限Dev loss选checkpoint，合并后直接发布完整 INS。
 - CSC/CGEC/ACT从同一INS独立训练专项LoRA，不互相串接Adapter，音形辅助损失关闭。
 
 ### Base与Char路线
@@ -199,13 +207,11 @@ BENCHMARK=mmlu BATCH_SIZE=1 bash scripts/evaluation/lmeh/run.sh
 
 FCGEC无标签Test只导出提交；NaCGEC Test默认只导出，显式提供公开参考才本地评分。Fùxì全部任务统一2048 token，自动评分与裁判统一去除开头空think协议块；默认不调用裁判API，显式执行judge，未裁判项保持待完成。人工校准可选；跳过时标明未经人工校准。裁判默认`gpt-6.2-sol`，模型及API地址可覆盖，见[Fùxì说明](scripts/evaluation/ancient/FUXI.md)。完整数据与指标说明见[评估](scripts/evaluation/README.md)。
 
-### 验收失败与补评分
+### 合并与补评分
 
-必要Dev验收保留：EOS监督、模板对齐、LoRA生效、生成健康及独立FP32 Cache数值对照。生成仍用原精度，BF16数值差异作诊断。默认每任务停止率≥90%，截断/重复/异常各≤10%；失败看本轮 `dev_check/vN/{report.json,samples.jsonl}`。
+INS 训练按开发集损失选模，合并 LoRA 和 EOS 行，完整写出模型、分词器和对话模板后发布 `next_stage_model.txt`。专项微调和评估直接读取相应模型。自动流程不做逐断点生成、合并前后 logits 比较、落盘重载或评估前 Dev 验收。
 
-仅收集诊断成绩可显式设 `DEV_CHECK_MODE=report`，保留质量失败记录继续评估；结构/Cache失败仍阻断，不能当作正式验收通过。INS合并后验收失败会保留 `vN/merged`，不发布正式指针。
-
-CSC推理完成而评分失败时只补评分，不重跑模型：
+已有预测可用原评估目录单独评分。
 
 ```bash
 PYTHON="$PWD/.venv/evaluation/bin/python" \
@@ -213,7 +219,7 @@ RUN_DIR=/absolute/path/to/existing/csc/result/vN \
 STAGE=score bash scripts/evaluation/csc/run.sh
 ```
 
-CSC句子级使用完整raw，字符级仅对不等长预测建立独立替换投影视图，不生成清理字段；ChERRANT不依赖Python递归深度。
+CSC 保留原始回答。统一等价标点后，句级纠正严格比较完整答案，FPR 统计原本正确却被修改的句子。只有字符级对不等长预测使用 ChERRANT 等宽替换投影。PLOME 每个 UNK 只占一格，不补回原字。
 
 ## 6. 实验产物与进度
 
@@ -238,4 +244,4 @@ CSC句子级使用完整raw，字符级仅对不等长预测建立独立替换�
 
 通用评估保存results、table_metrics和samples；专项保存输入、原始预测、生成配置、Dev报告和metrics。PPL包含六领域及总体PPL/BPC/BPB；跨Tokenizer不要仅用Token PPL判断收益，应同时看BPC/BPB。
 
-未完成、无参考和待裁判指标不填0；训练/验收loss不代替任务分数。重跑使用新版本目录，纯补评分显式指定原RUN_DIR。
+未完成、无参考和待裁判指标不填0；训练和验证 loss不代替任务分数。重跑使用新版本目录，纯补评分显式指定原RUN_DIR。

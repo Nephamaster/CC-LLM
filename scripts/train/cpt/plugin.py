@@ -289,6 +289,27 @@ class CCLLMOptimizer(OptimizerCallback):
 
 
 class CCLLMCallback(TrainerCallback):
+    ablation_stop = False
+    early_stop = None
+
+    def on_evaluate(self, args, state, control, metrics=None, **kwargs):
+        if not self.ablation_stop or self.early_stop:
+            return
+        from scripts.acl2027.ablations.stopping import stop_decision
+
+        decision = stop_decision(state.log_history, state.global_step, metrics or {}, self.validation_targets)
+        if dist.is_initialized():
+            payload = [decision]
+            dist.broadcast_object_list(payload, src=0)
+            decision = payload[0]
+        if decision is not None:
+            self.early_stop = decision
+            control.should_save = True
+            control.should_training_stop = True
+            if state.is_world_process_zero:
+                print(f"[ablation] eval_clm_loss drop={decision['drop']}, saving at step {state.global_step}", flush=True)
+        return control
+
     def on_init_end(self, args, state, control, model=None, **kwargs):
         # Freeze before optimizer/DDP setup; a zero-weight trainable head could still get weight decay.
         if stage() in {"phase2a", "phase2b"}:
@@ -317,7 +338,12 @@ class CCLLMCallback(TrainerCallback):
         if unsupported or not args.average_tokens_across_devices:
             raise ValueError("requires unpacked full logits and average_tokens_across_devices=true")
         size = len(self.trainer.train_dataset)
-        if size % (self.trainer.accelerator.num_processes * args.per_device_train_batch_size):
+        self.ablation_stop = stage() in {"phase2a", "phase2b"} and os.getenv("CC_ABLATION_STOP") == "1"
+        if self.ablation_stop and not getattr(model.config, "cc_ablation", None):
+            raise ValueError("CC_ABLATION_STOP is only for a structural ablation")
+        # Swift's non-dropping sampler shards the seeded permutation before grouping local rows.
+        unit = 1 if self.ablation_stop and not args.dataloader_drop_last else args.per_device_train_batch_size
+        if size % (self.trainer.accelerator.num_processes * unit):
             raise ValueError("prepare cache with the actual world size and batch size to avoid duplicated training targets")
         if enabled and (getattr(model, "auxiliary_heads", None) is None
                         or not hasattr(model, "auxiliary_trained_tokens")):
@@ -327,6 +353,7 @@ class CCLLMCallback(TrainerCallback):
                 raise ValueError(f"incorrect trainable state for {name}")
         self.validate_optimizer(args, model)
         if stage() in {"phase2a", "phase2b"}:
+            self.early_stop = None
             self.begin_phase2(args, state)
 
     def validate_optimizer(self, args, model):
@@ -365,6 +392,8 @@ class CCLLMCallback(TrainerCallback):
             raise ValueError("Phase2 requires CC_LLM_PREPARATION_REPORT")
         report, contract, split = phase2_plan(path, stage())
         self.phase2_contract, self.phase2_split = contract, split
+        self.validation_targets = report["validation_targets"]
+        self.previous_targets = split["range"][0]
         self.phase2_started = time.monotonic()
         self.phase2_runtime_contract = {
             "world_size": self.trainer.accelerator.num_processes, "batch_size": args.per_device_train_batch_size,
@@ -390,14 +419,22 @@ class CCLLMCallback(TrainerCallback):
                 raise ValueError("resume checkpoint stage/partition/training configuration mismatch")
             if stage() == "phase2b":
                 self.resume_phase2b(args, state, checkpoint, saved)
+                self.previous_targets = saved["cumulative_phase2_targets"] - saved["supervised_targets"]
             elif saved.get("runtime_contract") != self.phase2_runtime_contract:
                 raise ValueError("resume checkpoint training configuration mismatch")
             self.trainer.cc_llm_consumed_targets = saved["supervised_targets"]
             self.trainer.cc_llm_consumed_samples = saved["supervised_samples"]
         elif stage() == "phase2b":
+            if self.ablation_stop and saved.get("early_stop"):
+                from scripts.acl2027.ablations.stopping import is_early_endpoint
+
+                if (not is_early_endpoint(parent.parent, saved) or saved["auxiliary_tasks_enabled"]
+                        or saved["planned_stage_targets"] != split["range"][0]):
+                    raise ValueError("Invalid ablation Phase2-A early endpoint")
+                self.previous_targets = saved["supervised_targets"]
             if (saved.get("stage") != "phase2a" or saved.get("partition_contract") != contract
-                    or saved.get("supervised_targets") != split["range"][0]):
-                raise ValueError("Phase2-B must start from the actual completed 60% Phase2-A checkpoint")
+                    or saved.get("supervised_targets") != self.previous_targets):
+                raise ValueError("Phase2-B requires the matching Phase2-A endpoint")
             if state.global_step != 0:
                 raise ValueError("A to B must start a new optimizer/scheduler lifecycle")
         elif saved.get("stage") in {"phase2a", "phase2b"}:
@@ -405,7 +442,8 @@ class CCLLMCallback(TrainerCallback):
         if resume and stage() == "phase2b":
             if len(self.trainer.train_dataset) != split["rows"]:
                 raise ValueError("Phase2-B resume requires the original cached row count including padding")
-        elif self.phase2_runtime_contract["world_size"] != report["world_size"] or args.per_device_train_batch_size != report["batch_size"]:
+        elif self.phase2_runtime_contract["world_size"] != report["world_size"] or (
+                not self.ablation_stop and args.per_device_train_batch_size != report["batch_size"]):
             raise ValueError("Phase2 cache geometry does not match the trainer")
 
     def resume_phase2b(self, args, state, checkpoint, saved):
@@ -462,6 +500,9 @@ class CCLLMCallback(TrainerCallback):
             model = self.trainer.accelerator.unwrap_model(model)
             model.auxiliary_trained_tokens.add_(pending)
             self.trainer.cc_llm_pending_tokens = None
+        if self.ablation_stop and os.environ.get("CC_ABLATION_DEADLINE"):
+            from scripts.acl2027.ablations.stopping import timed_step
+            timed_step(self, state, control, sft=False)
 
     def on_pre_optimizer_step(self, args, state, control, model=None, **kwargs):
         model = self.trainer.accelerator.unwrap_model(model)
@@ -500,6 +541,11 @@ class CCLLMCallback(TrainerCallback):
                       "flops_method": "HF model estimator; frozen paths and PGCA costs are not independently validated",
                       "domain_audit": {key: self.phase2_split.get(key) for key in ("domain_field", "domains", "domain_note")}}
             atomic_write(Path(args.output_dir) / "phase2_training_report.json", json.dumps(report, indent=2) + "\n")
+            if not complete and self.early_stop:
+                from scripts.acl2027.ablations.stopping import publish_early_endpoint
+
+                publish_early_endpoint(Path(args.output_dir), Path(os.environ["CC_LLM_OUTPUT_ROOT"]), report)
+                return
             if not complete:
                 raise RuntimeError("Phase2 supervision budget incomplete; checkpoint retained, completion pointer not published")
             phase2_report = report
@@ -516,7 +562,8 @@ class CCLLMCallback(TrainerCallback):
                 "partition_contract": self.phase2_contract, "runtime_contract": self.phase2_runtime_contract,
                 "supervised_targets": consumed, "supervised_samples": self.trainer.cc_llm_consumed_samples,
                 "planned_stage_targets": self.phase2_split["targets"],
-                "cumulative_phase2_targets": self.phase2_split["range"][0] + consumed,
+                "cumulative_phase2_targets": self.previous_targets + consumed,
+                **({"early_stop": self.early_stop} if self.early_stop and consumed < self.phase2_split["targets"] else {}),
                 "stage_complete": consumed == self.phase2_split["targets"]}
 
     def on_save(self, args, state, control, model=None, **kwargs):

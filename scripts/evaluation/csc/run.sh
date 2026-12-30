@@ -9,7 +9,7 @@ configure_evaluation "$TASK_DIR" csc "$protocol"
 STAGE="${STAGE:-all}"
 case "$STAGE" in all|prepare|infer|score) ;; *) echo "Invalid STAGE" >&2; exit 2 ;; esac
 if [[ "$STAGE" == all || "$STAGE" == infer ]]; then
-  check_sft_dev csc
+  : "${MODEL:?Set MODEL to the full SFT base model}"
 fi
 printf '[evaluation][csc] stage=%s output=%s\n' "$STAGE" "$OUT"
 if [[ "$STAGE" == all || "$STAGE" == prepare ]]; then

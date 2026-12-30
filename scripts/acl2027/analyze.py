@@ -24,6 +24,7 @@ def main():
     ]
     seed = os.getenv("SECOND_SEED", "43")
     pairs.append((f"char-cpt-s{seed}", f"full-10b-s{seed}"))
+    pairs.extend((f"trained-{code}", "full-10b") for code in ("a02", "a03", "m02", "m03", "l01", "l03"))
     pairs.extend(
         (variant, "full-bare")
         for variant in ("no_glyph", "no_phonetic", "static", "off", "early", "middle", "late")

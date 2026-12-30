@@ -12,6 +12,7 @@ output/
 # Keep the previously tracked research archive visible at its new path.
 !/output/
 /output/*
+!/output/README.md
 !/output/history/
 /output/history/*
 !/output/history/archives/

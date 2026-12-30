@@ -6,12 +6,25 @@ GROUPS = {"off": range(9, 18), "early": range(9, 12), "middle": range(12, 15), "
 MODES = ("full", "no_glyph", "no_phonetic", "static", *GROUPS)
 
 
-def backbone(model):
+def backbone(model, *, allow_trained_variant=False):
     cores = [m for m in model.modules() if "feature_memory_builder" in m._modules and "layers" in m._modules]
     if len(cores) != 1:
         raise ValueError("expected one PGCA decoder")
     (core,) = cores
     active = [i for i, layer in enumerate(core.layers) if layer.pgca_attn is not None]
+    variant = getattr(core.config, "cc_ablation", None)
+    if variant is not None:
+        if not allow_trained_variant or variant not in {"A02", "A03", "M02", "M03", "L01", "L03"}:
+            raise ValueError("Fixed-weight interventions require the original Full model")
+        first = {"L01": 0, "L03": 19}.get(variant, 9)
+        context = variant != "A02"
+        starts = [first, first + 4, first + 8] if context else []
+        if (not core.config.pgca_enabled or active != list(range(first, first + 9))
+                or core.config.pgca_context_enabled != context
+                or list(core.config.pgca_context_stage_starts) != starts
+                or len(core.feature_memory_builder.context_encoders) != len(starts)):
+            raise ValueError(f"Invalid trained architecture for {variant}")
+        return core
     if (
         active != list(range(9, 18))
         or not core.config.pgca_enabled
@@ -127,7 +140,7 @@ def check_cache(model, tokenizer, mode):
     from scripts.train.downstream.dev_check import DevPolicy, cache_probe
 
     core = (
-        backbone(model)
+        backbone(model, allow_trained_variant=mode == "full")
         if mode != "static"
         else next(m for m in model.modules() if "feature_memory_builder" in m._modules)
     )
@@ -148,13 +161,14 @@ def check_cache(model, tokenizer, mode):
 
             return check
 
-        for i in range(9, 18):
+        layers = set(core.config.pgca_layers)
+        for i in sorted(layers):
             stack.callback(core.layers[i].pgca_attn.register_forward_hook(inspect(i)).remove)
         prefix = tokenizer.encode("在银行办", add_special_tokens=False)
         tail = tokenizer.encode("理业务。", add_special_tokens=False)
         report = cache_probe(model, prefix, tail, DevPolicy.from_env())
-        if seen != set(range(9, 18)) or (mode in ("no_phonetic", "no_glyph") and seen != masked):
+        if seen != layers or (mode in ("no_phonetic", "no_glyph") and seen != masked):
             raise ValueError("expected all nine PGCA layers")
-        if mode == "static" and any(r["feature_stages"] for r in report["cache_lengths"]):
+        if not core.config.pgca_context_enabled and any(r["feature_stages"] for r in report["cache_lengths"]):
             raise ValueError("static memory unexpectedly created feature KV caches")
         return dict(mode=mode, layers=sorted(seen), deployment_cache=report)

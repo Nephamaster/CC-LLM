@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import fcntl
 import json
+import os
 from pathlib import Path
 import shutil
 import sys
@@ -125,7 +126,13 @@ def prepare(input_dir, output_dir, *, verify=False, resume_phase2b=False, **kwar
                 if report.get("requested_total_tokens") != kwargs.get("total_tokens", 0):
                     raise ValueError("prepared cache requested total budget changed; use a new CACHE_DIR")
                 saved_tokenizer = json.loads((output_dir / "tokenizer_snapshot.json").read_text())
-                if saved_tokenizer != tokenizer_snapshot(kwargs.get("model_path")):
+                current_tokenizer = tokenizer_snapshot(kwargs.get("model_path"))
+                # Transformers persists the offline loader switch when saving a checkpoint.
+                # It does not change token IDs or segmentation. Keep both snapshots intact on disk.
+                for snapshot in (saved_tokenizer, current_tokenizer):
+                    if snapshot:
+                        snapshot.get("tokenizer_config.json", {}).pop("local_files_only", None)
+                if saved_tokenizer != current_tokenizer:
                     raise ValueError("prepared cache tokenizer changed; use a new CACHE_DIR")
             if report["max_length"] != kwargs.get("max_length"):
                 raise ValueError("prepared cache max_length mismatch; use a new cache directory")
@@ -150,6 +157,13 @@ def prepare(input_dir, output_dir, *, verify=False, resume_phase2b=False, **kwar
             if (report.get("world_size"), report.get("batch_size")) == (
                     kwargs.get("world_size", 1), kwargs.get("batch_size", 1)):
                 print("prepared cache verified", flush=True)
+                return report
+            if partition == PHASE2_PARTITION and os.getenv("CC_ABLATION_STOP") == "1":
+                # Preserve the original permutation, including dummy rows, across microbatch sizes.
+                world = kwargs["world_size"]
+                if world != report["world_size"] or any(s["rows"] % world for s in report["splits"].values()):
+                    raise ValueError("Ablations require equal row counts on all ranks in the original cache")
+                print("Reusing ablation rows with unchanged rank count and no additional padding", flush=True)
                 return report
             print("prepared cache GPU count/batch changed; rebuilding views from raw cache", flush=True)
             check_raw(input_dir)

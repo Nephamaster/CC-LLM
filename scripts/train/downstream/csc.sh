@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
+# CSC 只在可保存的步数选优。限时消融另有首次及结束前的安全存档。
+SAVE_STEPS="${SAVE_STEPS:-1000}"
+EVAL_STEPS="${EVAL_STEPS:-$SAVE_STEPS}"
 source "$(dirname -- "${BASH_SOURCE[0]}")/common.sh"
 
 # ==================== CSC 参数 ====================

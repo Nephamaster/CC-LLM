@@ -11,7 +11,15 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from tqdm import tqdm
 
-from ..common import ensure_dir, is_cjk_char, iter_jsonl, prediction_health, write_json
+from ..common import VENDOR, ensure_dir, is_cjk_char, iter_jsonl, prediction_health, write_json
+
+
+SCORE_POLICY = "native-sentence-cherrant-character-v3"
+EQUIVALENTS = str.maketrans({
+    "，": ",", "。": ".", "．": ".", "：": ":", "；": ";", "！": "!", "？": "?",
+    "（": "(", "）": ")", "［": "[", "］": "]", "｛": "{", "｝": "}",
+    "“": '"', "”": '"', "＂": '"', "‘": "'", "’": "'", "＇": "'",
+})
 
 
 def _safe_prf(correct: int, predicted: int, gold: int, digits=None) -> Dict[str, float]:
@@ -25,7 +33,7 @@ def _safe_prf(correct: int, predicted: int, gold: int, digits=None) -> Dict[str,
 
 
 def calculate_metrics(rows: Sequence[Dict[str, Any]], prediction_key: str = "predict_raw", *,
-                      include_characters: bool = False) -> Dict[str, Any]:
+                      include_characters: bool = False, character_key: Optional[str] = None) -> Dict[str, Any]:
     sentence_detection = [0, 0, 0]  # correct, predicted, gold
     sentence_correction = [0, 0, 0]  # correct edits, predicted edits, gold edits
     char_detection = [0, 0, 0]
@@ -40,8 +48,6 @@ def calculate_metrics(rows: Sequence[Dict[str, Any]], prediction_key: str = "pre
         raw["count"] += 1
         if len(source) != len(target):
             raise ValueError(f"CSC source/reference length mismatch: {row['id']}")
-        if include_characters and len(prediction) != len(source):
-            raise ValueError(f"CSCD-NS character scoring requires an equal-length view: {row['id']}")
         exact_count += target == prediction
         raw["correct_sentence"] += source == target
         gold_error = source != target
@@ -72,16 +78,19 @@ def calculate_metrics(rows: Sequence[Dict[str, Any]], prediction_key: str = "pre
             raw["false_positive"] += 1
         if len(prediction) != len(source):
             errors.append({"id": row["id"], "type": "unequal_prediction_length", "src": source, "tgt": target, "predict": prediction})
-        if not include_characters:
+        if not include_characters and character_key is None:
             continue
+        character_prediction = row[character_key] if character_key else prediction
+        if len(character_prediction) != len(source):
+            raise ValueError(f"CSCD-NS character scoring requires an equal-length view: {row['id']}")
         gold_changed = {index for index, (src, tgt) in enumerate(zip(source, target)) if src != tgt}
-        pred_changed = {index for index, (src, pred) in enumerate(zip(source, prediction)) if src != pred}
+        pred_changed = {index for index, (src, pred) in enumerate(zip(source, character_prediction)) if src != pred}
         char_detection[2] += len(gold_changed)
         char_detection[1] += len(pred_changed)
         char_detection[0] += len(gold_changed & pred_changed)
         char_correction[2] += len(gold_changed)
         char_correction[1] += len(pred_changed)
-        char_correction[0] += sum(index in gold_changed and prediction[index] == target[index] for index in pred_changed)
+        char_correction[0] += sum(character_prediction[i] == target[i] for i in gold_changed & pred_changed)
 
     valid_count = raw["count"]
     correct_sentence_count = raw["correct_sentence"]
@@ -105,7 +114,7 @@ def calculate_metrics(rows: Sequence[Dict[str, Any]], prediction_key: str = "pre
         "sentence_correction": correction,
         "errors": errors,
     }
-    if include_characters:
+    if include_characters or character_key is not None:
         result["char_detection"] = _safe_prf(*char_detection, digits=3)
         result["char_correction"] = _safe_prf(*char_correction, digits=3)
     result["table"] = {
@@ -277,6 +286,39 @@ def cherrant_equalize(rows: Sequence[Dict[str, Any]], cherrant_dir: Path) -> Tup
         predictions[index] = "".join(chars)
     return predictions, dict(stats)
 
+
+def sentence_text(row):
+    """Keep each PLOME tag in its own position. Never infer tags from literal text."""
+    if "plome_labels" not in row:
+        return row["predict_raw"]
+    labels = row["plome_labels"]
+    if not isinstance(labels, list) or not all(isinstance(label, str) for label in labels) or (
+        "".join(labels) != row["predict_raw"] or len(labels) > len(row["src"])
+    ):
+        raise ValueError(f"PLOME labels and output disagree for {row['id']}")
+    # A missing character is never evidence for the source or reference character.
+    unknown = "\ufffd" if "\ufffd" not in row["src"] + row["tgt"] else "\ufdd0"
+    return "".join(label if len(label) == 1 else unknown for label in labels)
+
+
+def project_rows(records, cherrant_dir):
+    """Normalize the full sentence and derive a separate character-only projection."""
+    rows = [
+        dict(r, src=r["src"].translate(EQUIVALENTS), tgt=r["tgt"].translate(EQUIVALENTS),
+             predict_raw=sentence_text(r).translate(EQUIVALENTS))
+        for r in records
+    ]
+    predictions, stats = cherrant_equalize(rows, cherrant_dir)
+    for row, text in zip(rows, predictions, strict=True):
+        if "plome_labels" in row and len(row["predict_raw"]) < len(row["src"]):
+            # Tag positions are known, even when ChERRANT groups the final tag
+            # and a truncated suffix into one deletion. Never discard that tag.
+            prefix = row["predict_raw"]
+            text = prefix + text[len(prefix):]
+        row["predict_character"] = text
+    return rows, stats
+
+
 def phonetic_stats(rows: Sequence[Dict[str, Any]], prediction_key: str = "predict_raw") -> Dict[str, Any]:
     try:
         from pypinyin import Style, pinyin
@@ -337,32 +379,32 @@ def evaluate_files(
         for row in tqdm(iter_jsonl(input_path), desc=f"load {input_path.name}", unit="rows"):
             row.pop("predict_clean", None)
             rows.append(row)
-    raw_result = calculate_metrics(tqdm(rows, desc="metrics raw", unit="rows", leave=False))
-    result: Dict[str, Any] = {
+    adjusted, projection = project_rows(rows, cherrant_dir or VENDOR / "cherrant")
+    scores = calculate_metrics(adjusted, character_key="predict_character")
+    result = {
         "inputs": [str(path) for path in input_paths],
         "sample_count": len(rows),
-        "raw": raw_result,
-        "datasets": grouped_metrics(rows, prediction_key="predict_raw"),
-        "prediction_policy": "sentence: LEMON raw full output; character: CSCD-NS, projecting unequal raw outputs to ChERRANT equal-length substitutions",
+        "raw": calculate_metrics(rows),
+        "prediction_policy": SCORE_POLICY,
+        "equivalent_punctuation": {chr(k): v for k, v in EQUIVALENTS.items()},
         "inference": prediction_health(rows, output_key="predict_raw"),
-        "phonetic": phonetic_stats(rows, prediction_key="predict_raw"),
+        "phonetic": phonetic_stats(adjusted, "predict_character"),
+        "cherrant_stats": projection,
+        "datasets": grouped_metrics(adjusted),
+        "datasets_character": grouped_metrics(adjusted, "predict_character", level="character"),
     }
-    if cherrant_dir is not None:
-        predictions, cherrant_stats = cherrant_equalize(rows, cherrant_dir)
-        adjusted = [dict(row, predict_character=prediction) for row, prediction in zip(rows, predictions)]
-        character = calculate_metrics(adjusted, prediction_key="predict_character", include_characters=True)
-        result["character"] = {
-            "sample_count": len(adjusted), "detection": character["char_detection"],
-            "correction": character["char_correction"], "prediction_key": "predict_character",
-            "protocol": "CSCD-NS position metrics with C-LLM-style substitution projection for unequal outputs; insertions/deletions are ignored, not penalized",
+    for level, key in (("sentence", "sentence"), ("character", "char")):
+        result[level] = {
+            "sample_count": len(rows), "detection": scores[f"{key}_detection"],
+            "correction": scores[f"{key}_correction"],
+            "prediction_key": "predict_raw" if level == "sentence" else "predict_character",
         }
-        result["datasets_character"] = grouped_metrics(adjusted, prediction_key="predict_character", level="character")
-        result["cherrant_stats"] = cherrant_stats
-        if predictions_output is not None:
-            ensure_dir(predictions_output.parent)
-            with predictions_output.open("w", encoding="utf-8", newline="\n") as handle:
-                for row in adjusted:
-                    handle.write(json.dumps(row, ensure_ascii=False) + "\n")
+    if predictions_output is not None:
+        ensure_dir(predictions_output.parent)
+        with predictions_output.open("w", encoding="utf-8", newline="\n") as handle:
+            for raw, row in zip(rows, adjusted, strict=True):
+                saved = dict(raw, predict_character=row["predict_character"])
+                handle.write(json.dumps(saved, ensure_ascii=False) + "\n")
     write_json(output_path, result)
     return result
 

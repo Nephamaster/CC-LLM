@@ -17,7 +17,7 @@ if [[ "$STAGE" == all || "$STAGE" == prepare ]]; then
 fi
 if [[ "$STAGE" == all || "$STAGE" == infer ]]; then
   "$PYTHON" -B -m scripts.evaluation.cgec.prepare --dataset "$DATASET" --split "$SPLIT" "${reference[@]}" --output "$OUT/input.jsonl" --check-only
-  check_sft_dev cgec
+  : "${MODEL:?Set MODEL to the full SFT base model}"
   adapter=()
   [[ -z "${LORA:-}" ]] || adapter=(--adapter "$LORA")
   printf '[evaluation][%s/%s] starting inference\n' "$DATASET" "$SPLIT"

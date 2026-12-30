@@ -7,7 +7,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from scripts.evaluation.common import ROOT, VENDOR, iter_jsonl, write_json, write_line
-from scripts.evaluation.csc.metrics import calculate_metrics, cherrant_equalize
+from scripts.evaluation.csc.metrics import EQUIVALENTS, SCORE_POLICY, calculate_metrics, project_rows
 from scripts.evaluation.csc.prepare import rows, select_files
 
 DATA = Path(os.environ.get("DATA_ROOT", ROOT / "data")).resolve()
@@ -17,13 +17,6 @@ TRAIN = Path(os.environ.get("TRAIN_ROOT", ROOT / "output/models/train")).resolve
 CONTROL_RUNS = TRAIN / "controls" if WORK == CURRENT else WORK / "training"
 REPORTS = WORK / "reports" if WORK == CURRENT else WORK
 SETS = "cscd_ns,lemon_v2,sighan,ecspell,faspell_ocr,yacsc"
-# The same one-to-one equivalents as the experiment table. Preserve insertions,
-# deletions, letters, digits and whitespace; norm() is for overlap checks only.
-EQUIVALENTS = str.maketrans({
-    "，": ",", "。": ".", "．": ".", "：": ":", "；": ";", "！": "!", "？": "?",
-    "（": "(", "）": ")", "［": "[", "］": "]", "｛": "{", "｝": "}",
-    "“": '"', "”": '"', "＂": '"', "‘": "'", "’": "'", "＇": "'",
-})
 PROMPT = (
     "请纠正下列句子中的错别字。只返回纠正后的完整句子，不添加解释，不增删字符。原句没有错别字时原样返回。\n"
 )
@@ -150,15 +143,14 @@ def align(refs, paths, *, allow_extra=False):
 
 
 def stats(group):
-    raw = calculate_metrics(group)
-    chars = calculate_metrics(group, "predict_character", include_characters=True)
+    scored = calculate_metrics(group, character_key="predict_character")
     out = {}
-    for level, source in [("char", chars), ("sentence", raw)]:
+    for level in ("char", "sentence"):
         for metric in ("detection", "correction"):
-            for name, v in source[f"{level}_{metric}"].items():
+            for name, v in scored[f"{level}_{metric}"].items():
                 if name != "accuracy":
                     out[f"{level}_{metric}_{name}"] = v
-    out["fpr"] = raw["table"]["FRP"] if raw["raw"]["correct_sentence"] else None
+    out["fpr"] = scored["table"]["FRP"] if scored["raw"]["correct_sentence"] else None
     out["unequal_pct"] = 100 * sum(len(x["src"]) != len(x["predict_raw"]) for x in group) / len(group)
     return out
 
@@ -215,23 +207,23 @@ def scoring_text(row, name):
 
 
 def scoring_view(records, name=None):
-    """Recompute character alignment after normalization, even for archived predictions."""
-    rows = []
-    for r in records:
-        text = scoring_text(r, name)
-        view = dict(r, src=r["src"].translate(EQUIVALENTS), tgt=r["tgt"].translate(EQUIVALENTS),
-                    predict_raw=text.translate(EQUIVALENTS))
-        if name in PROMPT_RUNS:
-            view.update(predict_scored=text, prompt_stripped=text != r["predict_raw"])
-        rows.append(view)
-    char, projection = cherrant_equalize(rows, VENDOR / "cherrant")
-    for row, pred in zip(rows, char, strict=True):
-        row["predict_character"] = pred
-    return rows, projection
+    """Strip one verified B14/B15 prefix before sentence scoring and character alignment."""
+    def inputs():
+        for r in records:
+            if name in PROMPT_RUNS:
+                text = scoring_text(r, name)
+                yield dict(r, predict_raw=text, predict_scored=text, prompt_stripped=text != r["predict_raw"])
+            else:
+                yield r
+    return project_rows(inputs(), VENDOR / "cherrant")
 
 
 def score(records, folder, metadata):
     name = prompt_run(metadata)
+    if metadata.get("engine") == "plome" or metadata.get("name", "").lower() == "plome":
+        records = [dict(r, plome_labels=r.get("plome_labels", r.get("tokens"))) for r in records]
+        if any(r["plome_labels"] is None for r in records):
+            raise ValueError("PLOME needs its original per-position labels. Do not split the serialized text.")
     scored, projection = scoring_view(records, name)
     folder.mkdir(parents=True, exist_ok=True)
     with (folder / "predictions.tmp").open("w", encoding="utf-8") as f:
@@ -243,6 +235,7 @@ def score(records, folder, metadata):
     (folder / "predictions.tmp").replace(folder / "predictions.jsonl")
     report = dict(
         metadata=metadata,
+        prediction_policy=SCORE_POLICY,
         n=len(records),
         datasets=grouped(scored),
         equivalent_punctuation={chr(k): v for k, v in EQUIVALENTS.items()},

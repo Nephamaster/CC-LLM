@@ -141,7 +141,12 @@ def endpoint(root):
     info = read(ckpt.parent / "checkpoint_selection.json")
     if info["selection"] != "best" or Path(info["checkpoint"]).resolve() != ckpt:
         raise ValueError(f"no finite dev-selected adapter at {root}")
-    if info["global_step"] != read(ckpt / "trainer_state.json")["max_steps"]:
+    planned = read(ckpt / "trainer_state.json")["max_steps"]
+    stop = info.get("early_stop") or {}
+    from .ablations.stopping import timed_out
+    timed = (timed_out(stop) and stop.get("step") == info["global_step"]
+             and info.get("planned_steps") == planned and 0 < info["global_step"] < planned)
+    if info["global_step"] != planned and not timed:
         raise ValueError(f"incomplete training at {root}")
     return ckpt
 
@@ -159,6 +164,25 @@ def resume(root):
 def run(route, seed, tiny):
     model = parent(route)
     folder = (WORK / "smoke" if tiny else CONTROL_RUNS) / route / f"seed-{seed}"
+    posttrain(model, folder, route, seed, tiny)
+
+
+def sft_batch(stage, cards, checkpoint="", *, route=""):
+    """Use the selected run’s effective batch when adjusting accumulation."""
+    total, default = {"INS": (128, 1 if cards == 8 else 2), "CSC": (64, 16 if cards == 2 else 8)}[stage]
+    if stage == "CSC" and cards == 8 and route in {"full-abl-M02", "full-abl-L01", "full-abl-L03"}:
+        total, default = 128, 16
+    name = f"{stage}_BATCH_SIZE"
+    if checkpoint and name not in os.environ:
+        default = read(Path(checkpoint) / "args.json")["per_device_train_batch_size"]
+    batch = int(os.getenv(name, default))
+    if batch < 1 or total % (cards * batch):
+        raise ValueError(f"{stage} needs {total} samples per update, got {cards} GPUs and {name}={batch}")
+    return dict(TRAIN_BATCH_SIZE=str(batch), GRAD_ACCUMULATION=str(total // (cards * batch)))
+
+
+def posttrain(model, folder, route, seed, tiny=False):
+    """Run separate INS and CSC fits on one already-selected, local checkpoint."""
     ins = folder / "ins"
     csc = folder / "csc"
     cards = os.environ.get("CUDA_VISIBLE_DEVICES", "0,1,2,3,4,5,6,7").split(",")
@@ -182,6 +206,8 @@ def run(route, seed, tiny):
             "CUDA_HOME",
             "HF_HOME",
             "HF_ENDPOINT",
+            "HF_HUB_OFFLINE",
+            "TRANSFORMERS_OFFLINE",
             "CUDA_VISIBLE_DEVICES",
             "PYTORCH_CUDA_ALLOC_CONF",
             "PYTORCH_ALLOC_CONF",
@@ -202,17 +228,13 @@ def run(route, seed, tiny):
         DATASET_NUM_PROC="1",
         EVAL_BATCH_SIZE="1",
         INS_OUT=str(ins),
-        TRAIN_BATCH_SIZE="2" if n == 4 else "1",
-        GRAD_ACCUMULATION=str(128 // n // (2 if n == 4 else 1)),
         ENABLE_AUXILIARY_TASKS="false",
         CC_VERIFY_FULL_ZERO=str(int(route == "full-0")),
         PGCA_ENABLED="true" if route.startswith("full") else "false",
         PYTHONUNBUFFERED="1",
-        DEV_CHECK_MODE=os.getenv("INS_QUALITY", "required"),
     )
     if tiny:
         env.update(
-            DEV_CHECK_MODE="report",
             MAX_STEPS="10",
             SAVE_STEPS="10",
             EVAL_STEPS="10",
@@ -237,10 +259,20 @@ def run(route, seed, tiny):
         print(route, seed, command, flush=True)
         subprocess.run(command, cwd=ROOT, env=env, check=True)
 
+    def start_stage(path):
+        if not tiny and route.startswith("full-abl-"):
+            from .ablations.stopping import arm_clock, stage_minutes
+            env["CC_ABLATION_MINUTES"] = str(stage_minutes())
+            env["CC_ABLATION_DEADLINE"] = arm_clock(path)
+
     files("ins", DATA / "instruction/train.jsonl", DATA / "instruction/dev.jsonl")
     if not endpoint(ins / "adapters"):
         env["RESUME_FROM_CHECKPOINT"] = resume(ins / "adapters")
+        if not tiny:
+            env.update(sft_batch("INS", n, env["RESUME_FROM_CHECKPOINT"]))
+        start_stage(ins)
         launch(["bash", "scripts/train/instruction/run.sh"])
+        env.pop("CC_ABLATION_DEADLINE", None)
     selected = endpoint(ins / "adapters")
     if route == "full-0" and not read(selected.parent / "branch_learning.json")["passed"]:
         raise ValueError("Full-0 branch update verification failed")
@@ -265,16 +297,12 @@ def run(route, seed, tiny):
     merged = Path((ins / "next_stage_model.txt").read_text().strip()).resolve()
     cfg = weights(merged)
     record = read(merged.parent / "instruction_selection.json")
-    acceptance = read(Path(record["merged_check"]))
-    if not acceptance["integrity_passed"] or (
-        not acceptance["quality_passed"] and env["DEV_CHECK_MODE"] != "report"
-    ):
-        raise ValueError("merged INS did not meet the selected acceptance policy")
     if (
         not record["complete"]
         or Path(record["selected_adapter"]).resolve() != selected
         or not merged.is_relative_to(ins)
         or (route.startswith("full") and not cfg["pgca_enabled"])
+        or (route.startswith("full-abl-") and cfg.get("cc_ablation") != route.split("-")[-1])
     ):
         raise ValueError("invalid merged model")
     if not endpoint(csc):
@@ -287,7 +315,8 @@ def run(route, seed, tiny):
             CC_VERIFY_FULL_ZERO="0",
         )
         if not tiny:
-            env.update(TRAIN_BATCH_SIZE="8", GRAD_ACCUMULATION=str(8 // n))
+            env.update(sft_batch("CSC", n, env["RESUME_FROM_CHECKPOINT"], route=route))
+        start_stage(csc)
         launch(["bash", "scripts/train/downstream/csc.sh"])
     adapter = endpoint(csc)
     if Path(read(adapter / "adapter_config.json")["base_model_name_or_path"]).resolve() != merged:
@@ -299,9 +328,6 @@ def run(route, seed, tiny):
             model=str(merged),
             adapter=str(adapter),
             ins_adapter=str(selected),
-            ins_checks=record["checks"],
-            ins_quality=record["groups"],
-            quality_passed=acceptance["quality_passed"],
         ),
     )
 

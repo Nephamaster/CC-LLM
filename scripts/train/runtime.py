@@ -135,6 +135,9 @@ def launch(stage, method, arguments):
                  f"batch/GPU={batch} accumulation={accumulation} effective_batch={effective} "
                  f"port={environment.get('MASTER_PORT') or 'automatic'}")
         before, started = oom_kills(), time.monotonic()
+        deadline = environment.get("CC_ABLATION_DEADLINE") if method in {"pt", "sft"} else None
+        if deadline and time.time() >= int(deadline):
+            raise RuntimeError(f"{stage} training time limit already reached")
         process = subprocess.Popen(command, env=environment, stdout=subprocess.PIPE,
                                    stderr=subprocess.STDOUT, start_new_session=True)
 
@@ -156,7 +159,16 @@ def launch(stage, method, arguments):
         reader = threading.Thread(target=copy_output, daemon=True)
         reader.start()
         try:
-            code = process.wait()
+            code = process.wait(timeout=max(0, int(deadline) - time.time() - 15) if deadline else None)
+        except subprocess.TimeoutExpired:
+            emit(f"[{stage}] wall time limit reached, terminating this training process group")
+            forward(signal.SIGTERM, None)
+            try:
+                process.wait(timeout=12)
+            except subprocess.TimeoutExpired:
+                forward(signal.SIGKILL, None)
+                process.wait()
+            code = 124
         finally:
             try:
                 os.killpg(process.pid, signal.SIGKILL)
@@ -223,7 +235,7 @@ def atomic_write(path, text):
     temporary.replace(path)
 
 
-def publish_checkpoint(args, state, output_root=None, *, prefer_last=False):
+def publish_checkpoint(args, state, output_root=None, *, prefer_last=False, early_stop=None):
     run = Path(args.output_dir).resolve()
     checkpoints = [path for path in run.glob("checkpoint-*")
                    if path.is_dir() and path.name.removeprefix("checkpoint-").isdigit()]
@@ -248,6 +260,8 @@ def publish_checkpoint(args, state, output_root=None, *, prefer_last=False):
                   valid_evaluations=sum(row[3] == "finite" for row in results),
                   last_effective_targets=finite_number(results[-1][2]) if results else None,
                   input_model=os.environ.get("CC_LLM_INPUT_MODEL"), global_step=state.global_step)
+    if early_stop:
+        report.update(early_stop=early_stop, planned_steps=state.max_steps)
     endpoint = None
     if os.getenv("CC_LLM_STAGE") in {"phase2a", "phase2b"}:
         last_state = json.loads((last / "cc_llm_state.json").read_text())

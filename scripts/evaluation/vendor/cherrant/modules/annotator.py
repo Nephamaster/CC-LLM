@@ -55,11 +55,9 @@ class Annotator:
             a_str = f"A {inds[0]} {inds[1]}|||{op}|||{toks}|||REQUIRED|||-NONE-|||{annotator_id}\n"
             annotations_out.append(a_str)
         else:  # Other
-            align_objs = self.align(src, tgt)
+            align_objs = self.align(src, tgt, strategy=self.strategy)
             edit_objs = []
             align_idx = 0
-            if self.strategy == "first":
-                align_objs = align_objs[:1]
             for align_obj in align_objs:
                 edits = self.merger(align_obj, src, tgt, verbose)
                 if edits not in edit_objs:

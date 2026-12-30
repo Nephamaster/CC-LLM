@@ -1,10 +1,13 @@
 import os
+import sys
+
+# Make the bundled modules visible even with PYTHONSAFEPATH=1.
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
 from modules.annotator import Annotator
 from modules.tokenizer import Tokenizer
 import argparse
 from collections import Counter
 from tqdm import tqdm
-import torch
 from collections import defaultdict
 from multiprocessing import Pool
 from opencc import OpenCC

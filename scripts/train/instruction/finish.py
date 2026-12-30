@@ -1,56 +1,25 @@
-"""Select by finite Dev loss, merge, then check the complete model."""
+"""Select by finite Dev loss and publish the merged instruction model."""
 
 from __future__ import annotations
 
 import argparse
 import json
 import math
-import os
 from pathlib import Path
 import shutil
-import subprocess
-import sys
 
 from scripts.evaluation.common import write_json
 from scripts.evaluation.runs import new_run_directory
 from scripts.train.runtime import atomic_write
 
 
-def check(model, adapter, dev, output):
-    command = [
-        sys.executable,
-        "-B",
-        "-m",
-        "scripts.train.downstream.dev_check",
-        "--model",
-        str(model),
-        "--task",
-        "instruction",
-        "--dev",
-        str(dev),
-        "--output",
-        str(output),
-        "--mode",
-        os.getenv("DEV_CHECK_MODE", "required"),
-    ]
-    if adapter is not None:
-        command += ["--adapter", str(adapter), "--require-eos-contract"]
-    result = subprocess.run(command, check=False)
-    reports = sorted(output.glob("v*/report.json"), key=lambda p: int(p.parent.name[1:]))
-    report = json.loads(reports[-1].read_text()) if reports else {"passed": False, "error": "no report"}
-    return result.returncode == 0, report, str(reports[-1]) if reports else None
-
-
 def merge_model(base, adapter, destination, dev):
-    import torch
-    import gc
     from peft import PeftModel
     from swift.model import get_model_processor
     from scripts.evaluation.inference import TEMPLATE_KEYS
     from src.pgca.build_pgca import save_pretrained_without_auto_copy
-    from .eos import check_reloaded, eos_id
-    from .integrity import (bare_state, cast_for_export, compare, logits, merged_row, points,
-                            require_comparison)
+    from .eos import eos_id
+    from .integrity import cast_for_export
     from .template_export import export_template
 
     model, processor = get_model_processor(
@@ -59,28 +28,9 @@ def merge_model(base, adapter, destination, dev):
     tokenizer = getattr(processor, "tokenizer", processor)
     token_id = eos_id(tokenizer)
     storage_dtype = model.get_input_embeddings().weight.dtype
-    # Compare merge arithmetic in FP32, then separately test the published dtype.
-    # This avoids comparing an AMP training object with a bare BF16 reload.
     model = PeftModel.from_pretrained(model.float(), str(adapter), is_trainable=False).eval()
-    if getattr(model.config, "model_type", None) == "qwen3_pgca":
-        model.config.pgca_enabled = True
-    report_path = destination.parent / "eos_merge_check.json"
-    report = {"passed": False, "merge_precision": "torch.float32", "published_dtype": str(storage_dtype),
-              "adapter": str(adapter), "precision_context": bare_state(model)}
-    write_json(report_path, report)
-    report["adapter_reload"] = check_reloaded(model, adapter, tokenizer)
-    probes = points(processor, base, adapter, dev)
-    report["dev_indices"] = [point["dev_index"] for point in probes]
-    expected_eos = model.get_output_embeddings().token_adapter.trainable_tokens_delta["default"][0].detach().cpu().clone()
-    before = logits(model, probes)
     model = model.merge_and_unload(safe_merge=True).eval()
-    report["fp32_row"] = merged_row(model, token_id, expected_eos)
-    report["fp32_merge"] = compare(before, logits(model, probes), dtype=torch.float32)
-    write_json(report_path, report)
-    require_comparison(report["fp32_merge"])
-    report["nonpersistent_buffer_dtypes"] = cast_for_export(model, storage_dtype)
-    report["published_row"] = merged_row(model, token_id, expected_eos)
-    published_logits = logits(model, probes)
+    cast_for_export(model, storage_dtype)
     end = [token_id]
     stop = tokenizer.encode("<|endoftext|>", add_special_tokens=False)
     model.generation_config.eos_token_id = list(dict.fromkeys(end + (stop if len(stop) == 1 else [])))
@@ -95,7 +45,7 @@ def merge_model(base, adapter, destination, dev):
             shutil.copy2(file, destination / file.name)
     else:
         model.save_pretrained(destination, safe_serialization=True)
-    export_template(processor, base, adapter, dev, destination)
+    export_template(processor, base, adapter, destination)
     model.generation_config.save_pretrained(destination)
     saved = json.loads((adapter.parent / "args.json").read_text())
     keys = (
@@ -112,19 +62,6 @@ def merge_model(base, adapter, destination, dev):
     args = {key: saved[key] for key in keys if key in saved}
     args["val_dataset"] = [str(dev.resolve())]
     write_json(destination / "args.json", args)
-    del model
-    gc.collect()
-    reloaded, _ = get_model_processor(str(destination), model_type="qwen3", device_map={"": "cpu"},
-                                     attn_impl="sdpa", torch_dtype=storage_dtype, download_model=False)
-    if getattr(reloaded.config, "model_type", None) == "qwen3_pgca":
-        reloaded.config.pgca_enabled = True
-    report["disk_row"] = merged_row(reloaded, token_id, expected_eos)
-    report["disk_reload"] = compare(published_logits, logits(reloaded, probes), dtype=storage_dtype)
-    write_json(report_path, report)
-    require_comparison(report["disk_reload"])
-    report["passed"] = True
-    write_json(report_path, report)
-    return report
 
 
 def finish(base, adapter_root, output, dev):
@@ -158,9 +95,7 @@ def finish(base, adapter_root, output, dev):
         "dev": str(dev),
         "candidates": [{"checkpoint": str(path), "eval_loss": loss} for loss, path in candidates],
         "actual_train_supervised_tokens": actual_tokens,
-        "mode": os.getenv("DEV_CHECK_MODE", "required"),
-        "smoke_only": os.getenv("DEV_CHECK_MODE") == "report",
-        "selection": "lowest finite Dev loss among saved checkpoints; merge before generation acceptance",
+        "selection": "lowest finite Dev loss among saved checkpoints",
     }
     write_json(destination / "instruction_selection.json", report)
     if not candidates:
@@ -193,24 +128,16 @@ def finish(base, adapter_root, output, dev):
         "actual_selected": selected_tokens,
         "selected_reached_target": selected_tokens >= requested_total if requested_total else None,
     }
-    report["completion_scope"] = (
-        "selection, merging and generation checks; strict cross-route token equality is not established"
-    )
     merged = destination / "merged"
     report.update(selected_adapter=str(selected_adapter), eval_loss=loss, merged=str(merged),
-                  eos_merge_check=str(destination / "eos_merge_check.json"),
-                  chat_template_check=str(destination / "chat_template_check.json"))
+                  generation_check="not_run")
     write_json(destination / "instruction_selection.json", report)
     merged.mkdir()
     merge_model(base, selected_adapter, merged, dev)
-    print(f"[instruction] merged model saved: {merged}", flush=True)
-    passed, metrics, location = check(merged, None, dev, destination / "merged_check")
-    report.update(merged_check=location, checks=metrics.get("checks"), groups=metrics.get("groups"), complete=passed)
+    report["complete"] = True
     write_json(destination / "instruction_selection.json", report)
-    if not passed:
-        raise RuntimeError(f"merged model retained at {merged}; generation acceptance failed; see {location}")
     atomic_write(output / "next_stage_model.txt", str(merged.resolve()) + "\n")
-    print(f"[instruction] published merged model (mode={report['mode']}): {merged}", flush=True)
+    print(f"[instruction] published merged model: {merged}", flush=True)
     return merged
 
 

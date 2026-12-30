@@ -12,7 +12,7 @@ import numpy as np
 
 from scripts.evaluation.common import iter_jsonl, write_json, write_line
 
-from .data import WORK, features, norm, pairs, prompt_run, readings, result_dir, scoring_view
+from .data import SCORE_POLICY, WORK, features, norm, pairs, prompt_run, readings, result_dir, scoring_view
 
 
 def raster(family):
@@ -82,7 +82,6 @@ def report(parts, lex, fonts, n, rng):
         for a, b in records:
             s, t = a["src"], a["tgt"]
             p, q = a["predict_raw"], b["predict_raw"]
-            x, y = a["predict_character"], b["predict_character"]
             err = s != t
             row = np.zeros(18 + 5 * len(tags), dtype=int)
             same = len(s) == len(p) == len(q)
@@ -107,7 +106,7 @@ def report(parts, lex, fonts, n, rng):
                     edits = lambda text: {i for i, c in enumerate(text) if c != s[i]}
                     if edits(p) == edits(q) == edits(t):
                         row[15:17] = [1, repaired]
-            for u, v, j, k in zip(s, t, x, y, strict=True):
+            for u, v, j, k in zip(s, t, a["predict_character"], b["predict_character"], strict=True):
                 if u == v:
                     continue
                 label = sound(lex.get(u), lex.get(v))
@@ -228,6 +227,7 @@ def compare(left, right, reps=10000, glyph=True):
         dict(
             left=left,
             right=right,
+            prediction_policy=SCORE_POLICY,
             reps=reps,
             seed=42,
             fonts=versions,

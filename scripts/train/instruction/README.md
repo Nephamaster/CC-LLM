@@ -1,6 +1,6 @@
 # 通用指令微调（General-SFT）
 
-主线是 Base → INS、Char-Align-CPT → INS、Char-PGCA-Align-CPT → INS，随后各自独立训练 CSC、CGEC、ACT Adapter。使用 all-linear LoRA 加一个可训练共享 EOS 行，PGCA 分支也参与，辅助损失关闭；先合并为完整 M-INS，验收通过后再进行专项 LoRA。
+主线是 Base → INS、Char-Align-CPT → INS、Char-PGCA-Align-CPT → INS，随后各自独立训练 CSC、CGEC、ACT Adapter。使用 all-linear LoRA 加一个可训练共享 EOS 行，PGCA 分支也参与，辅助损失关闭；合并为完整 M-INS 后直接进行专项 LoRA。
 
 ## 成品数据
 
@@ -45,34 +45,25 @@ General-SFT入口自动选择 `cc_llm_instruction_lora` tuner，在创建优化�
 
 每次checkpoint保存后逐键值核对adapter文件与内存，并写出 `eos_training.json`，记录EOS ID、参数形状、共享关系、行值摘要和保存核对结果。新checkpoint支持完整断点恢复；旧LoRA-only或缺少该记录的checkpoint不能直接作为修复版General-SFT断点或正式候选，不会自动添参数后混用旧optimizer。已有历史adapter的一般读取和评估接口仍可使用。
 
-每次保存继续执行轻量固定 Dev 检查。训练结束后，在保留的 checkpoint 中选择有限 Dev loss 最低者，直接合并；不再通过合并前的生成验收筛选 Adapter。合并完成后打印完整模型路径，再对该完整模型执行生成、EOS 和 Cache 验收。失败时保留 `vN/merged/` 和报告，但不更新正式 `next_stage_model.txt`。默认门槛和 `DEV_CHECK_*` 配置见 [固定 Dev 验收](../downstream/README.md#固定-dev-生成验收)。
-
-完整验收的生成保持模型原精度；Cache 数值检查在释放模型后独立以 FP32 重载完成，原精度数值差异作为诊断保留。FP32 数值、Cache 生成健康或生成质量未通过，仍不更新正式指针；每次保存的轻量检查不增加这次 FP32 重载。
-
-选中后以FP32进行 `safe_merge`，在同一裸HF上下文对照最多两个固定Dev参考末端的完整logits，并核对EOS行值和输入输出绑定；再转回源模型存储dtype，保存完整模型并独立重载，重复行值/绑定和同精度logits检查。结果写入 `eos_merge_check.json`。任一完整性检查失败都阻止正式指针更新，`DEV_CHECK_MODE=report`不能绕过EOS完整性；通过后仍执行原有合并模型生成验收。FP32合并在CPU进行，需要容纳完整FP32权重和合并操作的内存，不额外导出临时FP32整模型。
+训练期间保留常规验证损失。选用保留的断点中有限 Dev loss 最低者，以 FP32 合并 LoRA 与 EOS 行，转回原始存储精度，导出模型、Tokenizer、停止符与对话模板。导出完成即发布指针，后续训练直接读取。合并程序不调用固定样本生成，不重载成品，也不比较 logits。报告中的 `complete` 只表示合并导出完成，`generation_check` 为 `not_run`。
 
 产物：
 
 ```text
 output/models/train/M-INS/
 ├── inputs/vN/                  # 本轮完整对话视图及真实标签计数
-├── adapters/vN-日期/           # LoRA checkpoint、每次保存检查
+├── adapters/vN-日期/           # LoRA checkpoint 和训练记录
 ├── vN/
 │   ├── instruction_selection.json
-│   ├── eos_merge_check.json      # EOS保留、FP32合并与发布dtype落盘重载检查
-│   ├── chat_template_check.json  # 原生HF Jinja与保存的Swift协议对照
-│   ├── merged_check/
 │   └── merged/                 # 完整模型、Tokenizer、EOS 配置及模板参数
-└── next_stage_model.txt         # 仅在合并和验收成功后指向 merged/
+└── next_stage_model.txt         # 写完模型和模板后指向 merged/
 ```
 
-合并的 `generation_config.json` 配置 im_end/endoftext 停止，不继承 checkpoint 的全局 `max_new_tokens`。`DEV_CHECK_MODE=report` 仅供排障或质量报告，报告明确标注 `smoke_only`，不能当作正式生成验收通过。
+合并的 `generation_config.json` 配置 im_end/endoftext 停止，不继承 checkpoint 的全局 `max_new_tokens`。
 
 导出时根据实际保存的 `cc_llm_instruction` Swift协议生成 `chat_template.jinja`，替换发布副本继承的混合思考模板。原生HF默认直接从 `<|im_start|>assistant\n` 接答案，不追加空think块；默认System文本嵌入模板，显式System或空System按训练协议覆盖，消息内容、空白和字面think标记保留。源模型目录和训练模板不改。当前导出支持已核查的纯文本System/User/Assistant对话，不静默套用未验证的工具schema或多模态模板。
 
-保存后独立重载Tokenizer，检查词表和Jinja一致，并以7个固定案例及最多10条本轮Dev对话逐轮比较Swift/HF推理Prompt IDs、完整渲染文本，写入 `chat_template_check.json`。模板结构不受支持、落盘不一致或实际Dev前缀不一致都阻止正式指针更新，report模式也不能绕过。
-
-**分词边界限制：** Swift会在训练loss边界分段Tokenize；历史Assistant答案以换行开头时，HF整段Tokenize可能合并相邻换行。因此相同文本不保证所有输入都逐Token一致，原生Jinja不替代Swift训练labels构造。报告单列完整训练IDs是否相同及该边界案例，不删换行或改训练编码来追认通过；若实际抽查Dev推理前缀遇到不一致则拒绝发布。当前核查不等于全量对话或外部后端质量验收。
+Swift 训练时按监督边界分段编码，HF 对整段文本编码时可能合并相邻换行。保留原文空白，训练语料继续使用 Swift 构建 labels。
 
 ## 接续专项训练与评测
 

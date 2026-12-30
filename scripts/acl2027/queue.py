@@ -82,7 +82,6 @@ def downstream(route, seed, gpus, smoke=False):
             str(parent),
         ],
         dev=smoke,
-        DEV_CHECK_MODE="report" if smoke else os.getenv("DEV_CHECK_MODE", "required"),
     )
 
 
@@ -144,12 +143,14 @@ def school(command):
             print("unavailable", name)
 
     if command in ("school", "external"):
+        external("plome", "plome", "PLOME")
+        external("scope", "scope", "SCOPE")
         external("relm", "relm", "RELM")
         external("cllm-4b", "cllm", "CLLM4")
         external("cllm-1.7b", "cllm", "CLLM17")
         external("csrp", "csrp", "CSRP", ["--tokens", "512"])
         external("realise", "realise", "REALISE")
-    if command in ("school", "ablate"):
+    if command in ("school", "diagnose"):
         tasks.append(("full-bare", common))
         for mode in ("no_glyph", "no_phonetic", "off", "static"):
             tasks.append((mode, common + ["--intervention", mode]))

@@ -14,7 +14,10 @@ case "$cmd" in
     [[ "$cmd" != check ]] || set -- check "$@"
     exec "$TRAIN_PY" -B -m scripts.acl2027.train "$@" ;;
   selftest) exec "$TRAIN_PY" -B -m scripts.acl2027.check ;;
-  baai|baai-eval|seed2|smoke|school|external|ablate|fewshot|layers|c2ec|bench)
+  ablate)
+    export PYTHON_CMD="$TRAIN_PY"
+    exec bash scripts/acl2027/ablations/run.sh "$@" ;;
+  baai|baai-eval|seed2|smoke|school|external|diagnose|fewshot|layers|c2ec|bench)
     case "$cmd" in
       baai|baai-eval|seed2|smoke) launcher="$TRAIN_PY" ;;
       *) launcher="$EVAL_PY" ;;

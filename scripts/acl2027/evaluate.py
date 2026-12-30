@@ -17,7 +17,7 @@ from scripts.evaluation.common import (
     write_line,
 )
 
-from .data import DATA, PROMPT_POLICY, SETS, WORK, align, dataset, examples, messages, prompt_run, score
+from .data import PROMPT_POLICY, SCORE_POLICY, SETS, WORK, align, dataset, examples, messages, prompt_run, score
 from .interventions import MODES, intervene
 
 
@@ -66,13 +66,6 @@ def worker(folder):
             journal.open("a", encoding="utf8") as f,
             tqdm(total=len(items), initial=len(items) - len(pending)) as bar,
         ):
-            if config["engine"] == "swift" and config["cascade"]:
-                from .interventions import check_cache
-
-                write_json(
-                    folder / "cache_check.json",
-                    check_cache(predict.engine.model, predict.engine.tokenizer, mode),
-                )
             for start in range(0, len(pending), config["batch"]):
                 batch = pending[start : start + config["batch"]]
                 t = time.monotonic()
@@ -167,15 +160,20 @@ def main(a):
         devices = os.environ.get("CUDA_VISIBLE_DEVICES", "0").split(",")
         if len(set(devices)) != len(devices) or not all(devices):
             raise ValueError("select distinct GPUs")
-        config_path = "FPT/config.json" if a.engine == "scope" else "config.json"
+        config_path = {"scope": "FPT/config.json", "plome": "datas/pretrained_plome/bert_config.json"}.get(
+            a.engine, "config.json"
+        )
         if a.engine == "api":
             devices = ["cpu"]
         elif not a.model or not (a.model / config_path).is_file():
             raise FileNotFoundError(f"model not ready: {a.model}")
-        cascade = (
-            a.engine == "swift"
-            and json.loads((a.model / "config.json").read_text())["model_type"] == "qwen3_pgca"
-        )
+        cfg = json.loads((a.model / "config.json").read_text()) if a.engine == "swift" else {}
+        variant = cfg.get("cc_ablation")
+        cascade = cfg.get("model_type") == "qwen3_pgca" and cfg.get("pgca_context_enabled", True)
+        if variant and (a.intervention != "full" or a.name != "trained-" + variant.lower()):
+            raise ValueError("Use the trained variant's own result name and unmodified forward")
+        if a.name.startswith("trained-") and not variant:
+            raise ValueError("An ablation result requires the corresponding trained architecture")
         if a.engine == "swift":
             if not a.adapter:
                 raise ValueError("CSC adapter required")
@@ -202,12 +200,18 @@ def main(a):
             cascade=cascade,
             resources=a.resources,
         )
+        if variant:
+            metadata["trained_variant"] = variant
         if a.engine == "api":
             metadata.update(api_model=os.environ["API_MODEL"], api_url=os.environ["API_URL"])
         if a.engine == "c2ec":
             metadata.update(c2ec_config=os.environ["C2EC_CONFIG"])
+        if a.engine in {"plome", "realise", "scope", "relm"}:
+            metadata["decoding"] = "author-text-v1"
+        if a.engine == "plome":
+            metadata.update(max_sequence_length=180, decoding="plome-position-labels-v2")
         if a.engine == "scope":
-            metadata.update(cic_passes=2, preserve_unchanged_token_ids=True)
+            metadata.update(cic_passes=2, sighan13_filter=True)
         if a.engine == "relm":
             architectures = json.loads((a.model / "config.json").read_text()).get("architectures") or []
             if "AutoCSCReLM" in architectures and not os.getenv("RELM_STATE"):
@@ -226,35 +230,14 @@ def main(a):
         if (target / "metrics.json").exists() and (target / "predictions.jsonl").exists():
             records = align(refs, [target / "predictions.jsonl"])
             prior_report = json.loads((target / "metrics.json").read_text())
-            if prompt_run(metadata) and prior_report.get("prompt_processing", {}).get("policy") != PROMPT_POLICY:
+            old_prompt = prompt_run(metadata) and prior_report.get("prompt_processing", {}).get("policy") != PROMPT_POLICY
+            if old_prompt or prior_report.get("prediction_policy") != SCORE_POLICY:
                 score(records, target, prior_report["metadata"])
                 print(f"[{a.name}] rescored saved raw answers {target}")
                 return
             print(f"[{a.name}] reusing completed run {target}")
             return
         write_json(config, metadata)
-        if a.engine == "swift":
-            command = [
-                sys.executable,
-                "-B",
-                "-m",
-                "scripts.train.downstream.dev_check",
-                "--task",
-                "csc",
-                "--model",
-                str(a.model),
-                "--output",
-                str(target / "dev_check"),
-                "--dev",
-                str(DATA / "downstream/csc/cscd_dev.jsonl"),
-            ]
-            command += ["--adapter", str(a.adapter)]
-            subprocess.run(
-                command,
-                env=dict(os.environ, CUDA_VISIBLE_DEVICES=devices[0], CC_CSC_INTERVENTION=a.intervention),
-                check=True,
-            )
-
         def launch(index):
             folder = target / f"shard-{index}"
             folder.mkdir(exist_ok=True)
@@ -301,7 +284,7 @@ if __name__ == "__main__":
     p.add_argument("--intervention", choices=MODES, default="full")
     p.add_argument(
         "--engine",
-        choices=("swift", "qwen", "csrp", "realise", "api", "cllm", "c2ec", "relm", "scope"),
+        choices=("swift", "qwen", "csrp", "plome", "realise", "api", "cllm", "c2ec", "relm", "scope"),
         default="swift",
     )
     p.add_argument("--resources", default="unspecified")

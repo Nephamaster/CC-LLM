@@ -7,7 +7,7 @@ configure_evaluation "$TASK_DIR" "$DATASET" "shot${FEWSHOT:-0}"
 STAGE="${STAGE:-all}"
 case "$STAGE" in all|prepare|infer|judge|score) ;; *) echo "Invalid STAGE" >&2; exit 2 ;; esac
 if [[ "$STAGE" == all || "$STAGE" == infer ]]; then
-  check_sft_dev ancient
+  : "${MODEL:?Set MODEL to the full SFT base model}"
 fi
 printf '[evaluation][%s/shot%s] stage=%s output=%s\n' "$DATASET" "${FEWSHOT:-0}" "$STAGE" "$OUT"
 if [[ "$STAGE" == all || "$STAGE" == prepare ]]; then

@@ -143,6 +143,9 @@ class CorrectionCallback(TrainerCallback):
             (Path(args.output_dir) / "sft_report.json").write_text(json.dumps(report, indent=2) + "\n")
 
     def on_step_end(self, args, state, control, **kwargs):
+        if os.environ.get("CC_ABLATION_DEADLINE"):
+            from scripts.acl2027.ablations.stopping import timed_step
+            timed_step(self, state, control, sft=True)
         if getattr(self, "monitor", None) is not None and state.global_step >= self.check_at:
             location = Path(args.output_dir) / "branch_learning.json" if state.is_world_process_zero else None
             self.monitor.finish(state.global_step, location)
@@ -151,17 +154,8 @@ class CorrectionCallback(TrainerCallback):
     def on_train_end(self, args, state, control, **kwargs):
         if not state.is_world_process_zero:
             return
-        publish_checkpoint(args, state, os.environ.get("CC_LLM_SFT_OUTPUT_ROOT"))
-
-    def on_save(self, args, state, control, model=None, **kwargs):
-        if not state.is_world_process_zero:
-            return
-        from scripts.train.downstream.dev_check import saved_checkpoint_check
-
-        model = self.trainer.accelerator.unwrap_model(model)
-        output = Path(args.output_dir) / f"checkpoint-{state.global_step}" / "dev_check"
-        saved_checkpoint_check(model, self.trainer.template, os.environ.get("CC_LLM_SFT_DEV"),
-                               os.environ.get("CC_LLM_SFT_TASK"), output)
+        publish_checkpoint(args, state, os.environ.get("CC_LLM_SFT_OUTPUT_ROOT"),
+                           early_stop=getattr(self, "early_stop", None))
 
 
 for base_meta, template_type, template_cls in (

@@ -76,9 +76,10 @@ class Alignment:
     def __call__(self,
                  src: List[Tuple],
                  tgt: List[Tuple],
-                 verbose: bool = False):
+                 verbose: bool = False,
+                 *, strategy: str = "all"):
         cost_matrix, oper_matrix = self.align(src, tgt)
-        align_seq = self.get_cheapest_align_seq(oper_matrix)
+        align_seq = self.get_cheapest_align_seq(oper_matrix, strategy)
 
         if verbose:
             print("========== Seg. and POS: ==========")
@@ -316,17 +317,16 @@ class Alignment:
                 operation = (op, previous_i, i, previous_j, j)
                 pending.append((previous_i, previous_j, path + [operation]))
 
-    def get_cheapest_align_seq(self, oper_matrix):
+    def get_cheapest_align_seq(self, oper_matrix, strategy="all"):
         """
         回溯获得编辑距离最小的编辑序列
         """
         self.align_seqs = []
         i = oper_matrix.shape[0] - 1
         j = oper_matrix.shape[1] - 1
-        if abs(i - j) > 10:
-            self._dfs(i, j , [], oper_matrix, "first")
-        else:
-            self._dfs(i, j , [], oper_matrix, "all")
+        # Visiting only the first branch yields the same first path as full DFS.
+        # Keep the original length-gap restriction for callers requesting all paths.
+        self._dfs(i, j, [], oper_matrix, "first" if abs(i - j) > 10 else strategy)
         final_align_seqs = [seq[::-1] for seq in self.align_seqs]
         return final_align_seqs
 

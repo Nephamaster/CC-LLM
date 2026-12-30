@@ -67,7 +67,7 @@ def prediction_health(rows, *, output_key="predict_clean", repetition_key=None):
               "truncation_rate": truncated/n if n else None, "repetition_rate": repeated/n if n else None,
               "denominator": "all samples, including errors/unknown finish reasons",
               "repetition_detector": "raw-text terminal loops; heuristic, not semantic repetition",
-              "note": "backend stop is not proof that im_end was emitted; exact EOS IDs are checked in Dev acceptance"}
+              "note": "backend stop is not proof that im_end was emitted"}
     tasks = {r.get("task") for r in rows}
     if len(tasks) > 1:
         report["by_task"] = {task: prediction_health([r for r in rows if r.get("task") == task], output_key=output_key,

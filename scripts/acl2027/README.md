@@ -9,7 +9,15 @@ bash scripts/acl2027/run.sh selftest
 
 训练和评估默认分别使用 `.venv/train/bin/python`、`.venv/evaluation/bin/python`。可通过 `TRAIN_PY`、`EVAL_PY` 指定绝对路径。脚本使用本地模型。两台服务器均需同步 scripts、src、data/evaluation/csc、data/downstream/csc。五样例和音形分析需要 `output/models/build/Qwen3-1.7B-Base-Char/features/char_features.json`，可通过 `FEATURES` 指向同一份词典。BAAI 还需 data/instruction/{train,dev}.jsonl、既有训练目录和 Char CPT 缓存报告。切勿把本地只有配置文件的目录覆盖到远程权重上。
 
-## A · BAAI
+## 正式消融实验
+
+按 [独立重训说明](ablations/README.md) 执行。每个模型分别从共同对齐断点开始训练。固定权重的诊断分数单独归档。
+
+```bash
+bash scripts/acl2027/run.sh ablate A02
+```
+
+## 阶段对照 · BAAI
 
 先检查训练输入。check 逐个报告输入状态，某一路缺失时仍检查其他路径。--compare 在 CPU 逐张量比较 Full-0 和 Full-6B 的主干、嵌入及已保存的输出头。绑定权重未单存 lm_head 时以共享嵌入为准。缺文件或权重不同会明确失败。
 
@@ -28,26 +36,26 @@ bash scripts/acl2027/run.sh check --compare
 
 使用 `TRAIN_ROOT` 更改训练根目录。单独搬迁时可指定 `CHAR_ALIGN_MODEL`、`FULL_0_MODEL`、`FULL_6B_MODEL`、`FULL_10B_MODEL`、`CHAR_RUN` 和 `CHAR_REPORT`。Full CPT 父权重需要同目录的 cc_llm_state.json、Python 实现和 tokenizer。保留 v2 的训练状态、完整末步权重、args.json、checkpoint_selection.json。旧 14500 步没有纳入等预算比较。
 
-**A01 继续原有训练。** 它占满八卡时只运行 CPU 预检。以下冒烟应在卡释放后执行，使用独立路径。Full-0 跑 10 步 INS、合并、10 步 CSC 及小规模 Dev 分片推理。正式训练前先看 jobs 和 smoke 目录中的报告，特别是 branch_learning.json 的九层更新及残差。
+**Char-CPT 继续原有训练。** 它占满八卡时只运行 CPU 预检。以下冒烟应在卡释放后执行，使用独立路径。Full-0 跑 10 步 INS、合并、10 步 CSC 及小规模 Dev 分片推理。正式训练前先看 jobs 和 smoke 目录中的报告，特别是 branch_learning.json 的九层更新及残差。
 
 ```bash
 export CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
 DEV_LIMIT=16 CSC_BATCH=2 bash scripts/acl2027/run.sh smoke
 ```
 
-**A02–A06** 在 tmux 内启动。脚本默认要求 Char 已有结束记录。可设置 `WAIT_CHAR_HOURS=80` 等待，超时不抢卡。确认 A01 的进程已释放显存。
+**阶段对照** 在 tmux 内启动。脚本默认要求 Char 已有结束记录。可设置 `WAIT_CHAR_HOURS=80` 等待，超时不抢卡。确认预训练已释放显存。
 
 ```bash
 export CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
-INS_QUALITY=report bash scripts/acl2027/run.sh baai
+bash scripts/acl2027/run.sh baai
 ```
 
-上面显式沿用历史实验的处理方式，只在 INS 生成质量告警时允许继续。此时保留质量失败报告，不能称为通过。省略 INS_QUALITY 则按严格验收执行。合并数值、模板、监督及缓存完整性失败均会阻断本路线。CSC 默认严格验收。若只为收集诊断观测，可另外显式用 `DEV_CHECK_MODE=report`，保留失败记录。
+INS 按验证损失选择适配器，合并并写出模型和模板后直接接 CSC。CSC 独立选模后直接评估。历史验收文件仅作历史记录，不作为新流程的输入。
 
-- 前四卡 char-cpt 与后四卡 char-align 并行，各自从父权重独立进行 INS 和 CSC。其后八卡先 full-0，再 full-6b。每段均重建适配器。INS 一轮有效批量 128，CSC 五轮有效批量 64，默认 seed 42。A06 按可见 GPU 分片，按 ID 恢复顺序，整组完整后评分。
-- 同一路线同种子重跑会检查已有适配器及选优记录，未完成训练从有效训练检查点继续。中断恢复需原数据、卡数与优化器状态。若 INS 已训练但合并失败，重做合并与验收，保留旧目录。异常路线的依赖跳过，独立任务继续。记录见 `output/current/jobs/*.json`、`*.log`。最终状态有失败会返回非零。
-- 单独重跑某条路线可用 `CUDA_VISIBLE_DEVICES=0,1,2,3 INS_QUALITY=report bash scripts/acl2027/run.sh train char-cpt`。只补评用 `bash scripts/acl2027/run.sh baai-eval`。A07 用 `SECOND_SEED=43 INS_QUALITY=report bash scripts/acl2027/run.sh seed2`，只重做 Char-CPT 和 Full-10B 后训练。
+- 前四卡 char-cpt 与后四卡 char-align 并行，各自从父权重独立进行 INS 和 CSC。其后八卡先 full-0，再 full-6b。每段均重建适配器。INS 一轮有效批量 128，CSC 五轮有效批量 64，默认 seed 42。评估按可见 GPU 分片，按 ID 恢复顺序，整组完整后评分。
+- 同一路线同种子重跑会检查已有适配器及选优记录，未完成训练从有效训练检查点继续。中断恢复需原数据、卡数与优化器状态。若 INS 已训练但合并失败，重做合并，保留旧目录。异常路线的依赖跳过，独立任务继续。记录见 `output/current/jobs/*.json`、`*.log`。最终状态有失败会返回非零。
+- 单独重跑某条路线可用 `CUDA_VISIBLE_DEVICES=0,1,2,3 bash scripts/acl2027/run.sh train char-cpt`。只补评用 `bash scripts/acl2027/run.sh baai-eval`。A07 用 `SECOND_SEED=43 bash scripts/acl2027/run.sh seed2`，只重做 Char-CPT 和 Full-10B 后训练。
 - 结果组织为 `output/models/train/controls/<route>/seed-<n>/complete.json` 以及 `output/current/results/<name>/{metrics.json,predictions.jsonl}`。已有评测按相同参数续跑，改动样本范围、硬件分片或提示时请用独立 ACL_OUT。不要让两个进程写同一结果名。
 
 ## B · 学校单卡
@@ -79,7 +87,7 @@ export QWEN_INS=/absolute/path/to/official-Qwen3-1.7B
 DEV_LIMIT=256 CSC_BATCH=8 bash scripts/acl2027/run.sh bench
 ```
 
-检查 dev/full-bare/metrics.json 的吞吐、异常和停止情况。学校和 BAAI 同一权重同一 Dev 样本生成后可用下述对比。跨机输出有差异时检查精度、模板和环境，固定权重消融始终优先使用学校同机复跑的 full-bare 对照。
+检查 dev/full-bare/metrics.json 的吞吐、异常和停止情况。学校和 BAAI 同一权重同一 Dev 样本生成后可用下述对比。跨机输出有差异时检查精度、模板和环境，固定权重诊断始终优先使用学校同机复跑的 full-bare 对照。
 
 ```bash
 bash scripts/acl2027/run.sh audit --dev output/current/dev/full-bare/predictions.jsonl \
@@ -95,20 +103,29 @@ bash scripts/acl2027/run.sh audit output/current/results/full-bare/predictions.j
 export CSRP=/absolute/path/to/ChineseErrorCorrector4-4B
 export CLLM4_PREDICTIONS=/absolute/path/to/cllm4.jsonl
 export RELM_PREDICTIONS=/absolute/path/to/relm.jsonl
-export REALISE_REPO=/absolute/path/to/ReaLiSe
+export PLOME=/absolute/path/to/plome
+export PLOME_PY=/absolute/path/to/tf-env/bin/python
+export SCOPE=/absolute/path/to/scope
+export SCOPE_PY=/absolute/path/to/scope-env/bin/python
 export REALISE=/absolute/path/to/realise-weights
 export REALISE_PY=/absolute/path/to/realise-env/bin/python
 bash scripts/acl2027/run.sh school
 bash scripts/acl2027/run.sh layers
 ```
 
-- 分别执行可用 `external`、`ablate`、`fewshot`。缺资源的外部模型跳过，运行错误记录在 jobs。学校队列先跑裸输入作为参照，失败时跳过相关干预。零例和五例共用同一条纠错指令。Qwen3 和 Full 共用相同的五组示例消息。可通过 CSC_DATASETS 缩小范围，例如 `cscd_ns,lemon_v2,sighan,ecspell`，跨机分析必须使用相同 ID 范围。
+- 分别执行可用 `external`、`diagnose`、`fewshot`。缺资源的外部模型跳过，运行错误记录在 jobs。学校队列先跑裸输入作为参照，失败时跳过相关干预。零例和五例共用同一条纠错指令。Qwen3 和 Full 共用相同的五组示例消息。可通过 CSC_DATASETS 缩小范围，例如 `cscd_ns,lemon_v2,sighan,ecspell`，跨机分析必须使用相同 ID 范围。
 - 去音、去形在构造 M0 前清除对应输入字段和有效性，去音还移除各级缺音标记。static 关闭三级编码和特征 KV，所有层直接读取 M0。off 及 early、middle、late 分别在输出投影后关闭全部或 9–11、12–14、15–17 层的残差。模型在退出干预后恢复。分支关闭不能代替独立 Char。早中晚干预不代表重新插层训练。
 - [CSRP 4B](https://huggingface.co/twnlp/ChineseErrorCorrector4-4B) 使用模型卡专业纠错指令、512 上限和 1.1 重复惩罚。保留 raw_response 和提取后的最终回答。未结束的思考块计解析失败，空回答留在分母。
-- [ReaLiSe](https://github.com/DaDaMrX/ReaLiSe) 使用官方仓库 src 及其旧版 Transformers 环境，指定 REALISE_PY。适配器逐字输入，126 字分块，不替换非基本汉字。无繁简转换。
+- [PLOME](https://github.com/liushulinle/PLOME) 读取 TF 标签模型、特征表和 best.ckpt。保留 `plome_labels` 逐位置标签和完整输出串。UNK 记一个未知位置，不匹配任何具体字。不会把字面量 UNK 按三个位置送入对齐。截断时保留已预测的标签位置，句级仍按实际完整输出计分。
+- [ReaLiSe](https://github.com/DaDaMrX/ReaLiSe/blob/master/src/metric.py) 使用本轮的本地权重包，目录应包含 `csc_model.py`、`csc_tokenizer.py`、配置、词表和 `pytorch_model.bin`。用作者文本解码方式还原整句。
 - [ReLM](https://github.com/gingasan/lemon) 的 `AutoCSCReLM` 使用本地完整权重和匹配的中文 BERT 词表。训练时使用软提示的旧 `PTuningWrapper` 路径仍可显式设置 `RELM_REPO`、`RELM_STATE`、`RELM_PROMPT_LENGTH` 和 `RELM_APPLY_PROMPT`。
 - [C2EC](https://github.com/Jacob-Zhou/simple-csc) 需自行安装官方 lmcsc 和相应依赖，配置 C2EC_MODEL、C2EC_CONFIG、C2EC_PY。选择上游禁插删的 CSC 配置，再执行 `bash scripts/acl2027/run.sh c2ec`。记录实际底座。第三方隔离环境还需能导入 tqdm。
 - 已有预测优先。用 `bash scripts/acl2027/run.sh audit /path/to/results.jsonl` 检查覆盖。输入每行必须含 id、src、tgt、predict_raw，原始最终回答不剔除长度异常。可用 `bash scripts/acl2027/run.sh evaluate --name relm --predictions /path/to/results.jsonl --sets sighan --resources "版本及训练说明"` 单独复算完整测试集。未完成的集合不出分。外部模型权重与数据许可需自行取得。
+
+### 检索基线
+
+- [RagID](https://github.com/ViTsing/RagID) 的 `ragid.predictor(repo, generate, pool, neighbors)` 使用作者仓库的两个解析函数。检索四例，末例替换成作者的固定正确句。按论文将上一轮候选及反馈放入当前问题，判别使用当前原句，避免示例变量覆盖。最多五轮，未通过时返回原句。记录输入、候选、完整判别、反馈和最终状态。检索库只用经评测集隔离的候选，不能直接把含 LEMON 和 ECSpell 的整库交给模型。
+- [RAIR](https://arxiv.org/abs/2504.18938) 按论文做本地复现。ECSpell 先从本地库取四条信息，其他任务先直接纠错。长度不匹配时按原句与回答的长度反馈重新生成，一组五次后切换策略，第二组结束仍不等长时保留末轮预测。使用本地微调的 BGE-M3 和本地扩写语料，记录实际生成模型。
 
 ### CSC 五例提示
 
@@ -118,15 +135,15 @@ bash scripts/acl2027/run.sh layers
 
 ### SCOPE 双遍纠错
 
-学校复现目录中应有 `FPT/`、`models/`、`datasets/` 和 `scope.ckpt`。使用该复现环境的 Python 运行推理。第二遍 CIC 结束后，逐位置比较最终预测 ID 和原始输入 ID。相同位置保留原文，不经过词表解码。这样可以保留英文大小写及未知字符。不同位置按原有偏移和替换规则写回。此规则只用于还原 SCOPE 的输出，不改变统一评分。
+[SCOPE](https://github.com/jiahaozhenbang/SCOPE/blob/main/finetune/train.py) 的目录中应有 `FPT/`、`models/`、`datasets/` 和 `scope.ckpt`。逐句做两遍 CIC。第一遍结果重编码后若长度变化，第二遍仍用第一遍的拼音。仅在第一遍修改处及相邻位置接收第二遍修改。rSIGHAN13 沿用作者预测步骤的“地、得”处理。SCOPE 与 ReaLiSe 使用作者的文本还原方式，去掉词片前缀，未知词写 U，按源词宽截断或用 x 补齐。统一评分直接用还原后的文本。
 
 ```bash
-SCOPE_PY=/path/to/scope-env/bin/python CUDA_VISIBLE_DEVICES=0 \
-bash scripts/acl2027/run.sh evaluate --engine scope --name scope-preserve \
+EVAL_PY=/path/to/eval-env/bin/python SCOPE_PY=/path/to/scope-env/bin/python CUDA_VISIBLE_DEVICES=0 \
+bash scripts/acl2027/run.sh evaluate --engine scope --name scope \
   --model /path/to/scope --batch 32
 ```
 
-历史目录 `scope` 保留旧版结果。独立重测结果在 `scope-preserve` 下。复核时可以在相同预测 ID 上分别按新旧逻辑还原文本，检查所有变化是否仅来自未修改的位置。
+旧复现结果只作历史记录。新实验请设置独立的 `ACL_OUT`，保留原始预测和解码 ID。模型环境用 `SCOPE_PY` 等变量指定，评分环境用 `EVAL_PY` 指定。
 
 ### B14、B15 的回答后处理
 
@@ -136,20 +153,20 @@ bash scripts/acl2027/run.sh evaluate --engine scope --name scope-preserve \
 
 ### ReLM 长句重测
 
-本次用 `ClaudeLiu/relm-m0.3-base` 预训练权重，未做额外监督微调。作者示例的总长度为 256。学校机所用权重在 64 字附近出现严重错位，复测使用本地分块方案。每块最多 62 个源 token，加上同数的掩码和三个特殊 token，合计最多 127 个位置。按原字符偏移拼接全部分块，保留空白和未映射字符。分块之间不共享上下文。报告中需披露此适配。
+按 [LEMON 作者测试命令](https://github.com/gingasan/lemon/blob/main/README.md#L186-L194)和 [run.py 默认值](https://github.com/gingasan/lemon/blob/main/run.py#L551-L557)使用总长 128、最多 62 个源 token，关闭小写转换。源序列截断后过滤 ID 6，掩码数只由源序列决定。只拼接掩码处的预测，跳过特殊 token，保留实际截断记录。
 
 ```bash
 unset RELM_STATE
 export RELM=/absolute/path/to/relm-m0.3-base
 CUDA_VISIBLE_DEVICES=0 bash scripts/acl2027/run.sh evaluate \
-  --engine relm --model "$RELM" --name relm-auto62 --batch 8
+  --engine relm --model "$RELM" --name relm --batch 128
 ```
 
-先加 `--sets dev --limit 64` 可检查推理入口。单机 CPU 运行用 `CUDA_VISIBLE_DEVICES=-1`。新结果写入独立的 `relm-auto62` 目录，历史 `relm` 目录保留。旧预测与新预测必须分别核对覆盖率、分长度命中率和误改率。
+可先用 `--sets dev --limit 64` 检查推理入口。CPU 运行用 `CUDA_VISIBLE_DEVICES=-1`。
 
 ## C · 复算和汇总
 
-ACL 评估和配对分析对原句、目标、预测做相同的等价标点映射。句级保留完整输出，字符级只对不等长结果做 ChERRANT 纯替换投影。插入或删除句号仍计为句级错误。原始文本保留在 `predictions.jsonl`，`metrics.json` 的 `equivalent_punctuation` 记录映射。历史结果请用 `--predictions` 和新名称复算，避免复用旧目录的评分。
+ACL 评分和配对分析采用 `native-sentence-cherrant-character-v3`。先做约定的回答提取和等价标点统一。句级及 FPR 直接使用完整答案。字符级使用 `predict_character`，只在长度不同时用 ChERRANT 提取等宽替换。所有已回包样本参与，空答、不等长、触顶、缺失请求另计。复算读取 `predict_raw`，PLOME 还需逐位置标签。原始输出不覆盖。
 
 将 BAAI 和学校的 output/current/results 各自的模型子目录同步到同一分析机，保留 output/current/jobs、output/models/train/controls 的日志、状态与选择记录。先单独备份冲突的同名目录。分析机需要 NotoSansCJK-Regular.ttc 和 NotoSerifCJK-Regular.ttc，默认路径 /usr/share/fonts/opentype/noto，NOTO_DIR 可覆盖。缺字体可先用 GLYPH=0，形似分析将缺失。
 
@@ -161,6 +178,6 @@ bash scripts/acl2027/run.sh analyze
 
 reuse 读取旧的 output/current/evaluation/csc 中 Base 与 60/40 Full 的已归档预测并调用 analyze。第二条只在两款模型预测都齐备时执行。analyze 自动处理已有配对并导出独立 output/current/reports/experiment-table.generated.xlsx，export 可单独导表。完整实验表按原工作簿的指标和提纲末版六表组织，不改写原始 xlsx。只有实际结果出现在数据表内。Coverage 单独标明缺口。CPT 曲线使用本轮 60/40 的续训边界，C Training 的耗时是该次日志会话，不能当作断点前后合计。历史数据对不上同一训练预算时请分组解释。
 
-句级用完整回答，Det 按错句是否被修改，Cor 按整句精确修复。字符级只对不等长输出做 ChERRANT 等长替换投影。无正确句时 FPR 留空。LEMON 七域、ECSpell 三域及 rSIGHAN 三年等权。差值按 right 减 left，同域内配对重采样整句 10,000 次。A/B/C 为单方编辑、双方编辑且至少一方不等长、双方编辑且均等长。T/S/D/U 分别是带调读音相交、仅去调后相交、无共同音节、缺读音。形似分析仅在 D 内，使用每个测试集和字体的第 75 百分位为高相似界线。overcorrection.jsonl 留给人工复核。源句重合只覆盖现有 CSC 训练和开发数据。
+句级 Det 判断是否修改错句，Cor 严格比较未投影的完整回答与参考。空答和纯增删在句级仍算修改。无正确句时 FPR 留空。LEMON 七域、ECSpell 三域及 rSIGHAN 三年等权。差值按 right 减 left，同域逐句配对重采样 10,000 次。A/B/C 分别表示仅一方改动、双方改动且至少一方不等长、双方改动且都等长。T/S/D/U 分别是带调读音相交、仅去调后相交、无共同音节、缺读音。形似分析仅在 D 内，以各测试集和字体的第 75 百分位为界。overcorrection.jsonl 记录正确句上的误改。
 
-C01 为可选、独立的 HTTPS Chat Completions 兼容入口。没有默认服务、密钥或自动付费任务。先确认测试数据可外发、模型 ID、服务商单价和预算。只在明确同意后于本机配置 API_URL、API_MODEL、CSC_API_KEY 和 ALLOW_PAID_CSC=yes，显式调用 evaluate --engine api --batch 1 --name api-zero --prompt zero 或 api-five / five。一个测试集全量组合最多 37,493 条请求，两种提示共 74,986 条，不含人工重试。调用前自行确认模型支持 temperature=0 和 max_completion_tokens。不要将密钥写入仓库或日志。
+B10/B11 为可选、独立的 HTTPS Chat Completions 兼容入口。没有默认服务、密钥或自动付费任务。先确认测试数据可外发、模型 ID、服务商单价和预算。只在明确同意后于本机配置 API_URL、API_MODEL、CSC_API_KEY 和 ALLOW_PAID_CSC=yes，显式调用 evaluate --engine api --batch 1 --name api-zero --prompt zero 或 api-five / five。一个测试集全量组合最多 37,493 条请求，两种提示共 74,986 条，不含人工重试。调用前自行确认模型支持 temperature=0 和 max_completion_tokens。不要将密钥写入仓库或日志。

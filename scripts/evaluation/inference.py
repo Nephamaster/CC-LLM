@@ -204,8 +204,6 @@ def infer(input_path, output_path, model_path, adapter_path=None, batch_size=32,
                 "backend": resolve_backend(model_path, backend),
                 "generation_protocol": GENERATION_PROTOCOL,
                 "pgca_enabled_env": os.getenv("PGCA_ENABLED")}
-    identity["dev_check"] = {"mode": os.getenv("DEV_CHECK_MODE", "not_run"),
-                             "reports": os.getenv("DEV_CHECK_REPORT_ROOT")}
     if fuxi:
         from .ancient.protocol import generation_identity, validate_prediction_input
         identity["fuxi"] = generation_identity(model_path, adapter_path, contract, batch_size, os.getenv("PGCA_ENABLED"))

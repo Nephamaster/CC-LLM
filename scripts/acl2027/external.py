@@ -1,9 +1,7 @@
 """External models use their own prompts. Never pass gold targets to model APIs."""
 
 import os
-import re
 import sys
-from pathlib import Path
 
 
 def final_answer(text):
@@ -26,8 +24,10 @@ def predictor(config):
         return relm(config)
     if kind == "api":
         return api(config)
-    if kind == "realise":
-        return realise(config)
+    if kind in ("plome", "realise"):
+        from .encoders import plome, realise
+
+        return plome(config) if kind == "plome" else realise(config)
     if kind == "scope":
         from .scope import predictor as scope_predictor
 
@@ -116,60 +116,6 @@ def predictor(config):
     return predict
 
 
-def realise(config):
-    """ReaLiSe standard model. Character-aligned adaptation of upstream src/test.py."""
-    import torch
-
-    repo = Path(os.environ["REALISE_REPO"]).resolve()
-    sys.path[:0] = [str(repo / "src"), str(repo)]
-    os.chdir(repo)
-    from transformers import BertTokenizer
-    from utils import Pinyin2
-
-    from models import SpellBertPho2ResArch3
-
-    tok = BertTokenizer.from_pretrained(config["model"])
-    model = SpellBertPho2ResArch3.from_pretrained(config["model"]).cuda().eval()
-    convert = Pinyin2()
-
-    @torch.no_grad()
-    def predict(rows):
-        # Preserve spaces, punctuation and non-Hanzi. Chunk long sentences, never cut off a suffix.
-        output = [list(r["src"]) for r in rows]
-        chunks = [
-            (i, start, list(r["src"][start : start + 126]))
-            for i, r in enumerate(rows)
-            for start in range(0, len(r["src"]), 126)
-        ]
-        for start in range(0, len(chunks), config["batch"]):
-            group = chunks[start : start + config["batch"]]
-            tokens = [
-                [tok.cls_token_id] + tok.convert_tokens_to_ids(s) + [tok.sep_token_id] for _, _, s in group
-            ]
-            ids = torch.tensor([v + [0] * (128 - len(v)) for v in tokens])
-            phon, lengths = convert.convert(tok.convert_ids_to_tokens(ids.flatten().tolist()))
-            masks = ids.ne(0).long()
-            loss = masks.clone()
-            loss[:, 0] = 0
-            for i, v in enumerate(tokens):
-                loss[i, len(v) - 1] = 0
-            batch = dict(
-                src_idx=ids.cuda(),
-                masks=masks.cuda(),
-                loss_masks=loss.cuda(),
-                pho_idx=phon.cuda(),
-                pho_lens=lengths,
-            )
-            best = model(batch)[0].argmax(-1).tolist()
-            for (i, offset, chars), pred in zip(group, best):
-                for j, token in enumerate(tok.convert_ids_to_tokens(pred[1 : 1 + len(chars)])):
-                    if re.fullmatch("[\u3400-\u9fff]", chars[j]) and re.fullmatch("[\u3400-\u9fff]", token):
-                        output[i][offset + j] = token
-        return [dict(text="".join(chars)) for chars in output]
-
-    return predict
-
-
 def api(config):
     import json
     from urllib.request import Request, urlopen
@@ -227,42 +173,25 @@ def relm(config):
 
     @torch.no_grad()
     def predict(rows):
-        output = [list(r["src"]) for r in rows]
-        size = (model.model.config.max_position_embeddings - 2) // 2 - n
-        chunks = [
-            (i, j, list(r["src"][j : j + size]))
-            for i, r in enumerate(rows)
-            for j in range(0, len(r["src"]), size)
-        ]
-        for start in range(0, len(chunks), config["batch"]):
-            group = chunks[start : start + config["batch"]]
-            width = max(len(chars) for _, _, chars in group) * 2 + 2 * n + 2
-            ids = []
-            flags = []
-            for _, _, chars in group:
-                seq = (
-                    [tok.cls_token_id] * (n + 1)
-                    + tok.convert_tokens_to_ids(chars)
-                    + [tok.sep_token_id] * n
-                    + [tok.mask_token_id] * len(chars)
-                    + [tok.sep_token_id]
-                )
-                ids.append(seq + [tok.pad_token_id] * (width - len(seq)))
-                flags.append(
-                    [0] + [1] * n + [0] * len(chars) + [1] * n + [0] * (width - 1 - 2 * n - len(chars))
-                )
-            tokens = torch.tensor(ids, device="cuda")
-            output_ids = model(
-                input_ids=tokens,
-                attention_mask=tokens.ne(tok.pad_token_id).long(),
-                prompt_mask=torch.tensor(flags, device="cuda"),
-                apply_prompt=use_prompt,
-            ).logits.argmax(-1)
-            for (i, j, chars), pred in zip(group, output_ids.tolist()):
-                k = 1 + 2 * n + len(chars)
-                for pos, token in enumerate(tok.convert_ids_to_tokens(pred[k : k + len(chars)])):
-                    if len(token) == 1:
-                        output[i][j + pos] = token
-        return [dict(text="".join(s)) for s in output]
+        sequences, flags = [], []
+        for row in rows:
+            src = tok.convert_tokens_to_ids(list(row["src"]))
+            seq = ([tok.cls_token_id] * (n + 1) + src + [tok.sep_token_id] * n
+                   + [tok.mask_token_id] * len(src) + [tok.sep_token_id])
+            if len(seq) > model.model.config.max_position_embeddings:
+                raise ValueError(f"PTuningWrapper input exceeds context for {row['id']}")
+            sequences.append(seq)
+            flags.append([0] + [1] * n + [0] * len(src) + [1] * n + [0] * (len(src) + 1))
+        tokens = torch.nn.utils.rnn.pad_sequence(
+            [torch.tensor(seq) for seq in sequences], batch_first=True, padding_value=tok.pad_token_id
+        ).cuda()
+        mask = torch.nn.utils.rnn.pad_sequence([torch.tensor(f) for f in flags], batch_first=True).cuda()
+        y = model(input_ids=tokens, attention_mask=tokens.ne(tok.pad_token_id).long(),
+                  prompt_mask=mask, apply_prompt=use_prompt).logits.argmax(-1)
+        output = []
+        for x, pred in zip(tokens, y, strict=True):
+            ids = pred[x == tok.mask_token_id].tolist()
+            output.append(dict(text="".join(tok.convert_ids_to_tokens(ids, skip_special_tokens=True)), output_ids=ids))
+        return output
 
     return predict
